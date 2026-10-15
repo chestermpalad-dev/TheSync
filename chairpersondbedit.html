@@ -1,0 +1,1951 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/" />
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TheSync - Edit Dashboard Activity</title>
+
+    <link rel="stylesheet" href="chairperson.css" />
+  </head>
+
+  <body class="chairperson-page">
+    <div class="app-container">
+      <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+      <aside id="chairpersonSidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <img src="logo.png" alt="TheSync Logo" class="brand-logo" />
+
+          <div class="sidebar-brand-text">
+            <span class="brand-text"> TheSync </span>
+
+            <span class="brand-system-label"> Research Defense System </span>
+          </div>
+
+          <button
+            type="button"
+            id="closeSidebarBtn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation"
+          >
+            ×
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Workspace</div>
+
+          <a href="chairpersondb.html" class="nav-item active">
+            <img src="home.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Dashboard </span>
+          </a>
+
+          <a href="chairpersonmanuscript.html" class="nav-item">
+            <img src="group.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Research Groups </span>
+          </a>
+
+          <a href="chairpersontemplate.html" class="nav-item">
+            <img src="template.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Template </span>
+          </a>
+
+          <a href="chairpersonarchive.html" class="nav-item">
+            <img src="archive.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Repository </span>
+          </a>
+
+          <a href="chairpersonannouncement.html" class="nav-item">
+            <img src="announcement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Announcements </span>
+          </a>
+
+          <div class="sidebar-section-label management-label">Management</div>
+
+          <a href="usermanagement.html" class="nav-item">
+            <img src="usermanagement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> User Management </span>
+          </a>
+
+          <a href="chairpersonapproval.html" class="nav-item">
+            <img src="panelistapproval.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Panelist Approval </span>
+          </a>
+
+          <a href="chairpersonprofile.html" class="nav-item">
+            <img src="settings.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Profile </span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#" id="openLogoutModal" class="nav-item">
+            <img src="logout.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Logout </span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- =====================================================
+             MOBILE SIDEBAR BACKDROP
+        ====================================================== -->
+
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <!-- =====================================================
+             MAIN CONTENT
+        ====================================================== -->
+
+      <main class="main-content">
+        <!-- =================================================
+                 TOP HEADER
+            ================================================== -->
+
+        <header class="top-header">
+          <div class="top-header-left">
+            <button
+              type="button"
+              id="openSidebarBtn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation"
+            >
+              ☰
+            </button>
+
+            <div class="header-page-info">
+              <strong> Edit Activity </strong>
+
+              <span> Chairperson Dashboard </span>
+            </div>
+          </div>
+
+          <div class="user-profile-pill">
+            <div class="user-info">
+              <span id="chairpersonName" class="user-name"> Chairperson </span>
+
+              <span id="chairpersonRole" class="user-role"> Chairperson </span>
+            </div>
+
+            <img
+              id="headerAvatar"
+              src="/user-avatar.png"
+              alt="User Profile"
+              class="profile-avatar"
+            />
+          </div>
+        </header>
+
+        <!-- =================================================
+                 PAGE CONTENT
+            ================================================== -->
+
+        <div class="content-wrapper">
+          <!-- PAGE HEADING -->
+
+          <div class="page-heading">
+            <span class="page-heading-label"> Dashboard Activity </span>
+
+            <h1 class="page-title">Edit Defense Activity</h1>
+
+            <p class="page-description">
+              Update the activity schedule, department, and assigned panelists.
+              Changes will be reflected on the Chairperson dashboard.
+            </p>
+          </div>
+
+          <!-- =================================================
+                     EDIT FORM CARD
+                ================================================== -->
+
+          <section class="content-card">
+            <div class="content-card-header">
+              <div class="content-card-title">
+                <h2>Activity Information</h2>
+
+                <p>Review and update the existing activity details below.</p>
+              </div>
+            </div>
+
+            <form id="dashboardEditForm" class="activity-form" novalidate>
+              <input type="hidden" name="activity_id" id="activityId" />
+
+              <div class="activity-form-grid">
+
+  <!-- =================================================
+       ACTIVITY NAME
+  ================================================== -->
+
+  <div class="activity-form-field">
+    <label class="activity-field-label" for="activityName">
+      Activity Name
+      <span class="activity-required">*</span>
+    </label>
+
+    <input
+      type="text"
+      id="activityName"
+      name="activity_name"
+      class="activity-input"
+      placeholder="e.g. Pre-Oral Defense"
+      required
+    />
+    <p class="activity-field-help is-placeholder" aria-hidden="true">
+  Placeholder
+</p>
+  </div>
+
+
+  <!-- =================================================
+       NUMBER OF RESEARCH GROUPS
+  ================================================== -->
+
+  <div class="activity-form-field">
+    <label
+      class="activity-field-label"
+      for="researchGroupCount"
+    >
+      No. of Research Groups
+      <span class="activity-required">*</span>
+    </label>
+
+    <input
+      type="number"
+      id="researchGroupCount"
+      name="research_group_count"
+      class="activity-input"
+      min="1"
+      step="1"
+      placeholder="e.g. 6"
+      required
+    />
+
+    <p class="activity-field-help">
+      Enter the number of research groups scheduled to defend.
+    </p>
+  </div>
+
+
+  <!-- =================================================
+       DATE
+  ================================================== -->
+
+  <div class="activity-form-field">
+    <label
+      class="activity-field-label"
+      for="activityDateDisplay"
+    >
+      Schedule Date
+      <span class="activity-required">*</span>
+    </label>
+<span
+  class="activity-time-caption activity-time-caption-placeholder"
+  aria-hidden="true"
+>
+  Start Time
+</span>
+    <div class="activity-date-picker">
+
+      <input
+        type="text"
+        id="activityDateDisplay"
+        class="activity-input"
+        placeholder="Select start and end dates"
+        autocomplete="off"
+        readonly
+        required
+      />
+
+      <input
+        type="hidden"
+        id="activityStartDate"
+        name="start_date"
+      />
+
+      <input
+        type="hidden"
+        id="activityEndDate"
+        name="end_date"
+      />
+
+      <button
+        type="button"
+        id="openActivityDateCalendar"
+        class="activity-calendar-trigger"
+        aria-label="Choose schedule dates"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect
+            x="3"
+            y="4"
+            width="18"
+            height="17"
+            rx="2"
+          ></rect>
+
+          <line
+            x1="16"
+            y1="2"
+            x2="16"
+            y2="6"
+          ></line>
+
+          <line
+            x1="8"
+            y1="2"
+            x2="8"
+            y2="6"
+          ></line>
+
+          <line
+            x1="3"
+            y1="10"
+            x2="21"
+            y2="10"
+          ></line>
+        </svg>
+      </button>
+
+    </div>
+
+    <p class="activity-field-help">
+      Select the first date, then select the last date.
+      Scheduled dates cannot be included in the range.
+    </p>
+  </div>
+
+
+  <!-- =================================================
+       TIME
+  ================================================== -->
+
+  <div class="activity-form-field">
+
+    <label class="activity-field-label">
+      Time
+      <span class="activity-required">*</span>
+    </label>
+
+    <div class="activity-time-range">
+
+      <div class="activity-time-box">
+
+        <span class="activity-time-caption">
+          Start Time
+        </span>
+
+        <div class="activity-select-wrapper">
+
+          <select
+            id="activityStartTime"
+            class="activity-select"
+            required
+          >
+            <option
+              value=""
+              disabled
+              selected
+            >
+              Select start time
+            </option>
+          </select>
+
+          <span class="activity-select-arrow">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline
+                points="6 9 12 15 18 9"
+              ></polyline>
+            </svg>
+          </span>
+
+        </div>
+      </div>
+
+
+      <span class="activity-time-separator">
+        to
+      </span>
+
+
+      <div class="activity-time-box">
+
+        <span class="activity-time-caption">
+          End Time
+        </span>
+
+        <div class="activity-select-wrapper">
+
+          <select
+            id="activityEndTime"
+            class="activity-select"
+            required
+          >
+            <option
+              value=""
+              disabled
+              selected
+            >
+              Select end time
+            </option>
+          </select>
+
+          <span class="activity-select-arrow">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline
+                points="6 9 12 15 18 9"
+              ></polyline>
+            </svg>
+          </span>
+
+        </div>
+      </div>
+
+    </div>
+
+    <input
+      type="hidden"
+      id="activityTime"
+      name="time"
+    />
+
+    <p class="activity-field-help">
+      Select the starting and ending time of the defense activity.
+    </p>
+
+  </div>
+
+
+  <!-- =================================================
+       DEPARTMENT
+  ================================================== -->
+
+  <div
+    id="departmentGroup"
+    class="activity-form-field"
+  >
+
+    <label
+      class="activity-field-label"
+      for="activityDepartment"
+    >
+      Department
+      <span class="activity-required">*</span>
+    </label>
+
+    <div class="activity-select-wrapper">
+
+      <select
+        id="activityDepartment"
+        name="department"
+        class="activity-select"
+        required
+      >
+        <option
+          value=""
+          disabled
+          selected
+        >
+          Select department
+        </option>
+      </select>
+
+      <span class="activity-select-arrow">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline
+            points="6 9 12 15 18 9"
+          ></polyline>
+        </svg>
+      </span>
+
+    </div>
+    <p class="activity-field-help is-placeholder" aria-hidden="true">
+  Placeholder
+</p>
+  </div>
+
+
+ <!-- =================================================
+     CHAIRPERSONS / PANELISTS
+================================================== -->
+
+<div class="activity-form-field">
+
+  <label
+    class="activity-field-label"
+    for="searchPanelist"
+  >
+    Chairpersons / Panelists
+  </label>
+
+  <div class="panelist-search-wrapper">
+
+    <div class="panelist-search-input-wrapper">
+
+      <img
+        src="search.png"
+        alt=""
+        class="panelist-search-icon"
+      />
+
+      <input
+        type="text"
+        id="searchPanelist"
+        class="activity-input panelist-search-input"
+        placeholder="Search chairperson or panelist name or email"
+        autocomplete="off"
+      />
+
+    </div>
+
+    <div
+      id="panelistSuggestions"
+      class="panelist-suggestions"
+    ></div>
+
+  </div>
+
+  <p class="activity-field-help">
+    Enter at least 4 characters to search for available users.
+  </p>
+
+  <input
+    type="hidden"
+    id="panelistNames"
+    name="panelists"
+  />
+
+</div>
+<!-- =================================================
+     SELECTED CHAIRPERSONS / PANELISTS
+================================================== -->
+
+<div class="activity-form-field selected-panelists-field">
+
+  <label class="activity-field-label">
+    Selected Chairpersons / Panelists
+  </label>
+
+  <div
+    id="selectedPanelistsContainer"
+    class="selected-panelists-box"
+  >
+    <span class="empty-panelist-message">
+      No panelists selected yet.
+    </span>
+  </div>
+
+</div>
+</div>
+
+              <!-- =========================================
+                             ACTIONS
+                        ========================================== -->
+
+              <div class="activity-form-actions edit-actions">
+                <button
+                  type="button"
+                  id="btnDelete"
+                  class="activity-delete-btn"
+                >
+                  Delete Activity
+                </button>
+
+                <div class="activity-form-actions-main">
+                  <button
+                    type="button"
+                    class="activity-cancel-btn"
+                    onclick="window.location.href = 'chairpersondb.html'"
+                  >
+                    Cancel
+                  </button>
+
+                  <button
+                    type="submit"
+                    id="btnSave"
+                    class="activity-submit-btn"
+                    disabled
+                  >
+                    Save Changes
+                    <span>→</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- =========================================================
+         DELETE MODAL
+    ========================================================== -->
+
+    <div id="deleteModalOverlay" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-icon">!</div>
+
+        <h2 class="modal-message">Delete this activity?</h2>
+
+        <p class="modal-description">
+          This activity will be permanently removed from the dashboard. This
+          action cannot be undone.
+        </p>
+
+        <div class="modal-action-row">
+          <button id="cancelDelete" type="button" class="btn-modal-action">
+            Cancel
+          </button>
+
+          <button
+            id="confirmDelete"
+            type="button"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div id="logoutModalOverlay" class="modal-overlay hidden">
+      <div class="logout-modal-card">
+        <div class="logout-modal-icon">↗</div>
+
+        <h2 class="modal-message">Log out of TheSync?</h2>
+
+        <p class="logout-modal-description">
+          You will need to sign in again to access your Chairperson workspace.
+        </p>
+
+        <div class="modal-action-row">
+          <button id="cancelLogout" type="button" class="btn-modal-action">
+            Cancel
+          </button>
+
+          <button
+            id="confirmLogout"
+            type="button"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div id="popupNotif" class="popup-notif" aria-live="polite"></div>
+
+    <script src="schedule-calendar.js"></script>
+    <script>
+        /* =========================================================
+   ACTIVITY TIME SELECTOR
+========================================================= */
+
+const activityStartTimeSelect =
+  document.getElementById("activityStartTime");
+
+const activityEndTimeSelect =
+  document.getElementById("activityEndTime");
+
+const activityTime =
+  document.getElementById("activityTime");
+
+
+function formatTimeLabel(time24) {
+  if (!time24) {
+    return "";
+  }
+
+  const [hourString, minute] =
+    time24.split(":");
+
+  let hour = Number(hourString);
+
+  const period =
+    hour >= 12 ? "PM" : "AM";
+
+  let displayHour =
+    hour % 12;
+
+  if (displayHour === 0) {
+    displayHour = 12;
+  }
+
+  return `${displayHour}:${minute} ${period}`;
+}
+
+
+function populateTimeSelect(
+  select,
+  placeholder
+) {
+  select.innerHTML = "";
+
+  const placeholderOption =
+    document.createElement("option");
+
+  placeholderOption.value = "";
+  placeholderOption.textContent =
+    placeholder;
+
+  placeholderOption.disabled = true;
+  placeholderOption.selected = true;
+
+  select.appendChild(
+    placeholderOption
+  );
+
+  /*
+   * Creates:
+   *
+   * 12:00 AM
+   * 12:30 AM
+   * 1:00 AM
+   * 1:30 AM
+   * ...
+   * 11:30 PM
+   */
+
+  for (
+    let minutes = 0;
+    minutes < 24 * 60;
+    minutes += 30
+  ) {
+    const hour =
+      Math.floor(minutes / 60);
+
+    const minute =
+      minutes % 60;
+
+    const value =
+      `${String(hour).padStart(2, "0")}:` +
+      `${String(minute).padStart(2, "0")}`;
+
+    const option =
+      document.createElement("option");
+
+    option.value = value;
+
+    option.textContent =
+      formatTimeLabel(value);
+
+    select.appendChild(option);
+  }
+}
+
+
+function timeToMinutes(time) {
+  if (!time) {
+    return 0;
+  }
+
+  const [hour, minute] =
+    time.split(":").map(Number);
+
+  return (
+    hour * 60 +
+    minute
+  );
+}
+
+
+
+      const activityDateDisplay = document.getElementById(
+        "activityDateDisplay",
+      );
+
+      const activityStartDate = document.getElementById("activityStartDate");
+
+      const activityEndDate = document.getElementById("activityEndDate");
+      function formatActivityDateRange(startDate, endDate) {
+        if (!startDate || !endDate) {
+          return "";
+        }
+
+        const startParts = startDate.split("-").map(Number);
+
+        const endParts = endDate.split("-").map(Number);
+
+        const start = new Date(startParts[0], startParts[1] - 1, startParts[2]);
+
+        const end = new Date(endParts[0], endParts[1] - 1, endParts[2]);
+
+        const shortMonth = new Intl.DateTimeFormat("en-PH", {
+          month: "short",
+        });
+
+        // ==========================================
+        // SAME DATE
+        // Jan 1, 2026
+        // ==========================================
+
+        if (startDate === endDate) {
+          return new Intl.DateTimeFormat("en-PH", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          }).format(start);
+        }
+
+        // ==========================================
+        // SAME MONTH / YEAR
+        // Jan 1–2, 2026
+        // ==========================================
+
+        if (
+          start.getFullYear() === end.getFullYear() &&
+          start.getMonth() === end.getMonth()
+        ) {
+          return `${shortMonth.format(
+            start,
+          )} ${start.getDate()}–${end.getDate()}, ${start.getFullYear()}`;
+        }
+
+        // ==========================================
+        // DIFFERENT MONTH / SAME YEAR
+        // Jan 31 – Feb 2, 2026
+        // ==========================================
+
+        if (start.getFullYear() === end.getFullYear()) {
+          return `${shortMonth.format(
+            start,
+          )} ${start.getDate()} – ${shortMonth.format(
+            end,
+          )} ${end.getDate()}, ${start.getFullYear()}`;
+        }
+
+        // ==========================================
+        // DIFFERENT YEARS
+        // Dec 31, 2026 – Jan 2, 2027
+        // ==========================================
+
+        return `${new Intl.DateTimeFormat("en-PH", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        }).format(start)} – ${new Intl.DateTimeFormat("en-PH", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        }).format(end)}`;
+      }
+
+      const activityDateCalendar = new ScheduleCalendar({
+        selectable: true,
+        rangeSelection: true,
+
+        /*
+         * Current activity is ignored while
+         * checking scheduled dates.
+         */
+        excludeId() {
+          return activityId;
+        },
+
+        onSelectRange(startDate, endDate) {
+          activityStartDate.value = startDate;
+
+          activityEndDate.value = endDate;
+
+          activityDateDisplay.value = formatActivityDateRange(
+            startDate,
+            endDate,
+          );
+        },
+      });
+
+      function openActivityCalendar() {
+        activityDateCalendar.open({
+          startDate: activityStartDate.value,
+
+          endDate: activityEndDate.value,
+        });
+      }
+
+      activityDateDisplay.addEventListener("click", openActivityCalendar);
+
+      document
+        .getElementById("openActivityDateCalendar")
+        .addEventListener("click", openActivityCalendar);
+      /* =========================================================
+           GLOBAL STATE
+        ========================================================= */
+
+      let chairpersonDepartment = null;
+
+      let selectedDepartment = null;
+
+      let selectedPanelists = [];
+
+      let activityId = null;
+
+      const departments = {
+        SIT: "School of Information Technology",
+
+        SABM: "School of Accountancy and Business Management",
+
+        SPHS: "School of Psychology and Human Services",
+
+        STE: "School of Teacher Education",
+
+        STHM: "School of Tourism and Hospitality Management",
+      };
+
+      /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+      const departmentGroup = document.getElementById("departmentGroup");
+
+      const departmentSelect = document.getElementById("activityDepartment");
+
+      const searchPanelistInput = document.getElementById("searchPanelist");
+
+      const panelistSuggestions = document.getElementById(
+        "panelistSuggestions",
+      );
+
+      const selectedPanelistsContainer = document.getElementById(
+        "selectedPanelistsContainer",
+      );
+
+      const panelistNamesHidden = document.getElementById("panelistNames");
+
+      const saveButton = document.getElementById("btnSave");
+
+      /* =========================================================
+           POPUP
+        ========================================================= */
+
+      function showPopup(message, type = "success") {
+        const popup = document.getElementById("popupNotif");
+
+        popup.textContent = message;
+
+        popup.className = "popup-notif";
+
+        if (type === "success") {
+          popup.classList.add("popup-success");
+        } else {
+          popup.classList.add("popup-error");
+        }
+
+        popup.style.display = "block";
+
+        setTimeout(() => {
+          popup.style.display = "none";
+        }, 3000);
+      }
+
+      /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+      const sidebar = document.getElementById("chairpersonSidebar");
+
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+      document
+        .getElementById("openSidebarBtn")
+        .addEventListener("click", function () {
+          sidebar.classList.add("sidebar-open");
+
+          sidebarBackdrop.classList.add("show");
+        });
+
+      function closeSidebar() {
+        sidebar.classList.remove("sidebar-open");
+
+        sidebarBackdrop.classList.remove("show");
+      }
+
+      document
+        .getElementById("closeSidebarBtn")
+        .addEventListener("click", closeSidebar);
+
+      sidebarBackdrop.addEventListener("click", closeSidebar);
+
+      /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+      window.addEventListener("pageshow", function () {
+        fetch("/chairperson/profile-data", {
+          method: "GET",
+
+          credentials: "include",
+
+          cache: "no-store",
+        })
+          .then((response) => {
+            if (response.status === 401 || response.status === 403) {
+              window.location.replace("/login.html");
+
+              return null;
+            }
+
+            if (!response.ok) {
+              throw new Error("Session check failed");
+            }
+
+            return response.json();
+          })
+          .catch((error) => {
+            console.error(error);
+
+            window.location.replace("/login.html");
+          });
+      });
+
+      /* =========================================================
+           LOAD PROFILE
+        ========================================================= */
+
+      async function loadChairpersonProfile() {
+        const response = await fetch("/chairperson/profile-data", {
+          credentials: "include",
+
+          cache: "no-store",
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          window.location.replace("/login.html");
+
+          throw new Error("Unauthorized");
+        }
+
+        if (!response.ok) {
+          throw new Error("Unable to load profile.");
+        }
+
+        const data = await response.json();
+
+        chairpersonDepartment = data.department;
+
+        document.getElementById("chairpersonName").textContent =
+          `${data.first_name || ""} ${data.last_name || ""}`.trim() ||
+          "Chairperson";
+
+        document.getElementById("chairpersonRole").textContent = `${
+          data.department || ""
+        } • ${data.role || "Chairperson"}`;
+
+        document.getElementById("headerAvatar").src = data.profile_pic
+          ? `/uploads/${data.profile_pic}`
+          : "/user-avatar.png";
+
+        configureDepartmentField();
+      }
+
+      /* =========================================================
+           CONFIGURE DEPARTMENT
+        ========================================================= */
+
+      function configureDepartmentField() {
+        departmentSelect.innerHTML = "";
+
+        if (chairpersonDepartment === "RD") {
+          departmentGroup.style.display = "";
+
+          departmentSelect.innerHTML = `
+                        <option
+                            value=""
+                            disabled
+                            selected
+                        >
+                            Select department
+                        </option>
+                    `;
+
+          Object.entries(departments).forEach(([code, name]) => {
+            const option = document.createElement("option");
+
+            option.value = code;
+
+            option.textContent = name;
+
+            departmentSelect.appendChild(option);
+          });
+
+          return;
+        }
+
+        /*
+         * Normal Chairperson:
+         * department cannot be changed.
+         */
+
+        departmentGroup.style.display = "none";
+
+        const option = document.createElement("option");
+
+        option.value = chairpersonDepartment;
+
+        option.textContent =
+          departments[chairpersonDepartment] || chairpersonDepartment;
+
+        option.selected = true;
+
+        departmentSelect.appendChild(option);
+
+        selectedDepartment = chairpersonDepartment;
+      }
+function convertTo24Hour(timeText) {
+  const value =
+    String(timeText || "")
+      .trim();
+
+  /*
+   * Already 24-hour:
+   * 08:00
+   */
+
+  if (
+    /^\d{2}:\d{2}$/.test(value)
+  ) {
+    return value;
+  }
+
+  /*
+   * Existing format:
+   * 8:00 AM
+   * 3:30 PM
+   */
+
+  const match =
+    value.match(
+      /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i
+    );
+
+  if (!match) {
+    return "";
+  }
+
+  let hour =
+    Number(match[1]);
+
+  const minute =
+    match[2];
+
+  const period =
+    match[3].toUpperCase();
+
+  if (
+    period === "AM" &&
+    hour === 12
+  ) {
+    hour = 0;
+  }
+
+  if (
+    period === "PM" &&
+    hour !== 12
+  ) {
+    hour += 12;
+  }
+
+  return (
+    `${String(hour).padStart(2, "0")}:` +
+    minute
+  );
+}
+
+
+function loadStoredTimeRange(
+  storedTime
+) {
+  if (!storedTime) {
+    return;
+  }
+
+  const parts =
+    storedTime.split(/\s*-\s*/);
+
+  if (parts.length !== 2) {
+    return;
+  }
+
+  const startTime =
+    convertTo24Hour(parts[0]);
+
+  const endTime =
+    convertTo24Hour(parts[1]);
+
+  if (startTime) {
+    activityStartTimeSelect.value =
+      startTime;
+  }
+
+  if (endTime) {
+    activityEndTimeSelect.value =
+      endTime;
+  }
+
+  syncActivityTime();
+}
+      /* =========================================================
+           LOAD EXISTING ACTIVITY
+        ========================================================= */
+
+      async function loadActivity() {
+        const response = await fetch(
+          `/dashboard/activity-data/${encodeURIComponent(activityId)}`,
+        );
+
+        if (!response.ok) {
+          throw new Error("Unable to load activity.");
+        }
+
+        const data = await response.json();
+
+        if (!data) {
+          throw new Error("Activity not found.");
+        }
+
+        document.getElementById("activityName").value =
+          data.activity_name || "";
+document.getElementById(
+  "researchGroupCount"
+).value =
+  data.research_group_count || "";
+        activityStartDate.value = data.start_date || "";
+
+        activityEndDate.value = data.end_date || "";
+
+        activityDateDisplay.value = formatActivityDateRange(
+          activityStartDate.value,
+          activityEndDate.value,
+        );
+
+        loadStoredTimeRange(
+  data.time || ""
+);
+
+        /*
+         * Department
+         */
+
+        if (chairpersonDepartment === "RD") {
+          selectedDepartment = data.department || null;
+
+          departmentSelect.value = data.department || "";
+        } else {
+          selectedDepartment = chairpersonDepartment;
+        }
+
+        /*
+         * Existing panelist names
+         */
+
+        loadExistingPanelists(data.panelists || "");
+      }
+
+      /* =========================================================
+           EXISTING PANELISTS
+        ========================================================= */
+
+      function loadExistingPanelists(panelistString) {
+        selectedPanelists = [];
+
+        if (!panelistString.trim()) {
+          renderSelectedPanelists();
+
+          return;
+        }
+
+        const names = panelistString
+          .split(/\r?\n/)
+          .map((name) => name.trim())
+          .filter((name) => name !== "");
+
+        names.forEach((name, index) => {
+          /*
+           * Existing DB currently stores names,
+           * not user IDs.
+           */
+
+          selectedPanelists.push({
+            id: `existing-${index}`,
+
+            name: name,
+
+            email: "",
+          });
+        });
+
+        renderSelectedPanelists();
+      }
+
+      /* =========================================================
+           RENDER SELECTED PANELISTS
+        ========================================================= */
+
+      function renderSelectedPanelists() {
+        selectedPanelistsContainer.innerHTML = "";
+
+        if (selectedPanelists.length === 0) {
+          selectedPanelistsContainer.innerHTML = `
+                        <span
+                            class="empty-panelist-message"
+                        >
+                            No panelists selected yet.
+                        </span>
+                    `;
+
+          panelistNamesHidden.value = "";
+
+          return;
+        }
+
+        selectedPanelists.forEach((panelist) => {
+          const row = document.createElement("div");
+
+          row.className = "selected-panelist-item";
+
+          const info = document.createElement("div");
+
+          info.className = "selected-panelist-info";
+
+          const name = document.createElement("span");
+
+          name.className = "selected-panelist-name";
+
+          name.textContent = panelist.name;
+
+          const email = document.createElement("span");
+
+          email.className = "selected-panelist-email";
+
+          email.textContent =
+            panelist.email ||
+            (String(panelist.id).startsWith("existing-")
+              ? "Currently assigned"
+              : "Panelist");
+
+          const removeButton = document.createElement("button");
+
+          removeButton.type = "button";
+
+          removeButton.className = "remove-panelist-btn";
+
+          removeButton.textContent = "Remove";
+
+          removeButton.addEventListener("click", function () {
+            removePanelist(panelist.id);
+          });
+
+          info.appendChild(name);
+
+          info.appendChild(email);
+
+          row.appendChild(info);
+
+          row.appendChild(removeButton);
+
+          selectedPanelistsContainer.appendChild(row);
+        });
+
+        /*
+         * Keep your existing backend format:
+         * newline-separated names.
+         */
+
+        panelistNamesHidden.value = selectedPanelists
+          .map((panelist) => panelist.name)
+          .join("\n");
+      }
+
+      /* =========================================================
+           ADD PANELIST
+        ========================================================= */
+
+      function addPanelist(person) {
+        const duplicateName = selectedPanelists.some(
+          (selected) =>
+            String(selected.name).toLowerCase() ===
+            String(person.name).toLowerCase(),
+        );
+
+        const duplicateId = selectedPanelists.some((selected) => {
+          if (String(selected.id).startsWith("existing-")) {
+            return false;
+          }
+
+          return Number(selected.id) === Number(person.id);
+        });
+
+        if (duplicateName || duplicateId) {
+          showPopup("This person has already been selected.", "error");
+
+          return;
+        }
+
+        selectedPanelists.push({
+          id: Number(person.id),
+
+          name: person.name,
+
+          email: person.email || "",
+        });
+
+        renderSelectedPanelists();
+
+        searchPanelistInput.value = "";
+
+        panelistSuggestions.innerHTML = "";
+      }
+
+      /* =========================================================
+           REMOVE PANELIST
+        ========================================================= */
+
+      function removePanelist(id) {
+        selectedPanelists = selectedPanelists.filter(
+          (panelist) => String(panelist.id) !== String(id),
+        );
+
+        renderSelectedPanelists();
+      }
+
+      /* =========================================================
+           DEPARTMENT CHANGE
+        ========================================================= */
+
+      departmentSelect.addEventListener("change", function () {
+        selectedDepartment = this.value;
+
+        searchPanelistInput.value = "";
+
+        panelistSuggestions.innerHTML = "";
+
+        /*
+         * RD changed department.
+         * Remove old department selections so
+         * users from different departments
+         * are not mixed.
+         */
+
+        if (chairpersonDepartment === "RD") {
+          selectedPanelists = [];
+
+          renderSelectedPanelists();
+        }
+      });
+
+      /* =========================================================
+           SEARCH PANELISTS / CHAIRPERSONS
+        ========================================================= */
+
+      searchPanelistInput.addEventListener("input", async function () {
+        const keyword = this.value.trim();
+
+        panelistSuggestions.innerHTML = "";
+
+        if (keyword.length < 2) {
+          return;
+        }
+
+        /*
+         * RD must choose department.
+         */
+
+        if (chairpersonDepartment === "RD" && !selectedDepartment) {
+          panelistSuggestions.innerHTML = `
+                            <div
+                                class="panelist-search-message"
+                            >
+                                Please select a department first.
+                            </div>
+                        `;
+
+          return;
+        }
+
+        const searchDepartment =
+          chairpersonDepartment === "RD"
+            ? selectedDepartment
+            : chairpersonDepartment;
+
+        /*
+         * Preserve your current behavior:
+         * non-RD Chairpersons may also search
+         * the RD Chairperson.
+         */
+
+        const includeRDChairperson =
+          chairpersonDepartment !== "RD" ? "true" : "false";
+
+        try {
+          const response = await fetch(
+            `/chairperson/search-panelists` +
+              `?keyword=${encodeURIComponent(keyword)}` +
+              `&department=${encodeURIComponent(searchDepartment)}` +
+              `&includeRDChairperson=${includeRDChairperson}`,
+          );
+
+          if (!response.ok) {
+            throw new Error("Panelist / Chairperson search failed.");
+          }
+
+          const data = await response.json();
+
+          panelistSuggestions.innerHTML = "";
+
+          if (!Array.isArray(data) || data.length === 0) {
+            panelistSuggestions.innerHTML = `
+                                <div
+                                    class="panelist-search-message"
+                                >
+                                    No panelists or chairpersons found.
+                                </div>
+                            `;
+
+            return;
+          }
+
+          let displayedCount = 0;
+
+          data.forEach((person) => {
+            const alreadySelected = selectedPanelists.some((selected) => {
+              const sameName =
+                String(selected.name).toLowerCase() ===
+                String(person.name).toLowerCase();
+
+              if (sameName) {
+                return true;
+              }
+
+              if (
+                !String(selected.id).startsWith("existing-") &&
+                Number(selected.id) === Number(person.id)
+              ) {
+                return true;
+              }
+
+              return false;
+            });
+
+            if (alreadySelected) {
+              return;
+            }
+
+            displayedCount++;
+
+            const row = document.createElement("div");
+
+            row.className = "panelist-suggestion-item";
+
+            const info = document.createElement("div");
+
+            info.className = "panelist-suggestion-info";
+
+            const name = document.createElement("span");
+
+            name.className = "panelist-suggestion-name";
+
+            name.textContent = person.name || "User";
+
+            const meta = document.createElement("span");
+
+            meta.className = "panelist-suggestion-meta";
+
+            const metadata = [];
+
+            if (person.email) {
+              metadata.push(person.email);
+            }
+
+            if (person.department) {
+              metadata.push(person.department);
+            }
+
+            metadata.push(person.role || "Panelist");
+
+            meta.textContent = metadata.join(" • ");
+
+            const addButton = document.createElement("button");
+
+            addButton.type = "button";
+
+            addButton.className = "panelist-suggestion-add";
+
+            addButton.textContent = "Add";
+
+            addButton.addEventListener("click", function () {
+              addPanelist(person);
+            });
+
+            info.appendChild(name);
+
+            info.appendChild(meta);
+
+            row.appendChild(info);
+
+            row.appendChild(addButton);
+
+            panelistSuggestions.appendChild(row);
+          });
+
+          if (displayedCount === 0) {
+            panelistSuggestions.innerHTML = `
+                                <div
+                                    class="panelist-search-message"
+                                >
+                                    All matching users are
+                                    already selected.
+                                </div>
+                            `;
+          }
+        } catch (error) {
+          console.error("USER SEARCH ERROR:", error);
+
+          panelistSuggestions.innerHTML = `
+                            <div
+                                class="
+                                    panelist-search-message
+                                    error
+                                "
+                            >
+                                Unable to search users.
+                            </div>
+                        `;
+        }
+      });
+
+      /* =========================================================
+           CLOSE SEARCH RESULTS
+        ========================================================= */
+
+      document.addEventListener("click", function (event) {
+        const searchWrapper = document.querySelector(
+          ".panelist-search-wrapper",
+        );
+
+        if (!searchWrapper.contains(event.target)) {
+          panelistSuggestions.innerHTML = "";
+        }
+      });
+function syncActivityTime() {
+  const startTime =
+    activityStartTimeSelect.value;
+
+  const endTime =
+    activityEndTimeSelect.value;
+
+  if (
+    !startTime ||
+    !endTime
+  ) {
+    activityTime.value = "";
+
+    return false;
+  }
+
+  if (
+    timeToMinutes(endTime) <=
+    timeToMinutes(startTime)
+  ) {
+    activityTime.value = "";
+
+    showPopup(
+      "End time must be later than the start time.",
+      "error"
+    );
+
+    return false;
+  }
+
+  activityTime.value =
+    `${formatTimeLabel(startTime)} - ` +
+    `${formatTimeLabel(endTime)}`;
+
+  return true;
+}
+
+
+/* CREATE TIME OPTIONS */
+
+populateTimeSelect(
+  activityStartTimeSelect,
+  "Select start time"
+);
+
+populateTimeSelect(
+  activityEndTimeSelect,
+  "Select end time"
+);
+      /* =========================================================
+           SAVE CHANGES
+        ========================================================= */
+
+      document
+        .getElementById("dashboardEditForm")
+        .addEventListener("submit", async function (event) {
+          event.preventDefault();
+
+          if (!this.checkValidity()) {
+            this.reportValidity();
+
+            return;
+          }
+
+          if (!activityId) {
+            showPopup("Activity ID is missing.", "error");
+
+            return;
+          }
+if (!syncActivityTime()) {
+  return;
+}
+          saveButton.disabled = true;
+
+          saveButton.textContent = "Saving...";
+          const formData = new FormData(this);
+
+          const payload = Object.fromEntries(formData.entries());
+
+          try {
+            const response = await fetch(
+              `/dashboard/update/${encodeURIComponent(activityId)}`,
+              {
+                method: "PUT",
+
+                headers: {
+                  "Content-Type": "application/json",
+                },
+
+                body: JSON.stringify(payload),
+              },
+            );
+
+            const data = await response.json();
+
+            if (data.success) {
+              showPopup("Changes saved successfully.", "success");
+
+              setTimeout(() => {
+                window.location.href = "chairpersondb.html";
+              }, 1000);
+
+              return;
+            }
+
+            showPopup(data.message || "Unable to save changes.", "error");
+          } catch (error) {
+            console.error("UPDATE ACTIVITY ERROR:", error);
+
+            showPopup("Unable to connect to the server.", "error");
+          } finally {
+            saveButton.disabled = false;
+
+            saveButton.innerHTML = `
+                                Save Changes
+                                <span>→</span>
+                            `;
+          }
+        });
+
+      /* =========================================================
+           DELETE ACTIVITY
+        ========================================================= */
+
+      const deleteModalOverlay = document.getElementById("deleteModalOverlay");
+
+      const deleteButton = document.getElementById("btnDelete");
+
+      const confirmDelete = document.getElementById("confirmDelete");
+
+      const cancelDelete = document.getElementById("cancelDelete");
+
+      deleteButton.addEventListener("click", function () {
+        deleteModalOverlay.classList.remove("hidden");
+      });
+
+      cancelDelete.addEventListener("click", function () {
+        deleteModalOverlay.classList.add("hidden");
+      });
+
+      deleteModalOverlay.addEventListener("click", function (event) {
+        if (event.target === deleteModalOverlay) {
+          deleteModalOverlay.classList.add("hidden");
+        }
+      });
+
+      confirmDelete.addEventListener("click", async function () {
+        if (!activityId) {
+          return;
+        }
+
+        confirmDelete.disabled = true;
+
+        confirmDelete.textContent = "Deleting...";
+
+        try {
+          const response = await fetch(
+            `/dashboard/delete/${encodeURIComponent(activityId)}`,
+            {
+              method: "DELETE",
+            },
+          );
+
+          const data = await response.json();
+
+          if (data.success) {
+            deleteModalOverlay.classList.add("hidden");
+
+            showPopup("Activity deleted successfully.", "success");
+
+            setTimeout(() => {
+              window.location.href = "chairpersondb.html";
+            }, 1000);
+
+            return;
+          }
+
+          showPopup(data.message || "Unable to delete activity.", "error");
+        } catch (error) {
+          console.error("DELETE ACTIVITY ERROR:", error);
+
+          showPopup("Unable to connect to the server.", "error");
+        } finally {
+          confirmDelete.disabled = false;
+
+          confirmDelete.textContent = "Delete";
+
+          deleteModalOverlay.classList.add("hidden");
+        }
+      });
+
+      /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+      const logoutModalOverlay = document.getElementById("logoutModalOverlay");
+
+      document
+        .getElementById("openLogoutModal")
+        .addEventListener("click", function (event) {
+          event.preventDefault();
+
+          logoutModalOverlay.classList.remove("hidden");
+        });
+
+      document
+        .getElementById("cancelLogout")
+        .addEventListener("click", function () {
+          logoutModalOverlay.classList.add("hidden");
+        });
+
+      document
+        .getElementById("confirmLogout")
+        .addEventListener("click", function () {
+          window.location.href = "/logout";
+        });
+
+      logoutModalOverlay.addEventListener("click", function (event) {
+        if (event.target === logoutModalOverlay) {
+          logoutModalOverlay.classList.add("hidden");
+        }
+      });
+
+      /* =========================================================
+           INITIAL LOAD
+        ========================================================= */
+
+      async function initializePage() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+
+          activityId = params.get("id");
+
+          if (!activityId) {
+            showPopup("No activity was selected.", "error");
+
+            setTimeout(() => {
+              window.location.href = "chairpersondb.html";
+            }, 1200);
+
+            return;
+          }
+
+          document.getElementById("activityId").value = activityId;
+
+          /*
+           * IMPORTANT:
+           *
+           * Profile loads FIRST.
+           *
+           * This tells us whether the user
+           * is RD or a department Chairperson
+           * before we populate the activity.
+           */
+
+          await loadChairpersonProfile();
+
+          /*
+           * Then load activity.
+           */
+
+          await loadActivity();
+
+          saveButton.disabled = false;
+        } catch (error) {
+          console.error("EDIT ACTIVITY INITIALIZATION ERROR:", error);
+
+          showPopup("Unable to load the activity.", "error");
+        }
+      }
+
+      initializePage();
+    </script>
+  </body>
+</html>
