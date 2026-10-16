@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/" />
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TheSync - Chairperson Edit Repository</title>
+
+    <link rel="stylesheet" href="chairperson.css" />
+  </head>
+
+  <body class="chairperson-page">
+    <div class="app-container">
+      <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+      <aside id="chairpersonSidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <img src="logo.png" alt="TheSync Logo" class="brand-logo" />
+
+          <div class="sidebar-brand-text">
+            <span class="brand-text"> TheSync </span>
+
+            <span class="brand-system-label"> Research Defense System </span>
+          </div>
+
+          <button
+            type="button"
+            id="closeSidebarBtn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation"
+          >
+            ×
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Workspace</div>
+
+          <a href="chairpersondb.html" class="nav-item">
+            <img src="home.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Dashboard </span>
+          </a>
+
+          <a href="chairpersonmanuscript.html" class="nav-item">
+            <img src="group.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Research Groups </span>
+          </a>
+
+          <a href="chairpersontemplate.html" class="nav-item">
+            <img src="template.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Template </span>
+          </a>
+
+          <a href="chairpersonarchive.html" class="nav-item active">
+            <img src="archive.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Repository </span>
+          </a>
+
+          <a href="chairpersonannouncement.html" class="nav-item">
+            <img src="announcement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Announcements </span>
+          </a>
+
+          <div class="sidebar-section-label management-label">Management</div>
+
+          <a href="usermanagement.html" class="nav-item">
+            <img src="usermanagement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> User Management </span>
+          </a>
+
+          <a href="chairpersonapproval.html" class="nav-item">
+            <img src="panelistapproval.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Panelist Approval </span>
+          </a>
+
+          <a href="chairpersonprofile.html" class="nav-item">
+            <img src="settings.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Profile </span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#" id="openLogoutModal" class="nav-item">
+            <img src="logout.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Logout </span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- =====================================================
+             MOBILE BACKDROP
+        ====================================================== -->
+
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <!-- =====================================================
+             MAIN CONTENT
+        ====================================================== -->
+
+      <main class="main-content">
+        <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+        <header class="top-header">
+          <div class="top-header-left">
+            <button
+              type="button"
+              id="openSidebarBtn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation"
+            >
+              ☰
+            </button>
+
+            <div class="header-page-info">
+              <strong> Edit Completed Thesis </strong>
+
+              <span> Research Repository </span>
+            </div>
+          </div>
+
+          <div class="user-profile-pill">
+            <div class="user-info">
+              <span id="chairpersonName" class="user-name"> Chairperson </span>
+
+              <span id="chairpersonRole" class="user-role"> Chairperson </span>
+            </div>
+
+            <img
+              id="profileAvatar"
+              src="/user-avatar.png"
+              alt="User Profile"
+              class="profile-avatar"
+            />
+          </div>
+        </header>
+
+        <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+        <div class="content-wrapper">
+          <!-- ===============================================
+                     BACK
+                ================================================ -->
+
+          <div class="archive-edit-toolbar">
+            <button
+              type="button"
+              id="backToDepartmentArchiveBtn"
+              class="archive-edit-back-button"
+            >
+              ← Back to Department Repository
+            </button>
+          </div>
+
+          <!-- ===============================================
+                     PAGE HEADING
+                ================================================ -->
+
+          <div class="archive-edit-page-heading">
+            <span id="departmentCodeBadge" class="archive-edit-department-code">
+              —
+            </span>
+
+            <h1 id="deptTitle" class="page-title">
+              Loading research record...
+            </h1>
+
+            <p class="page-description">
+              Update the research information or replace its manuscript file.
+            </p>
+          </div>
+
+          <!-- ===============================================
+                     EDIT CARD
+                ================================================ -->
+
+          <section class="archive-edit-card">
+            <div class="archive-edit-card-header">
+              <div class="archive-edit-card-heading">
+                <h2>Thesis Information</h2>
+
+                <p>
+                  Leave the manuscript file unchanged if you only need to edit
+                  the research details.
+                </p>
+              </div>
+
+              <span id="archiveStatusBadge" class="status-badge status-neutral">
+                Loading
+              </span>
+            </div>
+
+            <div class="archive-edit-card-body">
+              <div id="invalidArchiveMessage" class="archive-edit-invalid">
+                The selected research record could not be loaded. Return to the
+                Repository and choose another record.
+              </div>
+
+              <form
+                id="editArchiveForm"
+                class="archive-edit-form"
+                enctype="multipart/form-data"
+                novalidate
+              >
+                <input type="hidden" name="id" id="archiveId" />
+
+                <!-- ===============================
+                                 TITLE
+                            ================================ -->
+
+                <div class="archive-edit-field">
+                  <label for="archiveTitle" class="archive-edit-label">
+                    Thesis Title
+
+                    <span class="archive-edit-required"> * </span>
+                  </label>
+
+                  <input
+                    type="text"
+                    id="archiveTitle"
+                    name="title"
+                    class="archive-edit-input"
+                    placeholder="Enter complete research title"
+                    autocomplete="off"
+                    disabled
+                  />
+
+                  <div id="titleError" class="archive-edit-error"></div>
+                </div>
+
+                <div class="archive-edit-grid">
+                  <!-- ===============================
+                                     STUDENT AUTHORS
+                                ================================ -->
+
+                  <div class="archive-edit-field">
+                    <label for="studentNames" class="archive-edit-label">
+                      Student Authors
+
+                      <span class="archive-edit-required"> * </span>
+                    </label>
+
+                    <textarea
+                      id="studentNames"
+                      name="student_names"
+                      class="archive-edit-textarea"
+                      placeholder="Enter one student name per line"
+                      disabled
+                    ></textarea>
+
+                    <span class="archive-edit-help">
+                      Enter each student author on a separate line.
+                    </span>
+
+                    <div
+                      id="studentNamesError"
+                      class="archive-edit-error"
+                    ></div>
+                  </div>
+
+                  <!-- ===============================
+                                     RIGHT COLUMN
+                                ================================ -->
+
+                  <div class="archive-edit-right">
+                    <!-- YEAR -->
+
+                    <div class="archive-edit-field">
+                      <label for="archiveYear" class="archive-edit-label">
+                        Completion Year
+
+                        <span class="archive-edit-required"> * </span>
+                      </label>
+
+                      <input
+                        type="number"
+                        id="archiveYear"
+                        name="year"
+                        class="archive-edit-input"
+                        placeholder="Example: 2026"
+                        min="1900"
+                        max="2100"
+                        disabled
+                      />
+
+                      <div id="yearError" class="archive-edit-error"></div>
+                    </div>
+
+                    <!-- FILE -->
+
+                    <div class="archive-edit-field">
+                      <label class="archive-edit-label">
+                        Completed Thesis File
+                      </label>
+
+                      <div class="archive-edit-file-picker">
+                        <div
+                          id="fileNameDisplay"
+                          class="archive-edit-file-display"
+                        >
+                          Loading file...
+                        </div>
+
+                        <button
+                          type="button"
+                          id="btnChooseFile"
+                          class="archive-edit-file-button"
+                          disabled
+                        >
+                          Replace File
+                        </button>
+                      </div>
+
+<input
+  type="file"
+  id="actualFileInput"
+  name="archive_file"
+  accept=".pdf,application/pdf"
+  hidden
+  disabled
+/>
+
+                      <div
+                        id="newFileInfo"
+                        class="archive-edit-file-info"
+                      ></div>
+                      <div id="fileError" class="archive-edit-error"></div>
+
+<span class="archive-edit-help">
+  PDF files only. Maximum file size: 100 MB.
+</span>
+
+                      <span class="archive-edit-help">
+                        Selecting another file will replace the current
+                        manuscript file. Leave it unchanged to keep the existing
+                        file.
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ===============================
+                                 ACTIONS
+                            ================================ -->
+
+                <div class="archive-edit-actions">
+                  <button
+                    type="button"
+                    id="btnCancel"
+                    class="archive-edit-cancel-button"
+                  >
+                    Cancel
+                  </button>
+
+                  <button
+                    type="submit"
+                    id="btnSaveChanges"
+                    class="archive-edit-save-button"
+                    disabled
+                  >
+                    Save Changes
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div id="logoutModalOverlay" class="modal-overlay hidden">
+      <div class="logout-modal-card">
+        <div class="logout-modal-icon">↗</div>
+
+        <h2 class="modal-message">Log out of TheSync?</h2>
+
+        <p class="logout-modal-description">
+          You will need to sign in again to access your Chairperson workspace.
+        </p>
+
+        <div class="modal-action-row">
+          <button id="cancelLogout" type="button" class="btn-modal-action">
+            Cancel
+          </button>
+
+          <button
+            id="confirmLogout"
+            type="button"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div id="popupNotif" class="popup-notif" aria-live="polite"></div>
+
+    <script>
+      /* =========================================================
+           URL / STATE
+        ========================================================= */
+
+      const params = new URLSearchParams(window.location.search);
+
+      const archiveId = params.get("id");
+
+      const queryDepartment = params.get("dept");
+
+      const departmentNames = {
+        SABM: "School of Accountancy and Business Management",
+
+        SIT: "School of Information Technology",
+
+        SPHS: "School of Psychology and Human Services",
+
+        STE: "School of Teacher Education",
+
+        STHM: "School of Tourism and Hospitality Management",
+      };
+
+      const validDepartments = new Set(["SABM", "SIT", "SPHS", "STE", "STHM"]);
+
+      let currentArchive = null;
+
+      let currentDepartment = validDepartments.has(queryDepartment)
+        ? queryDepartment
+        : null;
+
+      let notificationTimeout = null;
+      const MAX_ARCHIVE_FILE_SIZE = 100 * 1024 * 1024;
+
+      /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+      const form = document.getElementById("editArchiveForm");
+
+      const archiveIdInput = document.getElementById("archiveId");
+
+      const titleInput = document.getElementById("archiveTitle");
+
+      const studentNamesInput = document.getElementById("studentNames");
+
+      const yearInput = document.getElementById("archiveYear");
+
+      const actualFileInput = document.getElementById("actualFileInput");
+
+      const fileNameDisplay = document.getElementById("fileNameDisplay");
+
+      const chooseFileButton = document.getElementById("btnChooseFile");
+
+      const saveButton = document.getElementById("btnSaveChanges");
+
+      const newFileInfo = document.getElementById("newFileInfo");
+      const fileError = document.getElementById("fileError");
+
+      const titleError = document.getElementById("titleError");
+
+      const studentNamesError = document.getElementById("studentNamesError");
+
+      const yearError = document.getElementById("yearError");
+
+      /* =========================================================
+           POPUP
+        ========================================================= */
+
+      function showNotification(message, type = "info") {
+        const popup = document.getElementById("popupNotif");
+
+        clearTimeout(notificationTimeout);
+
+        popup.textContent = message;
+
+        popup.className = "popup-notif";
+
+        if (type === "success") {
+          popup.classList.add("popup-success");
+        } else if (type === "error") {
+          popup.classList.add("popup-error");
+        } else {
+          popup.classList.add("popup-info");
+        }
+
+        popup.style.display = "block";
+
+        notificationTimeout = setTimeout(function () {
+          popup.style.display = "none";
+        }, 3000);
+      }
+
+      /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+      const sidebar = document.getElementById("chairpersonSidebar");
+
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+      function openSidebar() {
+        sidebar.classList.add("sidebar-open");
+
+        sidebarBackdrop.classList.add("show");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("sidebar-open");
+
+        sidebarBackdrop.classList.remove("show");
+      }
+
+      document
+        .getElementById("openSidebarBtn")
+        .addEventListener("click", openSidebar);
+
+      document
+        .getElementById("closeSidebarBtn")
+        .addEventListener("click", closeSidebar);
+
+      sidebarBackdrop.addEventListener("click", closeSidebar);
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeSidebar();
+        }
+      });
+
+      /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+      window.addEventListener("pageshow", function () {
+        fetch("/chairperson/profile-data", {
+          method: "GET",
+
+          credentials: "include",
+
+          cache: "no-store",
+        })
+          .then((response) => {
+            if (response.status === 401 || response.status === 403) {
+              window.location.replace("/login.html");
+
+              return null;
+            }
+
+            if (!response.ok) {
+              throw new Error("Session check failed.");
+            }
+
+            return response.json();
+          })
+          .catch((error) => {
+            console.error("SESSION CHECK ERROR:", error);
+
+            window.location.replace("/login.html");
+          });
+      });
+
+      /* =========================================================
+           PROFILE
+        ========================================================= */
+
+      async function loadProfile() {
+        const response = await fetch("/chairperson/profile-data", {
+          credentials: "include",
+
+          cache: "no-store",
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          window.location.replace("/login.html");
+
+          throw new Error("Unauthorized.");
+        }
+
+        if (!response.ok) {
+          throw new Error("Failed to load Chairperson profile.");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("chairpersonName").textContent =
+          `${data.first_name || ""} ${data.last_name || ""}`.trim() ||
+          "Chairperson";
+
+        document.getElementById("chairpersonRole").textContent = `${
+          data.department || ""
+        } • ${data.role || "Chairperson"}`;
+
+        document.getElementById("profileAvatar").src = data.profile_pic
+          ? `/uploads/${data.profile_pic}`
+          : "/user-avatar.png";
+      }
+
+      /* =========================================================
+           FORMAT FILE SIZE
+        ========================================================= */
+
+      function formatFileSize(bytes) {
+        const size = Number(bytes);
+
+        if (!Number.isFinite(size) || size <= 0) {
+          return "";
+        }
+
+        if (size < 1024) {
+          return `${size} bytes`;
+        }
+
+        if (size < 1024 * 1024) {
+          return `${(size / 1024).toFixed(1)} KB`;
+        }
+
+        return `${(size / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function getArchiveDisplayFileName(archive) {
+        if (!archive) {
+          return "No file uploaded";
+        }
+
+        const fileName = String(
+          archive.original_file_name || archive.file_name || "",
+        ).trim();
+
+        if (!fileName) {
+          return "No file uploaded";
+        }
+
+        /*
+         * Remove timestamp prefix:
+         *
+         * 1787706017071-research.pdf
+         * becomes:
+         * research.pdf
+         */
+
+        return fileName.replace(/^\d+-/, "");
+      }
+      /* =========================================================
+           GET ARCHIVE YEAR
+        ========================================================= */
+
+      function getArchiveYear(archive) {
+        if (
+          archive.year !== null &&
+          archive.year !== undefined &&
+          String(archive.year).trim()
+        ) {
+          return String(archive.year);
+        }
+
+        if (archive.archive_date) {
+          const date = new Date(archive.archive_date);
+
+          if (!Number.isNaN(date.getTime())) {
+            return String(date.getFullYear());
+          }
+
+          /*
+           * Extra fallback for date strings
+           * such as 2026-08-25.
+           */
+
+          const rawYear = String(archive.archive_date).substring(0, 4);
+
+          if (/^\d{4}$/.test(rawYear)) {
+            return rawYear;
+          }
+        }
+
+        return "";
+      }
+
+      /* =========================================================
+           RETURN PAGE
+        ========================================================= */
+
+      function getArchiveReturnPage() {
+        if (validDepartments.has(currentDepartment)) {
+          return (
+            "chairpersonarchiveview.html" +
+            `?dept=${encodeURIComponent(currentDepartment)}`
+          );
+        }
+
+        return "chairpersonarchive.html";
+      }
+
+      /* =========================================================
+           INVALID ARCHIVE
+        ========================================================= */
+
+      function showInvalidArchive(message) {
+        document.getElementById("departmentCodeBadge").textContent = "ERROR";
+
+        document.getElementById("deptTitle").textContent =
+          "Repository record unavailable";
+
+        document.getElementById("archiveStatusBadge").textContent =
+          "Unavailable";
+
+        document.getElementById("archiveStatusBadge").className =
+          "status-badge status-danger";
+
+        document.getElementById("invalidArchiveMessage").classList.add("show");
+
+        titleInput.disabled = true;
+
+        studentNamesInput.disabled = true;
+
+        yearInput.disabled = true;
+
+        chooseFileButton.disabled = true;
+
+        actualFileInput.disabled = true;
+
+        saveButton.disabled = true;
+
+        fileNameDisplay.textContent = "No file available";
+
+        showNotification(
+          message || "Unable to load the selected repository record.",
+          "error",
+        );
+      }
+
+      /* =========================================================
+           LOAD ARCHIVE
+        ========================================================= */
+
+      async function loadArchive() {
+        if (!archiveId) {
+          showInvalidArchive("No repository record was selected.");
+
+          return false;
+        }
+
+        try {
+          const response = await fetch(
+            `/archive/${encodeURIComponent(archiveId)}`,
+            {
+              credentials: "include",
+
+              cache: "no-store",
+            },
+          );
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(
+              data.message || data.error || "Failed to load repository record.",
+            );
+          }
+
+          if (!data || !data.archive_id) {
+            throw new Error("Repository record was not returned.");
+          }
+
+          currentArchive = data;
+
+          if (validDepartments.has(data.department)) {
+            currentDepartment = data.department;
+          }
+
+          archiveIdInput.value = data.archive_id;
+
+          titleInput.value = data.title || "";
+
+          studentNamesInput.value = data.student_names || "";
+
+          yearInput.value = getArchiveYear(data);
+
+          const displayFileName = getArchiveDisplayFileName(data);
+
+          fileNameDisplay.textContent = displayFileName;
+
+          fileNameDisplay.title = displayFileName;
+
+          /* =====================================
+                   DEPARTMENT
+                ====================================== */
+
+          const departmentCodeBadge = document.getElementById(
+            "departmentCodeBadge",
+          );
+
+          const departmentTitle = document.getElementById("deptTitle");
+
+          if (validDepartments.has(currentDepartment)) {
+            departmentCodeBadge.textContent = currentDepartment;
+
+            departmentTitle.textContent =
+              departmentNames[currentDepartment] || currentDepartment;
+          } else {
+            departmentCodeBadge.textContent = "REPOSITORY";
+
+            departmentTitle.textContent = "Edit Research Record";
+          }
+
+          /* =====================================
+                   READY
+                ====================================== */
+
+          document.getElementById("archiveStatusBadge").textContent = "Ready";
+
+          document.getElementById("archiveStatusBadge").className =
+            "status-badge status-success";
+
+          titleInput.disabled = false;
+
+          studentNamesInput.disabled = false;
+
+          yearInput.disabled = false;
+
+          chooseFileButton.disabled = false;
+
+          actualFileInput.disabled = false;
+
+          saveButton.disabled = false;
+
+          return true;
+        } catch (error) {
+          console.error("ARCHIVE LOAD ERROR:", error);
+
+          showInvalidArchive(error.message);
+
+          return false;
+        }
+      }
+
+      /* =========================================================
+           FILE PICKER
+        ========================================================= */
+
+      chooseFileButton.addEventListener("click", function () {
+        if (actualFileInput.disabled) {
+          return;
+        }
+
+        actualFileInput.click();
+      });
+
+      actualFileInput.addEventListener("change", function () {
+        fileError.textContent = "";
+
+        if (!actualFileInput.files.length) {
+          const currentFileName = getArchiveDisplayFileName(currentArchive);
+
+          fileNameDisplay.textContent = currentFileName;
+
+          fileNameDisplay.title = currentFileName;
+
+          fileNameDisplay.classList.remove("new-file");
+
+          newFileInfo.textContent = "";
+
+          newFileInfo.classList.remove("show");
+
+          return;
+        }
+
+        const file = actualFileInput.files[0];
+const isPdfExtension = /\.pdf$/i.test(file.name);
+const isPdfMime =
+  !file.type || file.type.toLowerCase() === "application/pdf";
+
+if (!isPdfExtension || !isPdfMime) {
+  fileError.textContent = "Only PDF files are allowed.";
+
+  showNotification("Only PDF files are allowed.", "error");
+
+  actualFileInput.value = "";
+
+  const currentFileName = getArchiveDisplayFileName(currentArchive);
+
+  fileNameDisplay.textContent = currentFileName;
+  fileNameDisplay.title = currentFileName;
+  fileNameDisplay.classList.remove("new-file");
+
+  newFileInfo.textContent = "";
+  newFileInfo.classList.remove("show");
+
+  return;
+}
+        if (file.size > MAX_ARCHIVE_FILE_SIZE) {
+          fileError.textContent = "The manuscript file must not exceed 100 MB.";
+
+          showNotification("Manuscript file must not exceed 100 MB.", "error");
+
+          actualFileInput.value = "";
+
+          const currentFileName = getArchiveDisplayFileName(currentArchive);
+
+          fileNameDisplay.textContent = currentFileName;
+
+          fileNameDisplay.title = currentFileName;
+
+          fileNameDisplay.classList.remove("new-file");
+
+          newFileInfo.textContent = "";
+
+          newFileInfo.classList.remove("show");
+
+          return;
+        }
+
+        fileNameDisplay.textContent = file.name;
+
+        fileNameDisplay.title = file.name;
+
+        fileNameDisplay.classList.add("new-file");
+
+        const fileSize = formatFileSize(file.size);
+
+        newFileInfo.textContent = fileSize
+          ? `Replacement selected: ${file.name} • ${fileSize}`
+          : `Replacement selected: ${file.name}`;
+
+        newFileInfo.classList.add("show");
+      });
+
+      /* =========================================================
+           CLEAR VALIDATION ERROR
+        ========================================================= */
+
+      titleInput.addEventListener("input", function () {
+        if (titleInput.value.trim()) {
+          titleError.textContent = "";
+        }
+      });
+
+      studentNamesInput.addEventListener("input", function () {
+        if (studentNamesInput.value.trim()) {
+          studentNamesError.textContent = "";
+        }
+      });
+
+      yearInput.addEventListener("input", function () {
+        if (yearInput.value.trim()) {
+          yearError.textContent = "";
+        }
+      });
+
+      /* =========================================================
+           SAVE ARCHIVE
+        ========================================================= */
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        titleError.textContent = "";
+
+        studentNamesError.textContent = "";
+
+        yearError.textContent = "";
+
+        if (!currentArchive || !archiveId) {
+          showNotification(
+            "Repository record is not ready to update.",
+            "error",
+          );
+
+          return;
+        }
+
+        const title = titleInput.value.trim();
+
+        const studentNames = studentNamesInput.value.trim();
+
+        const year = yearInput.value.trim();
+
+        let valid = true;
+
+        /* =====================================
+                   TITLE
+                ====================================== */
+
+        if (!title) {
+          titleError.textContent = "Research title is required.";
+
+          valid = false;
+        }
+
+        /* =====================================
+                   AUTHORS
+                ====================================== */
+
+        if (!studentNames) {
+          studentNamesError.textContent =
+            "Please enter at least one student author.";
+
+          valid = false;
+        }
+
+        /* =====================================
+                   YEAR
+                ====================================== */
+
+        if (!year) {
+          yearError.textContent = "Publication year is required.";
+
+          valid = false;
+        } else {
+          const numericYear = Number(year);
+
+          if (
+            !Number.isInteger(numericYear) ||
+            numericYear < 1900 ||
+            numericYear > 2100
+          ) {
+            yearError.textContent = "Enter a valid year from 1900 to 2100.";
+
+            valid = false;
+          }
+        }
+
+if (actualFileInput.files.length > 0) {
+  const replacementFile = actualFileInput.files[0];
+
+  const isPdfExtension = /\.pdf$/i.test(replacementFile.name);
+  const isPdfMime =
+    !replacementFile.type ||
+    replacementFile.type.toLowerCase() === "application/pdf";
+
+  if (!isPdfExtension || !isPdfMime) {
+    fileError.textContent = "Only PDF files are allowed.";
+
+    showNotification("Only PDF files are allowed.", "error");
+
+    valid = false;
+  } else if (replacementFile.size > MAX_ARCHIVE_FILE_SIZE) {
+    fileError.textContent =
+      "The manuscript file must not exceed 100 MB.";
+
+    showNotification(
+      "Thesis file must not exceed 100 MB.",
+      "error"
+    );
+
+    valid = false;
+  }
+}
+
+        if (!valid) {
+          return;
+        }
+
+        saveButton.disabled = true;
+
+        saveButton.textContent = "Saving...";
+
+        try {
+          const formData = new FormData(form);
+
+          formData.set("title", title);
+
+          formData.set("student_names", studentNames);
+
+          formData.set("year", year);
+
+          const response = await fetch(
+            `/archive/update/${encodeURIComponent(archiveId)}`,
+            {
+              method: "POST",
+
+              credentials: "include",
+
+              body: formData,
+            },
+          );
+
+          let data = {};
+
+          try {
+            data = await response.json();
+          } catch {
+            data = {};
+          }
+
+          if (!response.ok || !data.success) {
+            throw new Error(
+              data.message || "Failed to update the thesis record.",
+            );
+          }
+
+          showNotification(
+            data.message || "Repository record updated successfully.",
+            "success",
+          );
+
+          setTimeout(function () {
+            window.location.href = getArchiveReturnPage();
+          }, 900);
+        } catch (error) {
+          console.error("ARCHIVE UPDATE ERROR:", error);
+
+          showNotification(
+            error.message || "Unable to update the repository record.",
+            "error",
+          );
+
+          saveButton.disabled = false;
+
+          saveButton.textContent = "Save Changes";
+        }
+      });
+
+      /* =========================================================
+           BACK / CANCEL
+        ========================================================= */
+
+      document
+        .getElementById("backToDepartmentArchiveBtn")
+        .addEventListener("click", function () {
+          window.location.href = getArchiveReturnPage();
+        });
+
+      document
+        .getElementById("btnCancel")
+        .addEventListener("click", function () {
+          window.location.href = getArchiveReturnPage();
+        });
+
+      /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+      const logoutModal = document.getElementById("logoutModalOverlay");
+
+      document
+        .getElementById("openLogoutModal")
+        .addEventListener("click", function (event) {
+          event.preventDefault();
+
+          logoutModal.classList.remove("hidden");
+        });
+
+      document
+        .getElementById("cancelLogout")
+        .addEventListener("click", function () {
+          logoutModal.classList.add("hidden");
+        });
+
+      document
+        .getElementById("confirmLogout")
+        .addEventListener("click", function () {
+          window.location.href = "/logout";
+        });
+
+      logoutModal.addEventListener("click", function (event) {
+        if (event.target === logoutModal) {
+          logoutModal.classList.add("hidden");
+        }
+      });
+
+      /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+      async function initializePage() {
+        try {
+          await loadProfile();
+
+          await loadArchive();
+        } catch (error) {
+          console.error("ARCHIVE EDIT PAGE ERROR:", error);
+
+          showNotification("Unable to load the Repository edit page.", "error");
+        }
+      }
+
+      initializePage();
+    </script>
+  </body>
+</html>
