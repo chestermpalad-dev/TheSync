@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<base href="/">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        TheSync - Student Templates
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="student.css"
+    >
+
+</head>
+
+
+<body class="student-template-page">
+
+    <div class="app-container">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            id="studentSidebar"
+            class="sidebar"
+        >
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                    class="brand-logo"
+                >
+
+
+                <div class="sidebar-brand-text">
+
+                    <span class="brand-text">
+                        TheSync
+                    </span>
+
+                    <span class="brand-system-label">
+                        Student Portal
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="closeSidebarBtn"
+                    class="sidebar-close-btn"
+                    aria-label="Close navigation"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+
+                <div class="sidebar-section-label">
+                    Workspace
+                </div>
+
+
+                <a
+                    href="studentdb.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="home.png"
+                        alt="Dashboard"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studentmanuscript.html"
+                    id="manuscriptNav"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="manuscript.png"
+                        alt="Manuscript"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Manuscript
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studenttemplate.html"
+                    class="nav-item active"
+                >
+
+                    <img
+                        src="template.png"
+                        alt="Template"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Template
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studentarchive.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="archive.png"
+                        alt="Archive"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Archive
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studentannouncement.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="announcement.png"
+                        alt="Announcements"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Announcements
+                    </span>
+
+                </a>
+
+
+                <div class="sidebar-section-label account-label">
+                    Account
+                </div>
+
+
+                <a
+                    href="studentprofile.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="settings.png"
+                        alt="Profile"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Profile
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="#"
+                    id="openLogoutModal"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="logout.png"
+                        alt="Logout"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Logout
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MOBILE SIDEBAR BACKDROP
+        ====================================================== -->
+
+        <div
+            id="sidebarBackdrop"
+            class="sidebar-backdrop"
+        ></div>
+
+
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <header class="top-header">
+
+
+                <div class="top-header-left">
+
+                    <button
+                        type="button"
+                        id="openSidebarBtn"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div class="header-page-info">
+
+                        <strong>
+                            Templates
+                        </strong>
+
+                        <span>
+                            Student Workspace
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="user-profile-pill">
+
+                    <div class="user-info">
+
+                        <span
+                            id="userName"
+                            class="user-name"
+                        >
+                            Student
+                        </span>
+
+
+                        <span
+                            id="userRole"
+                            class="user-role"
+                        >
+                            Student
+                        </span>
+
+                    </div>
+
+
+                    <img
+                        id="headerAvatar"
+                        src="/user-avatar.png"
+                        alt="User Profile"
+                        class="profile-avatar"
+                    >
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <div class="content-wrapper">
+
+
+                <!-- ===============================================
+                     PAGE HEADING
+                ================================================ -->
+
+                <div class="template-page-heading">
+
+                    <div class="template-page-heading-main">
+
+                        <span class="page-heading-label">
+                            Research Templates
+                        </span>
+
+
+                        <h1 class="page-title">
+                            Template Library
+                        </h1>
+
+
+                        <p class="page-description">
+                            Access research templates provided
+                            for your department and download the
+                            files you need for your manuscript.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ===============================================
+                     STUDENT DEPARTMENT
+                ================================================ -->
+
+                <section class="student-template-department-card">
+
+
+                    <div class="student-template-department-info">
+
+
+                        <span
+                            id="departmentCode"
+                            class="student-template-department-code"
+                        >
+                            —
+                        </span>
+
+
+                        <div class="student-template-department-details">
+
+                            <span class="student-template-department-label">
+                                Your Department
+                            </span>
+
+
+                            <span
+                                id="departmentTitle"
+                                class="student-template-department-name"
+                            >
+                                Loading department...
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <span class="student-template-access-badge">
+                        Student Access
+                    </span>
+
+                </section>
+
+
+                <!-- ===============================================
+                     TEMPLATE LIST
+                ================================================ -->
+
+                <section class="student-template-card">
+
+
+                    <div class="student-template-card-header">
+
+
+                        <div class="student-template-card-heading">
+
+                            <h2>
+                                Department Templates
+                            </h2>
+
+
+                            <p>
+                                Templates currently available
+                                to students in your department.
+                            </p>
+
+                        </div>
+
+
+                        <span
+                            id="templateCountBadge"
+                            class="
+                                status-badge
+                                status-neutral
+                            "
+                        >
+                            Loading
+                        </span>
+
+                    </div>
+
+
+                    <div class="student-template-table-scroll">
+
+
+                        <table class="student-template-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Template
+                                    </th>
+
+                                    <th>
+                                        Uploaded By
+                                    </th>
+
+                                    <th>
+                                        Date
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="templateBody">
+
+                                <tr>
+
+                                    <td
+                                        colspan="4"
+                                        class="student-template-table-state"
+                                    >
+                                        Loading templates...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div
+        id="logoutModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="logout-modal-card">
+
+
+            <div class="modal-icon">
+                !
+            </div>
+
+
+            <h2 class="modal-message">
+                Logout from TheSync?
+            </h2>
+
+
+            <p class="modal-description">
+                Your current session will be closed
+                and you will need to sign in again
+                to continue.
+            </p>
+
+
+            <div class="modal-action-row">
+
+                <button
+                    id="cancelLogout"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmLogout"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* =========================================================
+           DEPARTMENT NAMES
+        ========================================================= */
+
+        const departmentNames = {
+
+            SABM:
+                "School of Accountancy and Business Management",
+
+            SIT:
+                "School of Information Technology",
+
+            SPHS:
+                "School of Psychology and Human Services",
+
+            STE:
+                "School of Teacher Education",
+
+            STHM:
+                "School of Tourism and Hospitality Management"
+
+        };
+
+
+        /* =========================================================
+           STATE
+        ========================================================= */
+
+        let currentDepartment =
+            null;
+
+
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+        const templateBody =
+            document.getElementById(
+                "templateBody"
+            );
+
+
+        const templateCountBadge =
+            document.getElementById(
+                "templateCountBadge"
+            );
+
+
+        const departmentCode =
+            document.getElementById(
+                "departmentCode"
+            );
+
+
+        const departmentTitle =
+            document.getElementById(
+                "departmentTitle"
+            );
+
+
+        /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+        const sidebar =
+            document.getElementById(
+                "studentSidebar"
+            );
+
+
+        const sidebarBackdrop =
+            document.getElementById(
+                "sidebarBackdrop"
+            );
+
+
+        function openSidebar() {
+
+            sidebar.classList.add(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.remove(
+                "show"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "openSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                openSidebar
+            );
+
+
+        document
+            .getElementById(
+                "closeSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                closeSidebar
+            );
+
+
+        sidebarBackdrop.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                if (
+                    window.innerWidth >
+                    900
+                ) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+        window.addEventListener(
+            "pageshow",
+            function () {
+
+                fetch(
+                    "/student/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                )
+                    .then(
+                        response => {
+
+                            if (
+                                response.status ===
+                                    401 ||
+                                response.status ===
+                                    403
+                            ) {
+
+                                window.location.replace(
+                                    "/login.html"
+                                );
+
+
+                                return null;
+
+                            }
+
+
+                            if (
+                                !response.ok
+                            ) {
+
+                                throw new Error(
+                                    "Session check failed."
+                                );
+
+                            }
+
+
+                            return response.json();
+
+                        }
+                    )
+                    .then(
+                        data => {
+
+                            if (
+                                !data
+                            ) {
+
+                                return;
+
+                            }
+
+
+                            console.log(
+                                "Student session is valid"
+                            );
+
+                        }
+                    )
+                    .catch(
+                        error => {
+
+                            console.error(
+                                "SESSION CHECK ERROR:",
+                                error
+                            );
+
+
+                            window.location.replace(
+                                "/login.html"
+                            );
+
+                        }
+                    );
+
+            }
+        );
+
+
+        /* =========================================================
+           MANUSCRIPT NAVIGATION
+        ========================================================= */
+
+        document
+            .getElementById(
+                "manuscriptNav"
+            )
+            .addEventListener(
+                "click",
+                function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    fetch(
+                        "/student/check-group",
+                        {
+                            credentials:
+                                "include",
+
+                            cache:
+                                "no-store"
+                        }
+                    )
+                        .then(
+                            response => {
+
+                                if (
+                                    !response.ok
+                                ) {
+
+                                    throw new Error(
+                                        "Failed to check group."
+                                    );
+
+                                }
+
+
+                                return response.json();
+
+                            }
+                        )
+                        .then(
+                            data => {
+
+                                if (
+                                    data.hasGroup
+                                ) {
+
+                                    window.location.href =
+                                        "studentmanuscriptmain.html";
+
+                                }
+
+                                else {
+
+                                    window.location.href =
+                                        "studentmanuscriptcreategroup.html";
+
+                                }
+
+                            }
+                        )
+                        .catch(
+                            error => {
+
+                                console.error(
+                                    "GROUP CHECK ERROR:",
+                                    error
+                                );
+
+
+                                window.location.href =
+                                    "studentmanuscriptcreategroup.html";
+
+                            }
+                        );
+
+                }
+            );
+
+
+        /* =========================================================
+           LOAD STUDENT PROFILE
+        ========================================================= */
+
+        async function loadProfile() {
+
+            const response =
+                await fetch(
+                    "/student/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            if (
+                response.status ===
+                    401 ||
+                response.status ===
+                    403
+            ) {
+
+                window.location.replace(
+                    "/login.html"
+                );
+
+
+                throw new Error(
+                    "Unauthorized."
+                );
+
+            }
+
+
+            if (
+                !response.ok
+            ) {
+
+                throw new Error(
+                    "Failed to load student profile."
+                );
+
+            }
+
+
+            const profile =
+                await response.json();
+
+
+            /* =====================================
+               HEADER NAME
+            ====================================== */
+
+            const fullName =
+                [
+                    profile.first_name,
+                    profile.last_name
+                ]
+                    .filter(Boolean)
+                    .join(" ");
+
+
+            document
+                .getElementById(
+                    "userName"
+                )
+                .textContent =
+                    fullName ||
+                    "Student";
+
+
+            /* =====================================
+               HEADER ROLE
+            ====================================== */
+
+            const studentDetails =
+                [
+                    profile.department ||
+                        "",
+
+                    profile.year_level ||
+                        "",
+
+                    profile.block
+                        ? `- ${profile.block}`
+                        : ""
+                ]
+                    .filter(Boolean)
+                    .join(" ");
+
+
+            document
+                .getElementById(
+                    "userRole"
+                )
+                .textContent =
+                    studentDetails ||
+                    "Student";
+
+
+            /* =====================================
+               PROFILE PHOTO
+            ====================================== */
+
+            document
+                .getElementById(
+                    "headerAvatar"
+                )
+                .src =
+                    profile.profile_pic
+                        ? `/uploads/${profile.profile_pic}`
+                        : "/user-avatar.png";
+
+
+            /* =====================================
+               DEPARTMENT
+            ====================================== */
+
+            currentDepartment =
+                profile.department ||
+                null;
+
+
+            if (
+                !currentDepartment
+            ) {
+
+                throw new Error(
+                    "Student department was not returned."
+                );
+
+            }
+
+
+            departmentCode.textContent =
+                currentDepartment;
+
+
+            departmentTitle.textContent =
+                departmentNames[
+                    currentDepartment
+                ] ||
+                currentDepartment;
+
+
+            return profile;
+
+        }
+
+
+        /* =========================================================
+           FORMAT DATE
+        ========================================================= */
+
+        function formatTemplateDate(
+            value
+        ) {
+
+            if (
+                !value
+            ) {
+
+                return "—";
+
+            }
+
+
+            const date =
+                new Date(
+                    value
+                );
+
+
+            if (
+                Number.isNaN(
+                    date.getTime()
+                )
+            ) {
+
+                return "—";
+
+            }
+
+
+            return date.toLocaleDateString(
+                "en-PH",
+                {
+                    year:
+                        "numeric",
+
+                    month:
+                        "short",
+
+                    day:
+                        "numeric"
+                }
+            );
+
+        }
+
+
+        /* =========================================================
+           CREATE TEMPLATE ROW
+        ========================================================= */
+
+        function createTemplateRow(
+            item
+        ) {
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            /* =====================================
+               TEMPLATE COLUMN
+            ====================================== */
+
+            const templateCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const titleWrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            titleWrapper.className =
+                "student-template-title-cell";
+
+
+            const fileIcon =
+                document.createElement(
+                    "div"
+                );
+
+
+            fileIcon.className =
+                "student-template-file-icon";
+
+
+            fileIcon.textContent =
+                "FILE";
+
+
+            const titleDetails =
+                document.createElement(
+                    "div"
+                );
+
+
+            titleDetails.className =
+                "student-template-title-details";
+
+
+            const title =
+                document.createElement(
+                    "span"
+                );
+
+
+            title.className =
+                "student-template-title";
+
+
+            title.textContent =
+                item.title ||
+                "Untitled Template";
+
+
+            title.title =
+                item.title ||
+                "Untitled Template";
+
+
+           
+
+
+            titleDetails.appendChild(
+                title
+            );
+
+
+
+
+            titleWrapper.appendChild(
+                fileIcon
+            );
+
+
+            titleWrapper.appendChild(
+                titleDetails
+            );
+
+
+            templateCell.appendChild(
+                titleWrapper
+            );
+
+
+            /* =====================================
+               AUTHOR COLUMN
+            ====================================== */
+
+            const authorCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const authorWrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            authorWrapper.className =
+                "student-template-author";
+
+
+            const authorAvatar =
+                document.createElement(
+                    "img"
+                );
+
+
+            authorAvatar.className =
+                "student-template-author-avatar";
+
+
+            authorAvatar.alt =
+                "";
+
+
+            authorAvatar.src =
+                item.author_pic
+                    ? `/uploads/${item.author_pic}`
+                    : "/user-avatar.png";
+
+
+            authorAvatar.addEventListener(
+                "error",
+                function () {
+
+                    authorAvatar.src =
+                        "/user-avatar.png";
+
+                },
+                {
+                    once:
+                        true
+                }
+            );
+
+
+            const authorName =
+                document.createElement(
+                    "span"
+                );
+
+
+            authorName.className =
+                "student-template-author-name";
+
+
+            authorName.textContent =
+                item.author ||
+                "Unknown";
+
+
+            authorWrapper.appendChild(
+                authorAvatar
+            );
+
+
+            authorWrapper.appendChild(
+                authorName
+            );
+
+
+            authorCell.appendChild(
+                authorWrapper
+            );
+
+
+            /* =====================================
+               DATE COLUMN
+            ====================================== */
+
+            const dateCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const dateText =
+                document.createElement(
+                    "span"
+                );
+
+
+            dateText.className =
+                "student-template-date";
+
+
+            dateText.textContent =
+                formatTemplateDate(
+                    item.template_date
+                );
+
+
+            dateCell.appendChild(
+                dateText
+            );
+
+
+            /* =====================================
+               ACTION COLUMN
+            ====================================== */
+
+            const actionCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const actionWrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            actionWrapper.className =
+                "student-template-actions";
+
+
+            if (
+    item.file_name
+) {
+
+    const fileUrl =
+        `/uploads/template/${
+            encodeURIComponent(
+                item.file_name
+            )
+        }`;
+
+
+    /* =========================
+       VIEW BUTTON
+    ========================== */
+
+    const viewLink =
+        document.createElement(
+            "a"
+        );
+
+
+    viewLink.className =
+        "student-template-view-button";
+
+
+    viewLink.href =
+        fileUrl;
+
+
+    viewLink.target =
+        "_blank";
+
+
+    viewLink.rel =
+        "noopener noreferrer";
+
+
+    viewLink.textContent =
+        "View";
+
+
+    actionWrapper.appendChild(
+        viewLink
+    );
+
+
+    /* =========================
+       DOWNLOAD BUTTON
+    ========================== */
+
+    const downloadLink =
+        document.createElement(
+            "a"
+        );
+
+
+    downloadLink.className =
+        "student-template-download-button";
+
+
+    downloadLink.href =
+        fileUrl;
+
+
+    downloadLink.download =
+        item.file_name;
+
+
+    downloadLink.textContent =
+        "Download";
+
+
+    actionWrapper.appendChild(
+        downloadLink
+    );
+
+}
+
+            else {
+
+                const unavailable =
+                    document.createElement(
+                        "span"
+                    );
+
+
+                unavailable.className =
+                    "student-template-date";
+
+
+                unavailable.textContent =
+                    "Unavailable";
+
+
+                actionWrapper.appendChild(
+                    unavailable
+                );
+
+            }
+
+
+            actionCell.appendChild(
+                actionWrapper
+            );
+
+
+            /* =====================================
+               APPEND CELLS
+            ====================================== */
+
+            row.appendChild(
+                templateCell
+            );
+
+
+            row.appendChild(
+                authorCell
+            );
+
+
+            row.appendChild(
+                dateCell
+            );
+
+
+            row.appendChild(
+                actionCell
+            );
+
+
+            return row;
+
+        }
+
+
+        /* =========================================================
+           LOAD TEMPLATES
+        ========================================================= */
+
+        async function loadTemplates() {
+
+            if (
+                !currentDepartment
+            ) {
+
+                return;
+
+            }
+
+
+            templateBody.innerHTML =
+                `
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            class="student-template-table-state"
+                        >
+                            Loading templates...
+                        </td>
+
+                    </tr>
+                `;
+
+
+            templateCountBadge.textContent =
+                "Loading";
+
+
+            templateCountBadge.className =
+                "status-badge status-neutral";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        `/template/list/${
+                            encodeURIComponent(
+                                currentDepartment
+                            )
+                        }`,
+                        {
+                            method:
+                                "GET",
+
+                            credentials:
+                                "include",
+
+                            cache:
+                                "no-store"
+                        }
+                    );
+
+
+                if (
+                    !response.ok
+                ) {
+
+                    throw new Error(
+                        "Failed to load templates."
+                    );
+
+                }
+
+
+                const result =
+                    await response.json();
+
+
+                if (
+                    !Array.isArray(
+                        result
+                    )
+                ) {
+
+                    throw new Error(
+                        "Invalid template response."
+                    );
+
+                }
+
+
+                const templates =
+                    result;
+
+
+                templateBody.innerHTML =
+                    "";
+
+
+                templateCountBadge.textContent =
+                    `${templates.length} ${
+                        templates.length ===
+                        1
+                            ? "Template"
+                            : "Templates"
+                    }`;
+
+
+                templateCountBadge.className =
+                    "status-badge status-neutral";
+
+
+                /* =====================================
+                   EMPTY
+                ====================================== */
+
+                if (
+                    templates.length ===
+                    0
+                ) {
+
+                    templateBody.innerHTML =
+                        `
+                            <tr>
+
+                                <td
+                                    colspan="4"
+                                    class="student-template-table-state"
+                                >
+                                    No templates have been posted
+                                    for your department yet.
+                                </td>
+
+                            </tr>
+                        `;
+
+
+                    return;
+
+                }
+
+
+                /* =====================================
+                   DISPLAY
+                ====================================== */
+
+                templates.forEach(
+                    item => {
+
+                        templateBody.appendChild(
+                            createTemplateRow(
+                                item
+                            )
+                        );
+
+                    }
+                );
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "TEMPLATE LOAD ERROR:",
+                    error
+                );
+
+
+                templateCountBadge.textContent =
+                    "Unavailable";
+
+
+                templateCountBadge.className =
+                    "status-badge status-danger";
+
+
+                templateBody.innerHTML =
+                    `
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="
+                                    student-template-table-state
+                                    error
+                                "
+                            >
+                                Failed to load templates.
+                            </td>
+
+                        </tr>
+                    `;
+
+            }
+
+        }
+
+
+        /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+        const logoutModal =
+            document.getElementById(
+                "logoutModalOverlay"
+            );
+
+
+        document
+            .getElementById(
+                "openLogoutModal"
+            )
+            .addEventListener(
+                "click",
+                function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    logoutModal.classList.remove(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "cancelLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "confirmLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.replace(
+                        "/logout"
+                    );
+
+                }
+            );
+
+
+        logoutModal.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    logoutModal
+                ) {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           ESCAPE
+        ========================================================= */
+
+        document.addEventListener(
+            "keydown",
+            function (
+                event
+            ) {
+
+                if (
+                    event.key !==
+                    "Escape"
+                ) {
+
+                    return;
+
+                }
+
+
+                closeSidebar();
+
+
+                logoutModal.classList.add(
+                    "hidden"
+                );
+
+            }
+        );
+
+
+        /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+        async function initializePage() {
+
+            try {
+
+                await loadProfile();
+
+
+                await loadTemplates();
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "STUDENT TEMPLATE PAGE ERROR:",
+                    error
+                );
+
+
+                departmentCode.textContent =
+                    "—";
+
+
+                departmentTitle.textContent =
+                    "Unable to load department";
+
+
+                templateCountBadge.textContent =
+                    "Unavailable";
+
+
+                templateCountBadge.className =
+                    "status-badge status-danger";
+
+
+                templateBody.innerHTML =
+                    `
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="
+                                    student-template-table-state
+                                    error
+                                "
+                            >
+                                Unable to load the template library.
+                            </td>
+
+                        </tr>
+                    `;
+
+            }
+
+        }
+
+
+        initializePage();
+
+    </script>
+
+</body>
+
+</html>
