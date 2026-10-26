@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<base href="/">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        TheSync - Panelist Repository
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="panelist.css"
+    >
+
+</head>
+
+
+<body class="panelist-archive-page">
+
+    <div class="app-container">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            id="panelistSidebar"
+            class="sidebar"
+        >
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                    class="brand-logo"
+                >
+
+
+                <div class="sidebar-brand-text">
+
+                    <span class="brand-text">
+                        TheSync
+                    </span>
+
+                    <span class="brand-system-label">
+                        Panelist Portal
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="closeSidebarBtn"
+                    class="sidebar-close-btn"
+                    aria-label="Close navigation"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+
+                <div class="sidebar-section-label">
+                    Workspace
+                </div>
+
+
+                <a
+                    href="panelistdb.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="home.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistmanuscript.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="group.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Research Groups
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelisttemplate.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="template.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Template
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistarchive.html"
+                    class="nav-item active"
+                >
+
+                    <img
+                        src="archive.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Repository
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistannouncement.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="announcement.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Announcements
+                    </span>
+
+                </a>
+
+
+                <div class="sidebar-section-label account-label">
+                    Account
+                </div>
+
+
+                <a
+                    href="panelistprofile.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="settings.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Profile
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="#"
+                    id="openLogoutModal"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="logout.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Logout
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MOBILE SIDEBAR BACKDROP
+        ====================================================== -->
+
+        <div
+            id="sidebarBackdrop"
+            class="sidebar-backdrop"
+        ></div>
+
+
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <header class="top-header">
+
+
+                <div class="top-header-left">
+
+                    <button
+                        type="button"
+                        id="openSidebarBtn"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div class="header-page-info">
+
+                        <strong>
+                            Repository
+                        </strong>
+
+                        <span>
+                            Panelist Workspace
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="user-profile-pill">
+
+                    <div class="user-info">
+
+                        <span
+                            id="user_name"
+                            class="user-name"
+                        >
+                            Panelist
+                        </span>
+
+
+                        <span
+                            id="user_role"
+                            class="user-role"
+                        >
+                            Panelist
+                        </span>
+
+                    </div>
+
+
+                    <img
+                        id="header_avatar"
+                        src="/user-avatar.png"
+                        alt="User Profile"
+                        class="profile-avatar"
+                    >
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <div class="content-wrapper">
+
+
+                <!-- ===============================================
+                     HEADING
+                ================================================ -->
+
+                <div class="archive-page-heading">
+
+                    <div class="archive-page-heading-main">
+
+                        <span class="page-heading-label">
+                            Research Repository
+                        </span>
+
+
+                        <h1 class="page-title">
+                            Completed Theses 
+                        </h1>
+
+
+                        <p class="page-description">
+                            Review completed theses stored
+                            in your department repository.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ===============================================
+                     DEPARTMENT
+                ================================================ -->
+
+                <section class="archive-department-card">
+
+
+                    <div class="archive-department-info">
+
+
+                        <span
+                            id="departmentCode"
+                            class="archive-department-code"
+                        >
+                            —
+                        </span>
+
+
+                        <div class="archive-department-details">
+
+                            <span class="archive-department-label">
+                                Your Department
+                            </span>
+
+
+                            <span
+                                id="deptHeader"
+                                class="archive-department-name"
+                            >
+                                Loading department...
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <span
+                        id="archiveCountBadge"
+                        class="
+                            status-badge
+                            status-neutral
+                        "
+                    >
+                        Loading
+                    </span>
+
+                </section>
+
+
+                <!-- ===============================================
+                     ARCHIVE LIST
+                ================================================ -->
+
+                <section class="archive-list-card">
+
+
+                    <div class="archive-list-card-header">
+
+
+                        <div class="archive-list-card-heading">
+
+                            <h2>
+                                Research Repository
+                            </h2>
+
+
+                            <p>
+                                Completed theses available
+                                for your department.
+                            </p>
+
+                        </div>
+
+
+                        <span
+                            id="archiveStatusBadge"
+                            class="
+                                status-badge
+                                status-neutral
+                            "
+                        >
+                            Loading
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-scroll">
+
+
+                        <table class="archive-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Thesis Title
+                                    </th>
+
+                                    <th>
+                                        Student Authors
+                                    </th>
+
+                                    <th>
+                                        Completion Year
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="archiveTableBody">
+
+                                <tr>
+
+                                    <td
+                                        colspan="4"
+                                        class="archive-table-state"
+                                    >
+                                        Loading completed theses...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div
+        id="logoutModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="logout-modal-card">
+
+
+            <div class="modal-icon">
+                !
+            </div>
+
+
+            <h2 class="modal-message">
+                Logout from TheSync?
+            </h2>
+
+
+            <p class="modal-description">
+                Your current session will be closed
+                and you will need to sign in again
+                to continue.
+            </p>
+
+
+            <div class="modal-action-row">
+
+                <button
+                    id="cancelLogout"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmLogout"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div
+        id="popupNotif"
+        class="popup-notif"
+        aria-live="polite"
+    ></div>
+
+
+    <script>
+
+        /* =========================================================
+           DEPARTMENT CONFIG
+        ========================================================= */
+
+        const departmentNames = {
+
+            SABM:
+                "School of Accountancy and Business Management",
+
+            SIT:
+                "School of Information Technology",
+
+            SPHS:
+                "School of Psychology and Human Services",
+
+            STE:
+                "School of Teacher Education",
+
+            STHM:
+                "School of Tourism and Hospitality Management"
+
+        };
+
+
+        const validDepartments =
+            new Set([
+                "SABM",
+                "SIT",
+                "SPHS",
+                "STE",
+                "STHM"
+            ]);
+
+
+        let currentDepartment =
+            null;
+
+
+        let notificationTimeout =
+            null;
+
+
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+        const archiveTableBody =
+            document.getElementById(
+                "archiveTableBody"
+            );
+
+
+        const archiveCountBadge =
+            document.getElementById(
+                "archiveCountBadge"
+            );
+
+
+        const archiveStatusBadge =
+            document.getElementById(
+                "archiveStatusBadge"
+            );
+
+
+        const departmentCode =
+            document.getElementById(
+                "departmentCode"
+            );
+
+
+        const deptHeader =
+            document.getElementById(
+                "deptHeader"
+            );
+
+
+        /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+        function showNotification(
+            message,
+            type = "info"
+        ) {
+
+            const popup =
+                document.getElementById(
+                    "popupNotif"
+                );
+
+
+            clearTimeout(
+                notificationTimeout
+            );
+
+
+            popup.textContent =
+                message;
+
+
+            popup.className =
+                "popup-notif";
+
+
+            if (
+                type ===
+                "success"
+            ) {
+
+                popup.classList.add(
+                    "popup-success"
+                );
+
+            }
+
+            else if (
+                type ===
+                "error"
+            ) {
+
+                popup.classList.add(
+                    "popup-error"
+                );
+
+            }
+
+            else if (
+                type ===
+                "warning"
+            ) {
+
+                popup.classList.add(
+                    "popup-warning"
+                );
+
+            }
+
+            else {
+
+                popup.classList.add(
+                    "popup-info"
+                );
+
+            }
+
+
+            popup.style.display =
+                "block";
+
+
+            notificationTimeout =
+                setTimeout(
+                    function () {
+
+                        popup.style.display =
+                            "none";
+
+                    },
+                    3000
+                );
+
+        }
+
+
+        /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+        const sidebar =
+            document.getElementById(
+                "panelistSidebar"
+            );
+
+
+        const sidebarBackdrop =
+            document.getElementById(
+                "sidebarBackdrop"
+            );
+
+
+        function openSidebar() {
+
+            sidebar.classList.add(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.remove(
+                "show"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "openSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                openSidebar
+            );
+
+
+        document
+            .getElementById(
+                "closeSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                closeSidebar
+            );
+
+
+        sidebarBackdrop.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                if (
+                    window.innerWidth >
+                    900
+                ) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+        window.addEventListener(
+            "pageshow",
+            function () {
+
+                fetch(
+                    "/panelist/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                )
+                    .then(
+                        response => {
+
+                            if (
+                                response.status ===
+                                    401 ||
+                                response.status ===
+                                    403
+                            ) {
+
+                                window.location.replace(
+                                    "/login.html"
+                                );
+
+
+                                return null;
+
+                            }
+
+
+                            if (
+                                !response.ok
+                            ) {
+
+                                throw new Error(
+                                    "Session check failed."
+                                );
+
+                            }
+
+
+                            return response.json();
+
+                        }
+                    )
+                    .catch(
+                        error => {
+
+                            console.error(
+                                "SESSION CHECK ERROR:",
+                                error
+                            );
+
+
+                            window.location.replace(
+                                "/login.html"
+                            );
+
+                        }
+                    );
+
+            }
+        );
+
+
+        /* =========================================================
+           LOAD PROFILE
+        ========================================================= */
+
+        async function loadProfile() {
+
+            const response =
+                await fetch(
+                    "/panelist/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            if (
+                response.status ===
+                    401 ||
+                response.status ===
+                    403
+            ) {
+
+                window.location.replace(
+                    "/login.html"
+                );
+
+
+                throw new Error(
+                    "Unauthorized."
+                );
+
+            }
+
+
+            if (
+                !response.ok
+            ) {
+
+                throw new Error(
+                    "Failed to load Panelist profile."
+                );
+
+            }
+
+
+            const data =
+                await response.json();
+
+
+            document
+                .getElementById(
+                    "user_name"
+                )
+                .textContent =
+                    `${data.first_name || ""} ${data.last_name || ""}`
+                        .trim() ||
+                    "Panelist";
+
+
+            document
+                .getElementById(
+                    "user_role"
+                )
+                .textContent =
+                    `${data.department || ""} • ${
+                        data.role ||
+                        "Panelist"
+                    }`;
+
+
+            document
+                .getElementById(
+                    "header_avatar"
+                )
+                .src =
+                    data.profile_pic
+                        ? `/uploads/${data.profile_pic}`
+                        : "/user-avatar.png";
+
+
+            currentDepartment =
+                data.department ||
+                null;
+
+
+            if (
+                !currentDepartment ||
+                !validDepartments.has(
+                    currentDepartment
+                )
+            ) {
+
+                throw new Error(
+                    "Panelist department is unavailable."
+                );
+
+            }
+
+
+            departmentCode.textContent =
+                currentDepartment;
+
+
+            deptHeader.textContent =
+                departmentNames[
+                    currentDepartment
+                ] ||
+                currentDepartment;
+
+
+            return data;
+
+        }
+
+
+        /* =========================================================
+           GET RESEARCHERS
+        ========================================================= */
+
+        function getResearchers(
+            value
+        ) {
+
+            if (
+                !value
+            ) {
+
+                return [];
+
+            }
+
+
+            return String(
+                value
+            )
+                .split(
+                    /\r?\n/
+                )
+                .map(
+                    name =>
+                        name.trim()
+                )
+                .filter(
+                    Boolean
+                );
+
+        }
+
+
+        /* =========================================================
+           CREATE ARCHIVE ROW
+        ========================================================= */
+
+        function createArchiveRow(
+            item
+        ) {
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            /* =====================================
+               MANUSCRIPT
+            ====================================== */
+
+            const manuscriptCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const manuscriptWrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            manuscriptWrapper.className =
+                "archive-manuscript-cell";
+
+
+            const fileIcon =
+                document.createElement(
+                    "div"
+                );
+
+
+            fileIcon.className =
+                "archive-file-icon";
+
+
+            fileIcon.textContent =
+                "FILE";
+
+
+            const manuscriptDetails =
+                document.createElement(
+                    "div"
+                );
+
+
+            manuscriptDetails.className =
+                "archive-manuscript-details";
+
+
+            const title =
+                document.createElement(
+                    "span"
+                );
+
+
+            title.className =
+                "archive-manuscript-title";
+
+
+            title.textContent =
+                item.title ||
+                "Untitled Thesis";
+
+
+            title.title =
+                item.title ||
+                "Untitled Thesis";
+
+
+            manuscriptDetails.appendChild(
+                title
+            );
+
+
+            manuscriptWrapper.appendChild(
+                fileIcon
+            );
+
+
+            manuscriptWrapper.appendChild(
+                manuscriptDetails
+            );
+
+
+            manuscriptCell.appendChild(
+                manuscriptWrapper
+            );
+
+
+            /* =====================================
+               RESEARCHERS
+            ====================================== */
+
+            const researcherCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const researcherWrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            researcherWrapper.className =
+                "archive-researchers";
+
+
+            const researchers =
+                getResearchers(
+                    item.student_names
+                );
+
+
+            if (
+                researchers.length ===
+                0
+            ) {
+
+                const none =
+                    document.createElement(
+                        "span"
+                    );
+
+
+                none.className =
+                    "archive-no-researcher";
+
+
+                none.textContent =
+                    "No researchers listed";
+
+
+                researcherWrapper.appendChild(
+                    none
+                );
+
+            }
+
+            else {
+
+                researchers.forEach(
+                    researcher => {
+
+                        const researcherName =
+                            document.createElement(
+                                "span"
+                            );
+
+
+                        researcherName.className =
+                            "archive-researcher-name";
+
+
+                        researcherName.textContent =
+                            researcher;
+
+
+                        researcherWrapper.appendChild(
+                            researcherName
+                        );
+
+                    }
+                );
+
+            }
+
+
+            researcherCell.appendChild(
+                researcherWrapper
+            );
+
+
+            /* =====================================
+               YEAR
+            ====================================== */
+
+            const dateCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const yearText =
+                document.createElement(
+                    "span"
+                );
+
+
+            yearText.className =
+                "archive-date-main";
+
+
+            yearText.textContent =
+                item.year !== null &&
+                item.year !== undefined &&
+                String(item.year).trim() !== ""
+                    ? String(item.year)
+                    : "—";
+
+
+            dateCell.appendChild(
+                yearText
+            );
+
+
+            /* =====================================
+               ACTION
+            ====================================== */
+
+            const actionCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const viewButton =
+                document.createElement(
+                    "button"
+                );
+
+
+            viewButton.type =
+                "button";
+
+
+            viewButton.className =
+                "archive-view-button";
+
+
+            viewButton.textContent =
+                "View";
+
+
+            viewButton.addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        !item.file_name
+                    ) {
+
+                        showNotification(
+                            "No thesis file is available.",
+                            "error"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    window.open(
+                        `/uploads/archive/${
+                            encodeURIComponent(
+                                item.file_name
+                            )
+                        }`,
+                        "_blank",
+                        "noopener"
+                    );
+
+                }
+            );
+
+
+            actionCell.appendChild(
+                viewButton
+            );
+
+
+            /* =====================================
+               APPEND
+            ====================================== */
+
+            row.appendChild(
+                manuscriptCell
+            );
+
+
+            row.appendChild(
+                researcherCell
+            );
+
+
+            row.appendChild(
+                dateCell
+            );
+
+
+            row.appendChild(
+                actionCell
+            );
+
+
+            return row;
+
+        }
+
+
+        /* =========================================================
+           LOAD ARCHIVE
+        ========================================================= */
+
+        async function loadArchive() {
+
+            if (
+                !currentDepartment
+            ) {
+
+                return;
+
+            }
+
+
+            archiveTableBody.innerHTML =
+                `
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            class="archive-table-state"
+                        >
+                            Loading completed theses...
+                        </td>
+
+                    </tr>
+                `;
+
+
+            archiveCountBadge.textContent =
+                "Loading";
+
+
+            archiveStatusBadge.textContent =
+                "Loading";
+
+
+            archiveCountBadge.className =
+                "status-badge status-neutral";
+
+
+            archiveStatusBadge.className =
+                "status-badge status-neutral";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        `/archive/list/${
+                            encodeURIComponent(
+                                currentDepartment
+                            )
+                        }`,
+                        {
+                            method:
+                                "GET",
+
+                            credentials:
+                                "include",
+
+                            cache:
+                                "no-store"
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (
+                    !response.ok
+                ) {
+
+                    throw new Error(
+                        result.message ||
+                        result.error ||
+                        "Failed to load repository."
+                    );
+
+                }
+
+
+                const archives =
+                    Array.isArray(
+                        result
+                    )
+                        ? result
+                        : (
+                            Array.isArray(
+                                result.archives
+                            )
+                                ? result.archives
+                                : []
+                        );
+
+
+                archiveTableBody.innerHTML =
+                    "";
+
+
+                archiveCountBadge.textContent =
+                    `${archives.length} ${
+                        archives.length ===
+                        1
+                            ? "Thesis"
+                            : "Theses"
+                    }`;
+
+
+                archiveCountBadge.className =
+                    "status-badge status-neutral";
+
+
+                /* =====================================
+                   EMPTY
+                ====================================== */
+
+                if (
+                    archives.length ===
+                    0
+                ) {
+
+                    archiveStatusBadge.textContent =
+                        "Empty";
+
+
+                    archiveStatusBadge.className =
+                        "status-badge status-neutral";
+
+
+                    archiveTableBody.innerHTML =
+                        `
+                            <tr>
+
+                                <td
+                                    colspan="4"
+                                    class="archive-table-state"
+                                >
+                                    No completed theses
+                                    are available for this department.
+                                </td>
+
+                            </tr>
+                        `;
+
+
+                    return;
+
+                }
+
+
+                /* =====================================
+                   AVAILABLE
+                ====================================== */
+
+                archiveStatusBadge.textContent =
+                    "Available";
+
+
+                archiveStatusBadge.className =
+                    "status-badge status-success";
+
+
+                archives.forEach(
+                    item => {
+
+                        archiveTableBody.appendChild(
+                            createArchiveRow(
+                                item
+                            )
+                        );
+
+                    }
+                );
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "PANELIST ARCHIVE LOAD ERROR:",
+                    error
+                );
+
+
+                archiveCountBadge.textContent =
+                    "Unavailable";
+
+
+                archiveCountBadge.className =
+                    "status-badge status-danger";
+
+
+                archiveStatusBadge.textContent =
+                    "Error";
+
+
+                archiveStatusBadge.className =
+                    "status-badge status-danger";
+
+
+                archiveTableBody.innerHTML =
+                    `
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="
+                                    archive-table-state
+                                    error
+                                "
+                            >
+                                Failed to load completed theses.
+                            </td>
+
+                        </tr>
+                    `;
+
+
+                showNotification(
+                    error.message ||
+                    "Unable to load the repository.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+        const logoutModal =
+            document.getElementById(
+                "logoutModalOverlay"
+            );
+
+
+        document
+            .getElementById(
+                "openLogoutModal"
+            )
+            .addEventListener(
+                "click",
+                function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    logoutModal.classList.remove(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "cancelLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "confirmLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.replace(
+                        "/logout"
+                    );
+
+                }
+            );
+
+
+        logoutModal.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    logoutModal
+                ) {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           ESCAPE
+        ========================================================= */
+
+        document.addEventListener(
+            "keydown",
+            function (
+                event
+            ) {
+
+                if (
+                    event.key !==
+                    "Escape"
+                ) {
+
+                    return;
+
+                }
+
+
+                closeSidebar();
+
+
+                logoutModal.classList.add(
+                    "hidden"
+                );
+
+            }
+        );
+
+
+        /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+        async function initializePage() {
+
+            try {
+
+                await loadProfile();
+
+
+                await loadArchive();
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "PANELIST ARCHIVE PAGE ERROR:",
+                    error
+                );
+
+
+                departmentCode.textContent =
+                    "—";
+
+
+                deptHeader.textContent =
+                    "Unable to load department";
+
+
+                archiveCountBadge.textContent =
+                    "Unavailable";
+
+
+                archiveCountBadge.className =
+                    "status-badge status-danger";
+
+
+                archiveStatusBadge.textContent =
+                    "Error";
+
+
+                archiveStatusBadge.className =
+                    "status-badge status-danger";
+
+
+                archiveTableBody.innerHTML =
+                    `
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="
+                                    archive-table-state
+                                    error
+                                "
+                            >
+                                Unable to load the Repository page.
+                            </td>
+
+                        </tr>
+                    `;
+
+
+                showNotification(
+                    error.message ||
+                    "Unable to load the Repository page.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        initializePage();
+
+    </script>
+
+</body>
+
+</html>

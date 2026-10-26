@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/" />
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TheSync - Chairperson Edit Announcement</title>
+
+    <link rel="stylesheet" href="chairperson.css" />
+  </head>
+
+  <body class="chairperson-page">
+    <div class="app-container">
+      <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+      <aside id="chairpersonSidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <img src="logo.png" alt="TheSync Logo" class="brand-logo" />
+
+          <div class="sidebar-brand-text">
+            <span class="brand-text"> TheSync </span>
+
+            <span class="brand-system-label"> Research Defense System </span>
+          </div>
+
+          <button
+            type="button"
+            id="closeSidebarBtn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation"
+          >
+            ×
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Workspace</div>
+
+          <a href="chairpersondb.html" class="nav-item">
+            <img src="home.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Dashboard </span>
+          </a>
+
+          <a href="chairpersonmanuscript.html" class="nav-item">
+            <img src="group.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Research Groups </span>
+          </a>
+
+          <a href="chairpersontemplate.html" class="nav-item">
+            <img src="template.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Template </span>
+          </a>
+
+          <a href="chairpersonarchive.html" class="nav-item">
+            <img src="archive.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Repository </span>
+          </a>
+
+          <a href="chairpersonannouncement.html" class="nav-item active">
+            <img src="announcement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Announcements </span>
+          </a>
+
+          <div class="sidebar-section-label management-label">Management</div>
+
+          <a href="usermanagement.html" class="nav-item">
+            <img src="usermanagement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> User Management </span>
+          </a>
+
+          <a href="chairpersonapproval.html" class="nav-item">
+            <img src="panelistapproval.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Panelist Approval </span>
+          </a>
+
+          <a href="chairpersonprofile.html" class="nav-item">
+            <img src="settings.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Profile </span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#" id="openLogoutModal" class="nav-item">
+            <img src="logout.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Logout </span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- =====================================================
+             MOBILE BACKDROP
+        ====================================================== -->
+
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+      <main class="main-content">
+        <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+        <header class="top-header">
+          <div class="top-header-left">
+            <button
+              type="button"
+              id="openSidebarBtn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation"
+            >
+              ☰
+            </button>
+
+            <div class="header-page-info">
+              <strong> Edit Announcement </strong>
+
+              <span> Announcements </span>
+            </div>
+          </div>
+
+          <div class="user-profile-pill">
+            <div class="user-info">
+              <span id="chairpersonName" class="user-name"> Chairperson </span>
+
+              <span id="chairpersonRole" class="user-role"> Chairperson </span>
+            </div>
+
+            <img
+              id="profileAvatar"
+              src="/user-avatar.png"
+              alt="User Profile"
+              class="profile-avatar"
+            />
+          </div>
+        </header>
+
+        <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+        <div class="content-wrapper">
+          <!-- ===============================================
+                     BACK
+                ================================================ -->
+
+          <div class="announcement-edit-toolbar">
+            <button
+              type="button"
+              id="backToAnnouncementsBtn"
+              class="announcement-edit-back-button"
+            >
+              ← Back to Announcements
+            </button>
+          </div>
+
+          <!-- ===============================================
+                     PAGE HEADING
+                ================================================ -->
+
+          <div class="announcement-edit-page-heading">
+            <span class="announcement-edit-context-badge"> Communication </span>
+
+            <h1 class="page-title">Edit Announcement</h1>
+
+            <p class="page-description">
+              Update the announcement message and its department destination.
+            </p>
+          </div>
+
+          <!-- ===============================================
+                     EDIT CARD
+                ================================================ -->
+
+          <section class="announcement-edit-card">
+            <div class="announcement-edit-card-header">
+              <div class="announcement-edit-card-heading">
+                <h2>Announcement Information</h2>
+
+                <p>Review the announcement before saving your changes.</p>
+              </div>
+
+              <span
+                id="announcementStatusBadge"
+                class="status-badge status-neutral"
+              >
+                Loading
+              </span>
+            </div>
+
+            <div class="announcement-edit-card-body">
+              <div
+                id="invalidAnnouncementMessage"
+                class="announcement-edit-invalid"
+              >
+                The selected announcement could not be loaded. Return to
+                Announcements and select another record.
+              </div>
+
+              <form
+                id="editAnnouncementForm"
+                class="announcement-edit-form"
+                novalidate
+              >
+                <!-- ===============================
+                                 MESSAGE
+                            ================================ -->
+
+                <div class="announcement-edit-field">
+                  <label for="editMessage" class="announcement-edit-label">
+                    Announcement Message
+
+                    <span class="announcement-edit-required"> * </span>
+                  </label>
+
+                  <textarea
+                    id="editMessage"
+                    name="message"
+                    class="announcement-edit-textarea"
+                    placeholder="Write the announcement message..."
+                    disabled
+                  ></textarea>
+
+                  <span class="announcement-edit-help">
+                    Update the notice that students and panelists will see.
+                  </span>
+
+                  <div id="messageError" class="announcement-edit-error"></div>
+                </div>
+
+                <!-- ===============================
+                                 DEPARTMENT
+                            ================================ -->
+
+                <div class="announcement-edit-field">
+                  <label for="editDepartment" class="announcement-edit-label">
+                    Department
+
+                    <span class="announcement-edit-required"> * </span>
+                  </label>
+
+                  <select
+                    id="editDepartment"
+                    name="department"
+                    class="announcement-edit-select"
+                    disabled
+                  >
+                    <option value="">Select department</option>
+
+                    <option value="SABM">
+                      School of Accountancy and Business Management
+                    </option>
+
+                    <option value="SIT">
+                      School of Information Technology
+                    </option>
+
+                    <option value="SPHS">
+                      School of Psychology and Human Services
+                    </option>
+
+                    <option value="STE">School of Teacher Education</option>
+
+                    <option value="STHM">
+                      School of Tourism and Hospitality Management
+                    </option>
+                  </select>
+
+                  <div
+                    id="fixedDepartmentDisplay"
+                    class="announcement-edit-fixed-department"
+                  ></div>
+
+                  <span id="departmentHelp" class="announcement-edit-help">
+                    Research Department Chairpersons can change the destination
+                    department.
+                  </span>
+
+                  <div
+                    id="departmentError"
+                    class="announcement-edit-error"
+                  ></div>
+                </div>
+
+                <!-- ===============================
+                                 ACTIONS
+                            ================================ -->
+
+                <div class="announcement-edit-actions">
+                  <button
+                    type="button"
+                    id="cancelEditBtn"
+                    class="announcement-edit-cancel-button"
+                  >
+                    Cancel
+                  </button>
+
+                  <button
+                    type="submit"
+                    id="saveAnnouncementBtn"
+                    class="announcement-edit-save-button"
+                    disabled
+                  >
+                    Save Changes
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div id="logoutModalOverlay" class="modal-overlay hidden">
+      <div class="logout-modal-card">
+        <div class="logout-modal-icon">↗</div>
+
+        <h2 class="modal-message">Log out of TheSync?</h2>
+
+        <p class="logout-modal-description">
+          You will need to sign in again to access your Chairperson workspace.
+        </p>
+
+        <div class="modal-action-row">
+          <button id="cancelLogout" type="button" class="btn-modal-action">
+            Cancel
+          </button>
+
+          <button
+            id="confirmLogout"
+            type="button"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div id="popupNotif" class="popup-notif" aria-live="polite"></div>
+
+    <script>
+      /* =========================================================
+           URL / STATE
+        ========================================================= */
+
+      const params = new URLSearchParams(window.location.search);
+
+      const announcementId = params.get("id");
+
+      const departmentNames = {
+        SABM: "School of Accountancy and Business Management",
+
+        SIT: "School of Information Technology",
+
+        SPHS: "School of Psychology and Human Services",
+
+        STE: "School of Teacher Education",
+
+        STHM: "School of Tourism and Hospitality Management",
+      };
+
+      const validDepartments = new Set(["SABM", "SIT", "SPHS", "STE", "STHM"]);
+
+      let currentUserDepartment = null;
+
+      let currentAnnouncement = null;
+
+      let notificationTimeout = null;
+
+      /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+      const form = document.getElementById("editAnnouncementForm");
+
+      const messageInput = document.getElementById("editMessage");
+
+      const departmentSelect = document.getElementById("editDepartment");
+
+      const fixedDepartmentDisplay = document.getElementById(
+        "fixedDepartmentDisplay",
+      );
+
+      const messageError = document.getElementById("messageError");
+
+      const departmentError = document.getElementById("departmentError");
+
+      const saveButton = document.getElementById("saveAnnouncementBtn");
+
+      const statusBadge = document.getElementById("announcementStatusBadge");
+
+      /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+      function showNotification(message, type = "info") {
+        const popup = document.getElementById("popupNotif");
+
+        clearTimeout(notificationTimeout);
+
+        popup.textContent = message;
+
+        popup.className = "popup-notif";
+
+        if (type === "success") {
+          popup.classList.add("popup-success");
+        } else if (type === "error") {
+          popup.classList.add("popup-error");
+        } else {
+          popup.classList.add("popup-info");
+        }
+
+        popup.style.display = "block";
+
+        notificationTimeout = setTimeout(function () {
+          popup.style.display = "none";
+        }, 3000);
+      }
+
+      /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+      const sidebar = document.getElementById("chairpersonSidebar");
+
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+      function openSidebar() {
+        sidebar.classList.add("sidebar-open");
+
+        sidebarBackdrop.classList.add("show");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("sidebar-open");
+
+        sidebarBackdrop.classList.remove("show");
+      }
+
+      document
+        .getElementById("openSidebarBtn")
+        .addEventListener("click", openSidebar);
+
+      document
+        .getElementById("closeSidebarBtn")
+        .addEventListener("click", closeSidebar);
+
+      sidebarBackdrop.addEventListener("click", closeSidebar);
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeSidebar();
+        }
+      });
+
+      /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+      window.addEventListener("pageshow", function () {
+        fetch("/chairperson/profile-data", {
+          method: "GET",
+
+          credentials: "include",
+
+          cache: "no-store",
+        })
+          .then((response) => {
+            if (response.status === 401 || response.status === 403) {
+              window.location.replace("/login.html");
+
+              return null;
+            }
+
+            if (!response.ok) {
+              throw new Error("Session check failed.");
+            }
+
+            return response.json();
+          })
+          .catch((error) => {
+            console.error("SESSION CHECK ERROR:", error);
+
+            window.location.replace("/login.html");
+          });
+      });
+
+      /* =========================================================
+           LOAD PROFILE FIRST
+        ========================================================= */
+
+      async function loadProfile() {
+        const response = await fetch("/chairperson/profile-data", {
+          method: "GET",
+
+          credentials: "include",
+
+          cache: "no-store",
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          window.location.replace("/login.html");
+
+          throw new Error("Unauthorized.");
+        }
+
+        if (!response.ok) {
+          throw new Error("Failed to load Chairperson profile.");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("chairpersonName").textContent =
+          `${data.first_name || ""} ${data.last_name || ""}`.trim() ||
+          "Chairperson";
+
+        document.getElementById("chairpersonRole").textContent = `${
+          data.department || ""
+        } • ${data.role || "Chairperson"}`;
+
+        document.getElementById("profileAvatar").src = data.profile_pic
+          ? `/uploads/${data.profile_pic}`
+          : "/user-avatar.png";
+
+        currentUserDepartment = data.department || null;
+
+        /* =====================================
+               RD
+            ====================================== */
+
+        if (currentUserDepartment === "RD") {
+          departmentSelect.style.display = "";
+
+          fixedDepartmentDisplay.classList.remove("show");
+
+          document.getElementById("departmentHelp").textContent =
+            "You can move this announcement to another department.";
+
+          return;
+        }
+
+        /* =====================================
+               DEPARTMENT CHAIRPERSON
+            ====================================== */
+
+        if (validDepartments.has(currentUserDepartment)) {
+          departmentSelect.style.display = "none";
+
+          fixedDepartmentDisplay.textContent =
+            departmentNames[currentUserDepartment] || currentUserDepartment;
+
+          fixedDepartmentDisplay.classList.add("show");
+
+          document.getElementById("departmentHelp").textContent =
+            "Department Chairpersons can only manage announcements for their own department.";
+        }
+      }
+
+      /* =========================================================
+           INVALID ANNOUNCEMENT
+        ========================================================= */
+
+      function showInvalidAnnouncement(message) {
+        statusBadge.textContent = "Unavailable";
+
+        statusBadge.className = "status-badge status-danger";
+
+        document
+          .getElementById("invalidAnnouncementMessage")
+          .classList.add("show");
+
+        messageInput.disabled = true;
+
+        departmentSelect.disabled = true;
+
+        saveButton.disabled = true;
+
+        showNotification(
+          message || "Unable to load the selected announcement.",
+          "error",
+        );
+      }
+
+      /* =========================================================
+           LOAD ANNOUNCEMENT
+        ========================================================= */
+
+      async function loadAnnouncement() {
+        if (!announcementId) {
+          showInvalidAnnouncement("No announcement was selected.");
+
+          return false;
+        }
+
+        try {
+          const response = await fetch(
+            `/chairperson/announcement/${encodeURIComponent(announcementId)}`,
+            {
+              method: "GET",
+
+              credentials: "include",
+
+              cache: "no-store",
+            },
+          );
+
+          if (response.status === 401 || response.status === 403) {
+            window.location.replace("/login.html");
+
+            return false;
+          }
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.message || "Failed to load announcement.");
+          }
+
+          if (!data || !data.message) {
+            throw new Error("Announcement record was not returned.");
+          }
+
+          currentAnnouncement = data;
+
+          messageInput.value = data.message || "";
+
+          /* =====================================
+                   RD CAN EDIT DEPARTMENT
+                ====================================== */
+
+          if (currentUserDepartment === "RD") {
+            departmentSelect.value = validDepartments.has(data.department)
+              ? data.department
+              : "";
+
+            departmentSelect.disabled = false;
+          } else if (validDepartments.has(currentUserDepartment)) {
+
+          /* =====================================
+                   NORMAL CHAIRPERSON
+                ====================================== */
+            /*
+             * Always use Chairperson's own
+             * department on submission.
+             */
+            departmentSelect.value = currentUserDepartment;
+
+            /*
+             * Optional consistency warning.
+             * Backend remains responsible
+             * for actual authorization.
+             */
+            if (data.department && data.department !== currentUserDepartment) {
+              console.warn(
+                "Announcement department does not match Chairperson department:",
+                {
+                  announcementDepartment: data.department,
+
+                  userDepartment: currentUserDepartment,
+                },
+              );
+            }
+          }
+
+          messageInput.disabled = false;
+
+          saveButton.disabled = false;
+
+          statusBadge.textContent = "Editing";
+
+          statusBadge.className = "status-badge status-warning";
+
+          return true;
+        } catch (error) {
+          console.error("ANNOUNCEMENT LOAD ERROR:", error);
+
+          showInvalidAnnouncement(error.message);
+
+          return false;
+        }
+      }
+
+      /* =========================================================
+           CLEAR ERRORS
+        ========================================================= */
+
+      messageInput.addEventListener("input", function () {
+        if (messageInput.value.trim()) {
+          messageError.textContent = "";
+        }
+      });
+
+      departmentSelect.addEventListener("change", function () {
+        if (validDepartments.has(departmentSelect.value)) {
+          departmentError.textContent = "";
+        }
+      });
+
+      /* =========================================================
+           SAVE ANNOUNCEMENT
+        ========================================================= */
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        messageError.textContent = "";
+
+        departmentError.textContent = "";
+
+        if (!currentAnnouncement || !announcementId) {
+          showNotification("Announcement is not ready to update.", "error");
+
+          return;
+        }
+
+        const message = messageInput.value.trim();
+
+        let department = departmentSelect.value;
+
+        /* =====================================
+                   NON-RD MUST USE OWN DEPARTMENT
+                ====================================== */
+
+        if (
+          currentUserDepartment !== "RD" &&
+          validDepartments.has(currentUserDepartment)
+        ) {
+          department = currentUserDepartment;
+        }
+
+        /* =====================================
+                   MESSAGE VALIDATION
+                ====================================== */
+
+        if (!message) {
+          messageError.textContent = "Announcement message is required.";
+
+          messageInput.focus();
+
+          return;
+        }
+
+        /* =====================================
+                   DEPARTMENT VALIDATION
+                ====================================== */
+
+        if (!validDepartments.has(department)) {
+          departmentError.textContent = "Select a valid department.";
+
+          return;
+        }
+
+        saveButton.disabled = true;
+
+        saveButton.textContent = "Saving...";
+
+        try {
+          const response = await fetch("/chairperson/edit-announcement", {
+            method: "POST",
+
+            credentials: "include",
+
+            headers: {
+              "Content-Type": "application/json",
+            },
+
+            body: JSON.stringify({
+              id: announcementId,
+
+              message: message,
+
+              department: department,
+            }),
+          });
+
+          if (response.status === 401 || response.status === 403) {
+            window.location.replace("/login.html");
+
+            return;
+          }
+
+          let result = {};
+
+          try {
+            result = await response.json();
+          } catch {
+            result = {};
+          }
+
+          if (!response.ok || !result.success) {
+            throw new Error(result.message || "Failed to update announcement.");
+          }
+
+          statusBadge.textContent = "Updated";
+
+          statusBadge.className = "status-badge status-success";
+
+          showNotification("Announcement updated successfully.", "success");
+
+          setTimeout(function () {
+            window.location.href = "chairpersonannouncement.html";
+          }, 900);
+        } catch (error) {
+          console.error("ANNOUNCEMENT UPDATE ERROR:", error);
+
+          showNotification(
+            error.message || "Unable to update the announcement.",
+            "error",
+          );
+
+          saveButton.disabled = false;
+
+          saveButton.textContent = "Save Changes";
+
+          statusBadge.textContent = "Editing";
+
+          statusBadge.className = "status-badge status-warning";
+        }
+      });
+
+      /* =========================================================
+           BACK / CANCEL
+        ========================================================= */
+
+      function returnToAnnouncements() {
+        window.location.href = "chairpersonannouncement.html";
+      }
+
+      document
+        .getElementById("backToAnnouncementsBtn")
+        .addEventListener("click", returnToAnnouncements);
+
+      document
+        .getElementById("cancelEditBtn")
+        .addEventListener("click", returnToAnnouncements);
+
+      /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+      const logoutModal = document.getElementById("logoutModalOverlay");
+
+      document
+        .getElementById("openLogoutModal")
+        .addEventListener("click", function (event) {
+          event.preventDefault();
+
+          logoutModal.classList.remove("hidden");
+        });
+
+      document
+        .getElementById("cancelLogout")
+        .addEventListener("click", function () {
+          logoutModal.classList.add("hidden");
+        });
+
+      document
+        .getElementById("confirmLogout")
+        .addEventListener("click", function () {
+          window.location.href = "/logout";
+        });
+
+      logoutModal.addEventListener("click", function (event) {
+        if (event.target === logoutModal) {
+          logoutModal.classList.add("hidden");
+        }
+      });
+
+      /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+      async function initializePage() {
+        try {
+          /*
+           * IMPORTANT:
+           * Profile must load FIRST so we know
+           * whether department editing is allowed.
+           */
+
+          await loadProfile();
+
+          await loadAnnouncement();
+        } catch (error) {
+          console.error("ANNOUNCEMENT EDIT PAGE ERROR:", error);
+
+          showInvalidAnnouncement(
+            error.message || "Unable to load the Announcement edit page.",
+          );
+        }
+      }
+
+      initializePage();
+    </script>
+  </body>
+</html>
