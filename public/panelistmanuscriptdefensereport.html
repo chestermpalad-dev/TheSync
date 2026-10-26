@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/">
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>
+        TheSync - Panelist Defense Documentation
+    </title>
+    <link
+        rel="stylesheet"
+        href="panelist.css"
+    >
+</head>
+<body>
+    <div class="app-container">
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+        <aside
+            id="panelistSidebar"
+            class="sidebar"
+        >
+            <div class="sidebar-brand">
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                    class="brand-logo"
+                >
+                <div class="sidebar-brand-text">
+                    <span class="brand-text">
+                        TheSync
+                    </span>
+                    <span class="brand-system-label">
+                        Panelist Portal
+                    </span>
+                </div>
+                <button
+                    type="button"
+                    id="closeSidebarBtn"
+                    class="sidebar-close-btn"
+                    aria-label="Close navigation"
+                >
+                    ×
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-label">
+                    Workspace
+                </div>
+                <a
+                    href="panelistdb.html"
+                    class="nav-item"
+                >
+                    <img
+                        src="home.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+                    <span class="nav-label">
+                        Dashboard
+                    </span>
+                </a>
+                <a
+                    href="panelistmanuscript.html"
+                    class="nav-item active"
+                >
+                    <img
+                        src="group.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+                    <span class="nav-label">
+                        Research Groups
+                    </span>
+                </a>
+                <a
+                    href="panelisttemplate.html"
+                    class="nav-item"
+                >
+                    <img
+                        src="template.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+                    <span class="nav-label">
+                        Template
+                    </span>
+                </a>
+                <a
+                    href="panelistarchive.html"
+                    class="nav-item"
+                >
+                    <img
+                        src="archive.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+                    <span class="nav-label">
+                        Repository
+                    </span>
+                </a>
+                <a
+                    href="panelistannouncement.html"
+                    class="nav-item"
+                >
+                    <img
+                        src="announcement.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+                    <span class="nav-label">
+                        Announcements
+                    </span>
+                </a>
+                <div class="sidebar-section-label account-label">
+                    Account
+                </div>
+                <a
+                    href="panelistprofile.html"
+                    class="nav-item"
+                >
+                    <img
+                        src="settings.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+                    <span class="nav-label">
+                        Profile
+                    </span>
+                </a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a
+                    href="#"
+                    id="openLogoutModal"
+                    class="nav-item"
+                >
+                    <img
+                        src="logout.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+                    <span class="nav-label">
+                        Logout
+                    </span>
+                </a>
+            </div>
+        </aside>
+        <!-- =====================================================
+             MOBILE BACKDROP
+        ====================================================== -->
+        <div
+            id="sidebarBackdrop"
+            class="sidebar-backdrop"
+        ></div>
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+        <main class="main-content">
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+            <header class="top-header">
+                <div class="top-header-left">
+                    <button
+                        type="button"
+                        id="openSidebarBtn"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation"
+                    >
+                        ☰
+                    </button>
+                    <div class="header-page-info">
+                        <strong>
+                            Defense Documentation
+                        </strong>
+                        <span>
+                            Research Group
+                        </span>
+                    </div>
+                </div>
+                <div class="user-profile-pill">
+                    <div class="user-info">
+                        <span
+                            id="user_name"
+                            class="user-name"
+                        >
+                            Panelist
+                        </span>
+                        <span
+                            id="user_role"
+                            class="user-role"
+                        >
+                            Panelist
+                        </span>
+                    </div>
+                    <img
+                        id="header_avatar"
+                        class="profile-avatar"
+                        src="/user-avatar.png"
+                        alt="User Profile"
+                    >
+                </div>
+            </header>
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+            <div class="content-wrapper">
+                <!-- ===============================================
+                     BACK
+                ================================================ -->
+                <div class="defense-report-toolbar">
+                    <button
+                        type="button"
+                        id="backToManuscriptBtn"
+                        class="defense-report-back-button"
+                    >
+                        ← Back to Manuscript
+                    </button>
+                </div>
+                <!-- ===============================================
+                     HEADING
+                ================================================ -->
+                <div class="defense-report-heading">
+                    <div class="defense-report-heading-main">
+                        <span class="page-heading-label">
+                            Defense Documentation
+                        </span>
+                        <h1
+                            id="manuscriptTitle"
+                            class="page-title"
+                        >
+                            Loading research group...
+                        </h1>
+                        <p class="page-description">
+                            Join the active defense session
+                            and review documentation from
+                            previously completed defenses.
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        id="groupInfoBtn"
+                        class="defense-group-info-button"
+                    >
+                        Group Information
+                        <span>→</span>
+                    </button>
+                </div>
+                <!-- ===============================================
+                     CURRENT DEFENSE
+                ================================================ -->
+                <section class="current-defense-card">
+                    <div class="current-defense-header">
+                        <div class="current-defense-heading">
+                            <h2>
+                                Current Defense Manuscript
+                            </h2>
+                            <p>
+                                Latest manuscript submitted by
+                                the student for defense.
+                            </p>
+                        </div>
+                        <span
+                            id="currentDefenseStatus"
+                            class="
+                                status-badge
+                                status-neutral
+                                current-defense-status
+                            "
+                        >
+                            Loading
+                        </span>
+                    </div>
+                    <div class="current-defense-body">
+                        <div class="current-defense-file-row">
+                            <!-- FILE -->
+                            <div class="current-defense-file-info">
+                                <div class="current-defense-file-icon">
+                                    FILE
+                                </div>
+                                <div class="current-defense-file-details">
+                                    <span
+                                        id="fileDisplay"
+                                        class="current-defense-file-name"
+                                    >
+                                        Loading manuscript...
+                                    </span>
+                                    <span
+                                        id="currentDefenseDescription"
+                                        class="current-defense-file-description"
+                                    >
+                                        Checking the current
+                                        defense status.
+                                    </span>
+                                </div>
+                            </div>
+                            <!-- ACTIONS -->
+                            <div class="current-defense-actions">
+                                <button
+                                    type="button"
+                                    id="viewFileBtn"
+                                    class="defense-view-file-button"
+                                    disabled
+                                >
+                                    View File
+                                </button>
+                                <button
+                                    type="button"
+                                    id="joinSessionBtn"
+                                    class="defense-session-button"
+                                    disabled
+                                >
+                                    Join Defense Session
+                                </button>
+                            </div>
+                        </div>
+                        <div class="panelist-defense-notice">
+                            <strong>
+                                Panelist access:
+                            </strong>
+                            The Chairperson starts the defense
+                            session. Once the session becomes
+                            active, the Join Defense Session
+                            button will become available.
+                        </div>
+                    </div>
+                </section>
+                <!-- ===============================================
+                     DEFENSE HISTORY
+                ================================================ -->
+                <section class="defense-history-card">
+                    <div class="defense-history-header">
+                        <div class="defense-history-heading">
+                            <h2>
+                                Defense History
+                            </h2>
+                            <p>
+                                Completed defense sessions and
+                                their documentation reports.
+                            </p>
+                        </div>
+                        <span
+                            id="defenseHistoryCount"
+                            class="
+                                status-badge
+                                status-neutral
+                            "
+                        >
+                            Loading
+                        </span>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="defense-history-table-modern">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        Activity
+                                    </th>
+                                    <th>
+                                        Completed Date
+                                    </th>
+                                    <th>
+                                        Remarks
+                                    </th>
+                                    <th>
+                                        Action
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="defenseHistoryBody">
+                                <tr>
+                                    <td
+                                        colspan="4"
+                                        class="defense-history-empty"
+                                    >
+                                        Loading defense history...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+    <div
+        id="logoutModalOverlay"
+        class="modal-overlay hidden"
+    >
+        <div class="logout-modal-card">
+            <div class="modal-icon">
+                !
+            </div>
+            <h2 class="modal-message">
+                Logout from TheSync?
+            </h2>
+            <p class="modal-description">
+                Your current session will be closed
+                and you will need to sign in again
+                to continue.
+            </p>
+            <div class="modal-action-row">
+                <button
+                    id="cancelLogout"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+                <button
+                    id="confirmLogout"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- =========================================================
+         NOTIFICATION
+    ========================================================== -->
+    <div
+        id="popupNotif"
+        class="popup-notif"
+        aria-live="polite"
+    ></div>
+    <script>
+(() => {
+  "use strict";
+  // Panelists join existing sessions. They must never initiate a defense or recording.
+  const params = new URLSearchParams(window.location.search);
+  const groupId = params.get("groupId");
+  const validGroupId = /^[1-9]\d*$/.test(groupId || "");
+  const byId = (id) => document.getElementById(id);
+  const manuscriptTitle = byId("manuscriptTitle");
+  const fileDisplay = byId("fileDisplay");
+  const description = byId("currentDefenseDescription");
+  const currentDefenseStatus = byId("currentDefenseStatus");
+  const viewFileBtn = byId("viewFileBtn");
+  const joinSessionBtn = byId("joinSessionBtn");
+  const defenseHistoryCount = byId("defenseHistoryCount");
+  const defenseHistoryBody = byId("defenseHistoryBody");
+  const sidebar = byId("panelistSidebar");
+  const backdrop = byId("sidebarBackdrop");
+  const logoutModal = byId("logoutModalOverlay");
+  const safeGroup = encodeURIComponent(groupId || "");
+  let currentDefense = null;
+  let refreshInProgress = false;
+  let notificationTimeout;
+
+  function notify(message, type = "info") {
+    const popup = byId("popupNotif");
+    clearTimeout(notificationTimeout);
+    popup.textContent = message;
+    popup.className = `popup-notif ${type === 'error' ? 'popup-error' : type === 'success' ? 'popup-success' : 'popup-info'}`;
+    popup.style.display = "block";
+    notificationTimeout = setTimeout(() => { popup.style.display = "none"; }, 3300);
+  }
+
+  async function loadJson(url) {
+    const response = await fetch(url, { credentials: "include", cache: "no-store" });
+    if (response.status === 401 || response.status === 403) {
+      if (response.status === 401) window.location.replace("/login.html");
+      throw new Error(response.status === 403 ? "You are not authorized to access this research group." : "Your session has expired.");
+    }
+    let data;
+    try { data = await response.json(); }
+    catch { throw new Error(`Server returned an invalid response (${response.status}).`); }
+    if (!response.ok || data?.success === false) {
+      throw new Error(data?.message || `Request failed (${response.status}).`);
+    }
+    return data;
+  }
+
+  function setStatus(status, label) {
+    const kind = status === "ONGOING" ? "status-warning"
+      : status === "READY" ? "status-success"
+      : status === "FINALIZING" ? "status-warning"
+      : status === "ERROR" ? "status-danger" : "status-neutral";
+    currentDefenseStatus.className = `status-badge current-defense-status ${kind}`;
+    currentDefenseStatus.textContent = label || status || "Unavailable";
+  }
+
+  function cleanFileName(name) {
+    return String(name || "").split(/[\\/]/).pop().replace(/^(?:\d+[-_])+/, "");
+  }
+
+  async function loadCurrentDefense() {
+    try {
+      const data = await loadJson(`/panelist/defense-record/${safeGroup}`);
+      currentDefense = data;
+      manuscriptTitle.textContent = data.group_title || "Untitled Research Group";
+      fileDisplay.textContent = data.final_file_name ? cleanFileName(data.final_file_name) : "No new manuscript uploaded";
+      fileDisplay.title = data.final_file_name ? cleanFileName(data.final_file_name) : "";
+      viewFileBtn.disabled = !data.defense_record_id || !data.final_file_name;
+      joinSessionBtn.disabled = true;
+      if (data.status === "ONGOING" && data.defense_record_id) {
+        setStatus("ONGOING", "Defense In Progress");
+        joinSessionBtn.textContent = "Join Defense Session";
+        joinSessionBtn.disabled = false;
+        description.textContent = "The Chairperson has started the defense. You may join to add comments and synchronized PDF annotations. The Chairperson records the official audio.";
+      } else if (data.status === "FINALIZING") {
+        setStatus("FINALIZING", "Finalizing Defense");
+        joinSessionBtn.textContent = "Finalizing Defense";
+        description.textContent = "The Chairperson is saving the recording and annotations. Joining is unavailable while the defense is finalizing.";
+      } else if (data.status === "READY") {
+        setStatus("READY", "Ready for Defense");
+        joinSessionBtn.textContent = "Waiting for Chairperson";
+        description.textContent = "The manuscript is ready. The Join button becomes available after the Chairperson starts the defense.";
+      } else if (!data.defense_record_id || data.needs_new_manuscript) {
+        setStatus("NONE", "New Manuscript Required");
+        joinSessionBtn.textContent = "Join Defense Session";
+        description.textContent = "There is no ready or ongoing defense. The student must submit a new defense manuscript.";
+      } else {
+        setStatus(data.status || "NONE", data.status || "Unavailable");
+        joinSessionBtn.textContent = "Join Defense Session";
+        description.textContent = "The current manuscript cannot be joined at this time.";
+      }
+    } catch (error) {
+      currentDefense = null;
+      setStatus("ERROR", "Unavailable");
+      fileDisplay.textContent = "Unable to load manuscript";
+      description.textContent = error.message || "Unable to load current defense.";
+      joinSessionBtn.disabled = true;
+      viewFileBtn.disabled = true;
+      console.error("PANELIST CURRENT DEFENSE ERROR:", error);
+    }
+  }
+
+  function historyRow(record) {
+    const tr = document.createElement("tr");
+    const activity = document.createElement("td");
+    activity.textContent = record.activity_name || "Defense";
+    const completed = document.createElement("td");
+    const date = record.completed_at ? new Date(record.completed_at) : null;
+    completed.textContent = date && !Number.isNaN(date.getTime())
+      ? date.toLocaleDateString("en-PH", { year:"numeric", month:"long", day:"numeric" }) : "—";
+    const remarks = document.createElement("td");
+    remarks.textContent = record.remarks || "No remarks";
+    const action = document.createElement("td");
+    action.className = "action-btn-cell";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "defense-report-view-button";
+    button.textContent = "View Report";
+    button.addEventListener("click", () => {
+      window.location.href = `panelistmanuscriptdefensereport2.html?groupId=${safeGroup}&defenseRecordId=${encodeURIComponent(record.defense_record_id)}`;
+    });
+    action.append(button);
+    tr.append(activity, completed, remarks, action);
+    return tr;
+  }
+
+  async function loadDefenseHistory() {
+    try {
+      const data = await loadJson(`/panelist/defense-history/${safeGroup}`);
+      const records = Array.isArray(data) ? data : Array.isArray(data.defenses) ? data.defenses : [];
+      defenseHistoryCount.className = "status-badge status-neutral";
+      defenseHistoryCount.textContent = `${records.length} ${records.length === 1 ? 'Defense' : 'Defenses'}`;
+      defenseHistoryBody.replaceChildren();
+      if (records.length) records.forEach(row => defenseHistoryBody.append(historyRow(row)));
+      else {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 4;
+        td.className = "defense-history-empty";
+        td.textContent = "No completed defense sessions yet.";
+        tr.append(td);
+        defenseHistoryBody.append(tr);
+      }
+    } catch (error) {
+      console.error("PANELIST HISTORY ERROR:", error);
+      defenseHistoryCount.textContent = "Unavailable";
+      defenseHistoryCount.className = "status-badge status-danger";
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 4;
+      td.className = "defense-history-empty";
+      td.textContent = "Unable to load defense history.";
+      tr.append(td);
+      defenseHistoryBody.replaceChildren(tr);
+    }
+  }
+
+  async function refresh() {
+    if (!validGroupId || refreshInProgress) return;
+    refreshInProgress = true;
+    try { await Promise.all([loadCurrentDefense(), loadDefenseHistory()]); }
+    finally { refreshInProgress = false; }
+  }
+
+  viewFileBtn.addEventListener("click", () => {
+    if (!currentDefense?.defense_record_id) return notify("No defense manuscript is available.", "error");
+    window.open(`/panelist/view-defense/${encodeURIComponent(currentDefense.defense_record_id)}`, "_blank", "noopener");
+  });
+  joinSessionBtn.addEventListener("click", async () => {
+    if (currentDefense?.status !== "ONGOING" || !currentDefense.defense_record_id) {
+      return notify("Wait for the Chairperson to start the defense.", "error");
+    }
+    joinSessionBtn.disabled = true;
+    try {
+      const latest = await loadJson(`/panelist/defense-record/${safeGroup}`);
+      if (latest.status !== "ONGOING" || latest.defense_record_id !== currentDefense.defense_record_id) {
+        await refresh();
+        return notify("The defense status has changed. Please review the current status.", "error");
+      }
+      window.location.href = `panelistmanuscriptdefensesession.html?groupId=${safeGroup}`;
+    } catch (error) {
+      notify(error.message || "Unable to join defense.", "error");
+      await refresh();
+    } finally {
+      joinSessionBtn.disabled = currentDefense?.status !== "ONGOING";
+    }
+  });
+
+  byId("groupInfoBtn").addEventListener("click", () => {
+    if (!validGroupId) return notify("No research group selected.", "error");
+    window.location.href = `panelistmanuscriptgroupinfo.html?groupId=${safeGroup}`;
+  });
+  byId("backToManuscriptBtn").addEventListener("click", () => {
+    window.location.href = validGroupId ? `panelistmanuscriptmain.html?groupId=${safeGroup}` : "panelistmanuscript.html";
+  });
+  byId("openSidebarBtn").addEventListener("click", () => { sidebar.classList.add("sidebar-open"); backdrop.classList.add("show"); });
+  const closeSidebar = () => { sidebar.classList.remove("sidebar-open"); backdrop.classList.remove("show"); };
+  byId("closeSidebarBtn").addEventListener("click", closeSidebar);
+  backdrop.addEventListener("click", closeSidebar);
+  byId("openLogoutModal").addEventListener("click", (event) => { event.preventDefault(); logoutModal.classList.remove("hidden"); });
+  byId("cancelLogout").addEventListener("click", () => logoutModal.classList.add("hidden"));
+  byId("confirmLogout").addEventListener("click", () => { window.location.href = "/logout"; });
+  logoutModal.addEventListener("click", (event) => { if (event.target === logoutModal) logoutModal.classList.add("hidden"); });
+
+  async function init() {
+    if (!validGroupId) {
+      manuscriptTitle.textContent = "No research group selected";
+      description.textContent = "Return to Research Groups and select a group.";
+      fileDisplay.textContent = "No manuscript available";
+      setStatus("ERROR", "Invalid Group");
+      viewFileBtn.disabled = true;
+      joinSessionBtn.disabled = true;
+      defenseHistoryCount.textContent = "Unavailable";
+      notify("No valid research group was selected.", "error");
+      return;
+    }
+    try {
+      const profile = await loadJson("/panelist/profile-data");
+      byId("user_name").textContent = `${profile.first_name || ''} ${profile.last_name || ''}`.trim() || 'Panelist';
+      byId("user_role").textContent = `${profile.department || ''} • ${profile.role || 'Panelist'}`;
+      byId("header_avatar").src = profile.profile_pic ? `/uploads/${profile.profile_pic}` : "/user-avatar.png";
+    } catch (error) {
+      console.error("PANELIST PROFILE ERROR:", error);
+      notify(error.message, "error");
+      return;
+    }
+    await refresh();
+  }
+
+  void init();
+  window.addEventListener("focus", () => { if (!document.hidden) void refresh(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) void refresh(); });
+  // Keeps the Join state accurate when the Chairperson starts the defense in another browser.
+  window.setInterval(() => { if (!document.hidden) void refresh(); }, 10000);
+})();
+</script>
+</body>
+</html>

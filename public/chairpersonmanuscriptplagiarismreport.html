@@ -1,0 +1,2146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/" />
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TheSync - Chairperson Similarity Report</title>
+
+    <link rel="stylesheet" href="chairperson.css" />
+    <style>
+      /* =========================================================
+       COPYLEAKS INFORMATION DISCLAIMER
+    ========================================================= */
+
+      .copyleaks-info-container {
+        position: relative;
+
+        display: inline-flex;
+        align-items: center;
+
+        flex-shrink: 0;
+      }
+
+      .copyleaks-info-button {
+        width: 20px;
+        height: 20px;
+
+        padding: 0;
+
+        border: 1.5px solid #d19a00;
+        border-radius: 50%;
+
+        background: #fff8df;
+        color: #9a6d00;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1;
+
+        cursor: help;
+
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .copyleaks-info-button:hover,
+      .copyleaks-info-button:focus-visible {
+        background: #ffefb3;
+        border-color: #b77c00;
+
+        transform: scale(1.05);
+
+        outline: none;
+      }
+
+      .copyleaks-info-tooltip {
+        position: absolute;
+
+        top: calc(100% + 10px);
+        bottom: auto;
+        right: 0;
+
+        width: min(350px, calc(100vw - 40px));
+
+        padding: 14px 15px;
+
+        border-radius: 10px;
+
+        background: #17211c;
+        color: #ffffff;
+
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transform: translateY(-4px);
+
+        transition:
+          opacity 0.18s ease,
+          visibility 0.18s ease,
+          transform 0.18s ease;
+
+        pointer-events: none;
+
+        z-index: 9999;
+      }
+
+      .copyleaks-info-tooltip::before {
+        content: "";
+
+        position: absolute;
+
+        top: -6px;
+        right: 4px;
+
+        width: 12px;
+        height: 12px;
+
+        background: #17211c;
+
+        transform: rotate(45deg);
+      }
+
+      .copyleaks-info-container:hover .copyleaks-info-tooltip,
+      .copyleaks-info-container:focus-within .copyleaks-info-tooltip {
+        opacity: 1;
+        visibility: visible;
+
+        transform: translateY(0);
+      }
+
+      .copyleaks-info-tooltip-title {
+        display: block;
+
+        margin-bottom: 7px;
+
+        color: #ffffff;
+
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      .copyleaks-info-tooltip-text {
+        display: block;
+
+        color: rgba(255, 255, 255, 0.82);
+
+        font-size: 12.5px;
+        font-weight: 400;
+        line-height: 1.5;
+      }
+
+      .copyleaks-info-tooltip-note {
+        display: block;
+
+        margin-top: 9px;
+        padding-top: 9px;
+
+        border-top: 1px solid rgba(255, 255, 255, 0.13);
+
+        color: #ffd875;
+
+        font-size: 11.5px;
+        font-weight: 600;
+        line-height: 1.5;
+      }
+
+      /*
+       Keep this element in the page because your
+       JavaScript still uses submissionStatusBadge
+       internally.
+    */
+      .copyleaks-hidden-submission-status {
+        display: none !important;
+      }
+
+      .similarity-submission-card,
+      .similarity-submission-header {
+        overflow: visible !important;
+      }
+
+      .copyleaks-info-container {
+        position: relative;
+        z-index: 100;
+      }
+
+      .copyleaks-info-tooltip {
+        z-index: 9999;
+      }
+      /* =========================================================
+   COPYLEAKS CREDIT SUMMARY - COMPACT
+========================================================= */
+
+      .copyleaks-credit-summary {
+        display: grid;
+
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        gap: 8px;
+
+        margin-top: 12px;
+
+        padding-top: 12px;
+
+        border-top: 1px solid #edf0ee;
+      }
+
+      /* Individual information box */
+      .copyleaks-credit-item {
+        min-width: 0;
+
+        min-height: 58px;
+
+        padding: 9px 12px;
+
+        border: 1px solid #e5eae7;
+
+        border-radius: 8px;
+
+        background: #fafcfb;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        gap: 3px;
+      }
+
+      /* Small heading */
+      .copyleaks-credit-label {
+        color: #6f7b75;
+
+        font-size: 10.5px;
+
+        font-weight: 500;
+
+        line-height: 1.25;
+      }
+
+      /* Main value */
+      .copyleaks-credit-value {
+        color: #17211c;
+
+        font-size: 13px;
+
+        font-weight: 600;
+
+        line-height: 1.25;
+
+        white-space: nowrap;
+
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+      }
+
+      /* Enough credits */
+      .copyleaks-credit-value.credit-success {
+        color: #16794b;
+      }
+
+      /* Not enough credits */
+      .copyleaks-credit-value.credit-danger {
+        color: #b42318;
+      }
+
+      /* Checking/loading text */
+      .copyleaks-credit-value.credit-loading {
+        color: #707b75;
+
+        font-size: 12px;
+
+        font-weight: 500;
+      }
+
+      /* =========================================================
+   RESPONSIVE
+========================================================= */
+
+      @media (max-width: 900px) {
+        .copyleaks-credit-summary {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 520px) {
+        .copyleaks-credit-summary {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 620px) {
+        .copyleaks-info-tooltip {
+          right: 0;
+
+          width: min(300px, calc(100vw - 35px));
+        }
+      }
+    </style>
+  </head>
+
+  <body class="chairperson-page">
+    <div class="app-container">
+      <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+      <aside id="chairpersonSidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <img src="logo.png" alt="TheSync Logo" class="brand-logo" />
+
+          <div class="sidebar-brand-text">
+            <span class="brand-text"> TheSync </span>
+
+            <span class="brand-system-label"> Research Defense System </span>
+          </div>
+
+          <button
+            type="button"
+            id="closeSidebarBtn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation"
+          >
+            ×
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Workspace</div>
+
+          <a href="chairpersondb.html" class="nav-item">
+            <img src="home.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Dashboard </span>
+          </a>
+
+          <a href="chairpersonmanuscript.html" class="nav-item active">
+            <img src="group.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Research Groups </span>
+          </a>
+
+          <a href="chairpersontemplate.html" class="nav-item">
+            <img src="template.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Template </span>
+          </a>
+
+          <a href="chairpersonarchive.html" class="nav-item">
+            <img src="archive.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Repository </span>
+          </a>
+
+          <a href="chairpersonannouncement.html" class="nav-item">
+            <img src="announcement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Announcements </span>
+          </a>
+
+          <div class="sidebar-section-label management-label">Management</div>
+
+          <a href="usermanagement.html" class="nav-item">
+            <img src="usermanagement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> User Management </span>
+          </a>
+
+          <a href="chairpersonapproval.html" class="nav-item">
+            <img src="panelistapproval.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Panelist Approval </span>
+          </a>
+
+          <a href="chairpersonprofile.html" class="nav-item">
+            <img src="settings.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Profile </span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#" id="openLogoutModal" class="nav-item">
+            <img src="logout.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Logout </span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- =====================================================
+             MOBILE SIDEBAR BACKDROP
+        ====================================================== -->
+
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+      <main class="main-content">
+        <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+        <header class="top-header">
+          <div class="top-header-left">
+            <button
+              type="button"
+              id="openSidebarBtn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation"
+            >
+              ☰
+            </button>
+
+            <div class="header-page-info">
+              <strong> Similarity Report </strong>
+
+              <span> Copyleaks Scan </span>
+            </div>
+          </div>
+
+          <div class="user-profile-pill">
+            <div class="user-info">
+              <span id="chairpersonName" class="user-name"> Chairperson </span>
+
+              <span id="chairpersonRole" class="user-role"> Chairperson </span>
+            </div>
+
+            <img
+              id="profileAvatar"
+              src="/user-avatar.png"
+              alt="User Profile"
+              class="profile-avatar"
+            />
+          </div>
+        </header>
+
+        <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+        <div class="content-wrapper">
+          <!-- ===============================================
+                     BACK
+                ================================================ -->
+
+          <div class="similarity-page-toolbar">
+            <button
+              type="button"
+              id="backToManuscriptBtn"
+              class="similarity-back-button"
+            >
+              ← Back to Manuscript
+            </button>
+          </div>
+
+          <!-- ===============================================
+                     PAGE HEADING
+                ================================================ -->
+
+          <div class="similarity-page-heading">
+            <div class="similarity-page-heading-main">
+              <span class="page-heading-label"> Copyleaks </span>
+
+              <h1 id="manuscriptTitle" class="page-title">
+                Loading research group...
+              </h1>
+
+              <p class="page-description">
+                Scan the submitted final manuscript, review similarity
+                percentages, and open detailed Copyleaks reports.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="groupInfoBtn"
+              class="similarity-group-info-button"
+            >
+              Group Information
+              <span>→</span>
+            </button>
+          </div>
+
+          <!-- ===============================================
+                     CURRENT SUBMISSION
+                ================================================ -->
+
+          <section class="similarity-submission-card">
+            <div class="similarity-submission-header">
+              <div class="similarity-submission-title">
+                <h2>Final Manuscript</h2>
+
+                <p>Manuscript currently submitted for similarity checking.</p>
+              </div>
+
+              <div class="copyleaks-info-container">
+                <button
+                  type="button"
+                  class="copyleaks-info-button"
+                  aria-label="About Copyleaks similarity checking"
+                  aria-describedby="copyleaksAccuracyDisclaimer"
+                >
+                  !
+                </button>
+
+                <div
+                  id="copyleaksAccuracyDisclaimer"
+                  class="copyleaks-info-tooltip"
+                  role="tooltip"
+                >
+                  <span class="copyleaks-info-tooltip-title">
+                    Copyleaks Detection Information
+                  </span>
+
+                  <span class="copyleaks-info-tooltip-text">
+                    Copyleaks is an enterprise-grade plagiarism and AI detection
+                    platform capable of identifying identical, modified, and
+                    paraphrased content from available online and academic
+                    sources.
+                  </span>
+
+                  <span class="copyleaks-info-tooltip-note">
+                    Copyleaks reports up to 99% accuracy with a 0.2%
+                    false-positive rate for AI-content detection, while
+                    independent evaluations report approximately 77%-96%
+                    accuracy depending on the type and modification of the text.
+                    The similarity percentage shown in TheSync represents
+                    matched content and should not be treated as absolute proof
+                    of plagiarism.
+                  </span>
+                </div>
+
+                <span
+                  id="submissionStatusBadge"
+                  class="similarity-submission-status"
+                  style="display: none !important"
+                  aria-hidden="true"
+                >
+                  Loading
+                </span>
+              </div>
+            </div>
+
+            <div class="similarity-submission-body">
+              <div class="similarity-file-row">
+                <div class="similarity-file-info">
+                  <div class="similarity-file-icon">FILE</div>
+
+                  <div class="similarity-file-details">
+                    <span id="fileDisplay" class="similarity-file-name">
+                      Loading manuscript...
+                    </span>
+
+                    <span
+                      id="submissionDescription"
+                      class="similarity-file-description"
+                    >
+                      Checking current submission status.
+                    </span>
+                  </div>
+                </div>
+
+                <div class="similarity-file-actions">
+                  <button
+                    type="button"
+                    id="viewManuscriptBtn"
+                    class="similarity-view-button"
+                    disabled
+                  >
+                    View File
+                  </button>
+
+                  <button
+                    type="button"
+                    id="scanManuscriptBtn"
+                    class="similarity-scan-button"
+                    disabled
+                  >
+                    Scan
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- =========================================
+     COPYLEAKS CREDIT INFORMATION
+========================================== -->
+
+            <div id="copyleaksCreditSummary" class="copyleaks-credit-summary">
+              <div class="copyleaks-credit-item">
+                <span class="copyleaks-credit-label"> Document Words </span>
+
+                <strong id="copyleaksWordCount" class="copyleaks-credit-value">
+                  Checking...
+                </strong>
+              </div>
+
+              <div class="copyleaks-credit-item">
+                <span class="copyleaks-credit-label"> Credits Required </span>
+
+                <strong
+                  id="copyleaksRequiredCredits"
+                  class="copyleaks-credit-value"
+                >
+                  Checking...
+                </strong>
+              </div>
+
+              <div class="copyleaks-credit-item">
+                <span class="copyleaks-credit-label"> Available Credits </span>
+
+                <strong
+                  id="copyleaksAvailableCredits"
+                  class="copyleaks-credit-value"
+                >
+                  Checking...
+                </strong>
+              </div>
+
+              <div class="copyleaks-credit-item">
+                <span class="copyleaks-credit-label"> Balance After Scan </span>
+
+                <strong
+                  id="copyleaksRemainingCredits"
+                  class="copyleaks-credit-value"
+                >
+                  —
+                </strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================
+                     HISTORY
+                ================================================ -->
+
+          <section class="similarity-history-card">
+            <div class="similarity-history-header">
+              <div class="similarity-history-heading">
+                <h2>Scan History</h2>
+
+                <p>Previous Copyleaks scans for this research group.</p>
+              </div>
+
+              <span id="scanCountBadge" class="status-badge status-neutral">
+                Loading
+              </span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="similarity-history-table">
+                <thead>
+                  <tr>
+                    <th>Manuscript</th>
+
+                    <th>Status</th>
+
+                    <th>Similarity</th>
+
+                    <th>AI Detection</th>
+
+                    <th>Scan Date</th>
+
+                    <th>Scanned By</th>
+
+                    <th>Report</th>
+                  </tr>
+                </thead>
+
+                <tbody id="plagiarismHistoryBody">
+                  <tr>
+                    <td colspan="7" class="similarity-history-empty">
+                      Loading scan history...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div id="logoutModalOverlay" class="modal-overlay hidden">
+      <div class="logout-modal-card">
+        <div class="logout-modal-icon">↗</div>
+
+        <h2 class="modal-message">Log out of TheSync?</h2>
+
+        <p class="logout-modal-description">
+          You will need to sign in again to access your Chairperson workspace.
+        </p>
+
+        <div class="modal-action-row">
+          <button id="cancelLogout" type="button" class="btn-modal-action">
+            Cancel
+          </button>
+
+          <button
+            id="confirmLogout"
+            type="button"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div id="popupNotif" class="popup-notif" aria-live="polite"></div>
+
+    <script>
+      /* =========================================================
+           URL / STATE
+        ========================================================= */
+
+      const params = new URLSearchParams(window.location.search);
+
+      const groupId = params.get("groupId");
+
+      let currentSubmissionId = null;
+
+      let currentSubmissionFileName = null;
+
+      let currentSubmissionStatus = null;
+
+      let pollingTimer = null;
+      let copyleaksAvailableCredits = null;
+
+      let copyleaksRequiredCredits = null;
+
+      let copyleaksWordCount = null;
+
+      let copyleaksCreditCheckReady = false;
+
+      let copyleaksHasEnoughCredits = false;
+
+      let creditCheckPolling = false;
+
+      const copyleaksWordCountElement =
+        document.getElementById("copyleaksWordCount");
+
+      const copyleaksRequiredCreditsElement = document.getElementById(
+        "copyleaksRequiredCredits",
+      );
+
+      const copyleaksAvailableCreditsElement = document.getElementById(
+        "copyleaksAvailableCredits",
+      );
+
+      const copyleaksRemainingCreditsElement = document.getElementById(
+        "copyleaksRemainingCredits",
+      );
+      /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+      const manuscriptTitle = document.getElementById("manuscriptTitle");
+
+      const fileDisplay = document.getElementById("fileDisplay");
+
+      const submissionDescription = document.getElementById(
+        "submissionDescription",
+      );
+
+      const submissionStatusBadge = document.getElementById(
+        "submissionStatusBadge",
+      );
+
+      const viewManuscriptBtn = document.getElementById("viewManuscriptBtn");
+
+      const scanManuscriptBtn = document.getElementById("scanManuscriptBtn");
+
+      const plagiarismHistoryBody = document.getElementById(
+        "plagiarismHistoryBody",
+      );
+
+      const scanCountBadge = document.getElementById("scanCountBadge");
+
+      /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+      let notificationTimeout = null;
+
+      function showNotification(message, type = "info") {
+        const popup = document.getElementById("popupNotif");
+
+        clearTimeout(notificationTimeout);
+
+        popup.textContent = message;
+
+        popup.className = "popup-notif";
+
+        if (type === "success") {
+          popup.classList.add("popup-success");
+        } else if (type === "error") {
+          popup.classList.add("popup-error");
+        } else {
+          popup.classList.add("popup-info");
+        }
+
+        popup.style.display = "block";
+
+        notificationTimeout = setTimeout(function () {
+          popup.style.display = "none";
+        }, 3000);
+      }
+
+      /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+      const sidebar = document.getElementById("chairpersonSidebar");
+
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+      function openSidebar() {
+        sidebar.classList.add("sidebar-open");
+
+        sidebarBackdrop.classList.add("show");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("sidebar-open");
+
+        sidebarBackdrop.classList.remove("show");
+      }
+
+      document
+        .getElementById("openSidebarBtn")
+        .addEventListener("click", openSidebar);
+
+      document
+        .getElementById("closeSidebarBtn")
+        .addEventListener("click", closeSidebar);
+
+      sidebarBackdrop.addEventListener("click", closeSidebar);
+
+      /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+      window.addEventListener("pageshow", function () {
+        fetch("/chairperson/profile-data", {
+          method: "GET",
+
+          credentials: "include",
+
+          cache: "no-store",
+        })
+          .then((response) => {
+            if (response.status === 401 || response.status === 403) {
+              window.location.replace("/login.html");
+
+              return null;
+            }
+
+            if (!response.ok) {
+              throw new Error("Session check failed");
+            }
+
+            return response.json();
+          })
+          .catch((error) => {
+            console.error("SESSION ERROR:", error);
+
+            window.location.replace("/login.html");
+          });
+      });
+
+      /* =========================================================
+           PROFILE
+        ========================================================= */
+
+      async function loadChairpersonProfile() {
+        const response = await fetch("/chairperson/profile-data", {
+          credentials: "include",
+
+          cache: "no-store",
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          window.location.replace("/login.html");
+
+          throw new Error("Unauthorized");
+        }
+
+        if (!response.ok) {
+          throw new Error("Unable to load Chairperson profile.");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("chairpersonName").textContent =
+          `${data.first_name || ""} ${data.last_name || ""}`.trim() ||
+          "Chairperson";
+
+        document.getElementById("chairpersonRole").textContent = `${
+          data.department || ""
+        } • ${data.role || "Chairperson"}`;
+
+        document.getElementById("profileAvatar").src = data.profile_pic
+          ? `/uploads/${data.profile_pic}`
+          : "/user-avatar.png";
+      }
+
+      /* =========================================================
+           SUBMISSION STATUS BADGE
+        ========================================================= */
+
+      function setSubmissionStatus(status) {
+        submissionStatusBadge.className =
+          "status-badge similarity-submission-status";
+
+        switch (status) {
+          case "waiting":
+            submissionStatusBadge.classList.add("status-warning");
+
+            submissionStatusBadge.textContent = "Waiting";
+
+            break;
+
+          case "scanning":
+            submissionStatusBadge.classList.add("status-warning");
+
+            submissionStatusBadge.textContent = "Scanning";
+
+            break;
+
+          case "completed":
+            submissionStatusBadge.classList.add("status-success");
+
+            submissionStatusBadge.textContent = "Completed";
+
+            break;
+
+          case "error":
+            submissionStatusBadge.classList.add("status-danger");
+
+            submissionStatusBadge.textContent = "Error";
+
+            break;
+
+          default:
+            submissionStatusBadge.classList.add("status-neutral");
+
+            submissionStatusBadge.textContent = "No Submission";
+        }
+      }
+
+      /* =========================================================
+   COPYLEAKS CREDIT DISPLAY
+========================================================= */
+
+      function resetCopyleaksCreditDisplay() {
+        copyleaksAvailableCredits = null;
+
+        copyleaksRequiredCredits = null;
+
+        copyleaksWordCount = null;
+
+        copyleaksCreditCheckReady = false;
+
+        copyleaksHasEnoughCredits = false;
+
+        copyleaksWordCountElement.className =
+          "copyleaks-credit-value credit-loading";
+
+        copyleaksRequiredCreditsElement.className =
+          "copyleaks-credit-value credit-loading";
+
+        copyleaksAvailableCreditsElement.className =
+          "copyleaks-credit-value credit-loading";
+
+        copyleaksRemainingCreditsElement.className =
+          "copyleaks-credit-value credit-loading";
+
+        copyleaksWordCountElement.textContent = "Checking...";
+
+        copyleaksRequiredCreditsElement.textContent = "Checking...";
+
+        copyleaksAvailableCreditsElement.textContent = "Checking...";
+
+        copyleaksRemainingCreditsElement.textContent = "—";
+
+        updateScanButtonAvailability();
+      }
+
+      function updateScanButtonAvailability() {
+        const statusAllowsScan = ["waiting", "error"].includes(
+          currentSubmissionStatus,
+        );
+
+        if (!statusAllowsScan) {
+          scanManuscriptBtn.disabled = true;
+
+          if (currentSubmissionStatus === "scanning") {
+            scanManuscriptBtn.textContent = "Scanning...";
+          } else if (currentSubmissionStatus === "completed") {
+            scanManuscriptBtn.textContent = "Scanned";
+          } else {
+            scanManuscriptBtn.textContent = "Scan";
+          }
+
+          return;
+        }
+
+        if (!copyleaksCreditCheckReady) {
+          scanManuscriptBtn.disabled = true;
+
+          scanManuscriptBtn.textContent = "Checking Credits...";
+
+          return;
+        }
+
+        if (!copyleaksHasEnoughCredits) {
+          scanManuscriptBtn.disabled = true;
+
+          scanManuscriptBtn.textContent = "Insufficient Credits";
+
+          return;
+        }
+
+        scanManuscriptBtn.disabled = false;
+
+        scanManuscriptBtn.textContent =
+          currentSubmissionStatus === "error" ? "Retry Scan" : "Scan";
+      }
+
+      function applyCopyleaksCreditInformation(data) {
+        copyleaksWordCount = Number(data.totalWords || 0);
+
+        copyleaksRequiredCredits = Number(data.requiredCredits || 0);
+
+        if (
+          data.availableCredits !== undefined &&
+          data.availableCredits !== null
+        ) {
+          copyleaksAvailableCredits = Number(data.availableCredits);
+        }
+
+        if (copyleaksAvailableCredits === null) {
+          return;
+        }
+
+        const remainingCredits =
+          copyleaksAvailableCredits - copyleaksRequiredCredits;
+
+        copyleaksCreditCheckReady = true;
+
+        copyleaksHasEnoughCredits =
+          copyleaksAvailableCredits >= copyleaksRequiredCredits;
+
+        copyleaksWordCountElement.className = "copyleaks-credit-value";
+
+        copyleaksRequiredCreditsElement.className = "copyleaks-credit-value";
+
+        copyleaksAvailableCreditsElement.className = "copyleaks-credit-value";
+
+        copyleaksRemainingCreditsElement.className = "copyleaks-credit-value";
+
+        copyleaksWordCountElement.textContent =
+          copyleaksWordCount.toLocaleString("en-US");
+
+        copyleaksRequiredCreditsElement.textContent = `${copyleaksRequiredCredits.toLocaleString(
+          "en-US",
+        )} credits`;
+
+        copyleaksAvailableCreditsElement.textContent = `${copyleaksAvailableCredits.toLocaleString(
+          "en-US",
+        )} credits`;
+
+        copyleaksRemainingCreditsElement.textContent = `${Math.max(
+          remainingCredits,
+          0,
+        ).toLocaleString("en-US")} credits`;
+
+        if (copyleaksHasEnoughCredits) {
+          copyleaksAvailableCreditsElement.classList.add("credit-success");
+
+          copyleaksRemainingCreditsElement.classList.add("credit-success");
+        } else {
+          copyleaksAvailableCreditsElement.classList.add("credit-danger");
+
+          copyleaksRemainingCreditsElement.classList.add("credit-danger");
+
+          submissionDescription.textContent =
+            `This manuscript requires ` +
+            `${copyleaksRequiredCredits.toLocaleString("en-US")} ` +
+            `Copyleaks credits, but only ` +
+            `${copyleaksAvailableCredits.toLocaleString("en-US")} ` +
+            `credits are available.`;
+        }
+
+        updateScanButtonAvailability();
+      }
+      async function startCopyleaksCreditCheck() {
+        if (!currentSubmissionId) {
+          return;
+        }
+
+        if (!["waiting", "error"].includes(currentSubmissionStatus)) {
+          return;
+        }
+
+        resetCopyleaksCreditDisplay();
+
+        try {
+          const response = await fetch(
+            `/chairperson/copyleaks/credit-check/${encodeURIComponent(
+              currentSubmissionId,
+            )}`,
+            {
+              method: "POST",
+
+              credentials: "include",
+
+              headers: {
+                "Content-Type": "application/json",
+              },
+            },
+          );
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(
+              data.message || "Unable to check Copyleaks credits.",
+            );
+          }
+
+          if (data.availableCredits !== undefined) {
+            copyleaksAvailableCredits = Number(data.availableCredits);
+
+            copyleaksAvailableCreditsElement.className =
+              "copyleaks-credit-value";
+
+            copyleaksAvailableCreditsElement.textContent = `${copyleaksAvailableCredits.toLocaleString(
+              "en-US",
+            )} credits`;
+          }
+
+          /*
+           * Existing valid price check.
+           */
+          if (data.ready) {
+            applyCopyleaksCreditInformation(data);
+
+            return;
+          }
+
+          /*
+           * Otherwise wait for
+           * creditsChecked webhook.
+           */
+          await pollCopyleaksCreditCheck();
+        } catch (error) {
+          console.error("COPYLEAKS CREDIT CHECK ERROR:", error);
+
+          copyleaksWordCountElement.textContent = "Unavailable";
+
+          copyleaksRequiredCreditsElement.textContent = "Unavailable";
+
+          if (copyleaksAvailableCredits === null) {
+            copyleaksAvailableCreditsElement.textContent = "Unavailable";
+          }
+
+          copyleaksRemainingCreditsElement.textContent = "—";
+
+          copyleaksCreditCheckReady = false;
+
+          updateScanButtonAvailability();
+
+          showNotification(
+            error.message || "Unable to check Copyleaks credits.",
+            "error",
+          );
+        }
+      }
+      async function pollCopyleaksCreditCheck() {
+        if (creditCheckPolling) {
+          return;
+        }
+
+        creditCheckPolling = true;
+
+        try {
+          /*
+           * 30 checks × 2 seconds =
+           * maximum 60 seconds.
+           */
+          for (let attempt = 0; attempt < 30; attempt++) {
+            const response = await fetch(
+              `/chairperson/copyleaks/credit-check/${encodeURIComponent(
+                currentSubmissionId,
+              )}`,
+              {
+                credentials: "include",
+
+                cache: "no-store",
+              },
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              throw new Error(
+                data.message || "Failed to load Copyleaks credit information.",
+              );
+            }
+
+            if (data.ready) {
+              applyCopyleaksCreditInformation({
+                ...data,
+
+                availableCredits: copyleaksAvailableCredits,
+              });
+
+              return;
+            }
+
+            await new Promise((resolve) => setTimeout(resolve, 2000));
+          }
+
+          throw new Error(
+            "Copyleaks is taking longer than expected to calculate the manuscript credit cost.",
+          );
+        } finally {
+          creditCheckPolling = false;
+        }
+      }
+      /* =========================================================
+           LOAD CURRENT SUBMISSION
+        ========================================================= */
+
+      async function loadPlagiarismSubmission() {
+        if (!groupId) {
+          return;
+        }
+
+        try {
+          const response = await fetch(
+            `/chairperson/plagiarism/submission/${encodeURIComponent(groupId)}`,
+            {
+              credentials: "include",
+
+              cache: "no-store",
+            },
+          );
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(
+              data.message || "Failed to load similarity submission.",
+            );
+          }
+
+          manuscriptTitle.textContent =
+            data.group_title || "Untitled Research Group";
+
+          const submission = data.submission;
+
+          if (!submission) {
+            currentSubmissionId = null;
+
+            currentSubmissionFileName = null;
+
+            currentSubmissionStatus = null;
+
+            fileDisplay.textContent = "No final manuscript submitted";
+
+            submissionDescription.textContent =
+              "A final manuscript must be submitted before a similarity scan can be started.";
+
+            setSubmissionStatus(null);
+
+            viewManuscriptBtn.disabled = true;
+
+            scanManuscriptBtn.disabled = true;
+
+            scanManuscriptBtn.textContent = "Scan";
+
+            resetCopyleaksCreditDisplay();
+
+            copyleaksWordCountElement.textContent = "—";
+
+            copyleaksRequiredCreditsElement.textContent = "—";
+
+            copyleaksAvailableCreditsElement.textContent = "—";
+
+            copyleaksRemainingCreditsElement.textContent = "—";
+            return;
+          }
+
+          currentSubmissionId = submission.submission_id;
+
+          currentSubmissionFileName = submission.file_name;
+
+          currentSubmissionStatus = submission.status;
+
+          fileDisplay.textContent =
+            currentSubmissionFileName || "Unnamed manuscript";
+
+          fileDisplay.title = currentSubmissionFileName || "";
+
+          setSubmissionStatus(currentSubmissionStatus);
+
+          viewManuscriptBtn.disabled = false;
+
+          updateScanButtonAvailability();
+
+          if (currentSubmissionStatus === "scanning") {
+            scanManuscriptBtn.textContent = "Scanning...";
+
+            submissionDescription.textContent =
+              "Copyleaks is currently processing this manuscript.";
+          } else if (currentSubmissionStatus === "completed") {
+            scanManuscriptBtn.textContent = "Scanned";
+
+            submissionDescription.textContent =
+              "The current manuscript has completed its similarity scan.";
+          } else if (currentSubmissionStatus === "error") {
+            scanManuscriptBtn.textContent = "Retry Scan";
+
+            submissionDescription.textContent =
+              "The previous scan encountered an error. You may retry the scan.";
+          } else {
+            scanManuscriptBtn.textContent = "Scan";
+
+            submissionDescription.textContent =
+              "This manuscript is ready to be submitted to Copyleaks.";
+          }
+          updateScanButtonAvailability();
+        } catch (error) {
+          console.error("SUBMISSION LOAD ERROR:", error);
+
+          fileDisplay.textContent = "Unable to load manuscript";
+
+          submissionDescription.textContent =
+            "The current manuscript information could not be loaded.";
+
+          setSubmissionStatus("error");
+
+          viewManuscriptBtn.disabled = true;
+
+          scanManuscriptBtn.disabled = true;
+        }
+      }
+
+      /* =========================================================
+           VIEW CURRENT MANUSCRIPT
+        ========================================================= */
+
+      viewManuscriptBtn.addEventListener("click", function () {
+        if (!currentSubmissionId) {
+          showNotification(
+            "No similarity-check manuscript is available.",
+            "error",
+          );
+
+          return;
+        }
+
+        window.open(
+          `/chairperson/plagiarism/submission/view/${encodeURIComponent(
+            currentSubmissionId,
+          )}`,
+          "_blank",
+          "noopener",
+        );
+      });
+
+      /* =========================================================
+           START COPYLEAKS SCAN
+        ========================================================= */
+
+      scanManuscriptBtn.addEventListener("click", async function () {
+        if (!groupId) {
+          showNotification("No research group was selected.", "error");
+
+          return;
+        }
+
+        if (!currentSubmissionId) {
+          showNotification(
+            "No manuscript has been submitted for similarity checking.",
+            "error",
+          );
+
+          return;
+        }
+        if (!copyleaksCreditCheckReady) {
+          showNotification(
+            "Please wait until the Copyleaks credit check is complete.",
+            "error",
+          );
+
+          return;
+        }
+
+        if (!copyleaksHasEnoughCredits) {
+          showNotification(
+            `Insufficient Copyleaks credits. ` +
+              `${copyleaksRequiredCredits} required, ` +
+              `${copyleaksAvailableCredits} available.`,
+            "error",
+          );
+
+          return;
+        }
+
+        scanManuscriptBtn.disabled = true;
+
+        scanManuscriptBtn.textContent = "Starting...";
+
+try {
+
+    const response = await fetch(
+        `/chairperson/copyleaks/scan/${
+            encodeURIComponent(
+                currentSubmissionId
+            )
+        }`,
+        {
+            method:
+                "POST",
+
+            credentials:
+                "include",
+
+            headers: {
+                "Content-Type":
+                    "application/json"
+            }
+        }
+    );
+
+    // =====================================================
+    // SAFE RESPONSE PARSING
+    // =====================================================
+
+    const responseText =
+        await response.text();
+
+    let data = {};
+
+    try {
+        data =
+            responseText
+                ? JSON.parse(
+                    responseText
+                )
+                : {};
+    }
+    catch {
+        data = {
+            message:
+                null
+        };
+    }
+
+    // =====================================================
+    // SERVER REPORTED FAILURE
+    // =====================================================
+
+    if (!response.ok) {
+
+        /*
+         * Refresh first.
+         *
+         * It's possible Copyleaks already started
+         * despite the request having an HTTP problem.
+         */
+
+        try {
+            await refreshSimilarityData();
+        }
+        catch (
+            refreshError
+        ) {
+            console.error(
+                "SCAN STATUS REFRESH ERROR:",
+                refreshError
+            );
+        }
+
+        if (
+            currentSubmissionStatus ===
+            "completed"
+        ) {
+            showNotification(
+                "Similarity scan completed successfully.",
+                "success"
+            );
+
+            return;
+        }
+
+        if (
+            currentSubmissionStatus ===
+            "scanning"
+        ) {
+            showNotification(
+                "The scan request is being processed by Copyleaks.",
+                "info"
+            );
+
+            return;
+        }
+
+        throw new Error(
+            data.message ||
+            "Failed to start similarity scan."
+        );
+    }
+
+    // =====================================================
+    // WAITING FOR CONFIRMATION
+    // =====================================================
+
+    if (
+        data.pendingConfirmation
+    ) {
+        showNotification(
+            "Scan request sent. Waiting for Copyleaks confirmation.",
+            "info"
+        );
+    }
+    else {
+        showNotification(
+            "Similarity scan started successfully.",
+            "success"
+        );
+    }
+
+    await refreshSimilarityData();
+
+}
+catch (error) {
+
+    console.error(
+        "COPYLEAKS SCAN ERROR:",
+        error
+    );
+
+    /*
+     * One final status check before showing
+     * a red error message.
+     */
+
+    try {
+        await refreshSimilarityData();
+    }
+    catch (
+        refreshError
+    ) {
+        console.error(
+            "FINAL SCAN STATUS CHECK ERROR:",
+            refreshError
+        );
+    }
+
+    if (
+        currentSubmissionStatus ===
+        "completed"
+    ) {
+        showNotification(
+            "Similarity scan completed successfully.",
+            "success"
+        );
+    }
+    else if (
+        currentSubmissionStatus ===
+        "scanning"
+    ) {
+        showNotification(
+            "The scan request is still being processed.",
+            "info"
+        );
+    }
+    else {
+        showNotification(
+            error.message ||
+            "Failed to start similarity scan.",
+            "error"
+        );
+    }
+
+}
+finally {
+
+    try {
+        await refreshSimilarityData();
+    }
+    catch (
+        refreshError
+    ) {
+        console.error(
+            "SIMILARITY REFRESH ERROR:",
+            refreshError
+        );
+    }
+
+}
+      });
+
+function createScanStatusBadge(status) {
+
+    const text =
+        document.createElement("span");
+
+    switch (status) {
+
+        case "completed":
+            text.textContent = "Completed";
+            break;
+
+        case "error":
+            text.textContent = "Error";
+            break;
+
+        case "queued":
+            text.textContent = "Queued";
+            break;
+
+        case "scanning":
+            text.textContent = "Scanning";
+            break;
+
+        default:
+            text.textContent =
+                status || "Unknown";
+    }
+
+    return text;
+}
+
+      /* =========================================================
+           LOAD HISTORY
+        ========================================================= */
+
+      async function loadPlagiarismHistory() {
+        if (!groupId) {
+          return;
+        }
+
+        try {
+          const response = await fetch(
+            `/chairperson/copyleaks/history/${encodeURIComponent(groupId)}`,
+            {
+              credentials: "include",
+
+              cache: "no-store",
+            },
+          );
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.message || "Failed to load scan history.");
+          }
+
+          const scans = Array.isArray(data.scans) ? data.scans : [];
+
+          scanCountBadge.textContent = `${scans.length} ${
+            scans.length === 1 ? "Scan" : "Scans"
+          }`;
+
+          plagiarismHistoryBody.innerHTML = "";
+
+          if (scans.length === 0) {
+            plagiarismHistoryBody.innerHTML = `
+                            <tr>
+
+                                <td
+                                    colspan="7"
+                                    class="similarity-history-empty"
+                                >
+                                    No similarity scans have been performed yet.
+                                </td>
+
+                            </tr>
+                        `;
+
+            return;
+          }
+
+          scans.forEach((scan) => {
+            plagiarismHistoryBody.appendChild(createHistoryRow(scan));
+          });
+        } catch (error) {
+          console.error("SIMILARITY HISTORY ERROR:", error);
+
+          scanCountBadge.textContent = "Unavailable";
+
+          scanCountBadge.className = "status-badge status-danger";
+
+          plagiarismHistoryBody.innerHTML = `
+                        <tr>
+
+                            <td
+                                colspan="7"
+                                class="similarity-history-empty"
+                            >
+                                Failed to load similarity scan history.
+                            </td>
+
+                        </tr>
+                    `;
+        }
+      }
+
+      /* =========================================================
+           CREATE HISTORY ROW
+        ========================================================= */
+
+      function createHistoryRow(scan) {
+        const row = document.createElement("tr");
+
+        /* FILE */
+
+        const fileCell = document.createElement("td");
+
+        const fileName = document.createElement("div");
+
+        fileName.className = "similarity-history-file";
+
+        fileName.textContent = scan.file_name || "Unknown file";
+
+        fileName.title = scan.file_name || "";
+
+        fileCell.appendChild(fileName);
+
+        /* STATUS */
+
+        const statusCell = document.createElement("td");
+
+        statusCell.appendChild(createScanStatusBadge(scan.status));
+
+        /* SIMILARITY */
+
+        const similarityCell = document.createElement("td");
+
+        const similarity = document.createElement("span");
+
+     
+
+        if (
+          scan.status === "completed" &&
+          scan.similarity_score !== null &&
+          scan.similarity_score !== undefined
+        ) {
+          similarity.textContent = `${Number(scan.similarity_score).toFixed(
+            2,
+          )}%`;
+        } else if (scan.status === "error") {
+          similarity.textContent = "Error";
+
+
+        } else {
+          similarity.textContent = "Pending";
+
+         
+        }
+
+        similarityCell.appendChild(similarity);
+
+        /* AI DETECTION */
+
+        const aiCell = document.createElement("td");
+
+        const aiDetection = document.createElement("span");
+
+   
+
+        if (
+          scan.status === "completed" &&
+          scan.ai_score !== null &&
+          scan.ai_score !== undefined &&
+          Number.isFinite(Number(scan.ai_score))
+        ) {
+          aiDetection.textContent = `${Number(scan.ai_score).toFixed(2)}% AI`;
+        } else if (scan.status === "completed") {
+          aiDetection.textContent = "Unavailable";
+
+        
+        } else if (scan.status === "error") {
+          aiDetection.textContent = "Error";
+
+
+        } else {
+          aiDetection.textContent = "Pending";
+
+  
+        }
+
+        aiCell.appendChild(aiDetection);
+
+        /* DATE */
+
+        const dateCell = document.createElement("td");
+
+        dateCell.textContent = scan.created_at
+          ? new Date(scan.created_at).toLocaleString("en-PH", {
+              year: "numeric",
+
+              month: "short",
+
+              day: "numeric",
+
+              hour: "numeric",
+
+              minute: "2-digit",
+            })
+          : "—";
+
+        /* SCANNED BY */
+
+        const scannedByCell = document.createElement("td");
+
+        scannedByCell.textContent = scan.scanned_by || "Chairperson";
+
+        /* REPORT */
+
+        const reportCell = document.createElement("td");
+
+        reportCell.className = "action-btn-cell";
+
+        const reportButton = document.createElement("button");
+
+        reportButton.type = "button";
+
+        reportButton.className = "similarity-report-button";
+
+        const reportReady =
+          scan.status === "completed" && scan.export_status === "completed";
+
+        const reportError =
+          scan.status === "completed" && scan.export_status === "error";
+
+        if (reportReady) {
+          reportButton.textContent = "View Report";
+
+          reportButton.addEventListener("click", function () {
+            openDetailedReport(scan.plagiarism_record_id);
+          });
+        } else if (reportError) {
+          reportButton.textContent = "Retry Report";
+
+          reportButton.classList.add("retry");
+
+          reportButton.addEventListener("click", function () {
+            retryDetailedReport(scan.plagiarism_record_id, reportButton);
+          });
+        } else {
+          reportButton.disabled = true;
+
+          if (scan.status === "error") {
+            reportButton.textContent = "Unavailable";
+          } else if (scan.status === "completed") {
+            reportButton.textContent = "Preparing...";
+          } else {
+            reportButton.textContent = "Scanning...";
+          }
+        }
+
+        reportCell.appendChild(reportButton);
+
+        /* APPEND */
+
+        row.appendChild(fileCell);
+
+        row.appendChild(statusCell);
+
+        row.appendChild(similarityCell);
+
+        row.appendChild(aiCell);
+
+        row.appendChild(dateCell);
+
+        row.appendChild(scannedByCell);
+
+        row.appendChild(reportCell);
+
+        return row;
+      }
+
+      /* =========================================================
+           OPEN DETAILED REPORT
+        ========================================================= */
+
+      function openDetailedReport(plagiarismRecordId) {
+        if (!groupId || !plagiarismRecordId) {
+          showNotification("No similarity report was selected.", "error");
+
+          return;
+        }
+
+        window.location.href =
+          `chairpersonmanuscriptplagiarismreport2.html` +
+          `?groupId=${encodeURIComponent(groupId)}` +
+          `&plagiarismRecordId=${encodeURIComponent(plagiarismRecordId)}`;
+      }
+
+      /* =========================================================
+           RETRY DETAILED EXPORT
+        ========================================================= */
+
+      async function retryDetailedReport(plagiarismRecordId, button) {
+        if (!plagiarismRecordId) {
+          return;
+        }
+
+        button.disabled = true;
+
+        button.textContent = "Retrying...";
+
+        try {
+          const response = await fetch(
+            `/chairperson/copyleaks/prepare-report/${encodeURIComponent(
+              plagiarismRecordId,
+            )}`,
+            {
+              method: "POST",
+
+              credentials: "include",
+
+              headers: {
+                "Content-Type": "application/json",
+              },
+
+              body: JSON.stringify({
+                groupId: Number(groupId),
+              }),
+            },
+          );
+
+          const data = await response.json();
+
+          if (!response.ok && response.status !== 202) {
+            throw new Error(data.message || "Failed to retry detailed report.");
+          }
+
+          showNotification(
+            "The detailed similarity report is being prepared again.",
+            "success",
+          );
+
+          await loadPlagiarismHistory();
+        } catch (error) {
+          console.error("RETRY REPORT ERROR:", error);
+
+          showNotification(
+            error.message || "Failed to retry the detailed report.",
+            "error",
+          );
+
+          await loadPlagiarismHistory();
+        }
+      }
+
+      /* =========================================================
+           REFRESH DATA
+        ========================================================= */
+
+  async function refreshSimilarityData() {
+
+    const results =
+        await Promise.allSettled([
+            loadPlagiarismSubmission(),
+            loadPlagiarismHistory()
+        ]);
+
+    results.forEach(
+        (
+            result,
+            index
+        ) => {
+
+            if (
+                result.status ===
+                "rejected"
+            ) {
+
+                console.error(
+                    index === 0
+                        ? "SUBMISSION REFRESH ERROR:"
+                        : "HISTORY REFRESH ERROR:",
+
+                    result.reason
+                );
+
+            }
+
+        }
+    );
+
+}
+
+      /* =========================================================
+           POLLING
+        ========================================================= */
+
+      function startPolling() {
+        if (pollingTimer) {
+          clearInterval(pollingTimer);
+        }
+
+        pollingTimer = setInterval(refreshSimilarityData, 5000);
+      }
+
+      function stopPolling() {
+        if (pollingTimer) {
+          clearInterval(pollingTimer);
+
+          pollingTimer = null;
+        }
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          stopPolling();
+        } else {
+          refreshSimilarityData();
+
+          startPolling();
+        }
+      });
+
+      /* =========================================================
+           GROUP INFO
+        ========================================================= */
+
+      document
+        .getElementById("groupInfoBtn")
+        .addEventListener("click", function () {
+          if (!groupId) {
+            showNotification("No group selected.", "error");
+
+            return;
+          }
+
+          window.location.href = `chairpersonmanuscriptgroupinfo.html?groupId=${encodeURIComponent(
+            groupId,
+          )}`;
+        });
+
+      /* =========================================================
+           BACK
+        ========================================================= */
+
+      document
+        .getElementById("backToManuscriptBtn")
+        .addEventListener("click", function () {
+          if (groupId) {
+            window.location.href = `chairpersonmanuscriptmain.html?groupId=${encodeURIComponent(
+              groupId,
+            )}`;
+          } else {
+            window.location.href = "chairpersonmanuscript.html";
+          }
+        });
+
+      /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+      const logoutModal = document.getElementById("logoutModalOverlay");
+
+      document
+        .getElementById("openLogoutModal")
+        .addEventListener("click", function (event) {
+          event.preventDefault();
+
+          logoutModal.classList.remove("hidden");
+        });
+
+      document
+        .getElementById("cancelLogout")
+        .addEventListener("click", function () {
+          logoutModal.classList.add("hidden");
+        });
+
+      document
+        .getElementById("confirmLogout")
+        .addEventListener("click", function () {
+          window.location.href = "/logout";
+        });
+
+      logoutModal.addEventListener("click", function (event) {
+        if (event.target === logoutModal) {
+          logoutModal.classList.add("hidden");
+        }
+      });
+
+      /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+      async function initializePage() {
+        try {
+          if (!groupId) {
+            showNotification("No research group was selected.", "error");
+
+            setTimeout(function () {
+              window.location.href = "chairpersonmanuscript.html";
+            }, 1200);
+
+            return;
+          }
+
+          await loadChairpersonProfile();
+
+          await refreshSimilarityData();
+
+          if (
+            currentSubmissionId &&
+            ["waiting", "error"].includes(currentSubmissionStatus)
+          ) {
+            /*
+             * Don't await this.
+             * The page can continue operating while
+             * Copyleaks calculates the exact cost.
+             */
+            startCopyleaksCreditCheck();
+          }
+
+          startPolling();
+        } catch (error) {
+          console.error("SIMILARITY PAGE INITIALIZATION ERROR:", error);
+
+          showNotification(
+            "Unable to load the similarity report page.",
+            "error",
+          );
+        }
+      }
+
+      initializePage();
+    </script>
+  </body>
+</html>

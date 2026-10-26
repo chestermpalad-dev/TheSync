@@ -1,0 +1,4927 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+
+<head>
+
+<base href="/">
+
+    <meta charset="UTF-8">
+
+
+
+    <meta
+
+        name="viewport"
+
+        content="width=device-width, initial-scale=1.0"
+
+    >
+
+
+
+    <title>
+
+        TheSync - Student Full Transcripts
+
+    </title>
+
+
+
+    <link
+
+        rel="stylesheet"
+
+        href="student.css"
+
+    >
+
+<style>
+
+    /* =========================================================
+
+       TRANSCRIPT AI DISCLAIMER
+
+    ========================================================= */
+
+
+
+    .student-transcript-title-row {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 8px;
+
+    }
+
+
+
+    .transcript-ai-disclaimer {
+
+        position: relative;
+
+
+
+        display: inline-flex;
+
+        align-items: center;
+
+
+
+        flex-shrink: 0;
+
+    }
+
+
+
+    .transcript-ai-disclaimer-button {
+
+        width: 20px;
+
+        height: 20px;
+
+
+
+        padding: 0;
+
+
+
+        border: 1.5px solid #d19a00;
+
+        border-radius: 50%;
+
+
+
+        background: #fff8df;
+
+        color: #9a6d00;
+
+
+
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+
+
+        font-family: inherit;
+
+        font-size: 13px;
+
+        font-weight: 800;
+
+        line-height: 1;
+
+
+
+        cursor: help;
+
+
+
+        transition:
+
+            background-color 0.2s ease,
+
+            border-color 0.2s ease,
+
+            transform 0.2s ease;
+
+    }
+
+
+
+    .transcript-ai-disclaimer-button:hover,
+
+    .transcript-ai-disclaimer-button:focus-visible {
+
+        background: #ffefb3;
+
+        border-color: #b77c00;
+
+
+
+        transform: scale(1.05);
+
+
+
+        outline: none;
+
+    }
+
+
+
+    .transcript-ai-disclaimer-tooltip {
+
+        position: absolute;
+
+
+
+        top: calc(100% + 10px);
+
+        left: 50%;
+
+
+
+        width: min(
+
+            340px,
+
+            calc(100vw - 40px)
+
+        );
+
+
+
+        padding: 14px 15px;
+
+
+
+        border-radius: 10px;
+
+
+
+        background: #17211c;
+
+        color: #ffffff;
+
+
+
+        box-shadow:
+
+            0 12px 30px
+
+            rgba(0, 0, 0, 0.18);
+
+
+
+        opacity: 0;
+
+        visibility: hidden;
+
+
+
+        transform:
+
+            translateX(-50%)
+
+            translateY(-4px);
+
+
+
+        transition:
+
+            opacity 0.18s ease,
+
+            visibility 0.18s ease,
+
+            transform 0.18s ease;
+
+
+
+        pointer-events: none;
+
+
+
+        z-index: 1000;
+
+    }
+
+
+
+    .transcript-ai-disclaimer-tooltip::before {
+
+        content: "";
+
+
+
+        position: absolute;
+
+
+
+        top: -6px;
+
+        left: 50%;
+
+
+
+        width: 12px;
+
+        height: 12px;
+
+
+
+        background: #17211c;
+
+
+
+        transform:
+
+            translateX(-50%)
+
+            rotate(45deg);
+
+    }
+
+
+
+    .transcript-ai-disclaimer:hover
+
+    .transcript-ai-disclaimer-tooltip,
+
+    .transcript-ai-disclaimer:focus-within
+
+    .transcript-ai-disclaimer-tooltip {
+
+        opacity: 1;
+
+        visibility: visible;
+
+
+
+        transform:
+
+            translateX(-50%)
+
+            translateY(0);
+
+    }
+
+
+
+    .transcript-ai-disclaimer-tooltip-title {
+
+        display: block;
+
+
+
+        margin-bottom: 7px;
+
+
+
+        color: #ffffff;
+
+
+
+        font-size: 13px;
+
+        font-weight: 700;
+
+        line-height: 1.4;
+
+    }
+
+
+
+    .transcript-ai-disclaimer-tooltip-text {
+
+        display: block;
+
+
+
+        color:
+
+            rgba(
+
+                255,
+
+                255,
+
+                255,
+
+                0.82
+
+            );
+
+
+
+        font-size: 12.5px;
+
+        font-weight: 400;
+
+        line-height: 1.5;
+
+    }
+
+
+
+    @media (max-width: 620px) {
+
+
+
+        .transcript-ai-disclaimer-tooltip {
+
+            left: 0;
+
+
+
+            width: min(
+
+                300px,
+
+                calc(100vw - 35px)
+
+            );
+
+
+
+            transform:
+
+                translateX(0)
+
+                translateY(-4px);
+
+        }
+
+
+
+        .transcript-ai-disclaimer:hover
+
+        .transcript-ai-disclaimer-tooltip,
+
+        .transcript-ai-disclaimer:focus-within
+
+        .transcript-ai-disclaimer-tooltip {
+
+            transform:
+
+                translateX(0)
+
+                translateY(0);
+
+        }
+
+
+
+        .transcript-ai-disclaimer-tooltip::before {
+
+            left: 5px;
+
+
+
+            transform:
+
+                translateX(0)
+
+                rotate(45deg);
+
+        }
+
+    }
+
+</style>
+
+<link rel="stylesheet" href="/defense-fulltranscript-assemblyai.css" />
+
+<style>
+/* TheSync: match the Chairperson transcript controls and download placement. */
+.full-transcript-card .ts-fulltranscript-search,
+.full-transcript-card .ts-fulltranscript-counter,
+.full-transcript-card .ts-fulltranscript-guidance,
+.student-full-transcript-card .ts-fulltranscript-search,
+.student-full-transcript-card .ts-fulltranscript-counter,
+.student-full-transcript-card .ts-fulltranscript-guidance,
+.full-transcript-card .ts-fulltranscript-toolbar[hidden],
+.student-full-transcript-card .ts-fulltranscript-toolbar[hidden] {
+    display: none !important;
+}
+.full-transcript-download-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 18px 22px 22px;
+    margin-top: 12px;
+    border-top: 1px solid #e5e7eb;
+}
+.full-transcript-download-footer[hidden],
+.full-transcript-card [hidden],
+.student-full-transcript-card [hidden] {
+    display: none !important;
+}
+.full-transcript-download-footer a,
+.full-transcript-download-footer button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #176b42;
+    color: #fff;
+    text-decoration: none;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.full-transcript-download-footer a:hover,
+.full-transcript-download-footer button:hover {
+    background: #115432;
+}
+@media (max-width: 620px) {
+    .full-transcript-download-footer { padding: 16px; }
+    .full-transcript-download-footer a,
+    .full-transcript-download-footer button { width: 100%; }
+}
+</style>
+</head>
+
+
+
+
+
+<body class="student-full-transcript-page">
+
+
+
+    <div class="app-container">
+
+
+
+
+
+        <!-- =====================================================
+
+             SIDEBAR
+
+        ====================================================== -->
+
+
+
+        <aside
+
+            id="studentSidebar"
+
+            class="sidebar"
+
+        >
+
+
+
+            <div class="sidebar-brand">
+
+
+
+                <img
+
+                    src="logo.png"
+
+                    alt="TheSync Logo"
+
+                    class="brand-logo"
+
+                >
+
+
+
+
+
+                <div class="sidebar-brand-text">
+
+
+
+                    <span class="brand-text">
+
+                        TheSync
+
+                    </span>
+
+
+
+                    <span class="brand-system-label">
+
+                        Student Portal
+
+                    </span>
+
+
+
+                </div>
+
+
+
+
+
+                <button
+
+                    type="button"
+
+                    id="closeSidebarBtn"
+
+                    class="sidebar-close-btn"
+
+                    aria-label="Close navigation"
+
+                >
+
+                    ×
+
+                </button>
+
+
+
+            </div>
+
+
+
+
+
+            <nav class="sidebar-nav">
+
+
+
+
+
+                <div class="sidebar-section-label">
+
+                    Workspace
+
+                </div>
+
+
+
+
+
+                <a
+
+                    href="studentdb.html"
+
+                    class="nav-item"
+
+                >
+
+
+
+                    <img
+
+                        src="home.png"
+
+                        alt="Dashboard"
+
+                        class="nav-icon"
+
+                    >
+
+
+
+                    <span class="nav-label">
+
+                        Dashboard
+
+                    </span>
+
+
+
+                </a>
+
+
+
+
+
+                <a
+
+                    href="studentmanuscript.html"
+
+                    id="manuscriptNav"
+
+                    class="nav-item active"
+
+                >
+
+
+
+                    <img
+
+                        src="manuscript.png"
+
+                        alt="Manuscript"
+
+                        class="nav-icon"
+
+                    >
+
+
+
+                    <span class="nav-label">Research Groups</span>
+
+
+
+                </a>
+
+
+
+
+
+                <a
+
+                    href="studenttemplate.html"
+
+                    class="nav-item"
+
+                >
+
+
+
+                    <img
+
+                        src="template.png"
+
+                        alt="Template"
+
+                        class="nav-icon"
+
+                    >
+
+
+
+                    <span class="nav-label">
+
+                        Template
+
+                    </span>
+
+
+
+                </a>
+
+
+
+
+
+                <a
+
+                    href="studentarchive.html"
+
+                    class="nav-item"
+
+                >
+
+
+
+                    <img
+
+                        src="archive.png"
+
+                        alt="Archive"
+
+                        class="nav-icon"
+
+                    >
+
+
+
+                    <span class="nav-label">Repository</span>
+
+
+
+                </a>
+
+
+
+
+
+                <a
+
+                    href="studentannouncement.html"
+
+                    class="nav-item"
+
+                >
+
+
+
+                    <img
+
+                        src="announcement.png"
+
+                        alt="Announcements"
+
+                        class="nav-icon"
+
+                    >
+
+
+
+                    <span class="nav-label">
+
+                        Announcements
+
+                    </span>
+
+
+
+                </a>
+
+
+
+
+
+                <div class="sidebar-section-label account-label">
+
+                    Account
+
+                </div>
+
+
+
+
+
+                <a
+
+                    href="studentprofile.html"
+
+                    class="nav-item"
+
+                >
+
+
+
+                    <img
+
+                        src="settings.png"
+
+                        alt="Profile"
+
+                        class="nav-icon"
+
+                    >
+
+
+
+                    <span class="nav-label">
+
+                        Profile
+
+                    </span>
+
+
+
+                </a>
+
+
+
+            </nav>
+
+
+
+
+
+            <div class="sidebar-bottom">
+
+
+
+                <a
+
+                    href="#"
+
+                    id="openLogoutModal"
+
+                    class="nav-item"
+
+                >
+
+
+
+                    <img
+
+                        src="logout.png"
+
+                        alt="Logout"
+
+                        class="nav-icon"
+
+                    >
+
+
+
+                    <span class="nav-label">
+
+                        Logout
+
+                    </span>
+
+
+
+                </a>
+
+
+
+            </div>
+
+
+
+        </aside>
+
+
+
+
+
+        <!-- =====================================================
+
+             MOBILE BACKDROP
+
+        ====================================================== -->
+
+
+
+        <div
+
+            id="sidebarBackdrop"
+
+            class="sidebar-backdrop"
+
+        ></div>
+
+
+
+
+
+        <!-- =====================================================
+
+             MAIN
+
+        ====================================================== -->
+
+
+
+        <main class="main-content">
+
+
+
+
+
+            <!-- =================================================
+
+                 HEADER
+
+            ================================================== -->
+
+
+
+            <header class="top-header">
+
+
+
+
+
+                <div class="top-header-left">
+
+
+
+                    <button
+
+                        type="button"
+
+                        id="openSidebarBtn"
+
+                        class="mobile-menu-btn"
+
+                        aria-label="Open navigation"
+
+                    >
+
+                        ☰
+
+                    </button>
+
+
+
+
+
+                    <div class="header-page-info">
+
+
+
+                        <strong>
+
+                            Full Transcripts
+
+                        </strong>
+
+
+
+                        <span>
+
+                            Completed Defense
+
+                        </span>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+
+
+                <div class="user-profile-pill">
+
+
+
+                    <div class="user-info">
+
+
+
+                        <span
+
+                            id="studentName"
+
+                            class="user-name"
+
+                        >
+
+                            Student
+
+                        </span>
+
+
+
+
+
+                        <span
+
+                            id="studentClassInfo"
+
+                            class="user-role"
+
+                        >
+
+                            Student
+
+                        </span>
+
+
+
+                    </div>
+
+
+
+
+
+                    <img
+
+                        id="profileAvatar"
+
+                        src="/user-avatar.png"
+
+                        alt="User Profile"
+
+                        class="profile-avatar"
+
+                    >
+
+
+
+                </div>
+
+
+
+            </header>
+
+
+
+
+
+            <!-- =================================================
+
+                 CONTENT
+
+            ================================================== -->
+
+
+
+            <div class="content-wrapper">
+
+
+
+
+
+                <!-- ===============================================
+
+                     BACK
+
+                ================================================ -->
+
+
+
+                <div class="student-full-transcript-toolbar">
+
+
+
+                    <button
+
+                        type="button"
+
+                        id="backToDefenseReportBtn"
+
+                        class="student-full-transcript-back-button"
+
+                    >
+
+                        ← Back to Defense Report
+
+                    </button>
+
+
+
+                </div>
+
+
+
+
+
+                <!-- ===============================================
+
+                     HEADING
+
+                ================================================ -->
+
+
+
+                <div class="student-full-transcript-heading">
+
+
+
+
+
+                    <div class="student-full-transcript-heading-main">
+
+
+
+                        <span class="page-heading-label">
+
+                            Full Transcripts
+
+                        </span>
+
+
+
+
+
+                        <h1
+
+                            id="manuscriptTitle"
+
+                            class="page-title"
+
+                        >
+
+                            Loading manuscript...
+
+                        </h1>
+
+
+
+
+
+                        <p class="page-description">
+
+                            Review the complete voice transcripts
+
+                            recorded during this exact completed
+
+                            defense session.
+
+                        </p>
+
+
+
+                    </div>
+
+
+
+
+
+                    <button
+
+                        type="button"
+
+                        id="groupInfoBtn"
+
+                        class="student-full-transcript-group-button"
+
+                    >
+
+                        Group Information
+
+
+
+                        <span>
+
+                            →
+
+                        </span>
+
+                    </button>
+
+
+
+                </div>
+
+
+
+
+
+                <!-- ===============================================
+
+                     DEFENSE INFORMATION
+
+                ================================================ -->
+
+
+
+                <div class="student-full-transcript-summary-grid">
+
+
+
+
+
+                    <div class="student-full-transcript-summary-card">
+
+
+
+                        <span class="student-full-transcript-summary-label">
+
+                            Activity
+
+                        </span>
+
+
+
+
+
+                        <span
+
+                            id="activityNameDisplay"
+
+                            class="student-full-transcript-summary-value"
+
+                        >
+
+                            Loading...
+
+                        </span>
+
+
+
+                    </div>
+
+
+
+
+
+                    <div class="student-full-transcript-summary-card">
+
+
+
+                        <span class="student-full-transcript-summary-label">
+
+                            Completed Date
+
+                        </span>
+
+
+
+
+
+                        <span
+
+                            id="defenseDateDisplay"
+
+                            class="student-full-transcript-summary-value"
+
+                        >
+
+                            Loading...
+
+                        </span>
+
+
+
+                    </div>
+
+
+
+
+
+                    <div class="student-full-transcript-summary-card">
+
+
+
+                        <span class="student-full-transcript-summary-label">
+
+                            Remarks
+
+                        </span>
+
+
+
+
+
+                        <span
+
+                            id="remarksDisplay"
+
+                            class="student-full-transcript-summary-value"
+
+                        >
+
+                            Loading...
+
+                        </span>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+
+
+                <!-- ===============================================
+
+                     TRANSCRIPTS
+
+                ================================================ -->
+
+
+
+                <!-- ===============================================
+
+     TRANSCRIPTS
+
+\================================================ -->
+
+
+
+<section class="student-full-transcript-card">
+
+
+
+
+
+    <div class="student-full-transcript-card-header">
+
+
+
+
+
+        <div class="student-full-transcript-card-heading">
+
+
+
+    <div class="student-transcript-title-row">
+
+
+
+        <h2>
+
+            Defense Conversation
+
+        </h2>
+
+
+
+
+
+        <div class="transcript-ai-disclaimer">
+
+
+
+            <button
+
+                type="button"
+
+                class="transcript-ai-disclaimer-button"
+
+                aria-label="About AI-generated transcript"
+
+                aria-describedby="transcriptAiDisclaimer"
+
+            >
+
+                !
+
+            </button>
+
+
+
+
+
+            <div
+
+                id="transcriptAiDisclaimer"
+
+                class="transcript-ai-disclaimer-tooltip"
+
+                role="tooltip"
+
+            >
+
+
+
+                <span class="transcript-ai-disclaimer-tooltip-title">
+
+                    AI-Generated Transcript
+
+                </span>
+
+
+
+
+
+                <span class="transcript-ai-disclaimer-tooltip-text">
+
+                    Generated from the completed defense recording using AssemblyAI speech recognition and speaker diarization.
+
+                    Transcripts may contain inaccuracies due to background noise,
+
+                    overlapping speech, accents, microphone quality, or technical terminology.
+
+                    Please verify important information when necessary.
+
+                </span>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+    <p>
+
+        AssemblyAI identifies speakers by voice, not by their real names.
+        Confirm the transcript and the speakers before using it as defense evidence.
+
+    </p>
+
+
+
+</div>
+
+
+
+
+
+        <div class="student-full-transcript-card-badges">
+
+
+
+            <span
+
+                id="speakerCountBadge"
+
+                class="status-badge status-neutral"
+
+            >
+
+                Loading
+
+            </span>
+
+
+
+
+
+            <span
+
+                id="transcriptStatusBadge"
+
+                class="status-badge status-neutral"
+
+            >
+
+                Loading
+
+            </span>
+
+
+
+        </div>
+
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+    <div
+
+        id="transcriptsContainer"
+
+        class="student-transcripts-display"
+
+    >
+
+
+
+
+
+        <div class="student-full-transcript-state">
+
+
+
+
+
+            <div class="student-full-transcript-state-icon">
+
+                TXT
+
+            </div>
+
+
+
+
+
+            <div class="student-full-transcript-state-title">
+
+                Loading transcripts
+
+            </div>
+
+
+
+
+
+            <div class="student-full-transcript-state-text">
+
+                Retrieving recorded defense transcripts.
+
+            </div>
+
+
+
+
+
+            <div class="student-full-transcript-loading-dots">
+
+
+
+                <span class="student-full-transcript-loading-dot"></span>
+
+
+
+                <span class="student-full-transcript-loading-dot"></span>
+
+
+
+                <span class="student-full-transcript-loading-dot"></span>
+
+
+
+            </div>
+
+
+
+
+
+        </div>
+
+
+
+
+
+    </div>
+
+    <!-- Download Transcript stays below all defense conversation entries. -->
+    <div id="transcriptDownloadFooter" class="full-transcript-download-footer" hidden></div>
+
+
+
+
+
+</section>
+
+
+
+            </div>
+
+
+
+        </main>
+
+
+
+    </div>
+
+
+
+
+
+    <!-- =========================================================
+
+         LOGOUT MODAL
+
+    ========================================================== -->
+
+
+
+    <div
+
+        id="logoutModalOverlay"
+
+        class="modal-overlay hidden"
+
+    >
+
+
+
+        <div class="logout-modal-card">
+
+
+
+
+
+            <div class="modal-icon">
+
+                !
+
+            </div>
+
+
+
+
+
+            <h2 class="modal-message">
+
+                Logout from TheSync?
+
+            </h2>
+
+
+
+
+
+            <p class="modal-description">
+
+                Your current session will be closed
+
+                and you will need to sign in again
+
+                to continue.
+
+            </p>
+
+
+
+
+
+            <div class="modal-action-row">
+
+
+
+                <button
+
+                    id="cancelLogout"
+
+                    type="button"
+
+                    class="btn-modal-action"
+
+                >
+
+                    Cancel
+
+                </button>
+
+
+
+
+
+                <button
+
+                    id="confirmLogout"
+
+                    type="button"
+
+                    class="
+
+                        btn-modal-action
+
+                        btn-modal-danger
+
+                    "
+
+                >
+
+                    Logout
+
+                </button>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+    <!-- =========================================================
+
+         NOTIFICATION
+
+    ========================================================== -->
+
+
+
+    <div
+
+        id="popupNotif"
+
+        class="popup-notif"
+
+        aria-live="polite"
+
+    ></div>
+
+
+
+
+
+    <script src="/defense-fulltranscript-assemblyai.js"></script>
+    <script>
+
+
+
+        /* =========================================================
+
+           URL PARAMETERS
+
+        ========================================================= */
+
+
+
+        const params =
+
+            new URLSearchParams(
+
+                window.location.search
+
+            );
+
+
+
+
+
+        let currentGroupId =
+
+            params.get(
+
+                "groupId"
+
+            );
+
+
+
+
+
+        const defenseRecordId =
+
+            params.get(
+
+                "defenseRecordId"
+
+            );
+
+
+
+
+
+        /* =========================================================
+
+           STATE
+
+        ========================================================= */
+
+
+
+        let notificationTimeout =
+
+            null;
+
+
+
+
+
+        /* =========================================================
+
+           ELEMENTS
+
+        ========================================================= */
+
+
+
+        const manuscriptTitle =
+
+            document.getElementById(
+
+                "manuscriptTitle"
+
+            );
+
+
+
+
+
+        const activityNameDisplay =
+
+            document.getElementById(
+
+                "activityNameDisplay"
+
+            );
+
+
+
+
+
+        const defenseDateDisplay =
+
+            document.getElementById(
+
+                "defenseDateDisplay"
+
+            );
+
+
+
+
+
+        const remarksDisplay =
+
+            document.getElementById(
+
+                "remarksDisplay"
+
+            );
+
+
+
+
+
+        const transcriptsContainer =
+
+            document.getElementById(
+
+                "transcriptsContainer"
+
+            );
+
+
+
+
+
+        const speakerCountBadge =
+
+            document.getElementById(
+
+                "speakerCountBadge"
+
+            );
+
+
+
+
+
+        const transcriptStatusBadge =
+
+            document.getElementById(
+
+                "transcriptStatusBadge"
+
+            );
+
+
+
+
+
+        /* =========================================================
+
+           NOTIFICATION
+
+        ========================================================= */
+
+
+
+        function showNotification(
+
+            message,
+
+            type = "info"
+
+        ) {
+
+
+
+            const popup =
+
+                document.getElementById(
+
+                    "popupNotif"
+
+                );
+
+
+
+
+
+            clearTimeout(
+
+                notificationTimeout
+
+            );
+
+
+
+
+
+            popup.textContent =
+
+                message;
+
+
+
+
+
+            popup.className =
+
+                "popup-notif";
+
+
+
+
+
+            if (
+
+                type === "success"
+
+            ) {
+
+
+
+                popup.classList.add(
+
+                    "popup-success"
+
+                );
+
+
+
+            }
+
+
+
+            else if (
+
+                type === "error"
+
+            ) {
+
+
+
+                popup.classList.add(
+
+                    "popup-error"
+
+                );
+
+
+
+            }
+
+
+
+            else if (
+
+                type === "warning"
+
+            ) {
+
+
+
+                popup.classList.add(
+
+                    "popup-warning"
+
+                );
+
+
+
+            }
+
+
+
+            else {
+
+
+
+                popup.classList.add(
+
+                    "popup-info"
+
+                );
+
+
+
+            }
+
+
+
+
+
+            popup.style.display =
+
+                "block";
+
+
+
+
+
+            notificationTimeout =
+
+                setTimeout(
+
+                    function () {
+
+
+
+                        popup.style.display =
+
+                            "none";
+
+
+
+                    },
+
+                    3000
+
+                );
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           MOBILE SIDEBAR
+
+        ========================================================= */
+
+
+
+        const sidebar =
+
+            document.getElementById(
+
+                "studentSidebar"
+
+            );
+
+
+
+
+
+        const sidebarBackdrop =
+
+            document.getElementById(
+
+                "sidebarBackdrop"
+
+            );
+
+
+
+
+
+        function openSidebar() {
+
+
+
+            sidebar.classList.add(
+
+                "sidebar-open"
+
+            );
+
+
+
+
+
+            sidebarBackdrop.classList.add(
+
+                "show"
+
+            );
+
+
+
+        }
+
+
+
+
+
+        function closeSidebar() {
+
+
+
+            sidebar.classList.remove(
+
+                "sidebar-open"
+
+            );
+
+
+
+
+
+            sidebarBackdrop.classList.remove(
+
+                "show"
+
+            );
+
+
+
+        }
+
+
+
+
+
+        document
+
+            .getElementById(
+
+                "openSidebarBtn"
+
+            )
+
+            .addEventListener(
+
+                "click",
+
+                openSidebar
+
+            );
+
+
+
+
+
+        document
+
+            .getElementById(
+
+                "closeSidebarBtn"
+
+            )
+
+            .addEventListener(
+
+                "click",
+
+                closeSidebar
+
+            );
+
+
+
+
+
+        sidebarBackdrop.addEventListener(
+
+            "click",
+
+            closeSidebar
+
+        );
+
+
+
+
+
+        window.addEventListener(
+
+            "resize",
+
+            function () {
+
+
+
+                if (
+
+                    window.innerWidth > 900
+
+                ) {
+
+
+
+                    closeSidebar();
+
+
+
+                }
+
+
+
+            }
+
+        );
+
+
+
+
+
+        /* =========================================================
+
+           SESSION CHECK
+
+        ========================================================= */
+
+
+
+        window.addEventListener(
+
+            "pageshow",
+
+            function () {
+
+
+
+                fetch(
+
+                    "/student/profile-data",
+
+                    {
+
+                        method:
+
+                            "GET",
+
+
+
+                        credentials:
+
+                            "include",
+
+
+
+                        cache:
+
+                            "no-store"
+
+                    }
+
+                )
+
+                    .then(
+
+                        response => {
+
+
+
+                            if (
+
+                                response.status === 401 ||
+
+                                response.status === 403
+
+                            ) {
+
+
+
+                                window.location.replace(
+
+                                    "/login.html"
+
+                                );
+
+
+
+
+
+                                return null;
+
+
+
+                            }
+
+
+
+
+
+                            if (
+
+                                !response.ok
+
+                            ) {
+
+
+
+                                throw new Error(
+
+                                    "Session check failed."
+
+                                );
+
+
+
+                            }
+
+
+
+
+
+                            return response.json();
+
+
+
+                        }
+
+                    )
+
+                    .catch(
+
+                        error => {
+
+
+
+                            console.error(
+
+                                "STUDENT SESSION ERROR:",
+
+                                error
+
+                            );
+
+
+
+
+
+                            window.location.replace(
+
+                                "/login.html"
+
+                            );
+
+
+
+                        }
+
+                    );
+
+
+
+            }
+
+        );
+
+
+
+
+
+        /* =========================================================
+
+           LOAD PROFILE
+
+        ========================================================= */
+
+
+
+        async function loadProfile() {
+
+
+
+            const response =
+
+                await fetch(
+
+                    "/student/profile-data",
+
+                    {
+
+                        method:
+
+                            "GET",
+
+
+
+                        credentials:
+
+                            "include",
+
+
+
+                        cache:
+
+                            "no-store"
+
+                    }
+
+                );
+
+
+
+
+
+            if (
+
+                response.status === 401 ||
+
+                response.status === 403
+
+            ) {
+
+
+
+                window.location.replace(
+
+                    "/login.html"
+
+                );
+
+
+
+
+
+                throw new Error(
+
+                    "Unauthorized."
+
+                );
+
+
+
+            }
+
+
+
+
+
+            if (
+
+                !response.ok
+
+            ) {
+
+
+
+                throw new Error(
+
+                    "Failed to load Student profile."
+
+                );
+
+
+
+            }
+
+
+
+
+
+            const data =
+
+                await response.json();
+
+
+
+
+
+            const fullName =
+
+                [
+
+                    data.first_name,
+
+                    data.last_name
+
+                ]
+
+                    .filter(Boolean)
+
+                    .join(" ")
+
+                    .trim();
+
+
+
+
+
+            document
+
+                .getElementById(
+
+                    "studentName"
+
+                )
+
+                .textContent =
+
+                    fullName ||
+
+                    "Student";
+
+
+
+
+
+            const classInfo =
+
+                [
+
+                    data.department || "",
+
+                    data.year_level || "",
+
+                    data.block
+
+                        ? `- ${data.block}`
+
+                        : ""
+
+                ]
+
+                    .filter(Boolean)
+
+                    .join(" ");
+
+
+
+
+
+            document
+
+                .getElementById(
+
+                    "studentClassInfo"
+
+                )
+
+                .textContent =
+
+                    classInfo ||
+
+                    "Student";
+
+
+
+
+
+            const avatar =
+
+                document.getElementById(
+
+                    "profileAvatar"
+
+                );
+
+
+
+
+
+            avatar.src =
+
+                data.profile_pic
+
+                    ? `/uploads/${data.profile_pic}`
+
+                    : "/user-avatar.png";
+
+
+
+
+
+            avatar.onerror =
+
+                function () {
+
+
+
+                    this.onerror =
+
+                        null;
+
+
+
+
+
+                    this.src =
+
+                        "/user-avatar.png";
+
+
+
+                };
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           MANUSCRIPT NAVIGATION
+
+        ========================================================= */
+
+
+
+        document
+
+            .getElementById(
+
+                "manuscriptNav"
+
+            )
+
+            .addEventListener(
+
+                "click",
+
+                function (
+
+                    event
+
+                ) {
+
+
+
+                    event.preventDefault();
+
+
+
+
+
+                    fetch(
+
+                        "/student/check-group",
+
+                        {
+
+                            credentials:
+
+                                "include",
+
+
+
+                            cache:
+
+                                "no-store"
+
+                        }
+
+                    )
+
+                        .then(
+
+                            response => {
+
+
+
+                                if (
+
+                                    !response.ok
+
+                                ) {
+
+
+
+                                    throw new Error(
+
+                                        "Failed to check group."
+
+                                    );
+
+
+
+                                }
+
+
+
+
+
+                                return response.json();
+
+
+
+                            }
+
+                        )
+
+                        .then(
+
+                            data => {
+
+
+
+                                window.location.href =
+
+                                    data.hasGroup
+
+                                        ? "studentmanuscriptmain.html"
+
+                                        : "studentmanuscriptcreategroup.html";
+
+
+
+                            }
+
+                        )
+
+                        .catch(
+
+                            error => {
+
+
+
+                                console.error(
+
+                                    "GROUP CHECK ERROR:",
+
+                                    error
+
+                                );
+
+
+
+
+
+                                window.location.href =
+
+                                    "studentmanuscriptcreategroup.html";
+
+
+
+                            }
+
+                        );
+
+
+
+                }
+
+            );
+
+
+
+
+
+        /* =========================================================
+
+           FORMAT DATE
+
+        ========================================================= */
+
+
+
+        function formatDefenseDate(
+
+            value
+
+        ) {
+
+
+
+            if (
+
+                !value
+
+            ) {
+
+
+
+                return "—";
+
+
+
+            }
+
+
+
+
+
+            const date =
+
+                new Date(
+
+                    value
+
+                );
+
+
+
+
+
+            if (
+
+                Number.isNaN(
+
+                    date.getTime()
+
+                )
+
+            ) {
+
+
+
+                return "—";
+
+
+
+            }
+
+
+
+
+
+            return date.toLocaleDateString(
+
+                "en-PH",
+
+                {
+
+                    year:
+
+                        "numeric",
+
+
+
+                    month:
+
+                        "long",
+
+
+
+                    day:
+
+                        "numeric"
+
+                }
+
+            );
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           LOAD EXACT HISTORICAL DEFENSE
+
+        ========================================================= */
+
+
+
+        async function loadDefenseInformation() {
+
+
+
+            manuscriptTitle.textContent =
+
+                "Loading manuscript...";
+
+
+
+
+
+            activityNameDisplay.textContent =
+
+                "Loading...";
+
+
+
+
+
+            defenseDateDisplay.textContent =
+
+                "Loading...";
+
+
+
+
+
+            remarksDisplay.textContent =
+
+                "Loading...";
+
+
+
+
+
+            const response =
+
+                await fetch(
+
+                    `/student/defense-report/${
+
+                        encodeURIComponent(
+
+                            defenseRecordId
+
+                        )
+
+                    }`,
+
+                    {
+
+                        method:
+
+                            "GET",
+
+
+
+                        credentials:
+
+                            "include",
+
+
+
+                        cache:
+
+                            "no-store"
+
+                    }
+
+                );
+
+
+
+
+
+            if (
+
+                response.status === 401 ||
+
+                response.status === 403
+
+            ) {
+
+
+
+                window.location.replace(
+
+                    "/login.html"
+
+                );
+
+
+
+
+
+                throw new Error(
+
+                    "Unauthorized."
+
+                );
+
+
+
+            }
+
+
+
+
+
+            const result =
+
+                await response.json();
+
+
+
+
+
+            if (
+
+                !response.ok
+
+            ) {
+
+
+
+                throw new Error(
+
+                    result.message ||
+
+                    "Failed to load defense information."
+
+                );
+
+
+
+            }
+
+
+
+
+
+            const defense =
+
+                result.defense;
+
+
+
+
+
+            if (
+
+                !defense
+
+            ) {
+
+
+
+                throw new Error(
+
+                    "Defense record was not returned."
+
+                );
+
+
+
+            }
+
+
+
+
+
+            /* =====================================
+
+               VERIFY GROUP IF URL HAS ONE
+
+            ====================================== */
+
+
+
+            if (
+
+                currentGroupId &&
+
+                Number(
+
+                    defense.group_id
+
+                ) !==
+
+                Number(
+
+                    currentGroupId
+
+                )
+
+            ) {
+
+
+
+                throw new Error(
+
+                    "This defense does not belong to the selected research group."
+
+                );
+
+
+
+            }
+
+
+
+
+
+            /* =====================================
+
+               AUTHORITATIVE GROUP
+
+            ====================================== */
+
+
+
+            if (
+
+                defense.group_id
+
+            ) {
+
+
+
+                currentGroupId =
+
+                    defense.group_id;
+
+
+
+            }
+
+
+
+
+
+            /* =====================================
+
+               HISTORICAL TITLE
+
+            ====================================== */
+
+
+
+            manuscriptTitle.textContent =
+
+                defense.title ||
+
+                "Untitled Manuscript";
+
+
+
+
+
+            /* =====================================
+
+               ACTIVITY
+
+            ====================================== */
+
+
+
+            activityNameDisplay.textContent =
+
+                defense.activity_name ||
+
+                "Defense";
+
+
+
+
+
+            /* =====================================
+
+               DATE
+
+            ====================================== */
+
+
+
+            defenseDateDisplay.textContent =
+
+                formatDefenseDate(
+
+                    defense.completed_at
+
+                );
+
+
+
+
+
+            /* =====================================
+
+               REMARKS
+
+            ====================================== */
+
+
+
+            remarksDisplay.textContent =
+
+                defense.remarks ||
+
+                "No remarks";
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           SHOW TRANSCRIPT STATE
+
+        ========================================================= */
+
+
+
+        function showTranscriptState(
+
+            title,
+
+            message,
+
+            type = "normal"
+
+        ) {
+
+
+
+            transcriptsContainer.innerHTML =
+
+                "";
+
+
+
+
+
+            const state =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            state.className =
+
+                "student-full-transcript-state";
+
+
+
+
+
+            if (
+
+                type === "error"
+
+            ) {
+
+
+
+                state.classList.add(
+
+                    "error"
+
+                );
+
+
+
+            }
+
+
+
+
+
+            const icon =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            icon.className =
+
+                "student-full-transcript-state-icon";
+
+
+
+
+
+            icon.textContent =
+
+                type === "error"
+
+                    ? "!"
+
+                    : "TXT";
+
+
+
+
+
+            const titleElement =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            titleElement.className =
+
+                "student-full-transcript-state-title";
+
+
+
+
+
+            titleElement.textContent =
+
+                title;
+
+
+
+
+
+            const textElement =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            textElement.className =
+
+                "student-full-transcript-state-text";
+
+
+
+
+
+            textElement.textContent =
+
+                message;
+
+
+
+
+
+            state.appendChild(
+
+                icon
+
+            );
+
+
+
+
+
+            state.appendChild(
+
+                titleElement
+
+            );
+
+
+
+
+
+            state.appendChild(
+
+                textElement
+
+            );
+
+
+
+
+
+            transcriptsContainer.appendChild(
+
+                state
+
+            );
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           SHOW LOADING TRANSCRIPT STATE
+
+        ========================================================= */
+
+
+
+        function showTranscriptLoading() {
+
+
+
+            transcriptsContainer.innerHTML =
+
+                `
+
+                    <div class="student-full-transcript-state">
+
+
+
+                        <div class="student-full-transcript-state-icon">
+
+                            TXT
+
+                        </div>
+
+
+
+                        <div class="student-full-transcript-state-title">
+
+                            Loading transcripts
+
+                        </div>
+
+
+
+                        <div class="student-full-transcript-state-text">
+
+                            Retrieving recorded defense transcripts.
+
+                        </div>
+
+
+
+                        <div class="student-full-transcript-loading-dots">
+
+
+
+                            <span class="student-full-transcript-loading-dot"></span>
+
+
+
+                            <span class="student-full-transcript-loading-dot"></span>
+
+
+
+                            <span class="student-full-transcript-loading-dot"></span>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+                `;
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           SPEAKER INITIALS
+
+        ========================================================= */
+
+
+
+        function getSpeakerInitials(
+
+            item
+
+        ) {
+
+
+
+            const first =
+
+                String(
+
+                    item.first_name ||
+
+                    ""
+
+                )
+
+                    .trim()
+
+                    .charAt(0);
+
+
+
+
+
+            const last =
+
+                String(
+
+                    item.last_name ||
+
+                    ""
+
+                )
+
+                    .trim()
+
+                    .charAt(0);
+
+
+
+
+
+            return (
+
+                `${first}${last}`.trim() ||
+
+                "?"
+
+            );
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           COUNT WORDS
+
+        ========================================================= */
+
+
+
+        function countWords(
+
+            value
+
+        ) {
+
+
+
+            const text =
+
+                String(
+
+                    value ||
+
+                    ""
+
+                )
+
+                    .trim();
+
+
+
+
+
+            if (
+
+                !text
+
+            ) {
+
+
+
+                return 0;
+
+
+
+            }
+
+
+
+
+
+            return text
+
+                .split(
+
+                    /\s+/
+
+                )
+
+                .filter(
+
+                    Boolean
+
+                )
+
+                .length;
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           CREATE TRANSCRIPT BLOCK
+
+        ========================================================= */
+
+
+
+        function createTranscriptBlock(
+
+            item,
+
+            index
+
+        ) {
+
+
+
+            const block =
+
+                document.createElement(
+
+                    "article"
+
+                );
+
+
+
+
+
+            block.className =
+
+                "student-transcript-group-block";
+
+
+
+
+
+            /* =====================================
+
+               HEADER
+
+            ====================================== */
+
+
+
+            const header =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            header.className =
+
+                "student-transcript-speaker-header";
+
+
+
+
+
+            const speakerInfo =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            speakerInfo.className =
+
+                "student-transcript-speaker-info";
+
+
+
+
+
+            const avatar =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            avatar.className =
+
+                "student-transcript-speaker-avatar";
+
+
+
+
+
+            avatar.textContent =
+
+                getSpeakerInitials(
+
+                    item
+
+                );
+
+
+
+
+
+            const speakerDetails =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            speakerDetails.className =
+
+                "student-transcript-speaker-details";
+
+
+
+
+
+            const userLabel =
+
+                document.createElement(
+
+                    "span"
+
+                );
+
+
+
+
+
+            userLabel.className =
+
+                "student-transcript-user-label";
+
+
+
+
+
+            const fullName =
+
+                [
+
+                    item.first_name,
+
+                    item.middle_initial,
+
+                    item.last_name
+
+                ]
+
+                    .filter(Boolean)
+
+                    .join(" ")
+
+                    .trim();
+
+
+
+
+
+            userLabel.textContent =
+
+                fullName ||
+
+                "Unknown Speaker";
+
+
+
+
+
+            const roleLabel =
+
+                document.createElement(
+
+                    "span"
+
+                );
+
+
+
+
+
+            roleLabel.className =
+
+                "student-transcript-role-label";
+
+
+
+
+
+            roleLabel.textContent =
+
+                item.role ||
+
+                "Defense Participant";
+
+
+
+
+
+            speakerDetails.appendChild(
+
+                userLabel
+
+            );
+
+
+
+
+
+            speakerDetails.appendChild(
+
+                roleLabel
+
+            );
+
+
+
+
+
+            speakerInfo.appendChild(
+
+                avatar
+
+            );
+
+
+
+
+
+            speakerInfo.appendChild(
+
+                speakerDetails
+
+            );
+
+
+
+
+
+            const entryNumber =
+
+                document.createElement(
+
+                    "span"
+
+                );
+
+
+
+
+
+            entryNumber.className =
+
+                "student-transcript-entry-number";
+
+
+
+
+
+            entryNumber.textContent =
+
+                `Transcript ${index + 1}`;
+
+
+
+
+
+            header.appendChild(
+
+                speakerInfo
+
+            );
+
+
+
+
+
+            header.appendChild(
+
+                entryNumber
+
+            );
+
+
+
+
+
+            /* =====================================
+
+               BODY
+
+            ====================================== */
+
+
+
+            const body =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            body.className =
+
+                "student-transcript-body-wrapper";
+
+
+
+
+
+            const transcriptText =
+
+                document.createElement(
+
+                    "p"
+
+                );
+
+
+
+
+
+            transcriptText.className =
+
+                "student-transcript-body-text";
+
+
+
+
+
+            transcriptText.textContent =
+
+                item.transcript ||
+
+                "No transcript available.";
+
+
+
+
+
+            const wordCount =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            wordCount.className =
+
+                "student-transcript-word-count";
+
+
+
+
+
+            const totalWords =
+
+                countWords(
+
+                    item.transcript
+
+                );
+
+
+
+
+
+            wordCount.textContent =
+
+                `${totalWords} ${
+
+                    totalWords === 1
+
+                        ? "word"
+
+                        : "words"
+
+                }`;
+
+
+
+
+
+            body.appendChild(
+
+                transcriptText
+
+            );
+
+
+
+
+
+            body.appendChild(
+
+                wordCount
+
+            );
+
+
+
+
+
+            block.appendChild(
+
+                header
+
+            );
+
+
+
+
+
+            block.appendChild(
+
+                body
+
+            );
+
+
+
+
+
+            return block;
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           LOAD TRANSCRIPTS
+
+        ========================================================= */
+
+
+
+        async function loadStudentTranscripts() {
+    await window.TheSyncFullTranscript.load({
+      defenseRecordId,
+      container: transcriptsContainer,
+      speakerBadge: speakerCountBadge,
+      statusBadge: transcriptStatusBadge
+    });
+  }
+
+        /* =========================================================
+
+           GROUP INFO
+
+        ========================================================= */
+
+
+
+        document
+
+            .getElementById(
+
+                "groupInfoBtn"
+
+            )
+
+            .addEventListener(
+
+                "click",
+
+                function () {
+
+
+
+                    if (
+
+                        !currentGroupId
+
+                    ) {
+
+
+
+                        showNotification(
+
+                            "Research group information is unavailable.",
+
+                            "error"
+
+                        );
+
+
+
+
+
+                        return;
+
+
+
+                    }
+
+
+
+
+
+                    window.location.href =
+
+                        `studentmanuscriptcreategroupedit.html` +
+
+                        `?groupId=${
+
+                            encodeURIComponent(
+
+                                currentGroupId
+
+                            )
+
+                        }`;
+
+
+
+                }
+
+            );
+
+
+
+
+
+        /* =========================================================
+
+           BACK TO COMPLETED DEFENSE REPORT
+
+        ========================================================= */
+
+
+
+        document
+
+            .getElementById(
+
+                "backToDefenseReportBtn"
+
+            )
+
+            .addEventListener(
+
+                "click",
+
+                function () {
+
+
+
+                    if (
+
+                        currentGroupId &&
+
+                        defenseRecordId
+
+                    ) {
+
+
+
+                        window.location.href =
+
+                            `studentmanuscriptdefensereport2.html` +
+
+                            `?groupId=${
+
+                                encodeURIComponent(
+
+                                    currentGroupId
+
+                                )
+
+                            }` +
+
+                            `&defenseRecordId=${
+
+                                encodeURIComponent(
+
+                                    defenseRecordId
+
+                                )
+
+                            }`;
+
+
+
+
+
+                        return;
+
+
+
+                    }
+
+
+
+
+
+                    if (
+
+                        currentGroupId
+
+                    ) {
+
+
+
+                        window.location.href =
+
+                            `studentmanuscriptdefensereport.html` +
+
+                            `?groupId=${
+
+                                encodeURIComponent(
+
+                                    currentGroupId
+
+                                )
+
+                            }`;
+
+
+
+
+
+                        return;
+
+
+
+                    }
+
+
+
+
+
+                    window.location.href =
+
+                        "studentmanuscriptdefensereport.html";
+
+
+
+                }
+
+            );
+
+
+
+
+
+        /* =========================================================
+
+           LOGOUT
+
+        ========================================================= */
+
+
+
+        const logoutModal =
+
+            document.getElementById(
+
+                "logoutModalOverlay"
+
+            );
+
+
+
+
+
+        document
+
+            .getElementById(
+
+                "openLogoutModal"
+
+            )
+
+            .addEventListener(
+
+                "click",
+
+                function (
+
+                    event
+
+                ) {
+
+
+
+                    event.preventDefault();
+
+
+
+
+
+                    logoutModal.classList.remove(
+
+                        "hidden"
+
+                    );
+
+
+
+                }
+
+            );
+
+
+
+
+
+        document
+
+            .getElementById(
+
+                "cancelLogout"
+
+            )
+
+            .addEventListener(
+
+                "click",
+
+                function () {
+
+
+
+                    logoutModal.classList.add(
+
+                        "hidden"
+
+                    );
+
+
+
+                }
+
+            );
+
+
+
+
+
+        document
+
+            .getElementById(
+
+                "confirmLogout"
+
+            )
+
+            .addEventListener(
+
+                "click",
+
+                function () {
+
+
+
+                    window.location.replace(
+
+                        "/logout"
+
+                    );
+
+
+
+                }
+
+            );
+
+
+
+
+
+        logoutModal.addEventListener(
+
+            "click",
+
+            function (
+
+                event
+
+            ) {
+
+
+
+                if (
+
+                    event.target ===
+
+                    logoutModal
+
+                ) {
+
+
+
+                    logoutModal.classList.add(
+
+                        "hidden"
+
+                    );
+
+
+
+                }
+
+
+
+            }
+
+        );
+
+
+
+
+
+        /* =========================================================
+
+           ESCAPE
+
+        ========================================================= */
+
+
+
+        document.addEventListener(
+
+            "keydown",
+
+            function (
+
+                event
+
+            ) {
+
+
+
+                if (
+
+                    event.key !== "Escape"
+
+                ) {
+
+
+
+                    return;
+
+
+
+                }
+
+
+
+
+
+                closeSidebar();
+
+
+
+
+
+                logoutModal.classList.add(
+
+                    "hidden"
+
+                );
+
+
+
+            }
+
+        );
+
+
+
+
+
+        /* =========================================================
+
+           INVALID DEFENSE
+
+        ========================================================= */
+
+
+
+        function showInvalidDefense() {
+
+
+
+            manuscriptTitle.textContent =
+
+                "No defense selected";
+
+
+
+
+
+            activityNameDisplay.textContent =
+
+                "—";
+
+
+
+
+
+            defenseDateDisplay.textContent =
+
+                "—";
+
+
+
+
+
+            remarksDisplay.textContent =
+
+                "—";
+
+
+
+
+
+            speakerCountBadge.textContent =
+
+                "0 Speakers";
+
+
+
+
+
+            speakerCountBadge.className =
+
+                "status-badge status-neutral";
+
+
+
+
+
+            transcriptStatusBadge.textContent =
+
+                "Unavailable";
+
+
+
+
+
+            transcriptStatusBadge.className =
+
+                "status-badge status-danger";
+
+
+
+
+
+            showTranscriptState(
+
+                "No defense selected",
+
+                "A valid completed defense must be selected before transcripts can be viewed.",
+
+                "error"
+
+            );
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           INITIALIZE
+
+        ========================================================= */
+
+
+
+        async function initializePage() {
+
+
+
+            try {
+
+
+
+                await loadProfile();
+
+
+
+
+
+                if (
+
+                    !defenseRecordId
+
+                ) {
+
+
+
+                    showInvalidDefense();
+
+
+
+
+
+                    showNotification(
+
+                        "No completed defense was selected.",
+
+                        "error"
+
+                    );
+
+
+
+
+
+                    return;
+
+
+
+                }
+
+
+
+
+
+                /*
+
+                 * Load defense information first.
+
+                 *
+
+                 * This gives us the authoritative
+
+                 * historical group_id and verifies
+
+                 * that the selected defense is valid.
+
+                 */
+
+
+
+                await loadDefenseInformation();
+
+
+
+
+
+                await loadStudentTranscripts();
+
+
+
+            }
+
+
+
+            catch (
+
+                error
+
+            ) {
+
+
+
+                console.error(
+
+                    "STUDENT FULL TRANSCRIPT PAGE ERROR:",
+
+                    error
+
+                );
+
+
+
+
+
+                manuscriptTitle.textContent =
+
+                    "Unable to load defense";
+
+
+
+
+
+                activityNameDisplay.textContent =
+
+                    "—";
+
+
+
+
+
+                defenseDateDisplay.textContent =
+
+                    "—";
+
+
+
+
+
+                remarksDisplay.textContent =
+
+                    "—";
+
+
+
+
+
+                speakerCountBadge.textContent =
+
+                    "Unavailable";
+
+
+
+
+
+                speakerCountBadge.className =
+
+                    "status-badge status-danger";
+
+
+
+
+
+                transcriptStatusBadge.textContent =
+
+                    "Error";
+
+
+
+
+
+                transcriptStatusBadge.className =
+
+                    "status-badge status-danger";
+
+
+
+
+
+                showTranscriptState(
+
+                    "Unable to load transcripts",
+
+                    error.message ||
+
+                    "The completed defense could not be loaded.",
+
+                    "error"
+
+                );
+
+
+
+
+
+                showNotification(
+
+                    error.message ||
+
+                    "Unable to load full transcripts.",
+
+                    "error"
+
+                );
+
+
+
+            }
+
+
+
+        }
+
+
+
+
+
+        initializePage();
+
+
+
+    </script>
+
+
+
+
+<script>
+/* The AssemblyAI component renders controls dynamically. Preserve its original
+   download click handler while showing the button after all transcript entries. */
+(() => {
+    'use strict';
+    const section = document.querySelector('.full-transcript-card, .student-full-transcript-card');
+    const transcriptRoot = document.getElementById('transcriptsContainer');
+    const footer = document.getElementById('transcriptDownloadFooter');
+    if (!section || !transcriptRoot || !footer) return;
+
+    function controlName(element) {
+        return [
+            element.textContent,
+            element.id,
+            typeof element.className === 'string' ? element.className : '',
+            element.getAttribute('title'),
+            element.getAttribute('aria-label'),
+            element.getAttribute('data-action'),
+            element.getAttribute('download')
+        ].filter(Boolean).join(' ');
+    }
+
+    function updateControls() {
+        // Search and the entry count are created by the shared AssemblyAI JS.
+        // Hide rather than delete these controls to avoid breaking its listeners.
+        section.querySelectorAll('input, [role="searchbox"]').forEach(input => {
+            const hint = [input.type, input.id, input.name,
+                input.placeholder, input.getAttribute('aria-label'),
+                input.getAttribute('role')].filter(Boolean).join(' ');
+            if (!/search|find\s+(?:in\s+)?transcript/i.test(hint)) return;
+            const wrapper = input.closest('[class*="search" i], [id*="search" i], form, label')
+                || input.parentElement;
+            const containsDownload = wrapper && [...wrapper.querySelectorAll('a,button')]
+                .some(button => /download/i.test(controlName(button)));
+            const target = wrapper && wrapper !== transcriptRoot &&
+                wrapper !== section && !containsDownload ? wrapper : input;
+            target.hidden = true;
+            target.setAttribute('aria-hidden', 'true');
+        });
+        section.querySelectorAll('button, a, label').forEach(control => {
+            if (/^\s*(?:search(?:\s+transcripts?)?|find\s+in\s+transcript)\s*$/i.test(control.textContent || '') ||
+                /^(?:searchTranscript|transcriptSearch)(?:Btn|Button)?$/i.test(control.id)) {
+                control.hidden = true;
+            }
+        });
+
+        const entrySummaryPattern = /^(?:showing\s+)?\d+\s+of\s+\d+\s+entries\.?$/i;
+        transcriptRoot.querySelectorAll('*').forEach(element => {
+            if (element.children.length || footer.contains(element)) return;
+            const summary = (element.textContent || '').replace(/\s+/g, ' ').trim();
+            if (!entrySummaryPattern.test(summary)) return;
+            const parent = element.parentElement;
+            const parentText = (parent?.textContent || '').replace(/\s+/g, ' ').trim();
+            const target = parent && parent !== transcriptRoot && parentText === summary &&
+                !parent.querySelector('button, a, input') ? parent : element;
+            target.hidden = true;
+            target.setAttribute('aria-hidden', 'true');
+        });
+
+        const controls = [...section.querySelectorAll('button, a')]
+            .filter(button => /download/i.test(controlName(button)));
+        const newDownload = controls.find(button => !footer.contains(button));
+        if (newDownload) footer.replaceChildren(newDownload);
+        footer.hidden = !footer.querySelector('button, a');
+
+        // After moving Download, the original toolbar contains only the hidden
+        // search input and counter, so remove the resulting empty strip.
+        const originalToolbar = transcriptRoot.querySelector('.ts-fulltranscript-toolbar');
+        if (originalToolbar) {
+            const visibleControls = [...originalToolbar.querySelectorAll('button, a, input')]
+                .some(node => !node.hidden &&
+                    !node.matches('.ts-fulltranscript-search') &&
+                    !/search/i.test(controlName(node)));
+            originalToolbar.hidden = !visibleControls;
+        }
+    }
+
+    let scheduled = false;
+    const observer = new MutationObserver(() => {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(() => {
+            scheduled = false;
+            updateControls();
+        });
+    });
+    observer.observe(section, { childList: true, subtree: true });
+    updateControls();
+})();
+</script>
+
+</body>
+
+
+
+</html>

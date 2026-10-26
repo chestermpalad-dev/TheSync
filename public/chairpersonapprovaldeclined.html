@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/" />
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TheSync - Declined Panelists</title>
+
+    <link rel="stylesheet" href="chairperson.css" />
+  </head>
+
+  <body class="chairperson-page">
+    <div class="app-container">
+      <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+      <aside id="chairpersonSidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <img src="logo.png" alt="TheSync Logo" class="brand-logo" />
+
+          <div class="sidebar-brand-text">
+            <span class="brand-text"> TheSync </span>
+
+            <span class="brand-system-label"> Research Defense System </span>
+          </div>
+
+          <button
+            type="button"
+            id="closeSidebarBtn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation"
+          >
+            ×
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Workspace</div>
+
+          <a href="chairpersondb.html" class="nav-item">
+            <img src="home.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Dashboard </span>
+          </a>
+
+          <a href="chairpersonmanuscript.html" class="nav-item">
+            <img src="group.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Research Groups </span>
+          </a>
+
+          <a href="chairpersontemplate.html" class="nav-item">
+            <img src="template.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Template </span>
+          </a>
+
+          <a href="chairpersonarchive.html" class="nav-item">
+            <img src="archive.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Repository </span>
+          </a>
+
+          <a href="chairpersonannouncement.html" class="nav-item">
+            <img src="announcement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Announcements </span>
+          </a>
+
+          <div class="sidebar-section-label management-label">Management</div>
+
+          <a href="usermanagement.html" class="nav-item">
+            <img src="usermanagement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> User Management </span>
+          </a>
+
+          <a href="chairpersonapproval.html" class="nav-item active">
+            <img src="panelistapproval.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Panelist Approval </span>
+          </a>
+
+          <a href="chairpersonprofile.html" class="nav-item">
+            <img src="settings.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Profile </span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#" id="openLogoutModal" class="nav-item">
+            <img src="logout.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Logout </span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- =====================================================
+             MOBILE BACKDROP
+        ====================================================== -->
+
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+      <main class="main-content">
+        <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+        <header class="top-header">
+          <div class="top-header-left">
+            <button
+              type="button"
+              id="openSidebarBtn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation"
+            >
+              ☰
+            </button>
+
+            <div class="header-page-info">
+              <strong> Declined Panelists </strong>
+
+              <span> Panelist Approval </span>
+            </div>
+          </div>
+
+          <div class="user-profile-pill">
+            <div class="user-info">
+              <span id="chairpersonName" class="user-name"> Chairperson </span>
+
+              <span id="chairpersonRole" class="user-role"> Chairperson </span>
+            </div>
+
+            <img
+              id="profileAvatar"
+              src="/user-avatar.png"
+              alt="User Profile"
+              class="profile-avatar"
+            />
+          </div>
+        </header>
+
+        <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+        <div class="content-wrapper">
+          <!-- ===============================================
+                     BACK
+                ================================================ -->
+
+          <div class="declined-panelist-toolbar">
+            <button
+              type="button"
+              id="backToPendingBtn"
+              class="declined-panelist-back-button"
+            >
+              ← Back to Pending Requests
+            </button>
+          </div>
+
+          <!-- ===============================================
+                     PAGE HEADING
+                ================================================ -->
+
+          <div class="declined-panelist-heading">
+            <div class="declined-panelist-heading-main">
+              <span class="page-heading-label"> Account Requests </span>
+
+              <h1 class="page-title">Declined Panelists</h1>
+
+              <p class="page-description">
+                Review previously declined Panelist registrations and choose
+                whether to restore or permanently remove them.
+              </p>
+            </div>
+          </div>
+
+          <!-- ===============================================
+                     DECLINED LIST
+                ================================================ -->
+
+          <section class="declined-panelist-card">
+            <div class="declined-panelist-card-header">
+              <div class="declined-panelist-card-heading">
+                <h2>Declined Registration Requests</h2>
+
+                <p>
+                  Re-approve a Panelist if access should be granted, or
+                  permanently delete the declined registration.
+                </p>
+              </div>
+
+              <span
+                id="declinedPanelistCount"
+                class="status-badge status-neutral"
+              >
+                Loading
+              </span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="declined-panelist-table">
+                <thead>
+                  <tr>
+                    <th>Panelist</th>
+
+                    <th>Department</th>
+
+                    <th>Email</th>
+
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="declinedPanelistBody">
+                  <tr>
+                    <td colspan="4" class="declined-panelist-state">
+                      Loading declined Panelists...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- =========================================================
+         ACTION CONFIRMATION MODAL
+    ========================================================== -->
+
+    <div id="actionModalOverlay" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div id="actionModalIcon" class="declined-panelist-modal-icon">↺</div>
+
+        <h2 id="actionModalMessage" class="modal-message">
+          Process this Panelist?
+        </h2>
+
+        <p id="actionModalDescription" class="modal-description">
+          Confirm this action before continuing.
+        </p>
+
+        <div id="actionPanelistName" class="declined-panelist-modal-name">
+          Selected Panelist
+        </div>
+
+        <div class="modal-action-row">
+          <button id="cancelAction" type="button" class="btn-modal-action">
+            Cancel
+          </button>
+
+          <button id="confirmAction" type="button" class="btn-modal-action">
+            Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div id="logoutModalOverlay" class="modal-overlay hidden">
+      <div class="logout-modal-card">
+        <div class="logout-modal-icon">↗</div>
+
+        <h2 class="modal-message">Log out of TheSync?</h2>
+
+        <p class="logout-modal-description">
+          You will need to sign in again to access your Chairperson workspace.
+        </p>
+
+        <div class="modal-action-row">
+          <button id="cancelLogout" type="button" class="btn-modal-action">
+            Cancel
+          </button>
+
+          <button
+            id="confirmLogout"
+            type="button"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div id="popupNotif" class="popup-notif" aria-live="polite"></div>
+
+    <script>
+      /* =========================================================
+           DEPARTMENT NAMES
+        ========================================================= */
+
+      const departmentNames = {
+        SABM: "School of Accountancy and Business Management",
+
+        SIT: "School of Information Technology",
+
+        SPHS: "School of Psychology and Human Services",
+
+        STE: "School of Teacher Education",
+
+        STHM: "School of Tourism and Hospitality Management",
+      };
+
+      /* =========================================================
+           STATE
+        ========================================================= */
+
+      let selectedUserId = null;
+
+      /*
+       * IMPORTANT:
+       *
+       * Existing backend expects:
+       *
+       * approve  = re-approve
+       * decline  = permanently delete
+       *
+       * Keep these exact values unless app.js
+       * is changed too.
+       */
+      let selectedAction = null;
+
+      let selectedPanelistName = "";
+
+      let notificationTimeout = null;
+
+      /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+      const actionModal = document.getElementById("actionModalOverlay");
+
+      const actionMessage = document.getElementById("actionModalMessage");
+
+      const actionDescription = document.getElementById(
+        "actionModalDescription",
+      );
+
+      const actionModalIcon = document.getElementById("actionModalIcon");
+
+      const actionPanelistName = document.getElementById("actionPanelistName");
+
+      const confirmActionBtn = document.getElementById("confirmAction");
+
+      const cancelActionBtn = document.getElementById("cancelAction");
+
+      const declinedPanelistBody = document.getElementById(
+        "declinedPanelistBody",
+      );
+
+      const declinedPanelistCount = document.getElementById(
+        "declinedPanelistCount",
+      );
+
+      /* =========================================================
+           POPUP
+        ========================================================= */
+
+      function showNotification(message, type = "info") {
+        const popup = document.getElementById("popupNotif");
+
+        clearTimeout(notificationTimeout);
+
+        popup.textContent = message;
+
+        popup.className = "popup-notif";
+
+        if (type === "success") {
+          popup.classList.add("popup-success");
+        } else if (type === "error") {
+          popup.classList.add("popup-error");
+        } else {
+          popup.classList.add("popup-info");
+        }
+
+        popup.style.display = "block";
+
+        notificationTimeout = setTimeout(function () {
+          popup.style.display = "none";
+        }, 3000);
+      }
+
+      /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+      const sidebar = document.getElementById("chairpersonSidebar");
+
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+      function openSidebar() {
+        sidebar.classList.add("sidebar-open");
+
+        sidebarBackdrop.classList.add("show");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("sidebar-open");
+
+        sidebarBackdrop.classList.remove("show");
+      }
+
+      document
+        .getElementById("openSidebarBtn")
+        .addEventListener("click", openSidebar);
+
+      document
+        .getElementById("closeSidebarBtn")
+        .addEventListener("click", closeSidebar);
+
+      sidebarBackdrop.addEventListener("click", closeSidebar);
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeSidebar();
+
+          if (!actionModal.classList.contains("hidden")) {
+            closeActionModal();
+          }
+        }
+      });
+
+      /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+      window.addEventListener("pageshow", function () {
+        fetch("/chairperson/profile-data", {
+          method: "GET",
+
+          credentials: "include",
+
+          cache: "no-store",
+        })
+          .then((response) => {
+            if (response.status === 401 || response.status === 403) {
+              window.location.replace("/login.html");
+
+              return null;
+            }
+
+            if (!response.ok) {
+              throw new Error("Session check failed.");
+            }
+
+            return response.json();
+          })
+          .catch((error) => {
+            console.error("SESSION CHECK ERROR:", error);
+
+            window.location.replace("/login.html");
+          });
+      });
+
+      /* =========================================================
+           PROFILE
+        ========================================================= */
+
+      async function loadProfile() {
+        const response = await fetch("/chairperson/profile-data", {
+          credentials: "include",
+
+          cache: "no-store",
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          window.location.replace("/login.html");
+
+          throw new Error("Unauthorized.");
+        }
+
+        if (!response.ok) {
+          throw new Error("Failed to load Chairperson profile.");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("chairpersonName").textContent =
+          `${data.first_name || ""} ${data.last_name || ""}`.trim() ||
+          "Chairperson";
+
+        document.getElementById("chairpersonRole").textContent = `${
+          data.department || ""
+        } • ${data.role || "Chairperson"}`;
+
+        document.getElementById("profileAvatar").src = data.profile_pic
+          ? `/uploads/${data.profile_pic}`
+          : "/user-avatar.png";
+      }
+
+      /* =========================================================
+           COUNT
+        ========================================================= */
+
+      function updateDeclinedCount(count) {
+        const total = Math.max(0, Number(count) || 0);
+
+        declinedPanelistCount.textContent = `${total} ${
+          total === 1 ? "Panelist" : "Panelists"
+        }`;
+
+        declinedPanelistCount.className =
+          "status-badge " + (total > 0 ? "status-danger" : "status-neutral");
+      }
+
+      /* =========================================================
+           EMPTY STATE
+        ========================================================= */
+
+      function showEmptyDeclinedPanelists() {
+        declinedPanelistBody.innerHTML = `
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            class="declined-panelist-state"
+                        >
+                            No declined Panelists found.
+                        </td>
+
+                    </tr>
+                `;
+
+        updateDeclinedCount(0);
+      }
+
+      /* =========================================================
+           CREATE PANELIST ROW
+        ========================================================= */
+
+      function createDeclinedPanelistRow(panelist) {
+        const row = document.createElement("tr");
+
+        /* =====================================
+               PANELIST
+            ====================================== */
+
+        const personCell = document.createElement("td");
+
+        const personWrapper = document.createElement("div");
+
+        personWrapper.className = "declined-panelist-person";
+
+        const avatar = document.createElement("img");
+
+        avatar.className = "declined-panelist-avatar";
+
+        avatar.alt = "Panelist profile";
+
+        avatar.src = panelist.profile_pic
+          ? `/uploads/${panelist.profile_pic}`
+          : "/user-avatar.png";
+
+        avatar.onerror = function () {
+          this.onerror = null;
+
+          this.src = "/user-avatar.png";
+        };
+
+        const details = document.createElement("div");
+
+        details.className = "declined-panelist-person-details";
+
+        const fullName = [
+          panelist.first_name,
+          panelist.middle_initial,
+          panelist.last_name,
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .trim();
+
+        const name = document.createElement("span");
+
+        name.className = "declined-panelist-name";
+
+        name.textContent = fullName || "Unknown Panelist";
+
+        const caption = document.createElement("span");
+
+        caption.className = "declined-panelist-caption";
+
+        caption.textContent = "Declined registration";
+
+        details.appendChild(name);
+
+        details.appendChild(caption);
+
+        personWrapper.appendChild(avatar);
+
+        personWrapper.appendChild(details);
+
+        personCell.appendChild(personWrapper);
+
+        /* =====================================
+               DEPARTMENT
+            ====================================== */
+
+        const departmentCell = document.createElement("td");
+
+        const departmentWrapper = document.createElement("div");
+
+        departmentWrapper.className = "declined-panelist-department";
+
+        const departmentCode = document.createElement("span");
+
+        departmentCode.className = "declined-panelist-department-code";
+
+        departmentCode.textContent = panelist.department || "—";
+
+        const departmentName = document.createElement("span");
+
+        departmentName.className = "declined-panelist-department-name";
+
+        departmentName.textContent =
+          departmentNames[panelist.department] ||
+          panelist.department ||
+          "Unknown Department";
+
+        departmentWrapper.appendChild(departmentCode);
+
+        departmentWrapper.appendChild(departmentName);
+
+        departmentCell.appendChild(departmentWrapper);
+
+        /* =====================================
+               EMAIL
+            ====================================== */
+
+        const emailCell = document.createElement("td");
+
+        emailCell.className = "declined-panelist-email";
+
+        emailCell.textContent = panelist.email || "—";
+
+        /* =====================================
+               ACTIONS
+            ====================================== */
+
+        const actionCell = document.createElement("td");
+
+        const actions = document.createElement("div");
+
+        actions.className = "declined-panelist-actions";
+
+        /* RE-APPROVE */
+
+        const restoreButton = document.createElement("button");
+
+        restoreButton.type = "button";
+
+        restoreButton.className = "declined-panelist-restore-button";
+
+        restoreButton.textContent = "Re-approve";
+
+        restoreButton.addEventListener("click", function () {
+          openActionModal(
+            panelist.id,
+            "approve",
+            fullName || "Selected Panelist",
+          );
+        });
+
+        /* PERMANENT DELETE */
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+
+        deleteButton.className = "declined-panelist-delete-button";
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", function () {
+          /*
+           * Existing backend calls this
+           * action "decline".
+           *
+           * Do NOT change to "delete"
+           * unless app.js is changed too.
+           */
+          openActionModal(
+            panelist.id,
+            "decline",
+            fullName || "Selected Panelist",
+          );
+        });
+
+        actions.appendChild(restoreButton);
+
+        actions.appendChild(deleteButton);
+
+        actionCell.appendChild(actions);
+
+        row.appendChild(personCell);
+
+        row.appendChild(departmentCell);
+
+        row.appendChild(emailCell);
+
+        row.appendChild(actionCell);
+
+        return row;
+      }
+
+      /* =========================================================
+           LOAD DECLINED PANELISTS
+        ========================================================= */
+
+      async function loadDeclinedPanelists() {
+        declinedPanelistBody.innerHTML = `
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            class="declined-panelist-state"
+                        >
+                            Loading declined Panelists...
+                        </td>
+
+                    </tr>
+                `;
+
+        try {
+          const response = await fetch("/chairperson/declined-panelists", {
+            credentials: "include",
+
+            cache: "no-store",
+          });
+
+          const data = await response.json();
+
+          if (response.status === 401 || response.status === 403) {
+            window.location.replace("/login.html");
+
+            return;
+          }
+
+          if (!response.ok) {
+            throw new Error(
+              data.message || "Failed to load declined Panelists.",
+            );
+          }
+
+          const panelists = Array.isArray(data.panelists) ? data.panelists : [];
+
+          declinedPanelistBody.innerHTML = "";
+
+          updateDeclinedCount(panelists.length);
+
+          if (panelists.length === 0) {
+            showEmptyDeclinedPanelists();
+
+            return;
+          }
+
+          panelists.forEach((panelist) => {
+            declinedPanelistBody.appendChild(
+              createDeclinedPanelistRow(panelist),
+            );
+          });
+        } catch (error) {
+          console.error("DECLINED PANELIST LOAD ERROR:", error);
+
+          declinedPanelistCount.textContent = "Unavailable";
+
+          declinedPanelistCount.className = "status-badge status-danger";
+
+          declinedPanelistBody.innerHTML = `
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="declined-panelist-state"
+                            >
+                                Unable to load declined Panelists.
+                            </td>
+
+                        </tr>
+                    `;
+
+          showNotification("Unable to load declined Panelists.", "error");
+        }
+      }
+
+      /* =========================================================
+           OPEN ACTION MODAL
+        ========================================================= */
+
+      function openActionModal(userId, action, panelistName) {
+        selectedUserId = userId;
+
+        selectedAction = action;
+
+        selectedPanelistName = panelistName;
+
+        actionPanelistName.textContent = panelistName;
+
+        actionModalIcon.classList.remove("is-delete");
+
+        confirmActionBtn.classList.remove("btn-modal-danger");
+
+        /* =====================================
+               RE-APPROVE
+            ====================================== */
+
+        if (action === "approve") {
+          actionModalIcon.textContent = "↺";
+
+          actionMessage.textContent = "Re-approve this Panelist?";
+
+          actionDescription.textContent =
+            "The Panelist account will be restored and allowed to access TheSync.";
+
+          confirmActionBtn.textContent = "Re-approve";
+        } else {
+
+        /* =====================================
+               PERMANENT DELETE
+            ====================================== */
+          actionModalIcon.textContent = "!";
+
+          actionModalIcon.classList.add("is-delete");
+
+          actionMessage.textContent = "Permanently delete this Panelist?";
+
+          actionDescription.textContent =
+            "This registration will be permanently removed. This action cannot be undone.";
+
+          confirmActionBtn.classList.add("btn-modal-danger");
+
+          confirmActionBtn.textContent = "Delete";
+        }
+
+        actionModal.classList.remove("hidden");
+      }
+
+      /* =========================================================
+           CLOSE MODAL
+        ========================================================= */
+
+      function closeActionModal() {
+        actionModal.classList.add("hidden");
+
+        selectedUserId = null;
+
+        selectedAction = null;
+
+        selectedPanelistName = "";
+
+        actionPanelistName.textContent = "Selected Panelist";
+
+        actionModalIcon.textContent = "↺";
+
+        actionModalIcon.classList.remove("is-delete");
+
+        confirmActionBtn.classList.remove("btn-modal-danger");
+
+        confirmActionBtn.disabled = false;
+
+        confirmActionBtn.textContent = "Confirm";
+      }
+
+      cancelActionBtn.addEventListener("click", closeActionModal);
+
+      actionModal.addEventListener("click", function (event) {
+        if (event.target === actionModal) {
+          closeActionModal();
+        }
+      });
+
+      /* =========================================================
+           CONFIRM ACTION
+        ========================================================= */
+
+      confirmActionBtn.addEventListener("click", async function () {
+        if (
+          !selectedUserId ||
+          !["approve", "decline"].includes(selectedAction)
+        ) {
+          showNotification("No valid Panelist was selected.", "error");
+
+          return;
+        }
+
+        const userId = selectedUserId;
+
+        const action = selectedAction;
+
+        confirmActionBtn.disabled = true;
+
+        confirmActionBtn.textContent = "Processing...";
+
+        try {
+          const response = await fetch("/chairperson/declined-user-action", {
+            method: "POST",
+
+            credentials: "include",
+
+            headers: {
+              "Content-Type": "application/json",
+            },
+
+            body: JSON.stringify({
+              userId: userId,
+
+              /*
+               * Keep existing backend
+               * action contract.
+               */
+              action: action,
+            }),
+          });
+
+          const result = await response.json();
+
+          if (response.status === 401 || response.status === 403) {
+            window.location.replace("/login.html");
+
+            return;
+          }
+
+          if (!response.ok || !result.success) {
+            throw new Error(
+              result.message || "Unable to complete the requested action.",
+            );
+          }
+
+          const successMessage =
+            action === "approve"
+              ? "Panelist re-approved successfully."
+              : "Panelist permanently deleted.";
+
+          closeActionModal();
+
+          showNotification(successMessage, "success");
+
+          /*
+           * Reload from database so the
+           * displayed count and rows stay
+           * synchronized with the server.
+           */
+          await loadDeclinedPanelists();
+        } catch (error) {
+          console.error("DECLINED PANELIST ACTION ERROR:", error);
+
+          showNotification(
+            error.message || "Unable to complete the requested action.",
+            "error",
+          );
+
+          confirmActionBtn.disabled = false;
+
+          confirmActionBtn.textContent =
+            action === "approve" ? "Re-approve" : "Delete";
+        }
+      });
+
+      /* =========================================================
+           BACK
+        ========================================================= */
+
+      document
+        .getElementById("backToPendingBtn")
+        .addEventListener("click", function () {
+          window.location.href = "chairpersonapproval.html";
+        });
+
+      /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+      const logoutModal = document.getElementById("logoutModalOverlay");
+
+      document
+        .getElementById("openLogoutModal")
+        .addEventListener("click", function (event) {
+          event.preventDefault();
+
+          logoutModal.classList.remove("hidden");
+        });
+
+      document
+        .getElementById("cancelLogout")
+        .addEventListener("click", function () {
+          logoutModal.classList.add("hidden");
+        });
+
+      document
+        .getElementById("confirmLogout")
+        .addEventListener("click", function () {
+          window.location.href = "/logout";
+        });
+
+      logoutModal.addEventListener("click", function (event) {
+        if (event.target === logoutModal) {
+          logoutModal.classList.add("hidden");
+        }
+      });
+
+      /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+      async function initializePage() {
+        try {
+          await loadProfile();
+
+          await loadDeclinedPanelists();
+        } catch (error) {
+          console.error("DECLINED PANELISTS PAGE ERROR:", error);
+
+          showNotification(
+            "Unable to load the Declined Panelists page.",
+            "error",
+          );
+        }
+      }
+
+      initializePage();
+    </script>
+  </body>
+</html>

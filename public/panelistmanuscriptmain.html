@@ -1,0 +1,3540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<base href="/">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        TheSync - Panelist Manuscript Workspace
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="panelist.css"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="app-container">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            id="panelistSidebar"
+            class="sidebar"
+        >
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                    class="brand-logo"
+                >
+
+
+                <div class="sidebar-brand-text">
+
+                    <span class="brand-text">
+                        TheSync
+                    </span>
+
+                    <span class="brand-system-label">
+                        Panelist Portal
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="closeSidebarBtn"
+                    class="sidebar-close-btn"
+                    aria-label="Close navigation"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+
+                <div class="sidebar-section-label">
+                    Workspace
+                </div>
+
+
+                <a
+                    href="panelistdb.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="home.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistmanuscript.html"
+                    class="nav-item active"
+                >
+
+                    <img
+                        src="group.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Research Groups
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelisttemplate.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="template.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Template
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistarchive.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="archive.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Repository
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistannouncement.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="announcement.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Announcements
+                    </span>
+
+                </a>
+
+
+                <div class="sidebar-section-label account-label">
+                    Account
+                </div>
+
+
+                <a
+                    href="panelistprofile.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="settings.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Profile
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="#"
+                    id="openLogoutModal"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="logout.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Logout
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             SIDEBAR BACKDROP
+        ====================================================== -->
+
+        <div
+            id="sidebarBackdrop"
+            class="sidebar-backdrop"
+        ></div>
+
+
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 TOP HEADER
+            ================================================== -->
+
+            <header class="top-header">
+
+
+                <div class="top-header-left">
+
+                    <button
+                        type="button"
+                        id="openSidebarBtn"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div class="header-page-info">
+
+                        <strong>
+                            Manuscript Workspace
+                        </strong>
+
+                        <span>
+                            Research Group
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="user-profile-pill">
+
+
+                    <div class="user-info">
+
+                        <span
+                            id="user_name"
+                            class="user-name"
+                        >
+                            Panelist
+                        </span>
+
+
+                        <span
+                            id="user_role"
+                            class="user-role"
+                        >
+                            Panelist
+                        </span>
+
+                    </div>
+
+
+                    <img
+                        id="header_avatar"
+                        src="/user-avatar.png"
+                        alt="User Profile"
+                        class="profile-avatar"
+                    >
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <div class="content-wrapper">
+
+
+                <!-- =================================================
+                     BACK
+                ================================================== -->
+
+                <div class="manuscript-workspace-toolbar">
+
+                    <button
+                        type="button"
+                        class="manuscript-workspace-back"
+                        id="backButton"
+                    >
+                        ← Back to Groups
+                    </button>
+
+                </div>
+
+
+                <!-- =================================================
+                     GROUP HEADING
+                ================================================== -->
+
+                <div class="group-workspace-heading">
+
+
+                    <div class="group-workspace-heading-main">
+
+                        <span class="page-heading-label">
+                            Research Group
+                        </span>
+
+
+                        <h1
+                            id="workspaceTitle"
+                            class="page-title group-title-loading"
+                        >
+                            Loading group...
+                        </h1>
+
+
+                        <p class="page-description">
+                            Review manuscript files, paper status,
+                            similarity reports, and defense documentation
+                            for this research group.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="groupInfoBtn"
+                        class="group-info-button"
+                    >
+                        Group Information
+                        <span>→</span>
+                    </button>
+
+                </div>
+
+
+                <!-- =================================================
+                     WORKSPACE GRID
+                ================================================== -->
+
+                <div class="manuscript-workspace-grid">
+
+
+                    <!-- =============================================
+                         LEFT
+                    ============================================== -->
+
+                    <div class="manuscript-workspace-main">
+
+
+                        <!-- =========================================
+                             PAPER STATUS
+                        ========================================== -->
+
+                        <section class="paper-status-card">
+
+
+                            <div
+                                id="paperStatusDisplaySection"
+                                class="paper-status-left"
+                            >
+
+                                <span class="paper-status-label">
+                                    Paper Status
+                                </span>
+
+
+                                <span
+                                    id="statusText"
+                                    class="paper-status-display"
+                                >
+                                    Not Yet Reviewed
+                                </span>
+
+                            </div>
+
+
+                            <div
+                                id="paperStatusEditor"
+                                class="paper-status-editor"
+                            >
+
+                                <div class="paper-status-input-wrapper">
+
+                                    <input
+                                        type="text"
+                                        id="paperStatus"
+                                        class="paper-status-input"
+                                        placeholder="Enter paper status"
+                                    >
+
+                                    <small
+                                        id="statusError"
+                                        class="paper-status-error"
+                                    ></small>
+
+                                </div>
+
+
+                                <div class="paper-status-actions">
+
+                                    <button
+                                        type="button"
+                                        id="saveStatusBtn"
+                                        class="
+                                            paper-status-icon-button
+                                            paper-status-save
+                                        "
+                                        title="Save status"
+                                    >
+                                        ✓
+                                    </button>
+
+
+                                    <button
+                                        type="button"
+                                        id="cancelStatusBtn"
+                                        class="
+                                            paper-status-icon-button
+                                            paper-status-cancel
+                                        "
+                                        title="Cancel"
+                                    >
+                                        ×
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <button
+                                type="button"
+                                id="editStatusBtn"
+                                class="paper-status-icon-button"
+                                title="Edit paper status"
+                                hidden
+                            >
+
+                                <img
+                                    src="edit2.png"
+                                    alt="Edit"
+                                >
+
+                            </button>
+
+                        </section>
+
+
+                        <!-- =========================================
+                             MANUSCRIPT FILES
+                        ========================================== -->
+
+                        <section class="manuscript-files-card">
+
+
+                            <div class="manuscript-files-header">
+
+
+                                <div class="manuscript-files-heading">
+
+                                    <h2>
+                                        Manuscript Files
+                                    </h2>
+
+                                    <p>
+                                        Open manuscript versions and,
+                                        when permitted, upload, rename,
+                                        or remove files.
+                                    </p>
+
+                                </div>
+
+
+                                <button
+                                    type="button"
+                                    id="uploadBtn"
+                                    class="manuscript-upload-button"
+                                    hidden
+                                >
+                                    <span>+</span>
+                                    Upload Manuscript
+                                </button>
+
+
+                                <input
+                                    type="file"
+                                    id="manuscriptFile"
+                                    accept=".doc,.docx"
+                                    hidden
+                                >
+
+                            </div>
+
+
+                            <div class="table-scroll">
+
+                                <table class="manuscript-file-table">
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th>
+                                                File
+                                            </th>
+
+                                            <th>
+                                                Last Updated
+                                            </th>
+
+                                            <th>
+                                                Action
+                                            </th>
+
+                                        </tr>
+
+                                    </thead>
+
+
+                                    <tbody id="manuscriptRowsContainer">
+
+                                        <tr>
+
+                                            <td
+                                                colspan="3"
+                                                class="manuscript-file-empty"
+                                            >
+                                                Loading manuscript files...
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+
+                    <!-- =============================================
+                         RIGHT
+                    ============================================== -->
+
+                    <aside class="manuscript-workspace-sidebar">
+
+
+                        <!-- =========================================
+                             SIMILARITY REPORT
+                        ========================================== -->
+
+                        <section class="manuscript-side-card">
+
+
+
+                            <h3>
+                                Similarity Report
+                            </h3>
+
+
+                            <p>
+                                Review available Copyleaks similarity
+                                results, scan history, similarity
+                                percentages, and the detailed report
+                                for this research group.
+                            </p>
+
+
+                            <button
+                                type="button"
+                                id="viewPlagiarismReportBtn"
+                                class="manuscript-side-button"
+                            >
+                                View Similarity Report
+                            </button>
+
+                        </section>
+
+
+                        <!-- =========================================
+                             DEFENSE DOCUMENTATION
+                        ========================================== -->
+
+                        <section class="manuscript-side-card">
+
+
+
+                            <h3>
+                                Defense Documentation
+                            </h3>
+
+
+                            <p>
+                                Review defense documentation,
+                                transcripts, annotations, comments,
+                                and the final defense manuscript
+                                for this research group.
+                            </p>
+
+
+                            <button
+                                type="button"
+                                id="viewDocumentationBtn"
+                                class="manuscript-side-button"
+                            >
+                                View Documentation
+                            </button>
+
+                        </section>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         DELETE FILE MODAL
+    ========================================================== -->
+
+    <div
+        id="deleteModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="modal-card">
+
+            <div class="modal-icon">
+                !
+            </div>
+
+
+            <h2 class="modal-message">
+                Delete this manuscript file?
+            </h2>
+
+
+            <p class="modal-description">
+                This manuscript file will be permanently
+                removed. This action cannot be undone.
+            </p>
+
+
+            <div class="modal-action-row">
+
+                <button
+                    id="cancelDelete"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmDelete"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         RENAME MODAL
+    ========================================================== -->
+
+    <div
+        id="renameModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="modal-card">
+
+            <h2 class="modal-message">
+                Rename Manuscript
+            </h2>
+
+
+            <p class="modal-description">
+                Enter a new filename for this manuscript.
+            </p>
+
+
+            <input
+                type="text"
+                id="renameFileInput"
+                class="rename-file-input"
+                placeholder="Enter new filename"
+                autocomplete="off"
+            >
+
+
+            <div class="modal-action-row">
+
+                <button
+                    id="cancelRename"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmRename"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        manuscript-modal-primary
+                    "
+                >
+                    Save
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div
+        id="logoutModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="logout-modal-card">
+
+            <div class="modal-icon">
+                !
+            </div>
+
+
+            <h2 class="modal-message">
+                Logout from TheSync?
+            </h2>
+
+
+            <p class="modal-description">
+                Your current session will be closed and you
+                will need to sign in again to continue.
+            </p>
+
+
+            <div class="modal-action-row">
+
+                <button
+                    id="cancelLogout"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmLogout"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         NOTIFICATION
+    ========================================================== -->
+
+    <div
+        id="popupNotif"
+        class="popup-notif"
+        aria-live="polite"
+    ></div>
+
+
+    <script>
+
+        /* =========================================================
+           GLOBAL STATE
+        ========================================================= */
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        const groupId =
+            params.get(
+                "groupId"
+            );
+
+
+        let canEditStatus =
+            false;
+let canViewGroupResources =
+    false;
+const viewDocumentationButton =
+    document.getElementById(
+        "viewDocumentationBtn"
+    );
+
+const viewPlagiarismReportButton =
+    document.getElementById(
+        "viewPlagiarismReportBtn"
+    );
+        let manuscriptToDelete =
+            null;
+
+
+        let manuscriptToRename =
+            null;
+
+
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+        const manuscriptContainer =
+            document.getElementById(
+                "manuscriptRowsContainer"
+            );
+
+
+        const uploadButton =
+            document.getElementById(
+                "uploadBtn"
+            );
+
+
+        const manuscriptFile =
+            document.getElementById(
+                "manuscriptFile"
+            );
+
+
+        const statusText =
+            document.getElementById(
+                "statusText"
+            );
+
+
+        const statusInput =
+            document.getElementById(
+                "paperStatus"
+            );
+
+
+        const statusDisplaySection =
+            document.getElementById(
+                "paperStatusDisplaySection"
+            );
+
+
+        const statusEditor =
+            document.getElementById(
+                "paperStatusEditor"
+            );
+
+
+        const statusError =
+            document.getElementById(
+                "statusError"
+            );
+
+
+        const editStatusButton =
+            document.getElementById(
+                "editStatusBtn"
+            );
+
+
+        /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+        function showNotification(
+            message,
+            type = "info"
+        ) {
+
+            const popup =
+                document.getElementById(
+                    "popupNotif"
+                );
+
+
+            popup.textContent =
+                message;
+
+
+            popup.className =
+                "popup-notif";
+
+
+            if (
+                type === "success"
+            ) {
+
+                popup.classList.add(
+                    "popup-success"
+                );
+
+            }
+
+            else if (
+                type === "error"
+            ) {
+
+                popup.classList.add(
+                    "popup-error"
+                );
+
+            }
+
+            else if (
+                type === "warning"
+            ) {
+
+                popup.classList.add(
+                    "popup-warning"
+                );
+
+            }
+
+            else {
+
+                popup.classList.add(
+                    "popup-info"
+                );
+
+            }
+
+
+            popup.style.display =
+                "block";
+
+
+            clearTimeout(
+                window.panelistPopupTimer
+            );
+
+
+            window.panelistPopupTimer =
+                setTimeout(
+                    function () {
+
+                        popup.style.display =
+                            "none";
+
+                    },
+                    3000
+                );
+
+        }
+
+
+        /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+        const sidebar =
+            document.getElementById(
+                "panelistSidebar"
+            );
+
+
+        const sidebarBackdrop =
+            document.getElementById(
+                "sidebarBackdrop"
+            );
+
+
+        function openSidebar() {
+
+            sidebar.classList.add(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.remove(
+                "show"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "openSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                openSidebar
+            );
+
+
+        document
+            .getElementById(
+                "closeSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                closeSidebar
+            );
+
+
+        sidebarBackdrop.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                if (
+                    window.innerWidth > 900
+                ) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+        window.addEventListener(
+            "pageshow",
+            function () {
+
+                fetch(
+                    "/panelist/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                )
+                    .then(
+                        response => {
+
+                            if (
+                                response.status === 401 ||
+                                response.status === 403
+                            ) {
+
+                                window.location.replace(
+                                    "/login.html"
+                                );
+
+
+                                return null;
+
+                            }
+
+
+                            if (
+                                !response.ok
+                            ) {
+
+                                throw new Error(
+                                    "Session check failed"
+                                );
+
+                            }
+
+
+                            return response.json();
+
+                        }
+                    )
+                    .catch(
+                        error => {
+
+                            console.error(
+                                "SESSION ERROR:",
+                                error
+                            );
+
+
+                            window.location.replace(
+                                "/login.html"
+                            );
+
+                        }
+                    );
+
+            }
+        );
+
+
+        /* =========================================================
+           LOAD PROFILE
+        ========================================================= */
+
+        async function loadPanelistProfile() {
+
+            const response =
+                await fetch(
+                    "/panelist/profile-data",
+                    {
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            if (
+                response.status === 401 ||
+                response.status === 403
+            ) {
+
+                window.location.replace(
+                    "/login.html"
+                );
+
+
+                throw new Error(
+                    "Unauthorized"
+                );
+
+            }
+
+
+            if (
+                !response.ok
+            ) {
+
+                throw new Error(
+                    "Unable to load profile."
+                );
+
+            }
+
+
+            const data =
+                await response.json();
+
+
+            document
+                .getElementById(
+                    "user_name"
+                )
+                .textContent =
+                    `${data.first_name || ""} ${data.last_name || ""}`
+                        .trim() ||
+                    "Panelist";
+
+
+            document
+                .getElementById(
+                    "user_role"
+                )
+                .textContent =
+                    `${data.department || ""} • ${
+                        data.role ||
+                        "Panelist"
+                    }`;
+
+
+            document
+                .getElementById(
+                    "header_avatar"
+                )
+                .src =
+                    data.profile_pic
+                        ? `/uploads/${data.profile_pic}`
+                        : "/user-avatar.png";
+
+        }
+
+
+        /* =========================================================
+           APPLY EDIT PERMISSIONS
+        ========================================================= */
+
+        function applyEditPermissions(
+    canEdit
+) {
+
+    canEditStatus =
+        Boolean(
+            canEdit
+        );
+
+
+    canViewGroupResources =
+        Boolean(
+            canEdit
+        );
+
+
+    /* =========================================
+       MANUSCRIPT EDITING
+    ========================================= */
+
+if (canEditStatus) {
+    uploadButton.hidden = false;
+    uploadButton.style.display = "";
+} else {
+    uploadButton.hidden = true;
+    uploadButton.style.display = "none";
+}
+
+
+if (canEditStatus) {
+    editStatusButton.hidden = false;
+    editStatusButton.style.display = "flex";
+} else {
+    editStatusButton.hidden = true;
+    editStatusButton.style.display = "none";
+}
+
+
+    if (
+        !canEditStatus
+    ) {
+
+        closeStatusEditor();
+
+    }
+
+
+    /* =========================================
+       SIMILARITY REPORT
+    ========================================= */
+
+    viewPlagiarismReportButton.disabled =
+        !canViewGroupResources;
+
+
+    if (
+        canViewGroupResources
+    ) {
+
+        viewPlagiarismReportButton.textContent =
+            "View Similarity Report";
+
+        viewPlagiarismReportButton.classList.remove(
+            "restricted"
+        );
+
+        viewPlagiarismReportButton.title =
+            "View Similarity Report";
+
+    }
+
+    else {
+
+        viewPlagiarismReportButton.textContent =
+            "Restricted";
+
+        viewPlagiarismReportButton.classList.add(
+            "restricted"
+        );
+
+        viewPlagiarismReportButton.title =
+            "Only the adviser or authorized panelists can view the similarity report.";
+
+    }
+
+
+    /* =========================================
+       DEFENSE DOCUMENTATION
+    ========================================= */
+
+    viewDocumentationButton.disabled =
+        !canViewGroupResources;
+
+
+    if (
+        canViewGroupResources
+    ) {
+
+        viewDocumentationButton.textContent =
+            "View Documentation";
+
+        viewDocumentationButton.classList.remove(
+            "restricted"
+        );
+
+        viewDocumentationButton.title =
+            "View Defense Documentation";
+
+    }
+
+    else {
+
+        viewDocumentationButton.textContent =
+            "Restricted";
+
+        viewDocumentationButton.classList.add(
+            "restricted"
+        );
+
+        viewDocumentationButton.title =
+            "Only the adviser or authorized panelists can view defense documentation.";
+
+    }
+
+}
+
+
+        /* =========================================================
+           LOAD MANUSCRIPTS
+        ========================================================= */
+
+        async function loadManuscripts() {
+
+            if (
+                !groupId
+            ) {
+
+                throw new Error(
+                    "No group selected."
+                );
+
+            }
+
+
+            const response =
+                await fetch(
+                    `/panelist/manuscript/${
+                        encodeURIComponent(
+                            groupId
+                        )
+                    }`,
+                    {
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            if (
+                response.status === 401
+            ) {
+
+                window.location.replace(
+                    "/login.html"
+                );
+
+
+                return;
+
+            }
+
+
+            if (
+                !response.ok
+            ) {
+
+                throw new Error(
+                    "Unable to load manuscript data."
+                );
+
+            }
+
+
+            const result =
+                await response.json();
+
+
+            const canEdit =
+                Boolean(
+                    result.canEdit
+                );
+
+
+            const data =
+                Array.isArray(
+                    result.manuscripts
+                )
+                    ? result.manuscripts
+                    : [];
+
+
+            applyEditPermissions(
+                canEdit
+            );
+
+
+            if (
+                data.length === 0
+            ) {
+
+                document
+                    .getElementById(
+                        "workspaceTitle"
+                    )
+                    .textContent =
+                        "No Group";
+
+
+                document
+                    .getElementById(
+                        "workspaceTitle"
+                    )
+                    .classList
+                    .remove(
+                        "group-title-loading"
+                    );
+
+
+                statusText.textContent =
+                    "Not Yet Reviewed";
+
+
+                manuscriptContainer.innerHTML =
+                    `
+                        <tr>
+                            <td
+                                colspan="3"
+                                class="manuscript-file-empty"
+                            >
+                                No manuscript file uploaded.
+                            </td>
+                        </tr>
+                    `;
+
+
+                return;
+
+            }
+
+
+            const firstRow =
+                data[0];
+
+
+            /* GROUP TITLE */
+
+            document
+                .getElementById(
+                    "workspaceTitle"
+                )
+                .textContent =
+                    firstRow.title ||
+                    "Untitled Research Group";
+
+
+            document
+                .getElementById(
+                    "workspaceTitle"
+                )
+                .classList
+                .remove(
+                    "group-title-loading"
+                );
+
+
+            /* PAPER STATUS */
+
+            const status =
+                firstRow.paper_status ||
+                "Not Yet Reviewed";
+
+
+            statusText.textContent =
+                status;
+
+
+            statusInput.value =
+                status;
+
+
+            /* FILES */
+
+            manuscriptContainer.innerHTML =
+                "";
+
+
+            const files =
+                data.filter(
+                    file =>
+                        file.manuscript_id &&
+                        file.file_name &&
+                        String(
+                            file.file_name
+                        ).trim() !== ""
+                );
+
+
+            if (
+                files.length === 0
+            ) {
+
+                manuscriptContainer.innerHTML =
+                    `
+                        <tr>
+                            <td
+                                colspan="3"
+                                class="manuscript-file-empty"
+                            >
+                                No manuscript file uploaded.
+                            </td>
+                        </tr>
+                    `;
+
+
+                return;
+
+            }
+
+
+            files.forEach(
+                file => {
+
+                    manuscriptContainer.appendChild(
+                        createFileRow(
+                            file
+                        )
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =========================================================
+           CREATE FILE ROW
+        ========================================================= */
+
+        function createFileRow(
+            file
+        ) {
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            /* =====================================================
+               FILE CELL
+            ====================================================== */
+
+            const fileCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const fileWrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            fileWrapper.className =
+                "manuscript-file-name-wrapper";
+
+
+            const fileIcon =
+                document.createElement(
+                    "span"
+                );
+
+
+            fileIcon.className =
+                "manuscript-file-icon";
+
+
+            fileIcon.textContent =
+                "DOC";
+
+
+            const fileName =
+                document.createElement(
+                    "span"
+                );
+
+
+            fileName.className =
+                "manuscript-file-name";
+
+
+            fileName.textContent =
+                file.file_name ||
+                "Unnamed manuscript";
+
+
+            fileName.title =
+                file.file_name ||
+                "";
+
+
+            fileWrapper.appendChild(
+                fileIcon
+            );
+
+
+            fileWrapper.appendChild(
+                fileName
+            );
+
+
+            if (
+                canEditStatus
+            ) {
+
+                const renameButton =
+                    document.createElement(
+                        "button"
+                    );
+
+
+                renameButton.type =
+                    "button";
+
+
+                renameButton.className =
+                    "manuscript-rename-button";
+
+
+                renameButton.title =
+                    "Rename file";
+
+
+                const renameIcon =
+                    document.createElement(
+                        "img"
+                    );
+
+
+                renameIcon.src =
+                    "edit2.png";
+
+
+                renameIcon.alt =
+                    "Rename";
+
+
+                renameButton.appendChild(
+                    renameIcon
+                );
+
+
+                renameButton.addEventListener(
+                    "click",
+                    function () {
+
+                        openRenameModal(
+                            file.manuscript_id,
+                            file.file_name ||
+                            ""
+                        );
+
+                    }
+                );
+
+
+                fileWrapper.appendChild(
+                    renameButton
+                );
+
+            }
+
+
+            fileCell.appendChild(
+                fileWrapper
+            );
+
+
+            /* =====================================================
+               DATE CELL
+            ====================================================== */
+
+            const dateCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            dateCell.textContent =
+                file.updated_at
+                    ? new Date(
+                        file.updated_at
+                    ).toLocaleDateString(
+                        "en-PH",
+                        {
+                            year:
+                                "numeric",
+
+                            month:
+                                "short",
+
+                            day:
+                                "numeric"
+                        }
+                    )
+                    : "—";
+
+
+            /* =====================================================
+               ACTION CELL
+            ====================================================== */
+
+            const actionCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const actions =
+                document.createElement(
+                    "div"
+                );
+
+
+            actions.className =
+                "manuscript-file-actions";
+
+
+            const openButton =
+                document.createElement(
+                    "button"
+                );
+
+
+            openButton.type =
+                "button";
+
+
+            openButton.className =
+                "manuscript-file-open";
+
+
+            openButton.textContent =
+                canEditStatus
+                    ? "Open"
+                    : "Restricted";
+
+
+            openButton.addEventListener(
+                "click",
+                function () {
+
+                    openManuscript(
+                        file.manuscript_id
+                    );
+
+                }
+            );
+
+
+            actions.appendChild(
+                openButton
+            );
+
+
+            if (
+                canEditStatus
+            ) {
+
+                const deleteButton =
+                    document.createElement(
+                        "button"
+                    );
+
+
+                deleteButton.type =
+                    "button";
+
+
+                deleteButton.className =
+                    "manuscript-file-delete";
+
+
+                deleteButton.textContent =
+                    "Delete";
+
+
+                deleteButton.addEventListener(
+                    "click",
+                    function () {
+
+                        openDeleteModal(
+                            file.manuscript_id
+                        );
+
+                    }
+                );
+
+
+                actions.appendChild(
+                    deleteButton
+                );
+
+            }
+
+
+            actionCell.appendChild(
+                actions
+            );
+
+
+            row.appendChild(
+                fileCell
+            );
+
+
+            row.appendChild(
+                dateCell
+            );
+
+
+            row.appendChild(
+                actionCell
+            );
+
+
+            return row;
+
+        }
+
+
+        /* =========================================================
+           OPEN GOOGLE DOCUMENT
+        ========================================================= */
+
+        async function openManuscript(
+            manuscriptId
+        ) {
+
+            if (
+                !canEditStatus
+            ) {
+
+                showNotification(
+                    "You do not have access to open this manuscript in Google Docs.",
+                    "warning"
+                );
+
+
+                return;
+
+            }
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        `/panelist/open-google-doc/${
+                            encodeURIComponent(
+                                manuscriptId
+                            )
+                        }`,
+                        {
+                            credentials:
+                                "include"
+                        }
+                    );
+
+
+                if (
+                    response.status === 403
+                ) {
+
+                    showNotification(
+                        "You do not have access to edit this file.",
+                        "warning"
+                    );
+
+
+                    return;
+
+                }
+
+
+                const data =
+                    await response.json();
+
+
+                if (
+                    data.success &&
+                    data.url
+                ) {
+
+                    window.open(
+                        data.url,
+                        "_blank",
+                        "noopener"
+                    );
+
+
+                    return;
+
+                }
+
+
+                showNotification(
+                    data.message ||
+                    "Unable to open Google Document.",
+                    "error"
+                );
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "OPEN GOOGLE DOC ERROR:",
+                    error
+                );
+
+
+                showNotification(
+                    "Unable to open Google Document.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        /* =========================================================
+           UPLOAD MANUSCRIPT
+        ========================================================= */
+
+        uploadButton.addEventListener(
+            "click",
+            function () {
+
+                if (
+                    !canEditStatus
+                ) {
+
+                    showNotification(
+                        "You do not have permission to upload a manuscript.",
+                        "warning"
+                    );
+
+
+                    return;
+
+                }
+
+
+                manuscriptFile.click();
+
+            }
+        );
+
+
+        manuscriptFile.addEventListener(
+            "change",
+            async function () {
+
+                if (
+                    !manuscriptFile.files.length
+                ) {
+
+                    return;
+
+                }
+
+
+                if (
+                    !groupId
+                ) {
+
+                    showNotification(
+                        "No research group is selected.",
+                        "error"
+                    );
+
+
+                    manuscriptFile.value =
+                        "";
+
+
+                    return;
+
+                }
+
+
+                if (
+                    !canEditStatus
+                ) {
+
+                    showNotification(
+                        "You do not have permission to upload a manuscript.",
+                        "warning"
+                    );
+
+
+                    manuscriptFile.value =
+                        "";
+
+
+                    return;
+
+                }
+
+
+         const file = manuscriptFile.files[0];
+
+const maxFileSize =
+    50 * 1024 * 1024;
+
+if (
+    file.size >
+    maxFileSize
+) {
+    showNotification(
+        "The manuscript file must not exceed 50 MB.",
+        "error"
+    );
+
+    manuscriptFile.value = "";
+
+    return;
+}
+
+                const extension =
+                    String(
+                        file.name ||
+                        ""
+                    )
+                        .toLowerCase()
+                        .split(".")
+                        .pop();
+
+
+                if (
+                    ![
+                        "doc",
+                        "docx"
+                    ].includes(
+                        extension
+                    )
+                ) {
+
+                    showNotification(
+                        "Only .doc and .docx files are allowed.",
+                        "error"
+                    );
+
+
+                    manuscriptFile.value =
+                        "";
+
+
+                    return;
+
+                }
+
+
+                const formData =
+                    new FormData();
+
+
+                formData.append(
+                    "file",
+                    file
+                );
+
+
+                formData.append(
+                    "groupId",
+                    groupId
+                );
+
+
+                uploadButton.disabled =
+                    true;
+
+
+                uploadButton.textContent =
+                    "Uploading...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/panelist/upload-manuscript",
+                            {
+                                method:
+                                    "POST",
+
+                                credentials:
+                                    "include",
+
+                                body:
+                                    formData
+                            }
+                        );
+
+
+                    if (
+                        response.status === 403
+                    ) {
+
+                        showNotification(
+                            "You do not have permission to upload a manuscript.",
+                            "warning"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    let data =
+                        {};
+
+
+                    try {
+
+                        data =
+                            await response.json();
+
+                    }
+
+                    catch (
+                        error
+                    ) {
+
+                        console.error(
+                            "UPLOAD RESPONSE ERROR:",
+                            error
+                        );
+
+                    }
+
+
+                    if (
+                        !response.ok ||
+                        !data.success
+                    ) {
+
+                        showNotification(
+                            data.message ||
+                            "Failed to upload manuscript.",
+                            "error"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    showNotification(
+                        data.message ||
+                        "Manuscript uploaded successfully.",
+                        "success"
+                    );
+
+
+                    await loadManuscripts();
+
+                }
+
+                catch (
+                    error
+                ) {
+
+                    console.error(
+                        "UPLOAD ERROR:",
+                        error
+                    );
+
+
+                    showNotification(
+                        "Something went wrong while uploading the manuscript.",
+                        "error"
+                    );
+
+                }
+
+                finally {
+
+                    manuscriptFile.value =
+                        "";
+
+
+                    uploadButton.disabled =
+                        false;
+
+
+                    uploadButton.innerHTML =
+                        `
+                            <span>+</span>
+                            Upload Manuscript
+                        `;
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           DELETE FILE MODAL
+        ========================================================= */
+
+        const deleteModalOverlay =
+            document.getElementById(
+                "deleteModalOverlay"
+            );
+
+
+        const confirmDeleteButton =
+            document.getElementById(
+                "confirmDelete"
+            );
+
+
+        function openDeleteModal(
+            manuscriptId
+        ) {
+
+            if (
+                !canEditStatus
+            ) {
+
+                showNotification(
+                    "You do not have permission to delete this file.",
+                    "warning"
+                );
+
+
+                return;
+
+            }
+
+
+            manuscriptToDelete =
+                manuscriptId;
+
+
+            deleteModalOverlay.classList.remove(
+                "hidden"
+            );
+
+        }
+
+
+        function closeDeleteModal() {
+
+            manuscriptToDelete =
+                null;
+
+
+            deleteModalOverlay.classList.add(
+                "hidden"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "cancelDelete"
+            )
+            .addEventListener(
+                "click",
+                closeDeleteModal
+            );
+
+
+        deleteModalOverlay.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    deleteModalOverlay
+                ) {
+
+                    closeDeleteModal();
+
+                }
+
+            }
+        );
+
+
+        confirmDeleteButton.addEventListener(
+            "click",
+            async function () {
+
+                if (
+                    !manuscriptToDelete
+                ) {
+
+                    return;
+
+                }
+
+
+                if (
+                    !canEditStatus
+                ) {
+
+                    closeDeleteModal();
+
+
+                    showNotification(
+                        "You do not have permission to delete this file.",
+                        "warning"
+                    );
+
+
+                    return;
+
+                }
+
+
+                const manuscriptId =
+                    manuscriptToDelete;
+
+
+                confirmDeleteButton.disabled =
+                    true;
+
+
+                confirmDeleteButton.textContent =
+                    "Deleting...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            `/panelist/delete-manuscript/${
+                                encodeURIComponent(
+                                    manuscriptId
+                                )
+                            }`,
+                            {
+                                method:
+                                    "DELETE",
+
+                                credentials:
+                                    "include"
+                            }
+                        );
+
+
+                    if (
+                        response.status === 403
+                    ) {
+
+                        closeDeleteModal();
+
+
+                        showNotification(
+                            "You do not have permission to delete this file.",
+                            "warning"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    const data =
+                        await response.json();
+
+
+                    if (
+                        data.success
+                    ) {
+
+                        closeDeleteModal();
+
+
+                        showNotification(
+                            data.message ||
+                            "Manuscript deleted successfully.",
+                            "success"
+                        );
+
+
+                        await loadManuscripts();
+
+
+                        return;
+
+                    }
+
+
+                    showNotification(
+                        data.message ||
+                        "Failed to delete manuscript.",
+                        "error"
+                    );
+
+                }
+
+                catch (
+                    error
+                ) {
+
+                    console.error(
+                        "DELETE ERROR:",
+                        error
+                    );
+
+
+                    showNotification(
+                        "Something went wrong while deleting the manuscript.",
+                        "error"
+                    );
+
+                }
+
+                finally {
+
+                    confirmDeleteButton.disabled =
+                        false;
+
+
+                    confirmDeleteButton.textContent =
+                        "Delete";
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           RENAME FILE
+        ========================================================= */
+
+        const renameModalOverlay =
+            document.getElementById(
+                "renameModalOverlay"
+            );
+
+
+        const renameFileInput =
+            document.getElementById(
+                "renameFileInput"
+            );
+
+
+        const confirmRenameButton =
+            document.getElementById(
+                "confirmRename"
+            );
+
+
+        function openRenameModal(
+            manuscriptId,
+            currentFileName
+        ) {
+
+            if (
+                !canEditStatus
+            ) {
+
+                showNotification(
+                    "You do not have permission to rename this file.",
+                    "warning"
+                );
+
+
+                return;
+
+            }
+
+
+            manuscriptToRename =
+                manuscriptId;
+
+
+            renameFileInput.value =
+                currentFileName;
+
+
+            renameModalOverlay.classList.remove(
+                "hidden"
+            );
+
+
+            setTimeout(
+                function () {
+
+                    renameFileInput.focus();
+
+                    renameFileInput.select();
+
+                },
+                50
+            );
+
+        }
+
+
+        function closeRenameModal() {
+
+            manuscriptToRename =
+                null;
+
+
+            renameFileInput.value =
+                "";
+
+
+            renameModalOverlay.classList.add(
+                "hidden"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "cancelRename"
+            )
+            .addEventListener(
+                "click",
+                closeRenameModal
+            );
+
+
+        renameModalOverlay.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    renameModalOverlay
+                ) {
+
+                    closeRenameModal();
+
+                }
+
+            }
+        );
+
+
+        confirmRenameButton.addEventListener(
+            "click",
+            async function () {
+
+                if (
+                    !manuscriptToRename
+                ) {
+
+                    return;
+
+                }
+
+
+                if (
+                    !canEditStatus
+                ) {
+
+                    closeRenameModal();
+
+
+                    showNotification(
+                        "You do not have permission to rename this file.",
+                        "warning"
+                    );
+
+
+                    return;
+
+                }
+
+
+                const newName =
+                    renameFileInput
+                        .value
+                        .trim();
+
+
+                if (
+                    !newName
+                ) {
+
+                    showNotification(
+                        "Filename cannot be empty.",
+                        "error"
+                    );
+
+
+                    renameFileInput.focus();
+
+
+                    return;
+
+                }
+
+
+                confirmRenameButton.disabled =
+                    true;
+
+
+                confirmRenameButton.textContent =
+                    "Saving...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/panelist/rename-manuscript",
+                            {
+                                method:
+                                    "PUT",
+
+                                credentials:
+                                    "include",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body:
+                                    JSON.stringify({
+                                        manuscript_id:
+                                            manuscriptToRename,
+
+                                        file_name:
+                                            newName
+                                    })
+                            }
+                        );
+
+
+                    if (
+                        response.status === 403
+                    ) {
+
+                        closeRenameModal();
+
+
+                        showNotification(
+                            "You do not have permission to rename this file.",
+                            "warning"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    const data =
+                        await response.json();
+
+
+                    if (
+                        data.success
+                    ) {
+
+                        closeRenameModal();
+
+
+                        showNotification(
+                            "Filename updated successfully.",
+                            "success"
+                        );
+
+
+                        await loadManuscripts();
+
+
+                        return;
+
+                    }
+
+
+                    showNotification(
+                        data.message ||
+                        "Failed to update filename.",
+                        "error"
+                    );
+
+                }
+
+                catch (
+                    error
+                ) {
+
+                    console.error(
+                        "RENAME ERROR:",
+                        error
+                    );
+
+
+                    showNotification(
+                        "Failed to update filename. Please try again.",
+                        "error"
+                    );
+
+                }
+
+                finally {
+
+                    confirmRenameButton.disabled =
+                        false;
+
+
+                    confirmRenameButton.textContent =
+                        "Save";
+
+                }
+
+            }
+        );
+
+
+        renameFileInput.addEventListener(
+            "keydown",
+            function (
+                event
+            ) {
+
+                if (
+                    event.key ===
+                    "Enter"
+                ) {
+
+                    event.preventDefault();
+
+                    confirmRenameButton.click();
+
+                }
+
+
+                if (
+                    event.key ===
+                    "Escape"
+                ) {
+
+                    closeRenameModal();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           STATUS EDITING
+        ========================================================= */
+
+        function openStatusEditor() {
+
+            if (
+                !canEditStatus
+            ) {
+
+                showNotification(
+                    "You do not have permission to edit the paper status.",
+                    "warning"
+                );
+
+
+                return;
+
+            }
+
+
+            statusInput.value =
+                statusText
+                    .textContent
+                    .trim();
+
+
+            statusDisplaySection.style.display =
+                "none";
+
+
+            editStatusButton.style.display =
+                "none";
+
+
+            statusEditor.style.display =
+                "flex";
+
+
+            statusError.style.display =
+                "none";
+
+
+            statusInput.focus();
+
+        }
+
+
+        function closeStatusEditor() {
+
+            statusEditor.style.display =
+                "none";
+
+
+            statusDisplaySection.style.display =
+                "flex";
+
+
+            if (
+                canEditStatus
+            ) {
+
+                editStatusButton.style.display =
+                    "flex";
+
+            }
+
+
+            statusError.style.display =
+                "none";
+
+
+            statusError.textContent =
+                "";
+
+        }
+
+
+        editStatusButton.addEventListener(
+            "click",
+            openStatusEditor
+        );
+
+
+        document
+            .getElementById(
+                "cancelStatusBtn"
+            )
+            .addEventListener(
+                "click",
+                closeStatusEditor
+            );
+
+
+        async function saveStatus() {
+
+            if (
+                !canEditStatus
+            ) {
+
+                closeStatusEditor();
+
+
+                showNotification(
+                    "You do not have permission to edit the paper status.",
+                    "warning"
+                );
+
+
+                return;
+
+            }
+
+
+            const newStatus =
+                statusInput
+                    .value
+                    .trim();
+
+
+            if (
+                !newStatus
+            ) {
+
+                statusError.textContent =
+                    "Status is required.";
+
+
+                statusError.style.display =
+                    "block";
+
+
+                statusInput.focus();
+
+
+                return;
+
+            }
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/panelist/update-paper-status",
+                        {
+                            method:
+                                "PUT",
+
+                            credentials:
+                                "include",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body:
+                                JSON.stringify({
+                                    groupId:
+                                        groupId,
+
+                                    paper_status:
+                                        newStatus
+                                })
+                        }
+                    );
+
+
+                if (
+                    response.status === 403
+                ) {
+
+                    statusError.textContent =
+                        "You do not have permission to update the status.";
+
+
+                    statusError.style.display =
+                        "block";
+
+
+                    return;
+
+                }
+
+
+                const data =
+                    await response.json();
+
+
+                if (
+                    !data.success
+                ) {
+
+                    statusError.textContent =
+                        data.message ||
+                        "Failed to update status.";
+
+
+                    statusError.style.display =
+                        "block";
+
+
+                    return;
+
+                }
+
+
+                statusText.textContent =
+                    newStatus;
+
+
+                closeStatusEditor();
+
+
+                showNotification(
+                    "Paper status updated.",
+                    "success"
+                );
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "STATUS UPDATE ERROR:",
+                    error
+                );
+
+
+                statusError.textContent =
+                    "Failed to update status. Please try again.";
+
+
+                statusError.style.display =
+                    "block";
+
+            }
+
+        }
+
+
+        document
+            .getElementById(
+                "saveStatusBtn"
+            )
+            .addEventListener(
+                "click",
+                saveStatus
+            );
+
+
+        statusInput.addEventListener(
+            "keydown",
+            function (
+                event
+            ) {
+
+                if (
+                    event.key ===
+                    "Enter"
+                ) {
+
+                    event.preventDefault();
+
+                    saveStatus();
+
+                }
+
+
+                if (
+                    event.key ===
+                    "Escape"
+                ) {
+
+                    closeStatusEditor();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           PAGE NAVIGATION
+        ========================================================= */
+
+        document
+            .getElementById(
+                "groupInfoBtn"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        !groupId
+                    ) {
+
+                        showNotification(
+                            "No group selected.",
+                            "error"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    window.location.href =
+                        `panelistmanuscriptgroupinfo.html?groupId=${
+                            encodeURIComponent(
+                                groupId
+                            )
+                        }`;
+
+                }
+            );
+
+
+        document
+    .getElementById(
+        "viewDocumentationBtn"
+    )
+    .addEventListener(
+        "click",
+        function () {
+
+            if (
+                !groupId
+            ) {
+
+                showNotification(
+                    "No research group is selected.",
+                    "error"
+                );
+
+
+                return;
+
+            }
+
+
+            if (
+                !canViewGroupResources
+            ) {
+
+                showNotification(
+                    "Only the adviser or an authorized panelist can view defense documentation.",
+                    "warning"
+                );
+
+
+                return;
+
+            }
+
+
+            window.location.href =
+                `panelistmanuscriptdefensereport.html?groupId=${
+                    encodeURIComponent(
+                        groupId
+                    )
+                }`;
+
+        }
+    );
+
+
+        document
+    .getElementById(
+        "viewPlagiarismReportBtn"
+    )
+    .addEventListener(
+        "click",
+        function () {
+
+            if (
+                !groupId
+            ) {
+
+                showNotification(
+                    "No research group is selected.",
+                    "error"
+                );
+
+
+                return;
+
+            }
+
+
+            if (
+                !canViewGroupResources
+            ) {
+
+                showNotification(
+                    "Only the adviser or an authorized panelist can view the similarity report.",
+                    "warning"
+                );
+
+
+                return;
+
+            }
+
+
+            window.location.href =
+                `panelistmanuscriptplagiarismreport.html?groupId=${
+                    encodeURIComponent(
+                        groupId
+                    )
+                }`;
+
+        }
+    );
+
+
+        document
+            .getElementById(
+                "backButton"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        window.history.length >
+                        1
+                    ) {
+
+                        window.location.href =
+                            "panelistmanuscript.html";
+
+                    }
+
+                }
+            );
+
+
+        /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+        const logoutModalOverlay =
+            document.getElementById(
+                "logoutModalOverlay"
+            );
+
+
+        document
+            .getElementById(
+                "openLogoutModal"
+            )
+            .addEventListener(
+                "click",
+                function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    logoutModalOverlay.classList.remove(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "cancelLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    logoutModalOverlay.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "confirmLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.replace(
+                        "/logout"
+                    );
+
+                }
+            );
+
+
+        logoutModalOverlay.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    logoutModalOverlay
+                ) {
+
+                    logoutModalOverlay.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           ESCAPE KEY
+        ========================================================= */
+
+        document.addEventListener(
+            "keydown",
+            function (
+                event
+            ) {
+
+                if (
+                    event.key !==
+                    "Escape"
+                ) {
+
+                    return;
+
+                }
+
+
+                logoutModalOverlay.classList.add(
+                    "hidden"
+                );
+
+
+                if (
+                    !deleteModalOverlay
+                        .classList
+                        .contains(
+                            "hidden"
+                        )
+                ) {
+
+                    closeDeleteModal();
+
+                }
+
+
+                if (
+                    !renameModalOverlay
+                        .classList
+                        .contains(
+                            "hidden"
+                        )
+                ) {
+
+                    closeRenameModal();
+
+                }
+
+
+                closeSidebar();
+
+            }
+        );
+
+
+        /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+        async function initializePage() {
+
+            try {
+
+                if (
+                    !groupId
+                ) {
+
+                    showNotification(
+                        "No research group was selected.",
+                        "error"
+                    );
+
+
+                    setTimeout(
+                        function () {
+
+                            window.location.href =
+                                "panelistmanuscript.html";
+
+                        },
+                        1000
+                    );
+
+
+                    return;
+
+                }
+
+
+                await loadPanelistProfile();
+
+
+                await loadManuscripts();
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "PANELIST MANUSCRIPT WORKSPACE ERROR:",
+                    error
+                );
+
+
+                document
+                    .getElementById(
+                        "workspaceTitle"
+                    )
+                    .textContent =
+                        "Unable to load group";
+
+
+                document
+                    .getElementById(
+                        "workspaceTitle"
+                    )
+                    .classList
+                    .remove(
+                        "group-title-loading"
+                    );
+
+
+                manuscriptContainer.innerHTML =
+                    `
+                        <tr>
+                            <td
+                                colspan="3"
+                                class="manuscript-file-empty"
+                            >
+                                Unable to load manuscript files.
+                            </td>
+                        </tr>
+                    `;
+
+
+                showNotification(
+                    "Unable to load the manuscript workspace.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        initializePage();
+
+    </script>
+
+</body>
+
+</html>

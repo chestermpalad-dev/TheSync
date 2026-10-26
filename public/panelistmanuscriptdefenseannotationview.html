@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<base href="/">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        TheSync - Defense Manuscript
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="panelist.css"
+    >
+
+
+    <style>
+
+        /* =========================================================
+           DEFENSE PDF VIEWER
+        ========================================================== */
+
+        .defense-pdf-page {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            min-height: 0;
+        }
+
+
+        .defense-pdf-card {
+            position: relative;
+            width: 100%;
+            min-height: 720px;
+            height: calc(100vh - 315px);
+            overflow: hidden;
+            border-radius: 14px;
+            background: #ffffff;
+        }
+
+
+        .defense-pdf-frame {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 720px;
+            border: none;
+            background: #f5f5f5;
+        }
+
+
+        .defense-pdf-state {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            text-align: center;
+            background: #ffffff;
+        }
+
+
+        .defense-pdf-state.hidden {
+            display: none;
+        }
+
+
+        .defense-pdf-state-content {
+            max-width: 520px;
+        }
+
+
+        .defense-pdf-state-title {
+            margin: 0 0 8px;
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+
+        .defense-pdf-state-text {
+            margin: 0;
+            line-height: 1.6;
+            opacity: 0.72;
+        }
+
+
+        @media (max-width: 900px) {
+
+            .defense-pdf-card {
+                height: calc(100vh - 365px);
+                min-height: 560px;
+            }
+
+
+            .defense-pdf-frame {
+                min-height: 560px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="app-container">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            id="panelistSidebar"
+            class="sidebar"
+        >
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                    class="brand-logo"
+                >
+
+
+                <div class="sidebar-brand-text">
+
+                    <span class="brand-text">
+                        TheSync
+                    </span>
+
+                    <span class="brand-system-label">
+                        Panelist Portal
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="closeSidebarBtn"
+                    class="sidebar-close-btn"
+                    aria-label="Close navigation"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+
+                <div class="sidebar-section-label">
+                    Workspace
+                </div>
+
+
+                <a
+                    href="panelistdb.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="home.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistmanuscript.html"
+                    class="nav-item active"
+                >
+
+                    <img
+                        src="group.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Research Groups
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelisttemplate.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="template.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Template
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistarchive.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="archive.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Repository
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistannouncement.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="announcement.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Announcements
+                    </span>
+
+                </a>
+
+
+                <div class="sidebar-section-label account-label">
+                    Account
+                </div>
+
+
+                <a
+                    href="panelistprofile.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="settings.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Profile
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="#"
+                    id="openLogoutModal"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="logout.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Logout
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MOBILE SIDEBAR BACKDROP
+        ====================================================== -->
+
+        <div
+            id="sidebarBackdrop"
+            class="sidebar-backdrop"
+        ></div>
+
+
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <header class="top-header">
+
+
+                <div class="top-header-left">
+
+                    <button
+                        type="button"
+                        id="openSidebarBtn"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div class="header-page-info">
+
+                        <strong>
+                            Defense Manuscript
+                        </strong>
+
+                        <span>
+                            Completed Defense
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="user-profile-pill">
+
+                    <div class="user-info">
+
+                        <span
+                            id="user_name"
+                            class="user-name"
+                        >
+                            Panelist
+                        </span>
+
+
+                        <span
+                            id="user_role"
+                            class="user-role"
+                        >
+                            Panelist
+                        </span>
+
+                    </div>
+
+
+                    <img
+                        id="header_avatar"
+                        src="/user-avatar.png"
+                        alt="User Profile"
+                        class="profile-avatar"
+                    >
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <div class="content-wrapper defense-pdf-page">
+
+
+                <!-- ===============================================
+                     BACK
+                ================================================ -->
+
+                <div class="completed-defense-toolbar">
+
+                    <button
+                        type="button"
+                        id="backToDefenseReportBtn"
+                        class="completed-defense-back-button"
+                    >
+                        ← Back to Defense Report
+                    </button>
+
+                </div>
+
+
+                <!-- ===============================================
+                     PAGE HEADING
+                ================================================ -->
+
+                <div class="completed-defense-heading">
+
+
+                    <div class="completed-defense-heading-main">
+
+                        <span class="page-heading-label">
+                            Defense Manuscript
+                        </span>
+
+
+                        <h1
+                            id="manuscriptTitle"
+                            class="page-title"
+                        >
+                            Loading manuscript...
+                        </h1>
+
+
+                        <p class="page-description">
+                            Review the manuscript and saved PDF annotations
+                            from this exact completed defense session.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="groupInfoBtn"
+                        class="completed-defense-group-button"
+                    >
+                        Group Information
+                        <span>→</span>
+                    </button>
+
+                </div>
+
+
+                <!-- ===============================================
+                     PDF VIEWER
+                ================================================ -->
+
+                <section class="defense-pdf-card">
+
+
+                    <div
+                        id="pdfLoadingState"
+                        class="defense-pdf-state"
+                    >
+
+                        <div class="defense-pdf-state-content">
+
+                            <div class="defense-pdf-state-title">
+                                Loading defense manuscript
+                            </div>
+
+                            <p class="defense-pdf-state-text">
+                                Retrieving the exact defense PDF and
+                                its saved annotations.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <iframe
+                        id="pdfViewer"
+                        class="defense-pdf-frame"
+                        title="Defense Manuscript PDF"
+                    ></iframe>
+
+
+                </section>
+
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div
+        id="logoutModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="logout-modal-card">
+
+            <div class="modal-icon">
+                !
+            </div>
+
+
+            <h2 class="modal-message">
+                Logout from TheSync?
+            </h2>
+
+
+            <p class="modal-description">
+                Your current session will be closed
+                and you will need to sign in again
+                to continue.
+            </p>
+
+
+            <div class="modal-action-row">
+
+                <button
+                    id="cancelLogout"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmLogout"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         NOTIFICATION
+    ========================================================== -->
+
+    <div
+        id="popupNotif"
+        class="popup-notif"
+        aria-live="polite"
+    ></div>
+
+
+    <script>
+
+        /* =========================================================
+           URL PARAMETERS
+        ========================================================= */
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        const groupId =
+            params.get(
+                "groupId"
+            );
+
+
+        const defenseRecordId =
+            params.get(
+                "defenseRecordId"
+            );
+
+
+        let notificationTimeout =
+            null;
+
+
+        window.savedDefenseAnnotations =
+            [];
+
+window.useEmbeddedAnnotatedPdf =
+    false;
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+        const manuscriptTitle =
+            document.getElementById(
+                "manuscriptTitle"
+            );
+
+
+        const pdfViewer =
+            document.getElementById(
+                "pdfViewer"
+            );
+
+
+        const pdfLoadingState =
+            document.getElementById(
+                "pdfLoadingState"
+            );
+
+
+        /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+        function showNotification(
+            message,
+            type = "info"
+        ) {
+
+            const popup =
+                document.getElementById(
+                    "popupNotif"
+                );
+
+
+            clearTimeout(
+                notificationTimeout
+            );
+
+
+            popup.textContent =
+                message;
+
+
+            popup.className =
+                "popup-notif";
+
+
+            if (
+                type === "success"
+            ) {
+
+                popup.classList.add(
+                    "popup-success"
+                );
+
+            }
+
+            else if (
+                type === "error"
+            ) {
+
+                popup.classList.add(
+                    "popup-error"
+                );
+
+            }
+
+            else if (
+                type === "warning"
+            ) {
+
+                popup.classList.add(
+                    "popup-warning"
+                );
+
+            }
+
+            else {
+
+                popup.classList.add(
+                    "popup-info"
+                );
+
+            }
+
+
+            popup.style.display =
+                "block";
+
+
+            notificationTimeout =
+                setTimeout(
+                    function () {
+
+                        popup.style.display =
+                            "none";
+
+                    },
+                    3000
+                );
+
+        }
+
+
+        /* =========================================================
+           SIDEBAR
+        ========================================================= */
+
+        const sidebar =
+            document.getElementById(
+                "panelistSidebar"
+            );
+
+
+        const sidebarBackdrop =
+            document.getElementById(
+                "sidebarBackdrop"
+            );
+
+
+        function openSidebar() {
+
+            sidebar.classList.add(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.remove(
+                "show"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "openSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                openSidebar
+            );
+
+
+        document
+            .getElementById(
+                "closeSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                closeSidebar
+            );
+
+
+        sidebarBackdrop.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                if (
+                    window.innerWidth > 900
+                ) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+        window.addEventListener(
+            "pageshow",
+            function () {
+
+                fetch(
+                    "/panelist/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                )
+                    .then(
+                        response => {
+
+                            if (
+                                response.status === 401 ||
+                                response.status === 403
+                            ) {
+
+                                window.location.replace(
+                                    "/login.html"
+                                );
+
+
+                                return null;
+
+                            }
+
+
+                            if (
+                                !response.ok
+                            ) {
+
+                                throw new Error(
+                                    "Session check failed."
+                                );
+
+                            }
+
+
+                            return response.json();
+
+                        }
+                    )
+                    .catch(
+                        error => {
+
+                            console.error(
+                                "SESSION CHECK ERROR:",
+                                error
+                            );
+
+
+                            window.location.replace(
+                                "/login.html"
+                            );
+
+                        }
+                    );
+
+            }
+        );
+
+
+        /* =========================================================
+           LOAD PROFILE
+        ========================================================= */
+
+        async function loadProfile() {
+
+            const response =
+                await fetch(
+                    "/panelist/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            if (
+                response.status === 401 ||
+                response.status === 403
+            ) {
+
+                window.location.replace(
+                    "/login.html"
+                );
+
+
+                throw new Error(
+                    "Unauthorized."
+                );
+
+            }
+
+
+            if (
+                !response.ok
+            ) {
+
+                throw new Error(
+                    "Unable to load panelist profile."
+                );
+
+            }
+
+
+            const profile =
+                await response.json();
+
+
+            document
+                .getElementById(
+                    "user_name"
+                )
+                .textContent =
+                    `${profile.first_name || ""} ${profile.last_name || ""}`
+                        .trim() ||
+                    "Panelist";
+
+
+            document
+                .getElementById(
+                    "user_role"
+                )
+                .textContent =
+                    `${profile.department || ""} • ${
+                        profile.role ||
+                        "Panelist"
+                    }`;
+
+
+            document
+                .getElementById(
+                    "header_avatar"
+                )
+                .src =
+                    profile.profile_pic
+                        ? `/uploads/${profile.profile_pic}`
+                        : "/user-avatar.png";
+
+        }
+
+
+        /* =========================================================
+           PDF STATE
+        ========================================================= */
+
+        function showPdfState(
+            title,
+            message
+        ) {
+
+            pdfLoadingState.classList.remove(
+                "hidden"
+            );
+
+
+            pdfLoadingState.innerHTML =
+                `
+                    <div class="defense-pdf-state-content">
+
+                        <div class="defense-pdf-state-title">
+                            ${title}
+                        </div>
+
+                        <p class="defense-pdf-state-text">
+                            ${message}
+                        </p>
+
+                    </div>
+                `;
+
+        }
+
+
+        function hidePdfState() {
+
+            pdfLoadingState.classList.add(
+                "hidden"
+            );
+
+        }
+
+
+        /* =========================================================
+           INITIALIZE VIEWER
+        ========================================================= */
+
+        async function initializeViewer() {
+
+            if (
+                !groupId ||
+                !defenseRecordId
+            ) {
+
+                manuscriptTitle.textContent =
+                    "No defense selected";
+
+
+                showPdfState(
+                    "Invalid defense report",
+                    "A valid research group and completed defense record are required."
+                );
+
+
+                return;
+
+            }
+
+
+            try {
+
+                /* ======================================
+                   LOAD EXACT COMPLETED DEFENSE
+                ====================================== */
+
+                const reportResponse =
+                    await fetch(
+                        `/panelist/defense-report/${
+                            encodeURIComponent(
+                                defenseRecordId
+                            )
+                        }`,
+                        {
+                            method:
+                                "GET",
+
+                            credentials:
+                                "include",
+
+                            cache:
+                                "no-store"
+                        }
+                    );
+
+
+                const reportResult =
+                    await reportResponse.json();
+
+
+                if (
+                    !reportResponse.ok
+                ) {
+
+                    throw new Error(
+                        reportResult.message ||
+                        "Failed to load defense."
+                    );
+
+                }
+
+
+                if (
+                    !reportResult.defense
+                ) {
+
+                    throw new Error(
+                        "Defense report was not returned."
+                    );
+
+                }
+
+
+                if (
+                    Number(
+                        reportResult
+                            .defense
+                            .group_id
+                    ) !==
+                    Number(
+                        groupId
+                    )
+                ) {
+
+                    throw new Error(
+                        "Invalid defense group."
+                    );
+
+                }
+window.useEmbeddedAnnotatedPdf =
+    Boolean(
+        reportResult
+            .defense
+            .annotated_file_name
+    );
+
+                manuscriptTitle.textContent =
+                    reportResult
+                        .defense
+                        .title ||
+                    "Untitled Manuscript";
+
+if (
+    !reportResult
+        .defense
+        .annotated_file_name &&
+    !reportResult
+        .defense
+        .final_file_name
+) {
+    throw new Error(
+        "No defense manuscript file is available."
+    );
+}
+
+
+                /* ======================================
+                   LOAD EXACT DEFENSE ANNOTATIONS
+                ====================================== */
+
+                const annotationResponse =
+                    await fetch(
+                        `/defense/annotations/${
+                            encodeURIComponent(
+                                defenseRecordId
+                            )
+                        }`,
+                        {
+                            method:
+                                "GET",
+
+                            credentials:
+                                "include",
+
+                            cache:
+                                "no-store"
+                        }
+                    );
+
+
+                const annotationResult =
+                    await annotationResponse.json();
+
+
+                if (
+                    !annotationResponse.ok
+                ) {
+
+                    throw new Error(
+                        annotationResult.message ||
+                        "Failed to load annotations."
+                    );
+
+                }
+
+
+                window.savedDefenseAnnotations =
+                    (
+                        annotationResult.annotations ||
+                        []
+                    ).map(
+                        annotation => {
+
+                            let pdfjsData =
+                                annotation.pdfjs_data;
+
+
+                            if (
+                                typeof pdfjsData ===
+                                "string"
+                            ) {
+
+                                try {
+
+                                    pdfjsData =
+                                        JSON.parse(
+                                            pdfjsData
+                                        );
+
+                                }
+
+                                catch (
+                                    error
+                                ) {
+
+                                    console.error(
+                                        "FAILED TO PARSE ANNOTATION:",
+                                        error
+                                    );
+
+
+                                    pdfjsData =
+                                        null;
+
+                                }
+
+                            }
+
+
+                            return {
+
+                                ...annotation,
+
+                                pdfjs_data:
+                                    pdfjsData
+
+                            };
+
+                        }
+                    );
+
+
+                /* ======================================
+                   LOAD PDF.JS INSIDE THESYNC
+                ====================================== */
+
+                const pdfUrl =
+                    `/panelist/view-defense/${
+                        encodeURIComponent(
+                            defenseRecordId
+                        )
+                    }`;
+
+
+                pdfViewer.src =
+    `/pdfjs/web/viewer.html` +
+    `?file=${
+        encodeURIComponent(
+            pdfUrl
+        )
+    }` +
+    `&defenseRecordId=${
+        encodeURIComponent(
+            defenseRecordId
+        )
+    }` +
+    `&groupId=${
+        encodeURIComponent(
+            groupId
+        )
+    }` +
+    `&defenseReadOnly=1`;
+
+
+                pdfViewer.addEventListener(
+                    "load",
+                    function () {
+
+                        hidePdfState();
+
+                    },
+                    {
+                        once:
+                            true
+                    }
+                );
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "PANELIST HISTORICAL PDF ERROR:",
+                    error
+                );
+
+
+                manuscriptTitle.textContent =
+                    "Unable to load defense manuscript";
+
+
+                showPdfState(
+                    "Unable to load PDF",
+                    error.message ||
+                    "The defense manuscript could not be loaded."
+                );
+
+
+                showNotification(
+                    error.message ||
+                    "Failed to load defense manuscript.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        /* =========================================================
+           RESTORE SAVED PDF.JS ANNOTATIONS
+        ========================================================= */
+
+        window.addEventListener(
+            "message",
+            function (
+                event
+            ) {
+
+                if (
+                    event.origin !==
+                    window.location.origin
+                ) {
+
+                    return;
+
+                }
+
+
+                const message =
+                    event.data;
+
+
+                if (
+                    !message ||
+                    message.type !==
+                        "PDFJS_READY"
+                ) {
+
+                    return;
+
+                }
+
+
+if (
+    !pdfViewer.contentWindow
+) {
+    return;
+}
+
+// The final annotated PDF already contains
+// the PDF annotations.
+// Do not restore them a second time.
+if (
+    window
+        .useEmbeddedAnnotatedPdf
+) {
+    return;
+}
+
+pdfViewer
+    .contentWindow
+    .postMessage(
+                        {
+                            type:
+                                "RESTORE_PDFJS_DATA",
+
+                            data:
+                                window
+                                    .savedDefenseAnnotations ||
+                                []
+                        },
+                        window.location.origin
+                    );
+
+            }
+        );
+
+
+        /* =========================================================
+           GROUP INFORMATION
+        ========================================================= */
+
+        document
+            .getElementById(
+                "groupInfoBtn"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        !groupId
+                    ) {
+
+                        showNotification(
+                            "No research group was selected.",
+                            "error"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    window.location.href =
+                        `panelistmanuscriptgroupinfo.html?groupId=${
+                            encodeURIComponent(
+                                groupId
+                            )
+                        }`;
+
+                }
+            );
+
+
+        /* =========================================================
+           BACK TO COMPLETED DEFENSE REPORT
+        ========================================================= */
+
+        document
+            .getElementById(
+                "backToDefenseReportBtn"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        groupId &&
+                        defenseRecordId
+                    ) {
+
+                        window.location.href =
+                            `panelistmanuscriptdefensereport2.html` +
+                            `?groupId=${
+                                encodeURIComponent(
+                                    groupId
+                                )
+                            }` +
+                            `&defenseRecordId=${
+                                encodeURIComponent(
+                                    defenseRecordId
+                                )
+                            }`;
+
+
+                        return;
+
+                    }
+
+
+                    if (
+                        groupId
+                    ) {
+
+                        window.location.href =
+                            `panelistmanuscriptdefensereport.html?groupId=${
+                                encodeURIComponent(
+                                    groupId
+                                )
+                            }`;
+
+
+                        return;
+
+                    }
+
+
+                    window.location.href =
+                        "panelistmanuscript.html";
+
+                }
+            );
+
+
+        /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+        const logoutModal =
+            document.getElementById(
+                "logoutModalOverlay"
+            );
+
+
+        document
+            .getElementById(
+                "openLogoutModal"
+            )
+            .addEventListener(
+                "click",
+                function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    logoutModal.classList.remove(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "cancelLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "confirmLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.replace(
+                        "/logout"
+                    );
+
+                }
+            );
+
+
+        logoutModal.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    logoutModal
+                ) {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+        document.addEventListener(
+            "keydown",
+            function (
+                event
+            ) {
+
+                if (
+                    event.key !==
+                    "Escape"
+                ) {
+
+                    return;
+
+                }
+
+
+                logoutModal.classList.add(
+                    "hidden"
+                );
+
+
+                closeSidebar();
+
+            }
+        );
+
+
+        /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+        async function initializePage() {
+
+            try {
+
+                await loadProfile();
+
+
+                await initializeViewer();
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "PANELIST DEFENSE MANUSCRIPT PAGE ERROR:",
+                    error
+                );
+
+
+                showPdfState(
+                    "Unable to load page",
+                    error.message ||
+                    "The defense manuscript could not be loaded."
+                );
+
+            }
+
+        }
+
+
+        initializePage();
+
+    </script>
+
+</body>
+
+</html>

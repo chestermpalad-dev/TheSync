@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TheSync - Voice-Assisted Summary of Comments</title>
+    <link rel="stylesheet" href="chairperson.css" />
+    <link rel="stylesheet" href="/defense-ai-report.css" />
+    <link rel="stylesheet" href="/defense-voice-checklist.css" />
+    <style>
+.ts-voice-page .content-wrapper {
+    width: min(calc(100% - 48px), 1600px);
+    max-width: none;
+    margin: 0 auto;
+    padding: 42px 0 76px;
+}
+      .ts-voice-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 10px 14px;
+        border: 1px solid #d8e2da;
+        border-radius: 9px;
+        background: #fff;
+        font: inherit;
+        color: #415048;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .ts-voice-back:hover {
+        background: #f5faf6;
+      }
+      .ts-voice-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin: 22px 0;
+      }
+      .ts-voice-eyebrow {
+        margin: 0 0 5px;
+        color: #148049;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .ts-voice-header h1 {
+        margin: 0 0 10px;
+        line-height: 1.2;
+        font-size: clamp(22px, 2.4vw, 29px);
+        color: #182921;
+      }
+      .ts-voice-header p {
+        margin: 0;
+        color: #68776d;
+        font-size: 12px;
+        line-height: 1.7;
+      }
+      .ts-voice-transcript-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        text-decoration: none;
+        color: #0d743b;
+        border: 1px solid #b8dbca;
+        border-radius: 9px;
+        padding: 11px 14px;
+        background: #f2faf5;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .ts-voice-transcript-link:hover {
+        background: #e7f5ed;
+      }
+      .ts-voice-meta {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .ts-voice-meta > div {
+        border: 1px solid #e0e8e2;
+        background: white;
+        border-radius: 11px;
+        padding: 14px 16px;
+      }
+      .ts-voice-meta dt {
+        margin: 0 0 6px;
+        color: #75847b;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .ts-voice-meta dd {
+        margin: 0;
+        color: #23352a;
+        font-size: 12px;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+      }
+      .ts-voice-help {
+        padding: 12px 15px;
+        border: 1px solid #e4e9df;
+        background: #f9fbf9;
+        border-radius: 10px;
+        margin: 0 0 18px;
+        color: #667268;
+        font-size: 12px;
+        line-height: 1.65;
+      }
+      /* The existing report JavaScript builds .thesync-ai-layout. Reorder it WITHOUT duplicating the logic. */
+      .ts-voice-page #thesyncAiReport {
+        margin-top: 8px;
+      }
+      .ts-voice-page .thesync-ai-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .ts-voice-page .thesync-ai-layout .thesync-ai-recording {
+        order: 1;
+      }
+      .ts-voice-page .thesync-ai-layout .thesync-ai-summary {
+        order: 2;
+      }
+      .ts-voice-page .thesync-ai-layout .thesync-ai-checklist-panel {
+        order: 3;
+      }
+      .ts-voice-page .thesync-ai-layout .thesync-ai-panel {
+        width: 100%;
+        min-width: 0;
+        border: 1px solid #e0e8e2;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(20, 50, 31, 0.035);
+        background: #fff;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+      .ts-voice-page .thesync-ai-layout .thesync-ai-panel h3 {
+        margin-top: 0;
+        font-size: 15px;
+      }
+      .ts-voice-page .thesync-ai-recording audio {
+        width: 100%;
+        max-width: 730px;
+        display: block;
+      }
+      .ts-voice-page .thesync-ai-summary p {
+        white-space: pre-line;
+        line-height: 1.8;
+      }
+      .ts-voice-page .thesync-ai-checklist-panel {
+        overflow-x: auto;
+      }
+      .ts-voice-page .thesync-ai-checklist-panel table {
+        width: 100%;
+      }
+      @media (max-width: 760px) {
+        .ts-voice-meta {
+          grid-template-columns: 1fr;
+        }
+        .ts-voice-transcript-link {
+          width: 100%;
+          justify-content: center;
+        }
+        .ts-voice-page .thesync-ai-layout .thesync-ai-panel {
+          padding: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body class="chairperson-page ts-voice-page">
+    <div class="app-container">
+      <aside id="chairpersonSidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <img src="logo.png" alt="TheSync Logo" class="brand-logo" />
+          <div class="sidebar-brand-text">
+            <span class="brand-text">TheSync</span
+            ><span class="brand-system-label">Research Defense System</span>
+          </div>
+          <button
+            type="button"
+            id="closeSidebarBtn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation"
+          >
+            ×
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Workspace</div>
+          <a href="chairpersondb.html" class="nav-item"
+            ><img src="home.png" alt="" class="nav-icon" /><span
+              class="nav-label"
+              >Dashboard</span
+            ></a
+          >
+          <a href="chairpersonmanuscript.html" class="nav-item active"
+            ><img src="group.png" alt="" class="nav-icon" /><span
+              class="nav-label"
+              >Research Groups</span
+            ></a
+          >
+          <a href="chairpersontemplate.html" class="nav-item"
+            ><img src="template.png" alt="" class="nav-icon" /><span
+              class="nav-label"
+              >Template</span
+            ></a
+          >
+          <a href="chairpersonarchive.html" class="nav-item"
+            ><img src="archive.png" alt="" class="nav-icon" /><span
+              class="nav-label"
+              >Repository</span
+            ></a
+          >
+          <a href="chairpersonannouncement.html" class="nav-item"
+            ><img src="announcement.png" alt="" class="nav-icon" /><span
+              class="nav-label"
+              >Announcements</span
+            ></a
+          >
+          <div class="sidebar-section-label management-label">Management</div>
+          <a href="usermanagement.html" class="nav-item"
+            ><img src="usermanagement.png" alt="" class="nav-icon" /><span
+              class="nav-label"
+              >User Management</span
+            ></a
+          >
+          <a href="chairpersonapproval.html" class="nav-item"
+            ><img src="panelistapproval.png" alt="" class="nav-icon" /><span
+              class="nav-label"
+              >Panelist Approval</span
+            ></a
+          >
+          <a href="chairpersonprofile.html" class="nav-item"
+            ><img src="settings.png" alt="" class="nav-icon" /><span
+              class="nav-label"
+              >Profile</span
+            ></a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <a href="#" id="openLogoutModal" class="nav-item"
+            ><img src="logout.png" alt="" class="nav-icon" /><span
+              class="nav-label"
+              >Logout</span
+            ></a
+          >
+        </div>
+      </aside>
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+      <main class="main-content">
+        <header class="top-header">
+          <div class="top-header-left">
+            <button
+              id="openSidebarBtn"
+              type="button"
+              class="mobile-menu-btn"
+              aria-label="Open navigation"
+            >
+              ☰
+            </button>
+            <div class="header-page-info">
+              <strong>Voice-Assisted Summary</strong
+              ><span>Completed Defense</span>
+            </div>
+          </div>
+          <div class="user-profile-pill">
+            <div class="user-info">
+              <span id="chairpersonName" class="user-name">Chairperson</span
+              ><span id="chairpersonRole" class="user-role">Chairperson</span>
+            </div>
+            <img
+              id="profileAvatar"
+              src="/user-avatar.png"
+              alt="User Profile"
+              class="profile-avatar"
+            />
+          </div>
+        </header>
+        <div class="content-wrapper">
+          <button
+            type="button"
+            id="backToCompletedReportBtn"
+            class="ts-voice-back"
+          >
+            ← Back to Completed Defense
+          </button>
+          <div class="ts-voice-header">
+            <div>
+              <p class="ts-voice-eyebrow">Post-defense documentation</p>
+              <h1>Voice-Assisted Summary of Comments</h1>
+              <p id="tsVoiceManuscriptTitle">Loading manuscript...</p>
+            </div>
+            <a id="viewTranscriptLink" href="#" class="ts-voice-transcript-link"
+              >View Full Transcript ↗</a
+            >
+          </div>
+          <dl class="ts-voice-meta">
+            <div>
+              <dt>Defense Activity</dt>
+              <dd id="tsVoiceActivity">Loading...</dd>
+            </div>
+            <div>
+              <dt>Completed Date</dt>
+              <dd id="tsVoiceDate">Loading...</dd>
+            </div>
+            <div>
+              <dt>Remarks</dt>
+              <dd id="tsVoiceRemarks">Loading...</dd>
+            </div>
+          </dl>
+          <p class="ts-voice-help">
+            AI-generated transcripts and suggestions may be inaccurate. Confirm
+            the comments using the voice recording before accepting them as
+            official defense feedback. Students can mark revisions complete and
+            authorized evaluators can verify them.
+          </p>
+          <!-- /defense-ai-report.js automatically adds the recording, summary, and checklist here. -->
+        </div>
+      </main>
+    </div>
+    <div id="logoutModalOverlay" class="modal-overlay hidden">
+      <div class="logout-modal-card">
+        <div class="logout-modal-icon">↗</div>
+        <h2 class="modal-message">Log out of TheSync?</h2>
+        <p class="logout-modal-description">
+          You will need to sign in again to access your Chairperson workspace.
+        </p>
+        <div class="modal-action-row">
+          <button type="button" id="cancelLogout" class="btn-modal-action">
+            Cancel
+          </button>
+          <button
+            type="button"
+            id="confirmLogout"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+    <script>
+      (() => {
+        "use strict";
+        const qs = new URLSearchParams(window.location.search);
+        const groupId = qs.get("groupId");
+        const defenseRecordId = qs.get("defenseRecordId");
+        const doc = document;
+        const sidebar = doc.getElementById("chairpersonSidebar");
+        const backdrop = doc.getElementById("sidebarBackdrop");
+        const openSide = () => {
+          sidebar.classList.add("sidebar-open");
+          backdrop.classList.add("show");
+        };
+        const closeSide = () => {
+          sidebar.classList.remove("sidebar-open");
+          backdrop.classList.remove("show");
+        };
+        doc
+          .getElementById("openSidebarBtn")
+          .addEventListener("click", openSide);
+        doc
+          .getElementById("closeSidebarBtn")
+          .addEventListener("click", closeSide);
+        backdrop.addEventListener("click", closeSide);
+
+        const back = () =>
+          groupId && defenseRecordId
+            ? `chairpersonmanuscriptdefensereport2.html?groupId=${encodeURIComponent(groupId)}&defenseRecordId=${encodeURIComponent(defenseRecordId)}`
+            : "chairpersonmanuscript.html";
+        doc
+          .getElementById("backToCompletedReportBtn")
+          .addEventListener("click", () => {
+            window.location.href = back();
+          });
+        doc
+          .getElementById("viewTranscriptLink")
+          .addEventListener("click", (event) => {
+            event.preventDefault();
+            if (groupId && defenseRecordId) {
+              window.location.href = `chairpersonmanuscriptfulltranscripts.html?groupId=${encodeURIComponent(groupId)}&defenseRecordId=${encodeURIComponent(defenseRecordId)}`;
+            }
+          });
+
+        const modal = doc.getElementById("logoutModalOverlay");
+        doc
+          .getElementById("openLogoutModal")
+          .addEventListener("click", (event) => {
+            event.preventDefault();
+            modal.classList.remove("hidden");
+          });
+        doc
+          .getElementById("cancelLogout")
+          .addEventListener("click", () => modal.classList.add("hidden"));
+        doc.getElementById("confirmLogout").addEventListener("click", () => {
+          window.location.href = "/logout";
+        });
+        modal.addEventListener("click", (event) => {
+          if (event.target === modal) modal.classList.add("hidden");
+        });
+
+        function set(id, value) {
+          doc.getElementById(id).textContent = value;
+        }
+        async function loadProfile() {
+          try {
+            const res = await fetch("/chairperson/profile-data", {
+              credentials: "include",
+              cache: "no-store",
+            });
+            if (res.status === 401 || res.status === 403) {
+              window.location.replace("/login.html");
+              return;
+            }
+            if (!res.ok) return;
+            const user = await res.json();
+            set(
+              "chairpersonName",
+              `${user.first_name || ""} ${user.last_name || ""}`.trim() ||
+                "Chairperson",
+            );
+            set(
+              "chairpersonRole",
+              `${user.department || ""} • ${user.role || "Chairperson"}`,
+            );
+            doc.getElementById("profileAvatar").src = user.profile_pic
+              ? `/uploads/${user.profile_pic}`
+              : "/user-avatar.png";
+          } catch (error) {
+            console.error("Voice summary profile error:", error);
+          }
+        }
+        async function loadDetails() {
+          if (
+            !groupId ||
+            !defenseRecordId ||
+            !/^\d+$/.test(groupId) ||
+            !/^\d+$/.test(defenseRecordId)
+          ) {
+            set(
+              "tsVoiceManuscriptTitle",
+              "Invalid defense record. Return to Research Groups to select a completed defense.",
+            );
+            ["tsVoiceActivity", "tsVoiceDate", "tsVoiceRemarks"].forEach((id) =>
+              set(id, "—"),
+            );
+            return;
+          }
+          try {
+            const res = await fetch(
+              `/chairperson/defense-report/${encodeURIComponent(defenseRecordId)}`,
+              { credentials: "include", cache: "no-store" },
+            );
+            if (res.status === 401 || res.status === 403) {
+              window.location.replace("/login.html");
+              return;
+            }
+            const data = await res.json();
+            if (!res.ok || !data.defense)
+              throw new Error(data.message || "Defense record unavailable");
+            const item = data.defense;
+            if (Number(item.group_id) !== Number(groupId))
+              throw new Error(
+                "This defense is not part of the selected group.",
+              );
+            set("tsVoiceManuscriptTitle", item.title || "Untitled Manuscript");
+            set("tsVoiceActivity", item.activity_name || "Defense");
+            const date = item.completed_at ? new Date(item.completed_at) : null;
+            set(
+              "tsVoiceDate",
+              date && !Number.isNaN(date.getTime())
+                ? date.toLocaleDateString("en-PH", {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  })
+                : "—",
+            );
+            set("tsVoiceRemarks", item.remarks || "No remarks");
+          } catch (error) {
+            console.error("Voice summary defense metadata error:", error);
+            set(
+              "tsVoiceManuscriptTitle",
+              error.message || "Unable to load defense information.",
+            );
+            ["tsVoiceActivity", "tsVoiceDate", "tsVoiceRemarks"].forEach((id) =>
+              set(id, "—"),
+            );
+          }
+        }
+        loadProfile();
+        loadDetails();
+      })();
+    </script>
+    <!-- The original AI report handles full recording, overallSummary and persistent voice checklist. -->
+    <script src="/defense-voice-checklist.js" defer></script>
+    <script src="/defense-ai-report.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,630 @@
+/* ==========================================================================
+   1. Core Layout Reset & Variables
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #d9d9d9; /* Clean light-grey canvas */
+    color: #000000;
+    overflow-x: hidden;
+}
+
+/* Master container splits screen into Left Sidebar & Right Area */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ==========================================================================
+   2. Left Sidebar Navigation Panel
+   ========================================================================== */
+.sidebar {
+    width: 300px;
+    background-color: #019a3f; /* Vibrant green panel background */
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    border-right: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+/* Sidebar Branding Header */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 25px;
+    height: 90px;
+}
+
+.brand-logo {
+    height: 45px;
+    width: auto;
+}
+
+.brand-text {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* Navigation System Links */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    margin-top: 15px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 16px 25px;
+    text-decoration: none;
+    color: #000000;
+    font-weight: 700;
+    font-size: 1.15rem;
+    transition: background-color 0.2s ease;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Active Page State: Blends seamlessly into main canvas area background */
+.nav-item.active {
+    background-color: #d9d9d9;
+    border-radius: 0;
+    pointer-events: none; /* Disables re-clicking current page */
+}
+
+.nav-icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+/* Bottom pinned item compartment (Logout & Help) */
+.sidebar-bottom {
+    margin-top: auto;
+    padding-bottom: 25px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 15px;
+}
+
+/* ==========================================================================
+   3. Main Application Content Area (Right Side)
+   ========================================================================== */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #d9d9d9;
+    min-width: 0; /* Webkit browser layout security override */
+}
+
+/* Top Header Bar */
+.top-header {
+    height: 90px;
+    display: flex;
+    justify-content: flex-end; /* Snaps user status pill to far right edge */
+    align-items: center;
+    padding: 0 45px;
+}
+
+/* Pill status badge for active operator profile */
+.user-profile-pill {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background-color: #019a3f;
+    padding: 8px 24px;
+    border-radius: 40px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.user-name {
+    font-weight: 800;
+    font-size: 1.05rem;
+}
+
+.user-role {
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+.profile-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Middle core content envelope wrapper */
+.content-wrapper {
+    padding: 0 45px 45px 45px;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.page-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* ==========================================================================
+   4. Unified Green Component Blocks (Dashboard Cards)
+   ========================================================================== */
+.dashboard-card {
+    background-color: #019a3f;
+    border-radius: 16px;
+    padding: 25px;
+    border: 1.5px solid #000000;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+    color: #000000;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+/* ==========================================================================
+   5. Component Inner Content Blocks (Table & List Cards)
+   ========================================================================== */
+
+/* A. Defense Schedule Layout Section */
+.table-container {
+    background-color: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #000000;
+    overflow: hidden;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.schedule-table th, 
+.schedule-table td {
+    padding: 14px 18px;
+    font-size: 1.05rem;
+    border: 1px solid #000000;
+}
+
+.schedule-table th {
+    background-color: #cccdcc; /* Flat concrete header fill */
+    font-weight: 800;
+}
+
+.schedule-table td {
+    background-color: #ffffff;
+    font-weight: 600;
+}
+
+/* Action Edit Button embedded into cells */
+.btn-edit {
+    background: none;
+    border: none;
+    cursor: pointer;
+    float: right; /* Forces image alignment to right boundary lines inside cell */
+    padding: 2px;
+}
+
+.btn-edit img {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+/* B. Manuscript Selection List Section */
+.manuscript-container {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #000000;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.manuscript-item {
+    display: flex;
+    align-items: center;
+    padding: 22px 25px;
+    border-bottom: 1px solid #000000;
+    gap: 20px;
+}
+
+/* Removes boundary margin baseline line trace from final line element block */
+.manuscript-item:last-child {
+    border-bottom: none;
+}
+
+.manuscript-icon {
+    width: 54px;
+    height: 54px;
+    background-color: #dbdbdb;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.manuscript-icon img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+.manuscript-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 20px;
+}
+
+.manuscript-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.manuscript-date {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #666666;
+}
+
+/* Dark Forest Green Activation Button Style */
+.btn-select {
+    background-color: #3c5443;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 35px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.2s ease;
+}
+
+.btn-select:hover {
+    background-color: #2b3d30;
+}
+
+/* ==========================================================================
+   6. Fluid Responsive System (Collapses Layout Safely on Small Viewports)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .app-container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+    }
+    
+    .sidebar-brand {
+        height: auto;
+    }
+    
+    .nav-item.active {
+        background-color: rgba(0, 0, 0, 0.1); /* Subtle indicator style change for dynamic row bars */
+    }
+    
+    .top-header {
+        padding: 20px;
+    }
+    
+    .content-wrapper {
+        padding: 20px;
+    }
+}
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+/* MANUSCRIPT */
+
+/* ==========================================================================
+   7. Standalone Page Enhancements (Manuscript, Template, Archive)
+   ========================================================================== */
+
+/* Ensures the wrapper fills the entire vertical screen */
+.content-wrapper {
+    flex-grow: 1; 
+}
+
+/* When a card is the only one on the page (like in Manuscript), make it stretch */
+.dashboard-card:only-of-type {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 500px; /* Gives it a nice tall minimum height */
+}
+
+/* Makes the inner white list container stretch down to fill the green card */
+.dashboard-card:only-of-type .manuscript-container {
+    flex-grow: 1;
+}
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+/* MANUSCRIPT Review */
+
+/* ==========================================================================
+   TheSync Sign-Up Page Dedicated Stylesheet
+   ========================================================================== */
+
+/* 1. Core Background & Document Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-image: url('building-bg.jpg'); /* Your blurred building background asset */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top Branding Green Navbar Header */
+.top-nav {
+    background-color: #019a3f;
+    height: 90px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 45px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.brand-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-logo {
+    height: 45px;
+    width: auto;
+}
+
+.brand-name {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #000000;
+}
+
+/* Main Display Flex Centering Viewport */
+.hero-section {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* 2. Double-Layer Rounded Card Panels */
+.login-card.signup-card {
+    background-color: #cccdcc; /* Light grey outer tab header card frame */
+    width: 100%;
+    max-width: 850px;
+    border-radius: 40px; /* Sweeping outer corners */
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+/* Light Grey Header Tab containing the Sign Up Text */
+.card-header {
+    padding: 18px 0;
+    text-align: center;
+}
+
+.tab-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #000000;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2.5px;
+}
+
+/* Vibrant Emerald Green Inner Core Form Container */
+.login-form {
+    background-color: #019a3f;
+    padding: 35px 45px;
+    border-radius: 40px; /* Symmetrical inner corner rounds */
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 3. Layout Grid Row Proportions */
+.form-row {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Dynamic Width Proportions per Row Stylesheet Specs */
+.form-row.three-cols .form-group {
+    flex: 1; /* Three equal columns for First Name, MI, Last Name */
+}
+
+.form-row.two-cols .form-group {
+    flex: 1; /* Two equal columns for Email/Department and Passwords */
+}
+
+/* Mixed Selector Row Proportions (Role, Year Level, Block) */
+.form-row.mixed-selectors .role-field {
+    flex: 2; /* 50% row space allocation */
+}
+
+.form-row.mixed-selectors .year-field,
+.form-row.mixed-selectors .block-field {
+    flex: 1; /* 25% row space allocation each */
+}
+
+/* 4. Custom Form Inputs & Labels */
+.form-group label {
+    color: #000000;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+/* White Input Field Pill Framework */
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group select {
+    width: 100%;
+    height: 48px;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 0 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #000000;
+    outline: none;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Custom Selector Caret Mechanics */
+.select-wrapper,
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.form-group select {
+    appearance: none; /* Strips default browser arrow graphic */
+    -webkit-appearance: none;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+/* Downward Arrow Icon Layer Positioning */
+.input-icon.arrow-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    pointer-events: none; /* Pass clicks directly to select dropdown underneath */
+}
+
+/* 5. Password Eye and Execution Button Elements */
+.password-wrapper input {
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+}
+
+.custom-icon-img {
+    width: 24px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Centered Sage Green Form Submission Button */
+.btn-submit {
+    align-self: center;
+    background-color: #b2c2b7; /* Soft sage grey-green button skin */
+    color: #000000;
+    border: none;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 280px;
+    height: 46px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.15s ease;
+}
+
+.btn-submit:hover {
+    background-color: #9daea2;
+}
+
+/* Base Footer Navigation Callout Link */
+.form-footer {
+    text-align: center;
+    margin-top: 5px;
+}
+
+.signup-link {
+    color: #000000;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.signup-link:hover {
+    text-decoration: underline;
+}
+
+/* 6. Mobile Responsiveness Collapse Breakdown */
+@media (max-width: 768px) {
+    .form-row, 
+    .form-row.mixed-selectors {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .login-form {
+        padding: 25px 20px;
+    }
+}

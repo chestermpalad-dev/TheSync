@@ -1,0 +1,3338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<base href="/">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        TheSync - Edit Student
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="chairperson.css"
+    >
+
+</head>
+
+
+<body class="chairperson-page">
+
+
+    <div class="app-container">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            id="chairpersonSidebar"
+            class="sidebar"
+        >
+
+
+            <div class="sidebar-brand">
+
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                    class="brand-logo"
+                >
+
+
+                <div class="sidebar-brand-text">
+
+                    <span class="brand-text">
+                        TheSync
+                    </span>
+
+                    <span class="brand-system-label">
+                        Research Defense System
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="closeSidebarBtn"
+                    class="sidebar-close-btn"
+                    aria-label="Close navigation"
+                >
+                    ×
+                </button>
+
+
+            </div>
+
+
+
+            <nav class="sidebar-nav">
+
+
+                <div class="sidebar-section-label">
+                    Workspace
+                </div>
+
+
+                <a
+                    href="chairpersondb.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="home.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="chairpersonmanuscript.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="group.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Research Groups
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="chairpersontemplate.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="template.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Template
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="chairpersonarchive.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="archive.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Repository
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="chairpersonannouncement.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="announcement.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Announcements
+                    </span>
+
+                </a>
+
+
+
+                <div class="sidebar-section-label management-label">
+                    Management
+                </div>
+
+
+                <a
+                    href="usermanagement.html"
+                    class="nav-item active"
+                >
+
+                    <img
+                        src="usermanagement.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        User Management
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="chairpersonapproval.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="panelistapproval.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Panelist Approval
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="chairpersonprofile.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="settings.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Profile
+                    </span>
+
+                </a>
+
+
+            </nav>
+
+
+
+            <div class="sidebar-bottom">
+
+
+                <a
+                    href="#"
+                    id="openLogoutModal"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="logout.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Logout
+                    </span>
+
+                </a>
+
+
+            </div>
+
+
+        </aside>
+
+
+
+        <!-- =====================================================
+             MOBILE BACKDROP
+        ====================================================== -->
+
+        <div
+            id="sidebarBackdrop"
+            class="sidebar-backdrop"
+        ></div>
+
+
+
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <header class="top-header">
+
+
+                <div class="top-header-left">
+
+
+                    <button
+                        type="button"
+                        id="openSidebarBtn"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div class="header-page-info">
+
+                        <strong>
+                            Edit Student
+                        </strong>
+
+                        <span>
+                            User Management
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="user-profile-pill">
+
+
+                    <div class="user-info">
+
+
+                        <span
+                            id="chairpersonName"
+                            class="user-name"
+                        >
+                            Chairperson
+                        </span>
+
+
+                        <span
+                            id="chairpersonRole"
+                            class="user-role"
+                        >
+                            Chairperson
+                        </span>
+
+
+                    </div>
+
+
+                    <img
+                        id="headerAvatar"
+                        src="/user-avatar.png"
+                        alt="User Profile"
+                        class="profile-avatar"
+                    >
+
+
+                </div>
+
+
+            </header>
+
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <div class="content-wrapper">
+
+
+                <!-- ===============================================
+                     BACK
+                ================================================ -->
+
+                <div class="chair-profile-edit-toolbar">
+
+
+                    <button
+                        type="button"
+                        id="backToUsersBtn"
+                        class="chair-profile-edit-back-button"
+                    >
+                        ← Back to Department Users
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- ===============================================
+                     HEADING
+                ================================================ -->
+
+                <div class="chair-profile-edit-heading">
+
+
+                    <span class="page-heading-label">
+                        Account Administration
+                    </span>
+
+
+                    <h1 class="page-title">
+                        Edit Student
+                    </h1>
+
+
+                    <p class="page-description">
+                        Update the selected Student's personal,
+                        academic, department, and account information.
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- ===============================================
+                     LOAD ERROR
+                ================================================ -->
+
+                <div
+                    id="accountLoadError"
+                    class="user-account-edit-load-error"
+                >
+                    Unable to load the selected Student account.
+                </div>
+
+
+
+                <!-- ===============================================
+                     EDIT LAYOUT
+                ================================================ -->
+
+                <div class="chair-profile-edit-layout">
+
+
+                    <!-- ===========================================
+                         FORM CARD
+                    ============================================ -->
+
+                    <section class="chair-profile-edit-card">
+
+
+                        <div class="chair-profile-edit-card-header">
+
+
+                            <div class="chair-profile-edit-card-heading">
+
+
+                                <h2>
+                                    Account Information
+                                </h2>
+
+
+                                <p>
+                                    Edit the Student's personal
+                                    and academic account details.
+                                </p>
+
+
+                            </div>
+
+
+                            <span
+                                id="accountStatusBadge"
+                                class="status-badge status-neutral"
+                            >
+                                Loading
+                            </span>
+
+
+                        </div>
+
+
+
+                        <div class="chair-profile-edit-card-body">
+
+
+                            <form
+                                id="studentEditForm"
+                                class="chair-profile-edit-form"
+                                novalidate
+                            >
+
+
+                                <!-- ===============================
+                                     NAME
+                                ================================ -->
+
+                                <div class="chair-profile-edit-name-grid">
+
+
+                                    <div class="chair-profile-edit-field">
+
+
+                                        <label
+                                            for="editFirstName"
+                                            class="chair-profile-edit-label"
+                                        >
+                                            First Name
+
+                                            <span class="chair-profile-edit-required">
+                                                *
+                                            </span>
+                                        </label>
+
+
+                                        <input
+                                            type="text"
+                                            id="editFirstName"
+                                            class="chair-profile-edit-input"
+                                            autocomplete="off"
+                                            disabled
+                                        >
+
+
+                                        <div
+                                            id="firstNameError"
+                                            class="chair-profile-edit-error"
+                                        ></div>
+
+
+                                    </div>
+
+
+
+                                    <div class="chair-profile-edit-field">
+
+
+                                        <label
+                                            for="editMiddleInitial"
+                                            class="chair-profile-edit-label"
+                                        >
+                                            Middle Initial
+                                        </label>
+
+
+                                        <input
+                                            type="text"
+                                            id="editMiddleInitial"
+                                            class="chair-profile-edit-input"
+                                            maxlength="1"
+                                            autocomplete="off"
+                                            disabled
+                                        >
+
+
+                                        <span class="chair-profile-edit-help">
+                                            Optional
+                                        </span>
+
+
+                                    </div>
+
+
+
+                                    <div class="chair-profile-edit-field">
+
+
+                                        <label
+                                            for="editLastName"
+                                            class="chair-profile-edit-label"
+                                        >
+                                            Last Name
+
+                                            <span class="chair-profile-edit-required">
+                                                *
+                                            </span>
+                                        </label>
+
+
+                                        <input
+                                            type="text"
+                                            id="editLastName"
+                                            class="chair-profile-edit-input"
+                                            autocomplete="off"
+                                            disabled
+                                        >
+
+
+                                        <div
+                                            id="lastNameError"
+                                            class="chair-profile-edit-error"
+                                        ></div>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+
+                                <!-- ===============================
+                                     ACADEMIC INFO
+                                ================================ -->
+
+                                <div class="user-student-academic-grid">
+
+
+                                    <!-- DEPARTMENT -->
+
+                                    <div class="chair-profile-edit-field">
+
+
+                                        <label
+                                            for="editDepartment"
+                                            class="chair-profile-edit-label"
+                                        >
+                                            Department
+
+                                            <span class="chair-profile-edit-required">
+                                                *
+                                            </span>
+                                        </label>
+
+
+                                        <select
+                                            id="editDepartment"
+                                            class="user-account-edit-select"
+                                            disabled
+                                        >
+
+                                            <option value="">
+                                                Select Department
+                                            </option>
+
+                                            <option value="SABM">
+                                                School of Accountancy and Business Management
+                                            </option>
+
+                                            <option value="SIT">
+                                                School of Information Technology
+                                            </option>
+
+                                            <option value="SPHS">
+                                                School of Psychology and Human Services
+                                            </option>
+
+                                            <option value="STE">
+                                                School of Teacher Education
+                                            </option>
+
+                                            <option value="STHM">
+                                                School of Tourism and Hospitality Management
+                                            </option>
+
+                                        </select>
+
+
+                                        <span class="chair-profile-edit-help">
+                                            Select the Student's assigned department.
+                                        </span>
+
+
+                                    </div>
+
+
+
+                                    <!-- YEAR -->
+
+                                    <div class="chair-profile-edit-field">
+
+
+                                        <label
+                                            for="editYearLevel"
+                                            class="chair-profile-edit-label"
+                                        >
+                                            Year Level
+
+                                            <span class="chair-profile-edit-required">
+                                                *
+                                            </span>
+                                        </label>
+
+
+                                        <select
+                                            id="editYearLevel"
+                                            class="user-account-edit-select"
+                                            disabled
+                                        >
+
+                                            <option value="">
+                                                Select Year
+                                            </option>
+
+                                            <option value="1st Year">
+                                                1st Year
+                                            </option>
+
+                                            <option value="2nd Year">
+                                                2nd Year
+                                            </option>
+
+                                            <option value="3rd Year">
+                                                3rd Year
+                                            </option>
+
+                                            <option value="4th Year">
+                                                4th Year
+                                            </option>
+
+                                        </select>
+
+
+                                    </div>
+
+
+
+                                    <!-- BLOCK -->
+
+                                    <div class="chair-profile-edit-field">
+
+
+                                        <label
+                                            for="editBlock"
+                                            class="chair-profile-edit-label"
+                                        >
+                                            Block
+
+                                            <span class="chair-profile-edit-required">
+                                                *
+                                            </span>
+                                        </label>
+
+
+                                        <select
+                                            id="editBlock"
+                                            class="user-account-edit-select"
+                                            disabled
+                                        >
+
+                                            <option value="">
+                                                Select Block
+                                            </option>
+
+                                            <option value="Block 1">
+                                                Block 1
+                                            </option>
+
+                                            <option value="Block 2">
+                                                Block 2
+                                            </option>
+
+                                            <option value="Block 3">
+                                                Block 3
+                                            </option>
+
+                                            <option value="Block 4">
+                                                Block 4
+                                            </option>
+
+                                            <option value="Block 5">
+                                                Block 5
+                                            </option>
+
+                                            <option value="Block 6">
+                                                Block 6
+                                            </option>
+
+                                            <option value="Block 7">
+                                                Block 7
+                                            </option>
+
+                                        </select>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+
+                                <!-- ===============================
+                                     POSITION
+                                ================================ -->
+
+                                <div class="user-student-position-row">
+
+
+                                    <div
+                                        class="chair-profile-edit-field
+                                               user-student-position-field"
+                                    >
+
+
+                                        <label
+                                            for="editPosition"
+                                            class="chair-profile-edit-label"
+                                        >
+                                            Position
+
+                                            <span class="chair-profile-edit-required">
+                                                *
+                                            </span>
+                                        </label>
+
+
+                                        <select
+                                            id="editPosition"
+                                            class="user-account-edit-select"
+                                            disabled
+                                        >
+
+                                            <option value="">
+                                                Select Position
+                                            </option>
+
+                                            <option value="Student">
+                                                Student
+                                            </option>
+
+                                            <option value="Panelist">
+                                                Panelist
+                                            </option>
+
+                                        </select>
+
+
+                                        <span class="chair-profile-edit-help">
+                                            Changing the account position
+                                            requires confirmation.
+                                        </span>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+
+                                <!-- ===============================
+                                     ACTIONS
+                                ================================ -->
+
+                                <div class="chair-profile-edit-actions">
+
+
+                                    <button
+                                        type="button"
+                                        id="btnCancel"
+                                        class="chair-profile-edit-cancel-button"
+                                    >
+                                        Cancel
+                                    </button>
+
+
+                                    <button
+                                        type="submit"
+                                        id="btnSaveChanges"
+                                        class="chair-profile-edit-save-button"
+                                        disabled
+                                    >
+                                        Save Changes
+                                    </button>
+
+
+                                </div>
+
+
+                            </form>
+
+
+                        </div>
+
+
+                    </section>
+
+
+
+                    <!-- ===========================================
+                         PROFILE SUMMARY
+                    ============================================ -->
+
+                    <aside class="chair-profile-photo-card">
+
+
+                        <div class="chair-profile-photo-card-header">
+
+
+                            <h2>
+                                Student Profile
+                            </h2>
+
+
+                            <p>
+                                Current account identity
+                                and profile picture.
+                            </p>
+
+
+                        </div>
+
+
+
+                        <div class="chair-profile-photo-card-body">
+
+
+                            <div class="chair-profile-photo-wrapper">
+
+
+                                <img
+                                    id="studentAvatar"
+                                    src="/user-avatar.png"
+                                    alt="Student Profile"
+                                    class="chair-profile-edit-avatar"
+                                >
+
+
+                                <span
+                                    class="chair-profile-photo-status"
+                                    aria-hidden="true"
+                                ></span>
+
+
+                            </div>
+
+
+
+                            <div style="width: 100%;">
+
+
+                                <h3
+                                    id="studentSummaryName"
+                                    class="chair-profile-summary-name"
+                                >
+                                    Student
+                                </h3>
+
+
+                                <div class="user-account-edit-account-type">
+                                    Managed Account
+                                </div>
+
+
+
+                                <div class="user-account-edit-summary-info">
+
+
+                                    <!-- DEPARTMENT -->
+
+                                    <div class="user-account-edit-summary-row">
+
+
+                                        <span class="user-account-edit-summary-label">
+                                            Department
+                                        </span>
+
+
+                                        <span
+                                            id="studentSummaryDepartment"
+                                            class="user-account-edit-summary-value"
+                                        >
+                                            —
+                                        </span>
+
+
+                                    </div>
+
+
+
+                                    <!-- YEAR -->
+
+                                    <div class="user-account-edit-summary-row">
+
+
+                                        <span class="user-account-edit-summary-label">
+                                            Year Level
+                                        </span>
+
+
+                                        <span
+                                            id="studentSummaryYear"
+                                            class="user-account-edit-summary-value"
+                                        >
+                                            —
+                                        </span>
+
+
+                                    </div>
+
+
+
+                                    <!-- BLOCK -->
+
+                                    <div class="user-account-edit-summary-row">
+
+
+                                        <span class="user-account-edit-summary-label">
+                                            Block
+                                        </span>
+
+
+                                        <span
+                                            id="studentSummaryBlock"
+                                            class="user-account-edit-summary-value"
+                                        >
+                                            —
+                                        </span>
+
+
+                                    </div>
+
+
+
+                                    <!-- POSITION -->
+
+                                    <div class="user-account-edit-summary-row">
+
+
+                                        <span class="user-account-edit-summary-label">
+                                            Current Position
+                                        </span>
+
+
+                                        <span
+                                            id="studentSummaryPosition"
+                                            class="user-account-edit-summary-value"
+                                        >
+                                            Student
+                                        </span>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+
+                                <button
+                                    type="button"
+                                    id="btnDeletePhoto"
+                                    class="user-account-delete-photo-button"
+                                    disabled
+                                >
+                                    Delete Photo
+                                </button>
+
+
+                                <p class="chair-profile-photo-help">
+                                    Deleting the photo will restore
+                                    the default profile picture.
+                                </p>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </aside>
+
+
+                </div>
+
+
+            </div>
+
+
+        </main>
+
+
+    </div>
+
+
+
+    <!-- =========================================================
+         POSITION CHANGE MODAL
+    ========================================================== -->
+
+    <div
+        id="roleModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+
+        <div class="modal-card">
+
+
+            <div class="modal-icon">
+                ↔
+            </div>
+
+
+            <h2 class="modal-message">
+                Change account position?
+            </h2>
+
+
+            <p
+                id="roleModalMessage"
+                class="modal-description"
+            >
+                Confirm the new account position.
+            </p>
+
+
+            <div
+                id="roleChangeBadge"
+                class="user-account-edit-role-badge"
+            >
+                Student
+            </div>
+
+
+            <div
+                id="roleModalUserName"
+                class="user-account-edit-modal-user"
+            >
+                Selected Student
+            </div>
+
+
+            <div class="modal-action-row">
+
+
+                <button
+                    type="button"
+                    id="btnCancelRole"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="button"
+                    id="btnConfirmRole"
+                    class="btn-modal-action"
+                >
+                    Confirm
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================================================
+         DELETE PHOTO MODAL
+    ========================================================== -->
+
+    <div
+        id="photoModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+
+        <div class="modal-card">
+
+
+            <div class="modal-icon">
+                !
+            </div>
+
+
+            <h2 class="modal-message">
+                Delete profile photo?
+            </h2>
+
+
+            <p class="modal-description">
+                The current Student profile photo
+                will be removed and replaced
+                with the default avatar.
+            </p>
+
+
+            <div
+                id="photoModalUserName"
+                class="user-account-edit-modal-user"
+            >
+                Selected Student
+            </div>
+
+
+            <div class="modal-action-row">
+
+
+                <button
+                    type="button"
+                    id="btnCancelDeletePhoto"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="button"
+                    id="btnConfirmDeletePhoto"
+                    class="btn-modal-action btn-modal-danger"
+                >
+                    Delete Photo
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div
+        id="logoutModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+
+        <div class="logout-modal-card">
+
+
+            <div class="logout-modal-icon">
+                ↗
+            </div>
+
+
+            <h2 class="modal-message">
+                Log out of TheSync?
+            </h2>
+
+
+            <p class="logout-modal-description">
+                You will need to sign in again
+                to access your Chairperson workspace.
+            </p>
+
+
+            <div class="modal-action-row">
+
+
+                <button
+                    id="cancelLogout"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmLogout"
+                    type="button"
+                    class="btn-modal-action btn-modal-danger"
+                >
+                    Log Out
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div
+        id="popupNotif"
+        class="popup-notif"
+        aria-live="polite"
+    ></div>
+
+
+
+    <script>
+
+        /* =========================================================
+           DEPARTMENT CONFIGURATION
+        ========================================================= */
+
+        const departmentNames = {
+
+            SABM:
+                "School of Accountancy and Business Management",
+
+            SIT:
+                "School of Information Technology",
+
+            SPHS:
+                "School of Psychology and Human Services",
+
+            STE:
+                "School of Teacher Education",
+
+            STHM:
+                "School of Tourism and Hospitality Management",
+
+            RD:
+                "Research Department"
+
+        };
+
+
+        const departmentPages = {
+
+            SABM:
+                "usermanagementSABM.html",
+
+            SIT:
+                "usermanagementIT.html",
+
+            SPHS:
+                "usermanagementSPHS.html",
+
+            STE:
+                "usermanagementSTE.html",
+
+            STHM:
+                "usermanagementSTHM.html"
+
+        };
+
+
+
+        /* =========================================================
+           PAGE STATE
+        ========================================================= */
+
+        const urlParams =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        /*
+         * Do not use a fake default ID.
+         *
+         * If this is missing, the page becomes
+         * unavailable instead of requesting:
+         *
+         * /api/students/default_student_id
+         */
+        const studentId =
+            urlParams.get(
+                "id"
+            );
+
+
+        let chairpersonDepartment =
+            "";
+
+
+        let originalDepartment =
+            "";
+
+
+        let currentStudentName =
+            "Selected Student";
+
+
+        let previousPositionValue =
+            "Student";
+
+
+        let hasCustomPhoto =
+            false;
+
+
+        let notificationTimeout =
+            null;
+
+
+
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+        const firstNameInput =
+            document.getElementById(
+                "editFirstName"
+            );
+
+
+        const middleInitialInput =
+            document.getElementById(
+                "editMiddleInitial"
+            );
+
+
+        const lastNameInput =
+            document.getElementById(
+                "editLastName"
+            );
+
+
+        const departmentDropdown =
+            document.getElementById(
+                "editDepartment"
+            );
+
+
+        const yearLevelDropdown =
+            document.getElementById(
+                "editYearLevel"
+            );
+
+
+        const blockDropdown =
+            document.getElementById(
+                "editBlock"
+            );
+
+
+        const positionDropdown =
+            document.getElementById(
+                "editPosition"
+            );
+
+
+        const saveButton =
+            document.getElementById(
+                "btnSaveChanges"
+            );
+
+
+        const deletePhotoButton =
+            document.getElementById(
+                "btnDeletePhoto"
+            );
+
+
+        const roleModalOverlay =
+            document.getElementById(
+                "roleModalOverlay"
+            );
+
+
+        const photoModalOverlay =
+            document.getElementById(
+                "photoModalOverlay"
+            );
+
+
+        const statusBadge =
+            document.getElementById(
+                "accountStatusBadge"
+            );
+
+
+
+        /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+        function showNotification(
+            message,
+            type = "info"
+        ) {
+
+            const popup =
+                document.getElementById(
+                    "popupNotif"
+                );
+
+
+            clearTimeout(
+                notificationTimeout
+            );
+
+
+            popup.textContent =
+                message;
+
+
+            popup.className =
+                "popup-notif";
+
+
+            if (
+                type === "success"
+            ) {
+
+                popup.classList.add(
+                    "popup-success"
+                );
+
+            }
+
+            else if (
+                type === "error"
+            ) {
+
+                popup.classList.add(
+                    "popup-error"
+                );
+
+            }
+
+            else {
+
+                popup.classList.add(
+                    "popup-info"
+                );
+
+            }
+
+
+            popup.style.display =
+                "block";
+
+
+            notificationTimeout =
+                setTimeout(
+                    function () {
+
+                        popup.style.display =
+                            "none";
+
+                    },
+                    3000
+                );
+
+        }
+
+
+
+        /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+        const sidebar =
+            document.getElementById(
+                "chairpersonSidebar"
+            );
+
+
+        const sidebarBackdrop =
+            document.getElementById(
+                "sidebarBackdrop"
+            );
+
+
+        function openSidebar() {
+
+            sidebar.classList.add(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.remove(
+                "show"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "openSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                openSidebar
+            );
+
+
+        document
+            .getElementById(
+                "closeSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                closeSidebar
+            );
+
+
+        sidebarBackdrop.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+
+        /* =========================================================
+           RETURN PAGE
+        ========================================================= */
+
+        function getUserManagementPage(
+            departmentOverride = null
+        ) {
+
+            let department;
+
+
+            /*
+             * Department Chairpersons always return
+             * to their own department.
+             *
+             * RD returns to the department of the
+             * Student being edited.
+             */
+            if (
+                chairpersonDepartment &&
+                chairpersonDepartment !==
+                    "RD"
+            ) {
+
+                department =
+                    chairpersonDepartment;
+
+            }
+
+            else {
+
+                department =
+                    departmentOverride ||
+                    originalDepartment;
+
+            }
+
+
+            return (
+                departmentPages[
+                    department
+                ] ||
+                "usermanagement.html"
+            );
+
+        }
+
+
+
+        /* =========================================================
+           AVATAR
+        ========================================================= */
+
+        function setStudentAvatar(
+            path
+        ) {
+
+            const avatar =
+                document.getElementById(
+                    "studentAvatar"
+                );
+
+
+            avatar.src =
+                path ||
+                "/user-avatar.png";
+
+
+            avatar.onerror =
+                function () {
+
+                    this.onerror =
+                        null;
+
+
+                    this.src =
+                        "/user-avatar.png";
+
+                };
+
+        }
+
+
+
+        /* =========================================================
+           ENABLE / DISABLE
+        ========================================================= */
+
+        function setFormEnabled(
+            enabled
+        ) {
+
+            firstNameInput.disabled =
+                !enabled;
+
+
+            middleInitialInput.disabled =
+                !enabled;
+
+
+            lastNameInput.disabled =
+                !enabled;
+
+
+            departmentDropdown.disabled =
+                !enabled;
+
+
+            yearLevelDropdown.disabled =
+                !enabled;
+
+
+            blockDropdown.disabled =
+                !enabled;
+
+
+            positionDropdown.disabled =
+                !enabled;
+
+
+            saveButton.disabled =
+                !enabled;
+
+
+            deletePhotoButton.disabled =
+                !enabled ||
+                !hasCustomPhoto;
+
+        }
+
+
+
+        /* =========================================================
+           NAME NORMALIZATION
+        ========================================================= */
+
+        function capitalizeWords(
+            value
+        ) {
+
+            return value.replace(
+                /\b[a-z]/g,
+                letter =>
+                    letter.toUpperCase()
+            );
+
+        }
+
+
+        function normalizeNameInput(
+            input
+        ) {
+
+            input.value =
+                capitalizeWords(
+                    input.value
+                        .replace(
+                            /[^A-Za-z ]/g,
+                            ""
+                        )
+                        .replace(
+                            /^\s+/,
+                            ""
+                        )
+                        .replace(
+                            /\s{2,}/g,
+                            " "
+                        )
+                );
+
+        }
+
+
+
+        /* =========================================================
+           NAME VALIDATION
+        ========================================================= */
+
+        function validateName(
+            input,
+            errorElement,
+            fieldName
+        ) {
+
+            const value =
+                input.value;
+
+
+            if (
+                !value.trim()
+            ) {
+
+                errorElement.textContent =
+                    `${fieldName} is required.`;
+
+
+                return false;
+
+            }
+
+
+            if (
+                /\s{2,}/.test(
+                    value
+                )
+            ) {
+
+                errorElement.textContent =
+                    "Multiple spaces are not allowed.";
+
+
+                return false;
+
+            }
+
+
+            if (
+                /\d/.test(
+                    value
+                )
+            ) {
+
+                errorElement.textContent =
+                    `${fieldName} cannot contain numbers.`;
+
+
+                return false;
+
+            }
+
+
+            if (
+                !/^[A-Za-z ]+$/.test(
+                    value
+                )
+            ) {
+
+                errorElement.textContent =
+                    `${fieldName} cannot contain special characters.`;
+
+
+                return false;
+
+            }
+
+
+            errorElement.textContent =
+                "";
+
+
+            return true;
+
+        }
+
+
+
+        /* =========================================================
+           NAME EVENTS
+        ========================================================= */
+
+        firstNameInput.addEventListener(
+            "input",
+            function () {
+
+                normalizeNameInput(
+                    firstNameInput
+                );
+
+
+                validateName(
+                    firstNameInput,
+                    document.getElementById(
+                        "firstNameError"
+                    ),
+                    "First name"
+                );
+
+            }
+        );
+
+
+        lastNameInput.addEventListener(
+            "input",
+            function () {
+
+                normalizeNameInput(
+                    lastNameInput
+                );
+
+
+                validateName(
+                    lastNameInput,
+                    document.getElementById(
+                        "lastNameError"
+                    ),
+                    "Last name"
+                );
+
+            }
+        );
+
+
+        middleInitialInput.addEventListener(
+            "input",
+            function () {
+
+                middleInitialInput.value =
+                    middleInitialInput.value
+                        .replace(
+                            /[^A-Za-z]/g,
+                            ""
+                        )
+                        .toUpperCase()
+                        .slice(
+                            0,
+                            1
+                        );
+
+            }
+        );
+
+
+
+        /* =========================================================
+           LOAD CHAIRPERSON PROFILE
+        ========================================================= */
+
+        async function loadChairpersonProfile() {
+
+            const response =
+                await fetch(
+                    "/chairperson/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            if (
+                response.status === 401 ||
+                response.status === 403
+            ) {
+
+                window.location.replace(
+                    "/login.html"
+                );
+
+
+                throw new Error(
+                    "Unauthorized."
+                );
+
+            }
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to load Chairperson profile."
+                );
+
+            }
+
+
+            const data =
+                await response.json();
+
+
+            chairpersonDepartment =
+                data.department ||
+                "";
+
+
+            document
+                .getElementById(
+                    "chairpersonName"
+                )
+                .textContent =
+                    `${
+                        data.first_name ||
+                        ""
+                    } ${
+                        data.last_name ||
+                        ""
+                    }`
+                        .trim() ||
+                    "Chairperson";
+
+
+            document
+                .getElementById(
+                    "chairpersonRole"
+                )
+                .textContent =
+                    `${
+                        data.department ||
+                        ""
+                    } • ${
+                        data.role ||
+                        "Chairperson"
+                    }`;
+
+
+            const headerAvatar =
+                document.getElementById(
+                    "headerAvatar"
+                );
+
+
+            headerAvatar.src =
+                data.profile_pic
+                    ? `/uploads/${
+                        data.profile_pic
+                    }`
+                    : "/user-avatar.png";
+
+
+            headerAvatar.onerror =
+                function () {
+
+                    this.onerror =
+                        null;
+
+
+                    this.src =
+                        "/user-avatar.png";
+
+                };
+
+        }
+
+
+
+        /* =========================================================
+           LOAD STUDENT
+        ========================================================= */
+
+        async function loadStudent() {
+
+            if (
+                !studentId
+            ) {
+
+                throw new Error(
+                    "No Student account was selected."
+                );
+
+            }
+
+
+            const response =
+                await fetch(
+                    `/api/students/${
+                        encodeURIComponent(
+                            studentId
+                        )
+                    }`,
+                    {
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            if (
+                response.status === 401 ||
+                response.status === 403
+            ) {
+
+                window.location.replace(
+                    "/login.html"
+                );
+
+
+                throw new Error(
+                    "Unauthorized."
+                );
+
+            }
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to load the selected Student."
+                );
+
+            }
+
+
+            const student =
+                await response.json();
+
+
+
+            /* =====================================
+               NAME
+            ====================================== */
+
+            currentStudentName =
+                [
+                    student.first_name,
+                    student.middle_initial,
+                    student.last_name
+                ]
+                    .filter(Boolean)
+                    .join(" ")
+                    .trim() ||
+                "Selected Student";
+
+
+            firstNameInput.value =
+                student.first_name ||
+                "";
+
+
+            middleInitialInput.value =
+                student.middle_initial
+                    ? String(
+                        student.middle_initial
+                    )
+                        .replace(
+                            /[^A-Za-z]/g,
+                            ""
+                        )
+                        .toUpperCase()
+                        .slice(
+                            0,
+                            1
+                        )
+                    : "";
+
+
+            lastNameInput.value =
+                student.last_name ||
+                "";
+
+
+
+            /* =====================================
+               DEPARTMENT
+            ====================================== */
+
+            originalDepartment =
+                student.department ||
+                "";
+
+
+            departmentDropdown.value =
+                student.department ||
+                "";
+
+
+
+            /* =====================================
+               ACADEMIC INFO
+            ====================================== */
+
+            yearLevelDropdown.value =
+                student.year_level ||
+                "";
+
+
+            blockDropdown.value =
+                student.block ||
+                "";
+
+
+
+            /* =====================================
+               POSITION
+            ====================================== */
+
+            /*
+             * Your current Student API uses
+             * "position".
+             *
+             * Fall back to role only in case your
+             * GET endpoint returns the users.role field.
+             */
+            previousPositionValue =
+                student.position ||
+                student.role ||
+                "Student";
+
+
+            positionDropdown.value =
+                previousPositionValue;
+
+
+
+            /* =====================================
+               PHOTO
+            ====================================== */
+
+            hasCustomPhoto =
+                Boolean(
+                    student.profile_pic
+                );
+
+
+            setStudentAvatar(
+                student.profile_pic
+                    ? `/uploads/${
+                        student.profile_pic
+                    }`
+                    : "/user-avatar.png"
+            );
+
+
+
+            /* =====================================
+               SUMMARY
+            ====================================== */
+
+            document
+                .getElementById(
+                    "studentSummaryName"
+                )
+                .textContent =
+                    currentStudentName;
+
+
+            updateSummary();
+
+
+            document
+                .getElementById(
+                    "roleModalUserName"
+                )
+                .textContent =
+                    currentStudentName;
+
+
+            document
+                .getElementById(
+                    "photoModalUserName"
+                )
+                .textContent =
+                    currentStudentName;
+
+
+
+            /* =====================================
+               READY
+            ====================================== */
+
+            statusBadge.textContent =
+                "Ready";
+
+
+            statusBadge.className =
+                "status-badge status-success";
+
+
+            setFormEnabled(
+                true
+            );
+
+        }
+
+
+
+        /* =========================================================
+           UPDATE SUMMARY
+        ========================================================= */
+
+        function updateSummary() {
+
+            document
+                .getElementById(
+                    "studentSummaryDepartment"
+                )
+                .textContent =
+                    departmentNames[
+                        departmentDropdown.value
+                    ] ||
+                    departmentDropdown.value ||
+                    "—";
+
+
+            document
+                .getElementById(
+                    "studentSummaryYear"
+                )
+                .textContent =
+                    yearLevelDropdown.value ||
+                    "—";
+
+
+            document
+                .getElementById(
+                    "studentSummaryBlock"
+                )
+                .textContent =
+                    blockDropdown.value ||
+                    "—";
+
+
+            document
+                .getElementById(
+                    "studentSummaryPosition"
+                )
+                .textContent =
+                    positionDropdown.value ||
+                    "—";
+
+        }
+
+
+
+        departmentDropdown.addEventListener(
+            "change",
+            updateSummary
+        );
+
+
+        yearLevelDropdown.addEventListener(
+            "change",
+            updateSummary
+        );
+
+
+        blockDropdown.addEventListener(
+            "change",
+            updateSummary
+        );
+
+
+
+        /* =========================================================
+           POSITION CHANGE
+        ========================================================= */
+
+        positionDropdown.addEventListener(
+            "change",
+            function () {
+
+                const selectedPosition =
+                    positionDropdown.value;
+
+
+                if (
+                    !selectedPosition ||
+                    selectedPosition ===
+                        previousPositionValue
+                ) {
+
+                    return;
+
+                }
+
+
+                document
+                    .getElementById(
+                        "roleModalMessage"
+                    )
+                    .textContent =
+                        `Change this account's position from ${previousPositionValue} to ${selectedPosition}?`;
+
+
+                document
+                    .getElementById(
+                        "roleChangeBadge"
+                    )
+                    .textContent =
+                        selectedPosition;
+
+
+                roleModalOverlay.classList.remove(
+                    "hidden"
+                );
+
+            }
+        );
+
+
+
+        function cancelPositionChange() {
+
+            positionDropdown.value =
+                previousPositionValue;
+
+
+            updateSummary();
+
+
+            roleModalOverlay.classList.add(
+                "hidden"
+            );
+
+        }
+
+
+
+        document
+            .getElementById(
+                "btnConfirmRole"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    previousPositionValue =
+                        positionDropdown.value;
+
+
+                    updateSummary();
+
+
+                    roleModalOverlay.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "btnCancelRole"
+            )
+            .addEventListener(
+                "click",
+                cancelPositionChange
+            );
+
+
+        roleModalOverlay.addEventListener(
+            "click",
+            function (event) {
+
+                if (
+                    event.target ===
+                    roleModalOverlay
+                ) {
+
+                    cancelPositionChange();
+
+                }
+
+            }
+        );
+
+
+
+        /* =========================================================
+           SAVE STUDENT
+        ========================================================= */
+
+        document
+            .getElementById(
+                "studentEditForm"
+            )
+            .addEventListener(
+                "submit",
+                async function (event) {
+
+                    event.preventDefault();
+
+
+                    const firstNameError =
+                        document.getElementById(
+                            "firstNameError"
+                        );
+
+
+                    const lastNameError =
+                        document.getElementById(
+                            "lastNameError"
+                        );
+
+
+                    normalizeNameInput(
+                        firstNameInput
+                    );
+
+
+                    normalizeNameInput(
+                        lastNameInput
+                    );
+
+
+                    const firstNameValid =
+                        validateName(
+                            firstNameInput,
+                            firstNameError,
+                            "First name"
+                        );
+
+
+                    const lastNameValid =
+                        validateName(
+                            lastNameInput,
+                            lastNameError,
+                            "Last name"
+                        );
+
+
+                    if (
+                        !firstNameValid ||
+                        !lastNameValid
+                    ) {
+
+                        return;
+
+                    }
+
+
+
+                    if (
+                        !departmentDropdown.value
+                    ) {
+
+                        showNotification(
+                            "Please select a department.",
+                            "error"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    if (
+                        !yearLevelDropdown.value
+                    ) {
+
+                        showNotification(
+                            "Please select a year level.",
+                            "error"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    if (
+                        !blockDropdown.value
+                    ) {
+
+                        showNotification(
+                            "Please select a block.",
+                            "error"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    if (
+                        !positionDropdown.value
+                    ) {
+
+                        showNotification(
+                            "Please select a position.",
+                            "error"
+                        );
+
+
+                        return;
+
+                    }
+
+
+
+                    /*
+                     * Keep these exact property names.
+                     *
+                     * In particular, this endpoint
+                     * currently uses:
+                     *
+                     * position
+                     *
+                     * NOT role.
+                     */
+                    const updatedStudentData = {
+
+                        first_name:
+                            firstNameInput.value.trim(),
+
+                        middle_initial:
+                            middleInitialInput.value.trim(),
+
+                        last_name:
+                            lastNameInput.value.trim(),
+
+                        department:
+                            departmentDropdown.value,
+
+                        year_level:
+                            yearLevelDropdown.value,
+
+                        block:
+                            blockDropdown.value,
+
+                        position:
+                            positionDropdown.value
+
+                    };
+
+
+                    saveButton.disabled =
+                        true;
+
+
+                    saveButton.textContent =
+                        "Saving...";
+
+
+                    statusBadge.textContent =
+                        "Saving";
+
+
+                    statusBadge.className =
+                        "status-badge status-warning";
+
+
+                    try {
+
+                        const response =
+                            await fetch(
+                                `/api/students/${
+                                    encodeURIComponent(
+                                        studentId
+                                    )
+                                }/update`,
+                                {
+                                    method:
+                                        "PUT",
+
+                                    credentials:
+                                        "include",
+
+                                    headers: {
+                                        "Content-Type":
+                                            "application/json"
+                                    },
+
+                                    body:
+                                        JSON.stringify(
+                                            updatedStudentData
+                                        )
+                                }
+                            );
+
+
+                        if (
+                            response.status === 401 ||
+                            response.status === 403
+                        ) {
+
+                            window.location.replace(
+                                "/login.html"
+                            );
+
+
+                            return;
+
+                        }
+
+
+                        let result =
+                            {};
+
+
+                        try {
+
+                            result =
+                                await response.json();
+
+                        }
+
+                        catch {
+
+                            result = {};
+
+                        }
+
+
+                        if (!response.ok) {
+
+                            throw new Error(
+                                result.message ||
+                                "Failed to update the Student account."
+                            );
+
+                        }
+
+
+                        statusBadge.textContent =
+                            "Updated";
+
+
+                        statusBadge.className =
+                            "status-badge status-success";
+
+
+                        showNotification(
+                            "Student account updated successfully.",
+                            "success"
+                        );
+
+
+                        setTimeout(
+                            function () {
+
+                                /*
+                                 * For RD:
+                                 * return to the Student's updated
+                                 * department.
+                                 *
+                                 * For a department Chairperson:
+                                 * return to their own department.
+                                 */
+                                window.location.href =
+                                    getUserManagementPage(
+                                        updatedStudentData.department
+                                    );
+
+                            },
+                            900
+                        );
+
+                    }
+
+                    catch (error) {
+
+                        console.error(
+                            "STUDENT UPDATE ERROR:",
+                            error
+                        );
+
+
+                        statusBadge.textContent =
+                            "Ready";
+
+
+                        statusBadge.className =
+                            "status-badge status-success";
+
+
+                        saveButton.disabled =
+                            false;
+
+
+                        saveButton.textContent =
+                            "Save Changes";
+
+
+                        showNotification(
+                            error.message ||
+                            "Unable to update the Student account.",
+                            "error"
+                        );
+
+                    }
+
+                }
+            );
+
+
+
+        /* =========================================================
+           DELETE PHOTO
+        ========================================================= */
+
+        deletePhotoButton.addEventListener(
+            "click",
+            function () {
+
+                if (
+                    !hasCustomPhoto
+                ) {
+
+                    return;
+
+                }
+
+
+                photoModalOverlay.classList.remove(
+                    "hidden"
+                );
+
+            }
+        );
+
+
+        document
+            .getElementById(
+                "btnCancelDeletePhoto"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    photoModalOverlay.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        photoModalOverlay.addEventListener(
+            "click",
+            function (event) {
+
+                if (
+                    event.target ===
+                    photoModalOverlay
+                ) {
+
+                    photoModalOverlay.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+        document
+            .getElementById(
+                "btnConfirmDeletePhoto"
+            )
+            .addEventListener(
+                "click",
+                async function () {
+
+                    const button =
+                        this;
+
+
+                    button.disabled =
+                        true;
+
+
+                    button.textContent =
+                        "Deleting...";
+
+
+                    try {
+
+                        const response =
+                            await fetch(
+                                `/api/students/${
+                                    encodeURIComponent(
+                                        studentId
+                                    )
+                                }/delete-avatar`,
+                                {
+                                    method:
+                                        "DELETE",
+
+                                    credentials:
+                                        "include"
+                                }
+                            );
+
+
+                        if (
+                            response.status === 401 ||
+                            response.status === 403
+                        ) {
+
+                            window.location.replace(
+                                "/login.html"
+                            );
+
+
+                            return;
+
+                        }
+
+
+                        if (!response.ok) {
+
+                            throw new Error(
+                                "Failed to delete the profile photo."
+                            );
+
+                        }
+
+
+                        hasCustomPhoto =
+                            false;
+
+
+                        setStudentAvatar(
+                            "/user-avatar.png"
+                        );
+
+
+                        deletePhotoButton.disabled =
+                            true;
+
+
+                        photoModalOverlay.classList.add(
+                            "hidden"
+                        );
+
+
+                        showNotification(
+                            "Profile photo deleted successfully.",
+                            "success"
+                        );
+
+                    }
+
+                    catch (error) {
+
+                        console.error(
+                            "DELETE STUDENT PHOTO ERROR:",
+                            error
+                        );
+
+
+                        showNotification(
+                            error.message ||
+                            "Unable to delete the profile photo.",
+                            "error"
+                        );
+
+                    }
+
+                    finally {
+
+                        button.disabled =
+                            false;
+
+
+                        button.textContent =
+                            "Delete Photo";
+
+                    }
+
+                }
+            );
+
+
+
+        /* =========================================================
+           BACK / CANCEL
+        ========================================================= */
+
+        function returnToDepartmentUsers() {
+
+            window.location.href =
+                getUserManagementPage(
+                    originalDepartment
+                );
+
+        }
+
+
+        document
+            .getElementById(
+                "backToUsersBtn"
+            )
+            .addEventListener(
+                "click",
+                returnToDepartmentUsers
+            );
+
+
+        document
+            .getElementById(
+                "btnCancel"
+            )
+            .addEventListener(
+                "click",
+                returnToDepartmentUsers
+            );
+
+
+
+        /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+        const logoutModal =
+            document.getElementById(
+                "logoutModalOverlay"
+            );
+
+
+        document
+            .getElementById(
+                "openLogoutModal"
+            )
+            .addEventListener(
+                "click",
+                function (event) {
+
+                    event.preventDefault();
+
+
+                    logoutModal.classList.remove(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "cancelLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "confirmLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.href =
+                        "/logout";
+
+                }
+            );
+
+
+        logoutModal.addEventListener(
+            "click",
+            function (event) {
+
+                if (
+                    event.target ===
+                    logoutModal
+                ) {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+
+        /* =========================================================
+           ESCAPE KEY
+        ========================================================= */
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (
+                    event.key !==
+                    "Escape"
+                ) {
+
+                    return;
+
+                }
+
+
+                closeSidebar();
+
+
+                if (
+                    !roleModalOverlay.classList.contains(
+                        "hidden"
+                    )
+                ) {
+
+                    cancelPositionChange();
+
+                }
+
+
+                if (
+                    !photoModalOverlay.classList.contains(
+                        "hidden"
+                    )
+                ) {
+
+                    photoModalOverlay.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+
+                if (
+                    !logoutModal.classList.contains(
+                        "hidden"
+                    )
+                ) {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+
+        /* =========================================================
+           BACK-FORWARD SESSION CHECK
+        ========================================================= */
+
+        window.addEventListener(
+            "pageshow",
+            function (event) {
+
+                /*
+                 * initializePage() already validates
+                 * the normal first load.
+                 *
+                 * This only checks when the browser
+                 * restores the page from back/forward cache.
+                 */
+                if (
+                    !event.persisted
+                ) {
+
+                    return;
+
+                }
+
+
+                fetch(
+                    "/chairperson/profile-data",
+                    {
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                )
+                    .then(response => {
+
+                        if (
+                            response.status === 401 ||
+                            response.status === 403
+                        ) {
+
+                            window.location.replace(
+                                "/login.html"
+                            );
+
+
+                            return;
+
+                        }
+
+
+                        if (!response.ok) {
+
+                            throw new Error(
+                                "Session check failed."
+                            );
+
+                        }
+
+                    })
+                    .catch(error => {
+
+                        console.error(
+                            "SESSION CHECK ERROR:",
+                            error
+                        );
+
+
+                        window.location.replace(
+                            "/login.html"
+                        );
+
+                    });
+
+            }
+        );
+
+
+
+        /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+        async function initializePage() {
+
+            const errorBox =
+                document.getElementById(
+                    "accountLoadError"
+                );
+
+
+            setFormEnabled(
+                false
+            );
+
+
+            if (
+                !studentId
+            ) {
+
+                statusBadge.textContent =
+                    "Unavailable";
+
+
+                statusBadge.className =
+                    "status-badge status-danger";
+
+
+                errorBox.textContent =
+                    "No Student account was selected. Return to User Management and select a Student to edit.";
+
+
+                errorBox.classList.add(
+                    "show"
+                );
+
+
+                return;
+
+            }
+
+
+            try {
+
+                /*
+                 * Chairperson profile loads first
+                 * because the return page depends
+                 * on the Chairperson's department.
+                 */
+                await loadChairpersonProfile();
+
+
+                await loadStudent();
+
+
+                errorBox.classList.remove(
+                    "show"
+                );
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "STUDENT EDIT PAGE ERROR:",
+                    error
+                );
+
+
+                statusBadge.textContent =
+                    "Unavailable";
+
+
+                statusBadge.className =
+                    "status-badge status-danger";
+
+
+                errorBox.textContent =
+                    error.message ||
+                    "Unable to load the Student account.";
+
+
+                errorBox.classList.add(
+                    "show"
+                );
+
+
+                setFormEnabled(
+                    false
+                );
+
+
+                showNotification(
+                    "Unable to load the Student account.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        initializePage();
+
+    </script>
+
+
+</body>
+
+</html>

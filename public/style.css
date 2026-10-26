@@ -1,0 +1,526 @@
+/* ==========================================================================
+   1. Reset & Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #000000;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. Top Navigation Bar
+   ========================================================================== */
+.top-nav {
+    background-color: #12a14b; /* Vibrant green matching the image */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 50px;
+    height: 65px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.brand-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-logo {
+    height: 40px;
+    width: auto;
+}
+
+.brand-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #000000;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: opacity 0.2s ease;
+}
+
+.nav-links a:hover {
+    opacity: 0.7;
+}
+
+/* ==========================================================================
+   3. Hero Section (Main Content Area)
+   ========================================================================== */
+.hero-section {
+    /* Replace 'building-bg.jpg' with your background image path */
+    /* The linear-gradient creates a dark/tinted overlay to make text pop */
+    background: linear-gradient(rgba(46, 46, 46, 0.45), rgba(56, 56, 56, 0.45)), 
+                url('background.png') no-repeat center center/cover;
+    
+    /* Calculates full height minus the header height */
+    min-height: calc(100vh - 65px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 850px;
+    width: 100%;
+}
+
+.hero-logo {
+    width: 500px; /* Scale the shield logo size */
+    margin-bottom: 40px;
+    margin-bottom: 25px;
+    /* Optional: subtle shadow to make the logo pop from the background */
+    filter: drop-shadow(0px 4px 8px rgba(240, 184, 184, 0.3)); 
+}
+
+.hero-title {
+    font-size: 3.2rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.hero-description {
+    font-size: 2.3rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 35px;
+    margin-top: 20px;
+    letter-spacing: 0.3px;
+}
+
+/* ==========================================================================
+   4. Interactive Elements (Buttons)
+   ========================================================================== */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 220px; /* Controls the uniform width of the buttons */
+     margin-top: 50px;
+}
+
+.btn {
+    display: block;
+    background-color: #12a14b;
+    color: #000000;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 12px 0;
+    border-radius: 30px; /* Makes them distinct pill shapes */
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.btn:hover {
+    background-color: #0e853d; /* Darkens slightly on hover */
+    transform: translateY(-2px); /* Subtle lift effect */
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   5. Responsive Adjustments (Mobile Friendly)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .top-nav {
+        padding: 12px 20px;
+    }
+    
+    .hero-title {
+        font-size: 1.8rem;
+    }
+    
+    .hero-description {
+        font-size: 1.1rem;
+    }
+    
+    .hero-logo {
+        width: 170px;
+    }
+}
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+/* ==========================================================================
+   Login Page Container & Card Layout
+   ========================================================================== */
+
+/* Overrides/Extends the .hero-section from the landing page if needed */
+.hero-section {
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    position: relative;
+    width: 100%;
+    max-width: 530px; /* Controls the card size */
+    margin: 20px auto;
+}
+
+/* Light Grey Top Header/Tab */
+.card-header {
+    background-color: #d1d1d1;
+    border-radius: 40px 40px 0 0;
+    padding: 22px 20px 50px 20px; /* Extra bottom padding creates the overlap slot */
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.tab-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #000000;
+    text-transform: capitalize;
+    display: inline-block;
+
+    padding-bottom: 3px;
+    line-height: 1;
+}
+
+/* Green Inner Form Body */
+.login-form {
+    background-color: #019a3f; /* Vibrant green matching the container */
+    border-radius: 45px;
+    padding: 40px 45px 30px 45px;
+    margin-top: -35px; /* Pulls the box up to overlap the grey header */
+    position: relative;
+    z-index: 2; /* Ensures it sits over the header layer */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   Form Inputs & Labels
+   ========================================================================== */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+    text-align: left;
+}
+
+.form-group label {
+    color: #000000;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.form-group input, 
+.form-group select {
+    width: 100%;
+    height: 48px;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 0 16px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #000000;
+    outline: none;
+    appearance: none; /* Removes default native browser styling */
+    -webkit-appearance: none;
+}
+
+/* Custom Icon Wrappers for Select and Password */
+.select-wrapper,
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.select-wrapper select {
+    padding-right: 45px; /* Make space for the arrow */
+    cursor: pointer;
+}
+
+.password-wrapper input {
+    padding-right: 45px; /* Make space for the eye icon */
+}
+
+/* Inline SVG Icon Settings */
+.input-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none; /* Let clicks pass through to the select element */
+}
+
+/* Reset button styling specifically for the password toggle eye */
+button.input-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    pointer-events: auto; /* Allow clicks on the password toggle button */
+    padding: 0;
+}
+
+.input-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* ==========================================================================
+   Buttons & Footer Links
+   ========================================================================== */
+.btn-submit {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: 48px;
+    background-color: #b9c7be; /* Sage grey/green button color */
+    border: none;
+    border-radius: 12px;
+    color: #000000;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin: 30px auto 20px auto;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-submit:hover {
+    background-color: #a4b2a9;
+    transform: translateY(-1px);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+.form-footer {
+    text-align: center;
+}
+
+.signup-link {
+    color: #000000;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.signup-link:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+.custom-icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Prevents the icon image from distorting */
+    display: block;
+} 
+
+/* Hides the default "eye" icon in Microsoft Edge */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+/* Hides the default "eye" icon in Chrome, Safari, and newer browsers */
+input[type="password"]::-webkit-contacts-auto-fill-button,
+input[type="password"]::-webkit-credentials-filter-button {
+    display: none !important;
+}
+
+/* Ensures modern browser overrides don't conflict with your layout */
+input::-webkit-reveal {
+    display: none;
+}
+
+/* Container rules to stack wrapper and forgot link cleanly */
+.password-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Forces alignment directly to the right edge of the form block */
+.forgot-password-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin-top: 6px;
+}
+
+/* Minimalist dark text layout link style matching image */
+.forgot-password-link {
+    color: #1a1a1a;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.forgot-password-link:hover {
+    text-decoration: underline;
+}
+
+
+
+/* ==========================================================================
+   Responsive Adaptation
+   ========================================================================== */
+@media (max-width: 576px) {
+    .login-card {
+        max-width: 100%;
+        padding: 0 10px;
+    }
+
+    .login-form {
+        padding: 30px 20px 20px 20px;
+        border-radius: 30px;
+    }
+    
+    .card-header {
+        border-radius: 30px 30px 0 0;
+    }
+}
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+/* ==========================================================================
+   Sign Up Card & Row Framework
+   ========================================================================== */
+
+/* 1. Expand the overall container box to give fields breathing room */
+.login-card.signup-card {
+    max-width: 950px !important;
+    width: 90% !important;
+    margin: 30px auto;
+}
+
+/* 2. Configure rows to layout horizontally without squeezing items */
+.form-row {
+    display: flex;
+    gap: 24px; /* Even spacing between every box */
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* 3. Ensure base form groups fill their assigned space correctly */
+.form-row .form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0; /* Prevents text/inputs from breaking layout */
+}
+
+/* Make sure all inputs and selectors take up 100% of their calculated box width */
+.form-row .form-group input,
+.form-row .form-group select {
+    width: 100% !important;
+    display: block;
+}
+
+/* ==========================================================================
+   Exact Proportional Width Adjustments per Row
+   ========================================================================== */
+
+/* ROW 1: Names (First Name [Wide] | MI [Compact] | Middle Name [Wide]) */
+.form-row.three-cols .form-group:nth-child(1) { flex: 2.5; } /* First Name */
+.form-row.three-cols .form-group:nth-child(2) { flex: 1.2; } /* Middle Initial */
+.form-row.three-cols .form-group:nth-child(3) { flex: 2.5; } /* Middle Name */
+
+/* ROW 2: Mixed (Email [Very Wide] | Year Level [Compact] | Block [Compact]) */
+.form-row.mixed-cols .email-field { flex: 3; }     /* Email field stretches */
+.form-row.mixed-cols .select-field { flex: 1.2; }  /* Dropdowns stay short and neat */
+
+/* ROW 3 & 4: Two-Column Formats (Department, Role, Passwords) */
+.form-row.two-cols .form-group {
+    flex: 1; /* Splits the row exactly 50% / 50% */
+}
+
+
+
+/* ==========================================================================
+   Typography & Label Cleanliness
+   ========================================================================== */
+.form-group label {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 6px;
+    white-space: nowrap; /* Keeps text like "Middle Initial (n/a)*" on one line */
+}
+
+/* ==========================================================================
+   6. Dashboard Grid & Layout
+   ========================================================================== */
+.content-wrapper {
+    padding: 30px;
+}
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* 2 parts left, 1 part right sidebar */
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.dashboard-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid #dcdcdc;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+
+
+/* ==========================================================================
+   Mobile Responsive Breakdown
+   ========================================================================== */
+@media (max-width: 768px) {
+    .form-row, 
+    .form-row.three-cols, 
+    .form-row.mixed-cols, 
+    .form-row.two-cols {
+        flex-direction: column; /* Safely stacks boxes vertically on phones */
+        gap: 15px;
+    }
+}
+
+
+.btn-modal-action:hover {
+    background-color: #007d2f;
+}

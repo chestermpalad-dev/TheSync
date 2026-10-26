@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>TheSync - Verify Email</title>
+
+    <link
+        rel="stylesheet"
+        href="style3.css"
+    >
+
+    <style>
+
+        /* =========================================================
+           REGISTRATION EMAIL VERIFICATION
+        ========================================================= */
+
+        body.registration-verify-page {
+            min-height: 100vh;
+
+            background: #ffffff;
+
+            color: #17211c;
+
+            overflow-x: hidden;
+        }
+
+
+        .registration-verify-layout {
+            min-height: 100vh;
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(420px, 1.05fr)
+                minmax(480px, 0.95fr);
+        }
+
+
+
+        /* =========================================================
+           LEFT VISUAL
+        ========================================================= */
+
+        .registration-verify-visual {
+            position: relative;
+
+            min-height: 100vh;
+
+            padding:
+                45px
+                clamp(40px, 6vw, 90px);
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            overflow: hidden;
+
+            background-image:
+                linear-gradient(
+                    180deg,
+                    rgba(5, 35, 20, 0.82) 0%,
+                    rgba(5, 35, 20, 0.92) 100%
+                ),
+                url("background.png");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-repeat: no-repeat;
+        }
+
+
+        .registration-verify-visual::after {
+            content: "";
+
+            position: absolute;
+
+            width: 420px;
+            height: 420px;
+
+            right: -180px;
+            bottom: -140px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(0, 180, 75, 0.18);
+
+            filter: blur(35px);
+
+            pointer-events: none;
+        }
+
+
+
+        /* =========================================================
+           BRAND
+        ========================================================= */
+
+        .registration-verify-brand {
+            position: relative;
+
+            z-index: 2;
+
+            width: fit-content;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            color: #ffffff;
+        }
+
+
+        .registration-verify-brand img {
+            width: 52px;
+            height: 52px;
+
+            object-fit: contain;
+        }
+
+
+        .registration-verify-brand-text {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 3px;
+        }
+
+
+        .registration-verify-brand-text strong {
+            color: #ffffff;
+
+            font-size: 21px;
+
+            font-weight: 800;
+        }
+
+
+        .registration-verify-brand-text span {
+            color:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.58
+                );
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            letter-spacing: 1.2px;
+
+            text-transform: uppercase;
+        }
+
+
+
+        /* =========================================================
+           LEFT CONTENT
+        ========================================================= */
+
+        .registration-verify-content {
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 590px;
+
+            margin: auto 0;
+        }
+
+
+        .registration-verify-eyebrow {
+            margin-bottom: 22px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: #6ce89e;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+        }
+
+
+        .registration-verify-eyebrow::before {
+            content: "";
+
+            width: 34px;
+            height: 2px;
+
+            background: #46dc82;
+        }
+
+
+        .registration-verify-content h1 {
+            max-width: 570px;
+
+            margin-bottom: 24px;
+
+            color: #ffffff;
+
+            font-size:
+                clamp(
+                    3rem,
+                    5vw,
+                    4.8rem
+                );
+
+            line-height: 1;
+
+            letter-spacing: -3px;
+        }
+
+
+        .registration-verify-content h1 span {
+            display: block;
+
+            color: #53dc8a;
+        }
+
+
+        .registration-verify-content > p {
+            max-width: 530px;
+
+            color:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.65
+                );
+
+            font-size: 15px;
+
+            line-height: 1.8;
+        }
+
+
+
+        /* =========================================================
+           REGISTRATION BADGE
+        ========================================================= */
+
+        .registration-status-badge {
+            width: fit-content;
+
+            margin-top: 30px;
+
+            padding: 10px 14px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            border:
+                1px solid
+                rgba(92, 228, 148, 0.20);
+
+            border-radius: 999px;
+
+            background:
+                rgba(92, 228, 148, 0.07);
+
+            color:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.70
+                );
+
+            font-size: 11px;
+        }
+
+
+        .registration-status-icon {
+            width: 24px;
+            height: 24px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                rgba(92, 228, 148, 0.13);
+
+            color: #67e39a;
+
+            font-weight: 800;
+        }
+
+
+        .registration-status-badge strong {
+            color: #69e39a;
+        }
+
+
+
+        /* =========================================================
+           SCHOOL
+        ========================================================= */
+
+        .registration-verify-school {
+            position: relative;
+
+            z-index: 2;
+
+            color:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.45
+                );
+
+            font-size: 11px;
+
+            line-height: 1.6;
+        }
+
+
+
+        /* =========================================================
+           RIGHT PANEL
+        ========================================================= */
+
+        .registration-verify-panel {
+            position: relative;
+
+            min-height: 100vh;
+
+            padding:
+                38px
+                clamp(35px, 6vw, 85px);
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            background: #ffffff;
+        }
+
+
+        .registration-back {
+            position: absolute;
+
+            top: 38px;
+            right:
+                clamp(
+                    35px,
+                    6vw,
+                    85px
+                );
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #68736d;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            transition:
+                color 0.2s ease,
+                transform 0.2s ease;
+        }
+
+
+        .registration-back:hover {
+            color: #00843d;
+
+            transform: translateX(-3px);
+        }
+
+
+
+        /* =========================================================
+           MOBILE BRAND
+        ========================================================= */
+
+        .mobile-registration-brand {
+            display: none;
+        }
+
+
+
+        /* =========================================================
+           VERIFY CARD
+        ========================================================= */
+
+        .registration-verify-card {
+            width: min(100%, 470px);
+
+            margin: 0 auto;
+        }
+
+
+        .registration-verify-heading {
+            margin-bottom: 34px;
+        }
+
+
+        .registration-verify-label {
+            display: inline-block;
+
+            margin-bottom: 12px;
+
+            color: #00843d;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.7px;
+
+            text-transform: uppercase;
+        }
+
+
+        .registration-verify-heading h2 {
+            margin-bottom: 12px;
+
+            color: #17211c;
+
+            font-size:
+                clamp(
+                    2rem,
+                    4vw,
+                    2.8rem
+                );
+
+            line-height: 1.1;
+
+            letter-spacing: -1.5px;
+        }
+
+
+        .registration-verify-heading p {
+            color: #77817b;
+
+            font-size: 14px;
+
+            line-height: 1.75;
+        }
+
+
+
+        /* =========================================================
+           FORM
+        ========================================================= */
+
+        .registration-verify-form {
+            width: 100%;
+        }
+
+
+        .registration-code-group {
+            margin-bottom: 24px;
+        }
+
+
+        .registration-code-group label {
+            display: block;
+
+            margin-bottom: 9px;
+
+            color: #29332e;
+
+            font-size: 13px;
+
+            font-weight: 650;
+        }
+
+
+        .required-mark {
+            color: #00843d;
+        }
+
+/* =========================================================
+   VERIFICATION TIMER
+========================================================= */
+
+.verification-timer {
+    margin-top: 14px;
+
+    padding: 12px 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    border:
+        1px solid
+        #e2e8e5;
+
+    border-radius: 10px;
+
+    background: #f7f9f8;
+
+    color: #68736d;
+
+    font-size: 12px;
+}
+
+
+.verification-timer-label {
+    color: #77817b;
+}
+
+
+.verification-timer strong {
+    color: #00843d;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 14px;
+
+    letter-spacing: 0.5px;
+}
+
+
+.verification-timer.expiring {
+    border-color:
+        rgba(205, 132, 0, 0.25);
+
+    background: #fffaf1;
+}
+
+
+.verification-timer.expiring strong {
+    color: #b56c00;
+}
+
+
+.verification-timer.expired {
+    border-color:
+        rgba(200, 50, 50, 0.22);
+
+    background: #fff5f5;
+}
+
+
+.verification-timer.expired strong {
+    color: #c83232;
+}
+
+
+
+/* =========================================================
+   EXPIRED MESSAGE
+========================================================= */
+
+.code-expired-message {
+    display: none;
+
+    margin-top: 9px;
+
+    color: #c83232;
+
+    font-size: 11px;
+
+    line-height: 1.55;
+}
+
+
+
+/* =========================================================
+   RESEND CODE
+========================================================= */
+
+.resend-code-section {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+
+.resend-code-button {
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: #00843d;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+
+.resend-code-button:hover:not(:disabled) {
+    color: #05552e;
+}
+
+
+.resend-code-button:disabled {
+    color: #a4ada8;
+
+    cursor: not-allowed;
+
+    opacity: 0.65;
+}
+
+
+.verify-login-link-wrapper {
+    margin-top: 11px;
+
+    font-size: 12px;
+}
+
+        /* =========================================================
+           CODE INPUT
+        ========================================================= */
+
+        .registration-code-input {
+            width: 100%;
+            height: 64px;
+
+            padding: 0 18px;
+
+            border:
+                1px solid
+                #dce3df;
+
+            border-radius: 12px;
+
+            outline: none;
+
+            background: #fbfcfb;
+
+            color: #17211c;
+
+            font-family:
+                "Courier New",
+                monospace;
+
+            font-size: 26px;
+
+            font-weight: 700;
+
+            letter-spacing: 12px;
+
+            text-align: center;
+
+            transition:
+                border-color 0.2s ease,
+                background-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .registration-code-input::placeholder {
+            color: #c2cac6;
+
+            letter-spacing: 8px;
+        }
+
+
+        .registration-code-input:focus {
+            border-color: #00843d;
+
+            background: #ffffff;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(0, 132, 61, 0.08);
+        }
+
+
+
+        /* =========================================================
+           ERROR
+        ========================================================= */
+
+        .error-msg {
+            display: block;
+
+            margin-top: 7px;
+
+            color: #c83232;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+            text-align: left;
+        }
+
+
+
+        /* =========================================================
+           HELP TEXT
+        ========================================================= */
+
+        .registration-code-help {
+            margin-top: 9px;
+
+            color: #8a948f;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+        }
+
+
+
+        /* =========================================================
+           VERIFY BUTTON
+        ========================================================= */
+
+        .registration-verify-button {
+            width: 100%;
+            height: 54px;
+
+            border: none;
+
+            border-radius: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            background: #00843d;
+
+            color: #ffffff;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            font-weight: 750;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 12px 28px
+                rgba(0, 132, 61, 0.18);
+
+            transition:
+                transform 0.2s ease,
+                background-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .registration-verify-button:hover {
+            transform: translateY(-2px);
+
+            background: #009846;
+
+            box-shadow:
+                0 15px 32px
+                rgba(0, 132, 61, 0.25);
+        }
+
+
+        .registration-verify-button:active {
+            transform: translateY(0);
+        }
+
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        .registration-verify-footer {
+            margin-top: 26px;
+
+            padding-top: 23px;
+
+            border-top:
+                1px solid
+                #edf0ee;
+
+            text-align: center;
+
+            color: #7a847e;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+
+        .registration-login-link {
+            margin-left: 4px;
+
+            color: #00843d;
+
+            font-weight: 700;
+
+            transition: color 0.2s ease;
+        }
+
+
+        .registration-login-link:hover {
+            color: #05552e;
+        }
+
+
+
+        /* =========================================================
+           POPUP
+        ========================================================= */
+
+        .popup-notif {
+            position: fixed;
+
+            top: 22px;
+            left: 50%;
+
+            width:
+                min(
+                    calc(100% - 32px),
+                    450px
+                );
+
+            transform: translateX(-50%);
+
+            padding: 13px 18px;
+
+            border-radius: 11px;
+
+            display: none;
+
+            color: #ffffff;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            text-align: center;
+
+            z-index: 9999;
+
+            box-shadow:
+                0 12px 35px
+                rgba(0, 0, 0, 0.18);
+        }
+
+
+        .popup-success {
+            background: #087039;
+        }
+
+
+        .popup-error {
+            background: #b93434;
+        }
+
+
+
+        /* =========================================================
+           TABLET
+        ========================================================= */
+
+        @media (max-width: 1000px) {
+
+            .registration-verify-layout {
+                grid-template-columns:
+                    minmax(350px, 0.85fr)
+                    minmax(430px, 1fr);
+            }
+
+
+            .registration-verify-visual {
+                padding: 40px;
+            }
+
+
+            .registration-verify-panel {
+                padding:
+                    38px 45px;
+            }
+
+
+            .registration-back {
+                right: 45px;
+            }
+
+
+            .registration-verify-content h1 {
+                font-size:
+                    clamp(
+                        2.8rem,
+                        6vw,
+                        4rem
+                    );
+            }
+
+        }
+
+
+
+        /* =========================================================
+           MOBILE
+        ========================================================= */
+
+        @media (max-width: 768px) {
+
+            .registration-verify-layout {
+                display: block;
+
+                min-height: 100dvh;
+            }
+
+
+            .registration-verify-visual {
+                display: none;
+            }
+
+
+            .registration-verify-panel {
+                min-height: 100dvh;
+
+                padding:
+                    28px
+                    24px
+                    50px;
+
+                justify-content: flex-start;
+            }
+
+
+            .registration-back {
+                position: static;
+
+                align-self: flex-end;
+
+                margin-bottom: 35px;
+
+                font-size: 12px;
+            }
+
+
+            .mobile-registration-brand {
+                margin-bottom: 55px;
+
+                display: flex;
+
+                align-items: center;
+
+                gap: 11px;
+            }
+
+
+            .mobile-registration-brand img {
+                width: 45px;
+                height: 45px;
+
+                object-fit: contain;
+            }
+
+
+            .mobile-registration-brand div {
+                display: flex;
+
+                flex-direction: column;
+
+                gap: 2px;
+            }
+
+
+            .mobile-registration-brand strong {
+                color: #17211c;
+
+                font-size: 18px;
+            }
+
+
+            .mobile-registration-brand span {
+                color: #8a948f;
+
+                font-size: 9px;
+
+                font-weight: 600;
+
+                letter-spacing: 1px;
+
+                text-transform: uppercase;
+            }
+
+
+            .registration-verify-card {
+                width: 100%;
+
+                max-width: 480px;
+            }
+
+
+            .registration-verify-heading h2 {
+                font-size: 2.25rem;
+            }
+
+        }
+
+
+
+        /* =========================================================
+           SMALL MOBILE
+        ========================================================= */
+
+        @media (max-width: 420px) {
+
+            .registration-verify-panel {
+                padding:
+                    24px
+                    18px
+                    40px;
+            }
+
+
+            .mobile-registration-brand {
+                margin-bottom: 42px;
+            }
+
+
+            .registration-verify-heading h2 {
+                font-size: 2rem;
+            }
+
+
+            .registration-code-input {
+                height: 60px;
+
+                font-size: 23px;
+
+                letter-spacing: 9px;
+            }
+
+
+            .registration-verify-button {
+                height: 52px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="registration-verify-page">
+
+
+    <main class="registration-verify-layout">
+
+
+        <!-- =====================================================
+             LEFT VISUAL
+        ====================================================== -->
+
+        <section class="registration-verify-visual">
+
+
+            <a
+                href="landingpage.html"
+                class="registration-verify-brand"
+            >
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                >
+
+
+                <div class="registration-verify-brand-text">
+
+                    <strong>
+                        TheSync
+                    </strong>
+
+                    <span>
+                        Research Defense System
+                    </span>
+
+                </div>
+
+            </a>
+
+
+
+            <div class="registration-verify-content">
+
+
+                <div class="registration-verify-eyebrow">
+                    Account Registration
+                </div>
+
+
+                <h1>
+                    Verify your email
+                    <span>to continue.</span>
+                </h1>
+
+
+                <p>
+                    A verification code has been sent to
+                    your CSTC email address. Enter the code
+                    to verify your email and complete your
+                    TheSync account registration.
+                </p>
+
+
+                <div class="registration-status-badge">
+
+                    <span class="registration-status-icon">
+                        ✓
+                    </span>
+
+                    <span>
+                        Email verification required for
+                        <strong>account registration</strong>
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="registration-verify-school">
+
+                College of Sciences, Technology
+                and Communication, Inc.
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             RIGHT PANEL
+        ====================================================== -->
+
+        <section class="registration-verify-panel">
+
+
+            <a
+                href="register.html"
+                class="registration-back"
+            >
+                ← Back to Registration
+            </a>
+
+
+
+            <!-- MOBILE BRAND -->
+
+            <a
+                href="landingpage.html"
+                class="mobile-registration-brand"
+            >
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                >
+
+
+                <div>
+
+                    <strong>
+                        TheSync
+                    </strong>
+
+                    <span>
+                        Research Defense System
+                    </span>
+
+                </div>
+
+            </a>
+
+
+
+            <div class="registration-verify-card">
+
+
+                <div class="registration-verify-heading">
+
+
+                    <span class="registration-verify-label">
+                        Email Verification
+                    </span>
+
+
+                    <h2>
+                        Enter verification code.
+                    </h2>
+
+
+                    <p>
+                        Check your CSTC email and enter the
+                        verification code we sent to complete
+                        your registration.
+                    </p>
+
+
+                </div>
+
+
+
+                <form
+                    id="verifyForm"
+                    class="registration-verify-form"
+                    novalidate
+                >
+
+
+                    <div class="registration-code-group">
+
+
+                        <label for="email-code">
+                            Verification Code
+                            <span class="required-mark">*</span>
+                        </label>
+
+
+                        <input
+    type="text"
+    id="email-code"
+    name="email_code"
+    class="registration-code-input"
+    placeholder="------"
+    autocomplete="one-time-code"
+    inputmode="numeric"
+    maxlength="6"
+    pattern="[0-9]*"
+>
+
+
+                        <small
+                            class="error-msg"
+                            id="email-code-error"
+                            aria-live="polite"
+                        ></small>
+
+
+<p class="registration-code-help">
+    Enter the verification code sent
+    to your CSTC email address.
+</p>
+
+
+<!-- CODE EXPIRATION TIMER -->
+<div class="verification-timer">
+
+    <span class="verification-timer-label">
+        Code expires in
+    </span>
+
+    <strong id="verificationTimer">
+        10:00
+    </strong>
+
+</div>
+
+
+<div
+    id="codeExpiredMessage"
+    class="code-expired-message"
+>
+    This verification code has expired.
+    Request a new code to continue.
+</div>
+
+
+                    </div>
+
+
+
+                    <button
+                        type="submit"
+                        class="registration-verify-button"
+                    >
+                        Verify Email
+                        <span>→</span>
+                    </button>
+
+
+
+<div class="registration-verify-footer">
+
+    <div class="resend-code-section">
+
+        <span>
+            Didn't receive the code?
+        </span>
+
+        <button
+            type="button"
+            id="resendCodeBtn"
+            class="resend-code-button"
+            disabled
+        >
+            Resend Code
+        </button>
+
+    </div>
+
+
+    <div class="verify-login-link-wrapper">
+
+        <span>
+            Already verified?
+        </span>
+
+        <a
+            href="login.html"
+            class="registration-login-link"
+        >
+            Sign in
+        </a>
+
+    </div>
+
+</div>
+
+
+                </form>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div
+        id="popupNotif"
+        class="popup-notif"
+        aria-live="polite"
+    ></div>
+
+
+
+  <script>
+
+    /* =========================================================
+       ELEMENTS
+    ========================================================= */
+
+    const verificationTimer =
+        document.getElementById(
+            "verificationTimer"
+        );
+
+
+    const timerContainer =
+        document.querySelector(
+            ".verification-timer"
+        );
+
+
+    const expiredMessage =
+        document.getElementById(
+            "codeExpiredMessage"
+        );
+
+
+    const resendButton =
+        document.getElementById(
+            "resendCodeBtn"
+        );
+
+
+    const verifyButton =
+        document.querySelector(
+            ".registration-verify-button"
+        );
+
+
+    const codeInput =
+        document.getElementById(
+            "email-code"
+        );
+
+
+    const errorBox =
+        document.getElementById(
+            "email-code-error"
+        );
+
+
+    let countdownInterval =
+        null;
+
+
+    let verificationExpiresAt =
+        null;
+
+
+
+    /* =========================================================
+       NOTIFICATION
+    ========================================================= */
+
+    function showNotif(
+        message,
+        type = "success"
+    ) {
+
+        const box =
+            document.getElementById(
+                "popupNotif"
+            );
+
+
+        box.textContent =
+            message;
+
+
+        box.className =
+            "popup-notif " +
+            (
+                type === "success"
+                    ? "popup-success"
+                    : "popup-error"
+            );
+
+
+        box.style.display =
+            "block";
+
+
+        setTimeout(
+            () => {
+
+                box.style.display =
+                    "none";
+
+            },
+            3000
+        );
+
+    }
+
+
+
+    /* =========================================================
+       EXPIRE CODE
+    ========================================================= */
+
+    function expireVerificationCode() {
+
+        verificationTimer.textContent =
+            "00:00";
+
+
+        timerContainer.classList.remove(
+            "expiring"
+        );
+
+
+        timerContainer.classList.add(
+            "expired"
+        );
+
+
+        expiredMessage.style.display =
+            "block";
+
+
+        resendButton.disabled =
+            false;
+
+
+        verifyButton.disabled =
+            true;
+
+
+        codeInput.disabled =
+            true;
+
+
+        if (countdownInterval) {
+
+            clearInterval(
+                countdownInterval
+            );
+
+
+            countdownInterval =
+                null;
+
+        }
+
+    }
+
+
+
+    /* =========================================================
+       START COUNTDOWN USING SERVER EXPIRATION
+    ========================================================= */
+
+    function startCountdown(
+        expiresAt
+    ) {
+
+        verificationExpiresAt =
+            Number(expiresAt);
+
+
+        if (countdownInterval) {
+
+            clearInterval(
+                countdownInterval
+            );
+
+        }
+
+
+        function updateTimer() {
+
+            const remaining =
+                verificationExpiresAt -
+                Date.now();
+
+
+            if (
+                !verificationExpiresAt ||
+                remaining <= 0
+            ) {
+
+                expireVerificationCode();
+
+                return;
+
+            }
+
+
+            // ==========================================
+            // ACTIVE CODE
+            // ==========================================
+
+            timerContainer.classList.remove(
+                "expired"
+            );
+
+
+            expiredMessage.style.display =
+                "none";
+
+
+            resendButton.disabled =
+                true;
+
+
+            verifyButton.disabled =
+                false;
+
+
+            codeInput.disabled =
+                false;
+
+
+            // ==========================================
+            // FINAL MINUTE WARNING
+            // ==========================================
+
+            if (
+                remaining <=
+                60 * 1000
+            ) {
+
+                timerContainer.classList.add(
+                    "expiring"
+                );
+
+            }
+
+            else {
+
+                timerContainer.classList.remove(
+                    "expiring"
+                );
+
+            }
+
+
+            const totalSeconds =
+                Math.ceil(
+                    remaining / 1000
+                );
+
+
+            const minutes =
+                Math.floor(
+                    totalSeconds / 60
+                );
+
+
+            const seconds =
+                totalSeconds % 60;
+
+
+            verificationTimer.textContent =
+                String(minutes)
+                    .padStart(
+                        2,
+                        "0"
+                    ) +
+                ":" +
+                String(seconds)
+                    .padStart(
+                        2,
+                        "0"
+                    );
+
+        }
+
+
+        updateTimer();
+
+
+        countdownInterval =
+            setInterval(
+                updateTimer,
+                1000
+            );
+
+    }
+
+
+
+    /* =========================================================
+       LOAD CURRENT VERIFICATION SESSION
+    ========================================================= */
+
+    async function initializeVerification() {
+
+        verifyButton.disabled =
+            true;
+
+
+        codeInput.disabled =
+            true;
+
+
+        resendButton.disabled =
+            true;
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "/registration-verification-status",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            const result =
+                await response.json();
+
+
+            if (
+                !response.ok ||
+                !result.success ||
+                !result.active
+            ) {
+
+                showNotif(
+                    result.message ||
+                    "Your registration session has expired.",
+                    "error"
+                );
+
+
+                setTimeout(
+                    () => {
+
+                        window.location.href =
+                            "register.html";
+
+                    },
+                    1500
+                );
+
+
+                return;
+
+            }
+
+
+            if (
+                !result.expiresAt
+            ) {
+
+                showNotif(
+                    "Unable to determine verification code expiration.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            startCountdown(
+                result.expiresAt
+            );
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "VERIFICATION STATUS ERROR:",
+                error
+            );
+
+
+            showNotif(
+                "Unable to load verification status.",
+                "error"
+            );
+
+        }
+
+    }
+
+
+
+    /* =========================================================
+       VERIFY CODE
+    ========================================================= */
+
+    document
+        .getElementById(
+            "verifyForm"
+        )
+        .addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+
+                errorBox.textContent =
+                    "";
+
+
+                const emailCode =
+                    codeInput.value.trim();
+
+
+                // ==========================================
+                // CHECK CLIENT TIMER
+                // ==========================================
+
+                if (
+                    !verificationExpiresAt ||
+                    Date.now() >=
+                        verificationExpiresAt
+                ) {
+
+                    expireVerificationCode();
+
+
+                    errorBox.textContent =
+                        "This verification code has expired. Please request a new code.";
+
+
+                    return;
+
+                }
+
+
+                // ==========================================
+                // VALIDATE CODE
+                // ==========================================
+
+                if (!emailCode) {
+
+                    errorBox.textContent =
+                        "Please enter the verification code.";
+
+                    return;
+
+                }
+
+
+                if (
+                    !/^\d{6}$/.test(
+                        emailCode
+                    )
+                ) {
+
+                    errorBox.textContent =
+                        "Enter the 6-digit verification code.";
+
+                    return;
+
+                }
+
+
+                try {
+
+                    verifyButton.disabled =
+                        true;
+
+
+                    const response =
+                        await fetch(
+                            "/verifyemailreg",
+                            {
+                                method:
+                                    "POST",
+
+                                credentials:
+                                    "include",
+
+                                headers: {
+
+                                    "Content-Type":
+                                        "application/json"
+
+                                },
+
+                                body:
+                                    JSON.stringify({
+
+                                        email_code:
+                                            emailCode
+
+                                    })
+                            }
+                        );
+
+
+                    const result =
+                        await response.json();
+
+
+                    // ==========================================
+                    // ERROR
+                    // ==========================================
+
+                    if (
+                        !response.ok ||
+                        result.status ===
+                            "error"
+                    ) {
+
+                        if (
+                            result.message ===
+                            "Invalid verification code"
+                        ) {
+
+                            verifyButton.disabled =
+                                false;
+
+
+                            errorBox.textContent =
+                                "Invalid verification code. Please check your email and try again.";
+
+
+                            return;
+
+                        }
+
+
+                        if (
+                            result.message ===
+                            "Verification code expired"
+                        ) {
+
+                            expireVerificationCode();
+
+
+                            errorBox.textContent =
+                                "This verification code has expired. Please request a new code.";
+
+
+                            return;
+
+                        }
+
+
+                        if (
+                            result.message ===
+                            "Email already registered"
+                        ) {
+
+                            showNotif(
+                                "This email is already registered. Please sign in.",
+                                "error"
+                            );
+
+
+                            setTimeout(
+                                () => {
+
+                                    window.location.href =
+                                        "login.html";
+
+                                },
+                                1500
+                            );
+
+
+                            return;
+
+                        }
+
+
+                        verifyButton.disabled =
+                            false;
+
+
+                        showNotif(
+                            result.message ||
+                            "Registration verification failed.",
+                            "error"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    // ==========================================
+                    // SUCCESS
+                    // ==========================================
+
+                    if (
+                        result.status ===
+                        "success"
+                    ) {
+
+                        if (countdownInterval) {
+
+                            clearInterval(
+                                countdownInterval
+                            );
+
+                        }
+
+
+                        verificationExpiresAt =
+                            null;
+
+
+                        if (
+                            result.message ===
+                            "Verified! Waiting for chairperson approval."
+                        ) {
+
+                            showNotif(
+                                "Email verified. Your account is waiting for chairperson approval.",
+                                "success"
+                            );
+
+                        }
+
+                        else {
+
+                            showNotif(
+                                "Email verified. Registration complete.",
+                                "success"
+                            );
+
+                        }
+
+
+                        setTimeout(
+                            () => {
+
+                                window.location.href =
+                                    "login.html";
+
+                            },
+                            1500
+                        );
+
+                    }
+
+                }
+
+                catch (error) {
+
+                    console.error(
+                        "REGISTRATION VERIFICATION ERROR:",
+                        error
+                    );
+
+
+                    verifyButton.disabled =
+                        false;
+
+
+                    showNotif(
+                        "Unable to connect to the server.",
+                        "error"
+                    );
+
+                }
+
+            }
+        );
+
+
+
+    /* =========================================================
+       RESEND CODE
+    ========================================================= */
+
+    resendButton.addEventListener(
+        "click",
+        async function () {
+
+            if (
+                resendButton.disabled
+            ) {
+
+                return;
+
+            }
+
+
+            resendButton.disabled =
+                true;
+
+
+            resendButton.textContent =
+                "Sending...";
+
+
+            errorBox.textContent =
+                "";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/resend-registration-code",
+                        {
+                            method:
+                                "POST",
+
+                            credentials:
+                                "include",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json"
+
+                            }
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (
+                    !response.ok ||
+                    result.status !==
+                        "success"
+                ) {
+
+                    resendButton.disabled =
+                        false;
+
+
+                    showNotif(
+                        result.message ||
+                        "Unable to resend verification code.",
+                        "error"
+                    );
+
+
+                    return;
+
+                }
+
+
+                // ==========================================
+                // NEW CODE SUCCESS
+                // ==========================================
+
+                codeInput.value =
+                    "";
+
+
+                codeInput.disabled =
+                    false;
+
+
+                verifyButton.disabled =
+                    false;
+
+
+                errorBox.textContent =
+                    "";
+
+
+                expiredMessage.style.display =
+                    "none";
+
+
+                timerContainer.classList.remove(
+                    "expired",
+                    "expiring"
+                );
+
+
+                startCountdown(
+                    result.expiresAt
+                );
+
+
+                showNotif(
+                    "A new verification code has been sent to your CSTC email.",
+                    "success"
+                );
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "RESEND REGISTRATION CODE ERROR:",
+                    error
+                );
+
+
+                resendButton.disabled =
+                    false;
+
+
+                showNotif(
+                    "Unable to connect to the server.",
+                    "error"
+                );
+
+            }
+
+            finally {
+
+                resendButton.textContent =
+                    "Resend Code";
+
+            }
+
+        }
+    );
+
+
+
+    /* =========================================================
+       CODE INPUT
+    ========================================================= */
+
+    codeInput.addEventListener(
+        "input",
+        function () {
+
+            // Numbers only
+            this.value =
+                this.value
+                    .replace(
+                        /\D/g,
+                        ""
+                    )
+                    .slice(
+                        0,
+                        6
+                    );
+
+
+            errorBox.textContent =
+                "";
+
+        }
+    );
+
+
+
+    /* =========================================================
+       INITIALIZE
+    ========================================================= */
+
+    initializeVerification();
+
+</script>
+
+
+</body>
+
+</html>

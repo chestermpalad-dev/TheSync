@@ -1,0 +1,4258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<base href="/">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        TheSync - Group Information
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="student.css"
+    >
+
+</head>
+
+
+<body class="student-create-group-page student-group-info-page">
+
+
+    <!-- =========================================================
+         NOTIFICATION
+    ========================================================== -->
+
+    <div
+        id="popupNotif"
+        class="popup-notif"
+        aria-live="polite"
+    ></div>
+
+
+    <div class="app-container">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            id="studentSidebar"
+            class="sidebar"
+        >
+
+
+            <div class="sidebar-brand">
+
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                    class="brand-logo"
+                >
+
+
+                <div class="sidebar-brand-text">
+
+                    <span class="brand-text">
+                        TheSync
+                    </span>
+
+                    <span class="brand-system-label">
+                        Student Portal
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="closeSidebarBtn"
+                    class="sidebar-close-btn"
+                    aria-label="Close navigation"
+                >
+                    ×
+                </button>
+
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+
+                <div class="sidebar-section-label">
+                    Workspace
+                </div>
+
+
+                <a
+                    href="studentdb.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="home.png"
+                        alt="Dashboard"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studentmanuscript.html"
+                    class="nav-item active"
+                >
+
+                    <img
+                        src="manuscript.png"
+                        alt="Manuscript"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Manuscript
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studenttemplate.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="template.png"
+                        alt="Template"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Template
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studentarchive.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="archive.png"
+                        alt="Archive"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Archive
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studentannouncement.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="announcement.png"
+                        alt="Announcements"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Announcements
+                    </span>
+
+                </a>
+
+
+                <div class="sidebar-section-label account-label">
+                    Account
+                </div>
+
+
+                <a
+                    href="studentprofile.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="settings.png"
+                        alt="Profile"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Profile
+                    </span>
+
+                </a>
+
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+
+                <a
+                    href="#"
+                    id="openLogoutModal"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="logout.png"
+                        alt="Logout"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Logout
+                    </span>
+
+                </a>
+
+
+            </div>
+
+
+        </aside>
+
+
+        <!-- =====================================================
+             MOBILE SIDEBAR BACKDROP
+        ====================================================== -->
+
+        <div
+            id="sidebarBackdrop"
+            class="sidebar-backdrop"
+        ></div>
+
+
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <header class="top-header">
+
+
+                <div class="top-header-left">
+
+
+                    <button
+                        type="button"
+                        id="openSidebarBtn"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div class="header-page-info">
+
+                        <strong>
+                            Group Information
+                        </strong>
+
+                        <span>
+                            Manuscript Management
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="user-profile-pill">
+
+
+                    <div class="user-info">
+
+                        <span
+                            id="studentName"
+                            class="user-name"
+                        >
+                            Student
+                        </span>
+
+                        <span
+                            id="studentRole"
+                            class="user-role"
+                        >
+                            Student
+                        </span>
+
+                    </div>
+
+
+                    <img
+                        id="headerAvatar"
+                        src="/user-avatar.png"
+                        alt="User Profile"
+                        class="profile-avatar"
+                    >
+
+
+                </div>
+
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <div class="content-wrapper">
+
+
+                <!-- =================================================
+                     BACK
+                ================================================== -->
+
+                <div class="create-group-toolbar">
+
+
+                    <button
+                        type="button"
+                        id="backToManuscriptBtn"
+                        class="create-group-back-button"
+                    >
+                        ← Back to Manuscript
+                    </button>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     HEADING
+                ================================================== -->
+
+                <div class="create-group-heading">
+
+
+                    <span class="page-heading-label">
+                        Research Group
+                    </span>
+
+
+                    <h1 class="page-title">
+                        Group Information
+                    </h1>
+
+
+                    <p
+                        id="groupInfoDescription"
+                        class="page-description"
+                    >
+                        Manage your research title,
+                        group members, adviser, and
+                        additional manuscript access.
+                    </p>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     GROUP DETAILS
+                ================================================== -->
+
+                <section class="create-group-card">
+
+
+                    <div class="create-group-card-header">
+
+
+                        <div class="create-group-card-title">
+
+                            <h2>
+                                Group Details
+                            </h2>
+
+                            <p>
+                                Changes made here will be applied
+                                to your research group's manuscript
+                                workspace.
+                            </p>
+
+                        </div>
+
+
+                        <span
+                            id="groupDepartmentBadge"
+                            class="create-group-department-badge"
+                        >
+                            —
+                        </span>
+
+
+                    </div>
+
+
+                    <form
+                        id="editGroupForm"
+                        class="create-group-form"
+                        novalidate
+                    >
+
+
+                        <input
+                            type="hidden"
+                            id="groupIdField"
+                        >
+
+
+                        <input
+                            type="hidden"
+                            id="adviserIdField"
+                        >
+
+
+                        <div class="create-group-form-grid">
+
+
+                            <!-- =====================================
+                                 RESEARCH TITLE
+                            ====================================== -->
+
+                            <div
+                                class="
+                                    create-group-field
+                                    create-group-full-width
+                                "
+                            >
+
+
+                                <label
+                                    for="manuscriptTitle"
+                                    class="create-group-label"
+                                >
+                                    Research Title
+
+                                    <span class="create-group-required">
+                                        *
+                                    </span>
+                                </label>
+
+
+                                <input
+                                    type="text"
+                                    id="manuscriptTitle"
+                                    name="title"
+                                    class="create-group-input"
+                                    placeholder="Enter research title"
+                                    autocomplete="off"
+                                    required
+                                >
+
+
+                            </div>
+
+
+                            <!-- =====================================
+                                 GROUP MEMBERS
+                            ====================================== -->
+
+                            <section class="create-group-section">
+
+
+                                <div class="create-group-section-header">
+
+
+                                    <div class="create-group-section-title">
+
+                                        <h3>
+                                            Group Members
+                                        </h3>
+
+                                        <p>
+                                            Add or remove students
+                                            assigned to this research group.
+                                        </p>
+
+                                    </div>
+
+
+                                    <span
+                                        id="membersCountBadge"
+                                        class="
+                                            status-badge
+                                            status-neutral
+                                            create-group-count
+                                        "
+                                    >
+                                        0
+                                    </span>
+
+
+                                </div>
+
+
+                                <div class="create-group-search-wrapper">
+
+
+                                    <div class="create-group-search-input-wrapper">
+
+
+                                        <img
+                                            src="search.png"
+                                            alt=""
+                                            class="create-group-search-icon"
+                                        >
+
+
+                                        <input
+                                            type="text"
+                                            id="searchMembers"
+                                            class="
+                                                create-group-input
+                                                create-group-search-input
+                                            "
+                                            placeholder="Search student name or email"
+                                            autocomplete="off"
+                                        >
+
+
+                                    </div>
+
+
+                                    <div
+                                        id="memberSuggestions"
+                                        class="create-group-suggestions"
+                                    ></div>
+
+
+                                </div>
+
+
+                                <p class="create-group-help">
+                                    Enter at least 4 characters
+                                    to search for students.
+                                </p>
+
+
+                                <div
+                                    id="membersContainer"
+                                    class="create-group-selected-list"
+                                >
+
+                                    <span class="create-group-empty-selection">
+                                        Loading group members...
+                                    </span>
+
+                                </div>
+
+
+                                <p class="group-info-member-note">
+                                    To remove yourself from the group,
+                                    use Leave Group instead of the
+                                    member Remove button.
+                                </p>
+
+
+                            </section>
+
+
+                            <!-- =====================================
+                                 ADVISER
+                            ====================================== -->
+
+                            <section class="create-group-section">
+
+
+                                <div class="create-group-section-header">
+
+
+                                    <div class="create-group-section-title">
+
+                                        <h3>
+                                            Adviser
+                                        </h3>
+
+                                        <p>
+                                            Select the adviser assigned
+                                            to this research group.
+                                        </p>
+
+                                    </div>
+
+
+                                    <span
+                                        id="adviserStatusBadge"
+                                        class="
+                                            status-badge
+                                            status-neutral
+                                            create-group-count
+                                        "
+                                    >
+                                        Loading
+                                    </span>
+
+
+                                </div>
+
+
+                                <div class="create-group-search-wrapper">
+
+
+                                    <div class="create-group-search-input-wrapper">
+
+
+                                        <img
+                                            src="search.png"
+                                            alt=""
+                                            class="create-group-search-icon"
+                                        >
+
+
+                                        <input
+                                            type="text"
+                                            id="searchAdviser"
+                                            class="
+                                                create-group-input
+                                                create-group-search-input
+                                            "
+                                            placeholder="Search adviser name or email"
+                                            autocomplete="off"
+                                        >
+
+
+                                    </div>
+
+
+                                    <div
+                                        id="adviserSuggestions"
+                                        class="create-group-suggestions"
+                                    ></div>
+
+
+                                </div>
+
+
+                                <p class="create-group-help">
+                                    Enter at least 4 characters
+                                    to search available advisers.
+                                </p>
+
+
+                                <div
+                                    id="adviserContainer"
+                                    class="create-group-selected-list"
+                                >
+
+                                    <span class="create-group-empty-selection">
+                                        Loading adviser...
+                                    </span>
+
+                                </div>
+
+
+                            </section>
+
+
+                            <!-- =====================================
+                                 ADDITIONAL ACCESS
+                            ====================================== -->
+
+                            <section
+                                class="
+                                    create-group-section
+                                    create-group-full-width
+                                "
+                            >
+
+
+                                <div class="create-group-section-header">
+
+
+                                    <div class="create-group-section-title">
+
+                                        <h3>
+                                            Additional Manuscript Access
+                                        </h3>
+
+                                        <p>
+                                            Grant manuscript access to
+                                            authorized users who are not
+                                            already group members or the adviser.
+                                        </p>
+
+                                    </div>
+
+
+                                    <span
+                                        id="accessCountBadge"
+                                        class="
+                                            status-badge
+                                            status-neutral
+                                            create-group-count
+                                        "
+                                    >
+                                        0
+                                    </span>
+
+
+                                </div>
+
+
+                                <div class="create-group-search-wrapper">
+
+
+                                    <div class="create-group-search-input-wrapper">
+
+
+                                        <img
+                                            src="search.png"
+                                            alt=""
+                                            class="create-group-search-icon"
+                                        >
+
+
+                                        <input
+                                            type="text"
+                                            id="searchAccess"
+                                            class="
+                                                create-group-input
+                                                create-group-search-input
+                                            "
+                                            placeholder="Search authorized user name or email"
+                                            autocomplete="off"
+                                        >
+
+
+                                    </div>
+
+
+                                    <div
+                                        id="accessSuggestions"
+                                        class="create-group-suggestions"
+                                    ></div>
+
+
+                                </div>
+
+
+                                <p class="create-group-help">
+                                    Group members and the adviser already
+                                    have manuscript access and should not
+                                    be added to this section.
+                                </p>
+
+
+                                <div
+                                    id="accessContainer"
+                                    class="create-group-selected-list"
+                                >
+
+                                    <span class="create-group-empty-selection">
+                                        Loading access users...
+                                    </span>
+
+                                </div>
+
+
+                            </section>
+
+
+                            <!-- =====================================
+                                 ACTIONS
+                            ====================================== -->
+
+                            <div
+                                class="
+                                    create-group-actions
+                                    create-group-full-width
+                                    group-info-actions
+                                "
+                            >
+
+
+                                <button
+                                    type="button"
+                                    id="btnLeaveGroup"
+                                    class="group-info-leave-button"
+                                >
+                                    Leave Group
+                                </button>
+
+
+                                <div class="group-info-actions-main">
+
+
+                                    <button
+                                        type="button"
+                                        id="btnCancelEdit"
+                                        class="create-group-cancel-button"
+                                    >
+                                        Cancel
+                                    </button>
+
+
+                                    <button
+                                        type="submit"
+                                        id="saveGroupBtn"
+                                        class="create-group-submit-button"
+                                    >
+                                        Save Changes
+
+                                        <span>
+                                            →
+                                        </span>
+                                    </button>
+
+
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </form>
+
+
+                </section>
+
+
+            </div>
+
+
+        </main>
+
+
+    </div>
+
+
+    <!-- =========================================================
+         LEAVE GROUP MODAL
+    ========================================================== -->
+
+    <div
+        id="leaveGroupModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+
+        <div class="group-info-confirm-card">
+
+
+            <div class="group-info-confirm-icon">
+                !
+            </div>
+
+
+            <h2 class="group-info-confirm-title">
+                Leave this research group?
+            </h2>
+
+
+            <p class="group-info-confirm-description">
+                You will be removed from this research group
+                and will no longer have member access to its
+                manuscript workspace. Other group information
+                will remain unchanged.
+            </p>
+
+
+            <div class="modal-action-row">
+
+
+                <button
+                    type="button"
+                    id="cancelLeaveGroup"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="button"
+                    id="confirmLeaveGroup"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Leave Group
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div
+        id="logoutModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+
+        <div class="logout-modal-card">
+
+
+            <div class="modal-icon">
+                !
+            </div>
+
+
+            <h2 class="modal-message">
+                Logout from TheSync?
+            </h2>
+
+
+            <p class="modal-description">
+                Your current session will be closed
+                and you will need to sign in again
+                to continue.
+            </p>
+
+
+            <div class="modal-action-row">
+
+
+                <button
+                    id="cancelLogout"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmLogout"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Logout
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <script>
+
+        /* =========================================================
+           URL
+        ========================================================= */
+
+        const urlParams =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        const groupIdFromUrl =
+            urlParams.get(
+                "groupId"
+            );
+
+
+        /* =========================================================
+           STATE
+        ========================================================= */
+
+        let currentUserId =
+            null;
+
+
+        let currentDepartment =
+            null;
+
+
+        let currentGroupId =
+            groupIdFromUrl ||
+            null;
+
+
+        let selectedAdviser =
+            null;
+
+
+        let selectedMembersList =
+            [];
+
+
+        let selectedAccessList =
+            [];
+
+
+        let notificationTimeout =
+            null;
+
+
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+        const searchMembersInput =
+            document.getElementById(
+                "searchMembers"
+            );
+
+
+        const searchAdviserInput =
+            document.getElementById(
+                "searchAdviser"
+            );
+
+
+        const searchAccessInput =
+            document.getElementById(
+                "searchAccess"
+            );
+
+
+        const memberSuggestions =
+            document.getElementById(
+                "memberSuggestions"
+            );
+
+
+        const adviserSuggestions =
+            document.getElementById(
+                "adviserSuggestions"
+            );
+
+
+        const accessSuggestions =
+            document.getElementById(
+                "accessSuggestions"
+            );
+
+
+        const membersContainer =
+            document.getElementById(
+                "membersContainer"
+            );
+
+
+        const adviserContainer =
+            document.getElementById(
+                "adviserContainer"
+            );
+
+
+        const accessContainer =
+            document.getElementById(
+                "accessContainer"
+            );
+
+
+        const saveGroupBtn =
+            document.getElementById(
+                "saveGroupBtn"
+            );
+
+
+        /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+        function showNotification(
+            message,
+            type = "info",
+            duration = 3000
+        ) {
+
+            const popup =
+                document.getElementById(
+                    "popupNotif"
+                );
+
+
+            clearTimeout(
+                notificationTimeout
+            );
+
+
+            popup.textContent =
+                message;
+
+
+            popup.className =
+                "popup-notif";
+
+
+            if (
+                type === "success"
+            ) {
+
+                popup.classList.add(
+                    "popup-success"
+                );
+
+            }
+
+            else if (
+                type === "error"
+            ) {
+
+                popup.classList.add(
+                    "popup-error"
+                );
+
+            }
+
+            else if (
+                type === "warning"
+            ) {
+
+                popup.classList.add(
+                    "popup-warning"
+                );
+
+            }
+
+            else {
+
+                popup.classList.add(
+                    "popup-info"
+                );
+
+            }
+
+
+            popup.style.display =
+                "block";
+
+
+            notificationTimeout =
+                setTimeout(
+                    function () {
+
+                        popup.style.display =
+                            "none";
+
+                    },
+                    duration
+                );
+
+        }
+
+
+        /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+        const sidebar =
+            document.getElementById(
+                "studentSidebar"
+            );
+
+
+        const sidebarBackdrop =
+            document.getElementById(
+                "sidebarBackdrop"
+            );
+
+
+        function openSidebar() {
+
+            sidebar.classList.add(
+                "show"
+            );
+
+
+            sidebar.classList.add(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove(
+                "show"
+            );
+
+
+            sidebar.classList.remove(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.remove(
+                "show"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "openSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                openSidebar
+            );
+
+
+        document
+            .getElementById(
+                "closeSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                closeSidebar
+            );
+
+
+        sidebarBackdrop.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                if (
+                    window.innerWidth > 900
+                ) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+        window.addEventListener(
+            "pageshow",
+            function () {
+
+                fetch(
+                    "/student/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                )
+                    .then(
+                        response => {
+
+                            if (
+                                response.status === 401 ||
+                                response.status === 403
+                            ) {
+
+                                window.location.replace(
+                                    "/login.html"
+                                );
+
+
+                                return null;
+
+                            }
+
+
+                            if (
+                                !response.ok
+                            ) {
+
+                                throw new Error(
+                                    "Session check failed."
+                                );
+
+                            }
+
+
+                            return response.json();
+
+                        }
+                    )
+                    .catch(
+                        error => {
+
+                            console.error(
+                                "STUDENT SESSION ERROR:",
+                                error
+                            );
+
+
+                            window.location.replace(
+                                "/login.html"
+                            );
+
+                        }
+                    );
+
+            }
+        );
+
+
+        /* =========================================================
+           EMPTY SELECTION
+        ========================================================= */
+
+        function createEmptySelection(
+            message
+        ) {
+
+            const element =
+                document.createElement(
+                    "span"
+                );
+
+
+            element.className =
+                "create-group-empty-selection";
+
+
+            element.textContent =
+                message;
+
+
+            return element;
+
+        }
+
+
+        /* =========================================================
+           LOAD PROFILE
+        ========================================================= */
+
+        async function loadStudentProfile() {
+
+            const response =
+                await fetch(
+                    "/student/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            if (
+                response.status === 401 ||
+                response.status === 403
+            ) {
+
+                window.location.replace(
+                    "/login.html"
+                );
+
+
+                throw new Error(
+                    "Unauthorized."
+                );
+
+            }
+
+
+            if (
+                !response.ok
+            ) {
+
+                throw new Error(
+                    "Unable to load Student profile."
+                );
+
+            }
+
+
+            const data =
+                await response.json();
+
+
+            currentUserId =
+                data.id;
+
+
+            currentDepartment =
+                data.department ||
+                null;
+
+
+            const fullName =
+                [
+                    data.first_name,
+                    data.last_name
+                ]
+                    .filter(Boolean)
+                    .join(" ")
+                    .trim() ||
+                "Student";
+
+
+            document
+                .getElementById(
+                    "studentName"
+                )
+                .textContent =
+                    fullName;
+
+
+            document
+                .getElementById(
+                    "studentRole"
+                )
+                .textContent =
+                    [
+                        data.department || "",
+                        data.year_level || "",
+                        data.block
+                            ? `- ${data.block}`
+                            : ""
+                    ]
+                        .filter(Boolean)
+                        .join(" ") ||
+                    "Student";
+
+
+            const avatar =
+                document.getElementById(
+                    "headerAvatar"
+                );
+
+
+            avatar.src =
+                data.profile_pic
+                    ? `/uploads/${data.profile_pic}`
+                    : "/user-avatar.png";
+
+
+            avatar.onerror =
+                function () {
+
+                    this.onerror =
+                        null;
+
+
+                    this.src =
+                        "/user-avatar.png";
+
+                };
+
+        }
+
+
+        /* =========================================================
+           LOAD GROUP DETAILS
+        ========================================================= */
+
+        async function loadGroupDetails() {
+
+            const response =
+                await fetch(
+                    "/student/my-group-details",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            if (
+                response.status === 401 ||
+                response.status === 403
+            ) {
+
+                window.location.replace(
+                    "/login.html"
+                );
+
+
+                throw new Error(
+                    "Unauthorized."
+                );
+
+            }
+
+
+            const group =
+                await response.json();
+
+
+            if (
+                !response.ok
+            ) {
+
+                throw new Error(
+                    group.message ||
+                    "Unable to load group information."
+                );
+
+            }
+
+
+            if (
+                !group
+            ) {
+
+                throw new Error(
+                    "No active group was found."
+                );
+
+            }
+
+
+            const resolvedGroupId =
+                group.group_id ||
+                group.id ||
+                null;
+
+
+            if (
+                !resolvedGroupId
+            ) {
+
+                throw new Error(
+                    "No active group was found."
+                );
+
+            }
+
+
+            currentGroupId =
+                resolvedGroupId;
+
+
+            document
+                .getElementById(
+                    "groupIdField"
+                )
+                .value =
+                    resolvedGroupId;
+
+
+            document
+                .getElementById(
+                    "manuscriptTitle"
+                )
+                .value =
+                    group.title ||
+                    "";
+
+
+            /* =====================================
+               DESCRIPTION
+            ====================================== */
+
+            document
+                .getElementById(
+                    "groupInfoDescription"
+                )
+                .textContent =
+                    group.title
+                        ? `Manage members, adviser, and manuscript access for "${group.title}".`
+                        : "Manage the members, adviser, and manuscript access for this research group.";
+
+
+            /* =====================================
+               DEPARTMENT
+            ====================================== */
+
+            const groupDepartment =
+                group.department ||
+                currentDepartment ||
+                null;
+
+
+            document
+                .getElementById(
+                    "groupDepartmentBadge"
+                )
+                .textContent =
+                    groupDepartment ||
+                    "—";
+
+
+            /* =====================================
+               MEMBERS
+            ====================================== */
+
+            selectedMembersList =
+                Array.isArray(
+                    group.members
+                )
+                    ? group.members.map(
+                        member => ({
+                            id:
+                                Number(
+                                    member.id
+                                ),
+
+                            name:
+                                member.name ||
+                                "Student",
+
+                            email:
+                                member.email ||
+                                ""
+                        })
+                    )
+                    : [];
+
+
+            /* =====================================
+               ADVISER
+            ====================================== */
+
+            if (
+                group.adviser
+            ) {
+
+                selectedAdviser = {
+                    id:
+                        Number(
+                            group.adviser.id
+                        ),
+
+                    name:
+                        group.adviser.name ||
+                        "Adviser",
+
+                    email:
+                        group.adviser.email ||
+                        ""
+                };
+
+
+                document
+                    .getElementById(
+                        "adviserIdField"
+                    )
+                    .value =
+                        selectedAdviser.id;
+
+            }
+
+            else {
+
+                selectedAdviser =
+                    null;
+
+
+                document
+                    .getElementById(
+                        "adviserIdField"
+                    )
+                    .value =
+                        "";
+
+            }
+
+
+            /* =====================================
+               ADDITIONAL ACCESS
+            ====================================== */
+
+            selectedAccessList =
+                Array.isArray(
+                    group.access_users
+                )
+                    ? group.access_users
+                        .map(
+                            user => ({
+                                id:
+                                    Number(
+                                        user.id
+                                    ),
+
+                                name:
+                                    user.name ||
+                                    "User",
+
+                                email:
+                                    user.email ||
+                                    ""
+                            })
+                        )
+                        .filter(
+                            user => {
+
+                                /*
+                                 * Adviser already has access.
+                                 */
+
+                                if (
+                                    selectedAdviser &&
+                                    Number(
+                                        user.id
+                                    ) ===
+                                    Number(
+                                        selectedAdviser.id
+                                    )
+                                ) {
+
+                                    return false;
+
+                                }
+
+
+                                /*
+                                 * Group members already have access.
+                                 */
+
+                                if (
+                                    selectedMembersList.some(
+                                        member =>
+                                            Number(
+                                                member.id
+                                            ) ===
+                                            Number(
+                                                user.id
+                                            )
+                                    )
+                                ) {
+
+                                    return false;
+
+                                }
+
+
+                                return true;
+
+                            }
+                        )
+                    : [];
+
+
+            renderMembersList();
+
+
+            renderAdviser();
+
+
+            renderAccessUsers();
+
+        }
+
+
+        /* =========================================================
+           RENDER MEMBERS
+        ========================================================= */
+
+        function renderMembersList() {
+
+            membersContainer.innerHTML =
+                "";
+
+
+            document
+                .getElementById(
+                    "membersCountBadge"
+                )
+                .textContent =
+                    selectedMembersList.length;
+
+
+            if (
+                selectedMembersList.length === 0
+            ) {
+
+                membersContainer.appendChild(
+                    createEmptySelection(
+                        "No group members added."
+                    )
+                );
+
+
+                return;
+
+            }
+
+
+            selectedMembersList.forEach(
+                member => {
+
+                    const row =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    row.className =
+                        "create-group-selected-item";
+
+
+                    const info =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    info.className =
+                        "create-group-selected-info";
+
+
+                    const name =
+                        document.createElement(
+                            "span"
+                        );
+
+
+                    name.className =
+                        "create-group-selected-name";
+
+
+                    name.textContent =
+                        member.name ||
+                        "Student";
+
+
+                    if (
+                        Number(
+                            member.id
+                        ) ===
+                        Number(
+                            currentUserId
+                        )
+                    ) {
+
+                        const badge =
+                            document.createElement(
+                                "span"
+                            );
+
+
+                        badge.className =
+                            "create-group-current-user-badge";
+
+
+                        badge.textContent =
+                            "You";
+
+
+                        name.appendChild(
+                            badge
+                        );
+
+                    }
+
+
+                    const meta =
+                        document.createElement(
+                            "span"
+                        );
+
+
+                    meta.className =
+                        "create-group-selected-meta";
+
+
+                    meta.textContent =
+                        member.email ||
+                        "Group member";
+
+
+                    info.appendChild(
+                        name
+                    );
+
+
+                    info.appendChild(
+                        meta
+                    );
+
+
+                    row.appendChild(
+                        info
+                    );
+
+
+                    /*
+                     * Current user cannot remove themselves here.
+                     */
+
+                    if (
+                        Number(
+                            member.id
+                        ) !==
+                        Number(
+                            currentUserId
+                        )
+                    ) {
+
+                        const removeButton =
+                            document.createElement(
+                                "button"
+                            );
+
+
+                        removeButton.type =
+                            "button";
+
+
+                        removeButton.className =
+                            "create-group-remove-button";
+
+
+                        removeButton.textContent =
+                            "Remove";
+
+
+                        removeButton.addEventListener(
+                            "click",
+                            function () {
+
+                                removeMemberFromState(
+                                    member.id
+                                );
+
+                            }
+                        );
+
+
+                        row.appendChild(
+                            removeButton
+                        );
+
+                    }
+
+
+                    membersContainer.appendChild(
+                        row
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =========================================================
+           ADD MEMBER
+        ========================================================= */
+
+        function addMemberToState(
+            student
+        ) {
+
+            if (
+                selectedMembersList.some(
+                    member =>
+                        Number(
+                            member.id
+                        ) ===
+                        Number(
+                            student.id
+                        )
+                )
+            ) {
+
+                showNotification(
+                    "This student is already a member of the group.",
+                    "info"
+                );
+
+
+                return;
+
+            }
+
+
+            selectedMembersList.push({
+                id:
+                    Number(
+                        student.id
+                    ),
+
+                name:
+                    student.name ||
+                    "Student",
+
+                email:
+                    student.email ||
+                    ""
+            });
+
+
+            /*
+             * A member already has manuscript access.
+             */
+
+            selectedAccessList =
+                selectedAccessList.filter(
+                    user =>
+                        Number(
+                            user.id
+                        ) !==
+                        Number(
+                            student.id
+                        )
+                );
+
+
+            renderMembersList();
+
+
+            renderAccessUsers();
+
+
+            searchMembersInput.value =
+                "";
+
+
+            memberSuggestions.innerHTML =
+                "";
+
+
+            showNotification(
+                `${student.name || "Student"} added to the group.`,
+                "success"
+            );
+
+        }
+
+
+        /* =========================================================
+           REMOVE MEMBER
+        ========================================================= */
+
+        function removeMemberFromState(
+            id
+        ) {
+
+            if (
+                Number(
+                    id
+                ) ===
+                Number(
+                    currentUserId
+                )
+            ) {
+
+                showNotification(
+                    "Use Leave Group if you want to remove yourself.",
+                    "info"
+                );
+
+
+                return;
+
+            }
+
+
+            const member =
+                selectedMembersList.find(
+                    member =>
+                        Number(
+                            member.id
+                        ) ===
+                        Number(
+                            id
+                        )
+                );
+
+
+            selectedMembersList =
+                selectedMembersList.filter(
+                    member =>
+                        Number(
+                            member.id
+                        ) !==
+                        Number(
+                            id
+                        )
+                );
+
+
+            renderMembersList();
+
+
+            if (
+                member
+            ) {
+
+                showNotification(
+                    `${member.name} removed from the group.`,
+                    "info"
+                );
+
+            }
+
+        }
+
+
+        /* =========================================================
+           RENDER ADVISER
+        ========================================================= */
+
+        function renderAdviser() {
+
+            adviserContainer.innerHTML =
+                "";
+
+
+            const statusBadge =
+                document.getElementById(
+                    "adviserStatusBadge"
+                );
+
+
+            if (
+                !selectedAdviser
+            ) {
+
+                statusBadge.textContent =
+                    "Not Assigned";
+
+
+                statusBadge.className =
+                    "status-badge status-neutral create-group-count";
+
+
+                adviserContainer.appendChild(
+                    createEmptySelection(
+                        "No adviser assigned."
+                    )
+                );
+
+
+                return;
+
+            }
+
+
+            statusBadge.textContent =
+                "Assigned";
+
+
+            statusBadge.className =
+                "status-badge status-success create-group-count";
+
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+
+            row.className =
+                "create-group-selected-item";
+
+
+            const info =
+                document.createElement(
+                    "div"
+                );
+
+
+            info.className =
+                "create-group-selected-info";
+
+
+            const name =
+                document.createElement(
+                    "span"
+                );
+
+
+            name.className =
+                "create-group-selected-name";
+
+
+            name.textContent =
+                selectedAdviser.name ||
+                "Adviser";
+
+
+            const meta =
+                document.createElement(
+                    "span"
+                );
+
+
+            meta.className =
+                "create-group-selected-meta";
+
+
+            meta.textContent =
+                selectedAdviser.email ||
+                "Research Adviser";
+
+
+            const removeButton =
+                document.createElement(
+                    "button"
+                );
+
+
+            removeButton.type =
+                "button";
+
+
+            removeButton.className =
+                "create-group-remove-button";
+
+
+            removeButton.textContent =
+                "Remove";
+
+
+            removeButton.addEventListener(
+                "click",
+                removeAdviser
+            );
+
+
+            info.appendChild(
+                name
+            );
+
+
+            info.appendChild(
+                meta
+            );
+
+
+            row.appendChild(
+                info
+            );
+
+
+            row.appendChild(
+                removeButton
+            );
+
+
+            adviserContainer.appendChild(
+                row
+            );
+
+        }
+
+
+        /* =========================================================
+           SELECT ADVISER
+        ========================================================= */
+
+        function selectAdviser(
+            adviser
+        ) {
+
+            selectedAdviser = {
+                id:
+                    Number(
+                        adviser.id
+                    ),
+
+                name:
+                    adviser.name ||
+                    "Adviser",
+
+                email:
+                    adviser.email ||
+                    ""
+            };
+
+
+            document
+                .getElementById(
+                    "adviserIdField"
+                )
+                .value =
+                    selectedAdviser.id;
+
+
+            /*
+             * Adviser already has manuscript access.
+             */
+
+            selectedAccessList =
+                selectedAccessList.filter(
+                    user =>
+                        Number(
+                            user.id
+                        ) !==
+                        Number(
+                            selectedAdviser.id
+                        )
+                );
+
+
+            renderAdviser();
+
+
+            renderAccessUsers();
+
+
+            searchAdviserInput.value =
+                "";
+
+
+            adviserSuggestions.innerHTML =
+                "";
+
+
+            accessSuggestions.innerHTML =
+                "";
+
+
+            showNotification(
+                `${selectedAdviser.name} selected as adviser.`,
+                "success"
+            );
+
+        }
+
+
+        /* =========================================================
+           REMOVE ADVISER
+        ========================================================= */
+
+        function removeAdviser() {
+
+            if (
+                !selectedAdviser
+            ) {
+
+                return;
+
+            }
+
+
+            selectedAdviser =
+                null;
+
+
+            document
+                .getElementById(
+                    "adviserIdField"
+                )
+                .value =
+                    "";
+
+
+            renderAdviser();
+
+
+            showNotification(
+                "Adviser removed.",
+                "info"
+            );
+
+        }
+
+
+        /* =========================================================
+           RENDER ACCESS USERS
+        ========================================================= */
+
+        function renderAccessUsers() {
+
+            accessContainer.innerHTML =
+                "";
+
+
+            document
+                .getElementById(
+                    "accessCountBadge"
+                )
+                .textContent =
+                    selectedAccessList.length;
+
+
+            if (
+                selectedAccessList.length === 0
+            ) {
+
+                accessContainer.appendChild(
+                    createEmptySelection(
+                        "No additional manuscript access granted."
+                    )
+                );
+
+
+                return;
+
+            }
+
+
+            selectedAccessList.forEach(
+                user => {
+
+                    const row =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    row.className =
+                        "create-group-selected-item";
+
+
+                    const info =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    info.className =
+                        "create-group-selected-info";
+
+
+                    const name =
+                        document.createElement(
+                            "span"
+                        );
+
+
+                    name.className =
+                        "create-group-selected-name";
+
+
+                    name.textContent =
+                        user.name ||
+                        "User";
+
+
+                    const meta =
+                        document.createElement(
+                            "span"
+                        );
+
+
+                    meta.className =
+                        "create-group-selected-meta";
+
+
+                    meta.textContent =
+                        user.email ||
+                        "Additional manuscript access";
+
+
+                    const removeButton =
+                        document.createElement(
+                            "button"
+                        );
+
+
+                    removeButton.type =
+                        "button";
+
+
+                    removeButton.className =
+                        "create-group-remove-button";
+
+
+                    removeButton.textContent =
+                        "Remove";
+
+
+                    removeButton.addEventListener(
+                        "click",
+                        function () {
+
+                            removeAccessUser(
+                                user.id
+                            );
+
+                        }
+                    );
+
+
+                    info.appendChild(
+                        name
+                    );
+
+
+                    info.appendChild(
+                        meta
+                    );
+
+
+                    row.appendChild(
+                        info
+                    );
+
+
+                    row.appendChild(
+                        removeButton
+                    );
+
+
+                    accessContainer.appendChild(
+                        row
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =========================================================
+           ADD ACCESS USER
+        ========================================================= */
+
+        function addAccessUser(
+            user
+        ) {
+
+            const userId =
+                Number(
+                    user.id
+                );
+
+
+            if (
+                selectedMembersList.some(
+                    member =>
+                        Number(
+                            member.id
+                        ) ===
+                        userId
+                )
+            ) {
+
+                showNotification(
+                    "Group members already have manuscript access.",
+                    "info"
+                );
+
+
+                return;
+
+            }
+
+
+            if (
+                selectedAdviser &&
+                Number(
+                    selectedAdviser.id
+                ) ===
+                userId
+            ) {
+
+                showNotification(
+                    "The adviser already has manuscript access.",
+                    "info"
+                );
+
+
+                return;
+
+            }
+
+
+            if (
+                selectedAccessList.some(
+                    accessUser =>
+                        Number(
+                            accessUser.id
+                        ) ===
+                        userId
+                )
+            ) {
+
+                showNotification(
+                    "This user already has manuscript access.",
+                    "info"
+                );
+
+
+                return;
+
+            }
+
+
+            selectedAccessList.push({
+                id:
+                    userId,
+
+                name:
+                    user.name ||
+                    "User",
+
+                email:
+                    user.email ||
+                    ""
+            });
+
+
+            renderAccessUsers();
+
+
+            searchAccessInput.value =
+                "";
+
+
+            accessSuggestions.innerHTML =
+                "";
+
+
+            showNotification(
+                `${user.name || "User"} was granted manuscript access.`,
+                "success"
+            );
+
+        }
+
+
+        /* =========================================================
+           REMOVE ACCESS USER
+        ========================================================= */
+
+        function removeAccessUser(
+            id
+        ) {
+
+            const user =
+                selectedAccessList.find(
+                    user =>
+                        Number(
+                            user.id
+                        ) ===
+                        Number(
+                            id
+                        )
+                );
+
+
+            selectedAccessList =
+                selectedAccessList.filter(
+                    user =>
+                        Number(
+                            user.id
+                        ) !==
+                        Number(
+                            id
+                        )
+                );
+
+
+            renderAccessUsers();
+
+
+            if (
+                user
+            ) {
+
+                showNotification(
+                    `${user.name} no longer has additional manuscript access.`,
+                    "info"
+                );
+
+            }
+
+        }
+
+
+        /* =========================================================
+           SEARCH MESSAGE
+        ========================================================= */
+
+        function showSearchMessage(
+            container,
+            message,
+            isError = false
+        ) {
+
+            container.innerHTML =
+                "";
+
+
+            const messageElement =
+                document.createElement(
+                    "div"
+                );
+
+
+            messageElement.className =
+                isError
+                    ? "create-group-search-message error"
+                    : "create-group-search-message";
+
+
+            messageElement.textContent =
+                message;
+
+
+            container.appendChild(
+                messageElement
+            );
+
+        }
+
+
+        /* =========================================================
+           CREATE SEARCH RESULT
+        ========================================================= */
+
+        function createSuggestionRow(
+            person,
+            buttonLabel,
+            callback
+        ) {
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+
+            row.className =
+                "create-group-suggestion-item";
+
+
+            const info =
+                document.createElement(
+                    "div"
+                );
+
+
+            info.className =
+                "create-group-suggestion-info";
+
+
+            const name =
+                document.createElement(
+                    "span"
+                );
+
+
+            name.className =
+                "create-group-suggestion-name";
+
+
+            name.textContent =
+                person.name ||
+                "User";
+
+
+            const meta =
+                document.createElement(
+                    "span"
+                );
+
+
+            meta.className =
+                "create-group-suggestion-meta";
+
+
+            const metadata =
+                [];
+
+
+            if (
+                person.email
+            ) {
+
+                metadata.push(
+                    person.email
+                );
+
+            }
+
+
+            if (
+                person.department
+            ) {
+
+                metadata.push(
+                    person.department
+                );
+
+            }
+
+
+            if (
+                person.role
+            ) {
+
+                metadata.push(
+                    person.role
+                );
+
+            }
+
+
+            meta.textContent =
+                metadata.join(
+                    " • "
+                ) ||
+                "User";
+
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+
+            button.type =
+                "button";
+
+
+            button.className =
+                "create-group-suggestion-button";
+
+
+            button.textContent =
+                buttonLabel;
+
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    callback(
+                        person
+                    );
+
+                }
+            );
+
+
+            info.appendChild(
+                name
+            );
+
+
+            info.appendChild(
+                meta
+            );
+
+
+            row.appendChild(
+                info
+            );
+
+
+            row.appendChild(
+                button
+            );
+
+
+            return row;
+
+        }
+
+
+        /* =========================================================
+           DEBOUNCE
+        ========================================================= */
+
+        function debounce(
+            callback,
+            delay = 250
+        ) {
+
+            let timer;
+
+
+            return function (...args) {
+
+                clearTimeout(
+                    timer
+                );
+
+
+                timer =
+                    setTimeout(
+                        () => {
+
+                            callback.apply(
+                                this,
+                                args
+                            );
+
+                        },
+                        delay
+                    );
+
+            };
+
+        }
+
+
+        /* =========================================================
+           MEMBER SEARCH
+        ========================================================= */
+
+        searchMembersInput.addEventListener(
+            "input",
+            debounce(
+                async function () {
+
+                    const keyword =
+                        this.value.trim();
+
+
+                    memberSuggestions.innerHTML =
+                        "";
+
+
+                    if (
+                        keyword.length < 4
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    if (
+                        !currentUserId
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    try {
+
+                        const response =
+                            await fetch(
+                                `/student/search-members` +
+                                `?keyword=${
+                                    encodeURIComponent(
+                                        keyword
+                                    )
+                                }` +
+                                `&currentUserId=${
+                                    encodeURIComponent(
+                                        currentUserId
+                                    )
+                                }`,
+                                {
+                                    credentials:
+                                        "include",
+
+                                    cache:
+                                        "no-store"
+                                }
+                            );
+
+
+                        if (
+                            !response.ok
+                        ) {
+
+                            throw new Error(
+                                "Member search failed."
+                            );
+
+                        }
+
+
+                        const data =
+                            await response.json();
+
+
+                        const availableMembers =
+                            Array.isArray(
+                                data
+                            )
+                                ? data.filter(
+                                    student =>
+
+                                        !selectedMembersList.some(
+                                            member =>
+                                                Number(
+                                                    member.id
+                                                ) ===
+                                                Number(
+                                                    student.id
+                                                )
+                                        )
+                                )
+                                : [];
+
+
+                        if (
+                            availableMembers.length === 0
+                        ) {
+
+                            showSearchMessage(
+                                memberSuggestions,
+                                "No available students found."
+                            );
+
+
+                            return;
+
+                        }
+
+
+                        availableMembers.forEach(
+                            student => {
+
+                                memberSuggestions.appendChild(
+                                    createSuggestionRow(
+                                        student,
+                                        "Add",
+                                        addMemberToState
+                                    )
+                                );
+
+                            }
+                        );
+
+                    }
+
+                    catch (
+                        error
+                    ) {
+
+                        console.error(
+                            "MEMBER SEARCH ERROR:",
+                            error
+                        );
+
+
+                        showSearchMessage(
+                            memberSuggestions,
+                            "Unable to search students.",
+                            true
+                        );
+
+                    }
+
+                }
+            )
+        );
+
+
+        /* =========================================================
+           ADVISER SEARCH
+        ========================================================= */
+
+        searchAdviserInput.addEventListener(
+            "input",
+            debounce(
+                async function () {
+
+                    const keyword =
+                        this.value.trim();
+
+
+                    adviserSuggestions.innerHTML =
+                        "";
+
+
+                    if (
+                        keyword.length < 4
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    try {
+
+                        const response =
+                            await fetch(
+                                `/student/search-adviser` +
+                                `?keyword=${
+                                    encodeURIComponent(
+                                        keyword
+                                    )
+                                }`,
+                                {
+                                    credentials:
+                                        "include",
+
+                                    cache:
+                                        "no-store"
+                                }
+                            );
+
+
+                        if (
+                            !response.ok
+                        ) {
+
+                            throw new Error(
+                                "Adviser search failed."
+                            );
+
+                        }
+
+
+                        const data =
+                            await response.json();
+
+
+                        const advisers =
+                            Array.isArray(
+                                data
+                            )
+                                ? data
+                                : [];
+
+
+                        if (
+                            advisers.length === 0
+                        ) {
+
+                            showSearchMessage(
+                                adviserSuggestions,
+                                "No advisers found."
+                            );
+
+
+                            return;
+
+                        }
+
+
+                        advisers.forEach(
+                            adviser => {
+
+                                adviserSuggestions.appendChild(
+                                    createSuggestionRow(
+                                        adviser,
+                                        "Select",
+                                        selectAdviser
+                                    )
+                                );
+
+                            }
+                        );
+
+                    }
+
+                    catch (
+                        error
+                    ) {
+
+                        console.error(
+                            "ADVISER SEARCH ERROR:",
+                            error
+                        );
+
+
+                        showSearchMessage(
+                            adviserSuggestions,
+                            "Unable to search advisers.",
+                            true
+                        );
+
+                    }
+
+                }
+            )
+        );
+
+
+        /* =========================================================
+           ACCESS SEARCH
+        ========================================================= */
+
+        searchAccessInput.addEventListener(
+            "input",
+            debounce(
+                async function () {
+
+                    const keyword =
+                        this.value.trim();
+
+
+                    accessSuggestions.innerHTML =
+                        "";
+
+
+                    if (
+                        keyword.length < 4
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    try {
+
+                        const response =
+                            await fetch(
+                                `/student/search-access-users` +
+                                `?keyword=${
+                                    encodeURIComponent(
+                                        keyword
+                                    )
+                                }`,
+                                {
+                                    credentials:
+                                        "include",
+
+                                    cache:
+                                        "no-store"
+                                }
+                            );
+
+
+                        if (
+                            !response.ok
+                        ) {
+
+                            throw new Error(
+                                "Access user search failed."
+                            );
+
+                        }
+
+
+                        const data =
+                            await response.json();
+
+
+                        const availableUsers =
+                            Array.isArray(
+                                data
+                            )
+                                ? data.filter(
+                                    user => {
+
+                                        const userId =
+                                            Number(
+                                                user.id
+                                            );
+
+
+                                        if (
+                                            selectedAdviser &&
+                                            userId ===
+                                            Number(
+                                                selectedAdviser.id
+                                            )
+                                        ) {
+
+                                            return false;
+
+                                        }
+
+
+                                        if (
+                                            selectedMembersList.some(
+                                                member =>
+                                                    Number(
+                                                        member.id
+                                                    ) ===
+                                                    userId
+                                            )
+                                        ) {
+
+                                            return false;
+
+                                        }
+
+
+                                        if (
+                                            selectedAccessList.some(
+                                                access =>
+                                                    Number(
+                                                        access.id
+                                                    ) ===
+                                                    userId
+                                            )
+                                        ) {
+
+                                            return false;
+
+                                        }
+
+
+                                        return true;
+
+                                    }
+                                )
+                                : [];
+
+
+                        if (
+                            availableUsers.length === 0
+                        ) {
+
+                            showSearchMessage(
+                                accessSuggestions,
+                                "No other users available."
+                            );
+
+
+                            return;
+
+                        }
+
+
+                        availableUsers.forEach(
+                            user => {
+
+                                accessSuggestions.appendChild(
+                                    createSuggestionRow(
+                                        user,
+                                        "Add",
+                                        addAccessUser
+                                    )
+                                );
+
+                            }
+                        );
+
+                    }
+
+                    catch (
+                        error
+                    ) {
+
+                        console.error(
+                            "ACCESS SEARCH ERROR:",
+                            error
+                        );
+
+
+                        showSearchMessage(
+                            accessSuggestions,
+                            "Unable to search users.",
+                            true
+                        );
+
+                    }
+
+                }
+            )
+        );
+
+
+        /* =========================================================
+           CLOSE SEARCH RESULTS
+        ========================================================= */
+
+        document.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                const memberWrapper =
+                    searchMembersInput.closest(
+                        ".create-group-search-wrapper"
+                    );
+
+
+                const adviserWrapper =
+                    searchAdviserInput.closest(
+                        ".create-group-search-wrapper"
+                    );
+
+
+                const accessWrapper =
+                    searchAccessInput.closest(
+                        ".create-group-search-wrapper"
+                    );
+
+
+                if (
+                    memberWrapper &&
+                    !memberWrapper.contains(
+                        event.target
+                    )
+                ) {
+
+                    memberSuggestions.innerHTML =
+                        "";
+
+                }
+
+
+                if (
+                    adviserWrapper &&
+                    !adviserWrapper.contains(
+                        event.target
+                    )
+                ) {
+
+                    adviserSuggestions.innerHTML =
+                        "";
+
+                }
+
+
+                if (
+                    accessWrapper &&
+                    !accessWrapper.contains(
+                        event.target
+                    )
+                ) {
+
+                    accessSuggestions.innerHTML =
+                        "";
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           SAVE GROUP
+        ========================================================= */
+
+        document
+            .getElementById(
+                "editGroupForm"
+            )
+            .addEventListener(
+                "submit",
+                async function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    const groupId =
+                        document
+                            .getElementById(
+                                "groupIdField"
+                            )
+                            .value;
+
+
+                    const titleInput =
+                        document.getElementById(
+                            "manuscriptTitle"
+                        );
+
+
+                    const title =
+                        titleInput.value.trim();
+
+
+                    /* =====================================
+                       VALIDATE TITLE
+                    ====================================== */
+
+                    if (
+                        !title
+                    ) {
+
+                        showNotification(
+                            "Research title is required.",
+                            "error"
+                        );
+
+
+                        titleInput.focus();
+
+
+                        return;
+
+                    }
+
+
+                    /* =====================================
+                       VALIDATE MEMBERS
+                    ====================================== */
+
+                    if (
+                        selectedMembersList.length === 0
+                    ) {
+
+                        showNotification(
+                            "At least one group member is required.",
+                            "error"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    /* =====================================
+                       VALIDATE GROUP
+                    ====================================== */
+
+                    if (
+                        !groupId
+                    ) {
+
+                        showNotification(
+                            "Group information could not be found.",
+                            "error"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    const payload = {
+
+                        group_id:
+                            groupId,
+
+                        title:
+                            title,
+
+                        adviser_id:
+                            selectedAdviser
+                                ? selectedAdviser.id
+                                : null,
+
+                        members:
+                            selectedMembersList.map(
+                                member =>
+                                    member.id
+                            ),
+
+                        /*
+                         * Preserve your current Student
+                         * backend contract.
+                         */
+
+                        access_users:
+                            selectedAccessList.map(
+                                user => ({
+                                    id:
+                                        user.id,
+
+                                    name:
+                                        user.name
+                                })
+                            )
+
+                    };
+
+
+                    saveGroupBtn.disabled =
+                        true;
+
+
+                    saveGroupBtn.textContent =
+                        "Saving...";
+
+
+                    try {
+
+                        const response =
+                            await fetch(
+                                "/student/update-group",
+                                {
+                                    method:
+                                        "POST",
+
+                                    credentials:
+                                        "include",
+
+                                    headers: {
+                                        "Content-Type":
+                                            "application/json"
+                                    },
+
+                                    body:
+                                        JSON.stringify(
+                                            payload
+                                        )
+                                }
+                            );
+
+
+                        if (
+                            response.status === 401 ||
+                            response.status === 403
+                        ) {
+
+                            window.location.replace(
+                                "/login.html"
+                            );
+
+
+                            return;
+
+                        }
+
+
+                        let data =
+                            {};
+
+
+                        try {
+
+                            data =
+                                await response.json();
+
+                        }
+
+                        catch {
+
+                            data =
+                                {};
+
+                        }
+
+
+                        if (
+                            !response.ok
+                        ) {
+
+                            throw new Error(
+                                data.message ||
+                                "Failed to update group information."
+                            );
+
+                        }
+
+
+                        if (
+                            !data.success
+                        ) {
+
+                            throw new Error(
+                                data.message ||
+                                "Failed to update group information."
+                            );
+
+                        }
+
+
+                        showNotification(
+                            "Group information updated successfully.",
+                            "success"
+                        );
+
+
+                        setTimeout(
+                            function () {
+
+                                window.location.href =
+                                    "studentmanuscriptmain.html";
+
+                            },
+                            1200
+                        );
+
+                    }
+
+                    catch (
+                        error
+                    ) {
+
+                        console.error(
+                            "UPDATE GROUP ERROR:",
+                            error
+                        );
+
+
+                        showNotification(
+                            error.message ||
+                            "Something went wrong while saving the group.",
+                            "error"
+                        );
+
+                    }
+
+                    finally {
+
+                        saveGroupBtn.disabled =
+                            false;
+
+
+                        saveGroupBtn.innerHTML =
+                            `
+                                Save Changes
+                                <span>→</span>
+                            `;
+
+                    }
+
+                }
+            );
+
+
+        /* =========================================================
+           BACK / CANCEL
+        ========================================================= */
+
+        function goBackToManuscript() {
+
+            window.location.href =
+                "studentmanuscriptmain.html";
+
+        }
+
+
+        document
+            .getElementById(
+                "backToManuscriptBtn"
+            )
+            .addEventListener(
+                "click",
+                goBackToManuscript
+            );
+
+
+        document
+            .getElementById(
+                "btnCancelEdit"
+            )
+            .addEventListener(
+                "click",
+                goBackToManuscript
+            );
+
+
+        /* =========================================================
+           LEAVE GROUP
+        ========================================================= */
+
+        const leaveGroupModal =
+            document.getElementById(
+                "leaveGroupModalOverlay"
+            );
+
+
+        const confirmLeaveGroupBtn =
+            document.getElementById(
+                "confirmLeaveGroup"
+            );
+
+
+        document
+            .getElementById(
+                "btnLeaveGroup"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    const groupId =
+                        document
+                            .getElementById(
+                                "groupIdField"
+                            )
+                            .value;
+
+
+                    if (
+                        !groupId
+                    ) {
+
+                        showNotification(
+                            "Group information could not be found.",
+                            "error"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    leaveGroupModal.classList.remove(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "cancelLeaveGroup"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    leaveGroupModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        leaveGroupModal.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    leaveGroupModal
+                ) {
+
+                    leaveGroupModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+        confirmLeaveGroupBtn.addEventListener(
+            "click",
+            async function () {
+
+                const groupId =
+                    document
+                        .getElementById(
+                            "groupIdField"
+                        )
+                        .value;
+
+
+                if (
+                    !groupId
+                ) {
+
+                    leaveGroupModal.classList.add(
+                        "hidden"
+                    );
+
+
+                    showNotification(
+                        "Group information could not be found.",
+                        "error"
+                    );
+
+
+                    return;
+
+                }
+
+
+                confirmLeaveGroupBtn.disabled =
+                    true;
+
+
+                confirmLeaveGroupBtn.textContent =
+                    "Leaving...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/student/leave-group",
+                            {
+                                method:
+                                    "POST",
+
+                                credentials:
+                                    "include",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body:
+                                    JSON.stringify({
+                                        group_id:
+                                            groupId,
+
+                                        user_id:
+                                            currentUserId
+                                    })
+                            }
+                        );
+
+
+                    if (
+                        response.status === 401 ||
+                        response.status === 403
+                    ) {
+
+                        window.location.replace(
+                            "/login.html"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    let data =
+                        {};
+
+
+                    try {
+
+                        data =
+                            await response.json();
+
+                    }
+
+                    catch {
+
+                        data =
+                            {};
+
+                    }
+
+
+                    if (
+                        !response.ok
+                    ) {
+
+                        throw new Error(
+                            data.message ||
+                            "Failed to leave the group."
+                        );
+
+                    }
+
+
+                    if (
+                        !data.success
+                    ) {
+
+                        throw new Error(
+                            data.message ||
+                            "Failed to leave the group."
+                        );
+
+                    }
+
+
+                    leaveGroupModal.classList.add(
+                        "hidden"
+                    );
+
+
+                    showNotification(
+                        "You have successfully left the group.",
+                        "success"
+                    );
+
+
+                    /*
+                     * studentmanuscript.html checks whether
+                     * the Student still has a group and will
+                     * send them to Create Group when needed.
+                     */
+
+                    setTimeout(
+                        function () {
+
+                            window.location.href =
+                                "studentmanuscript.html";
+
+                        },
+                        1200
+                    );
+
+                }
+
+                catch (
+                    error
+                ) {
+
+                    console.error(
+                        "LEAVE GROUP ERROR:",
+                        error
+                    );
+
+
+                    showNotification(
+                        error.message ||
+                        "Something went wrong while leaving the group.",
+                        "error"
+                    );
+
+                }
+
+                finally {
+
+                    confirmLeaveGroupBtn.disabled =
+                        false;
+
+
+                    confirmLeaveGroupBtn.textContent =
+                        "Leave Group";
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+        const logoutModal =
+            document.getElementById(
+                "logoutModalOverlay"
+            );
+
+
+        document
+            .getElementById(
+                "openLogoutModal"
+            )
+            .addEventListener(
+                "click",
+                function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    logoutModal.classList.remove(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "cancelLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "confirmLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.replace(
+                        "/logout"
+                    );
+
+                }
+            );
+
+
+        logoutModal.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    logoutModal
+                ) {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           ESCAPE
+        ========================================================= */
+
+        document.addEventListener(
+            "keydown",
+            function (
+                event
+            ) {
+
+                if (
+                    event.key !== "Escape"
+                ) {
+
+                    return;
+
+                }
+
+
+                closeSidebar();
+
+
+                memberSuggestions.innerHTML =
+                    "";
+
+
+                adviserSuggestions.innerHTML =
+                    "";
+
+
+                accessSuggestions.innerHTML =
+                    "";
+
+
+                leaveGroupModal.classList.add(
+                    "hidden"
+                );
+
+
+                logoutModal.classList.add(
+                    "hidden"
+                );
+
+            }
+        );
+
+
+        /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+        async function initializePage() {
+
+            try {
+
+                /*
+                 * Profile first because rendering the member
+                 * list needs currentUserId.
+                 */
+
+                await loadStudentProfile();
+
+
+                /*
+                 * Then load the Student's active group.
+                 */
+
+                await loadGroupDetails();
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "STUDENT GROUP INFO INITIALIZATION ERROR:",
+                    error
+                );
+
+
+                showNotification(
+                    error.message ||
+                    "Unable to load group information.",
+                    "error"
+                );
+
+
+                if (
+                    error.message ===
+                    "No active group was found."
+                ) {
+
+                    setTimeout(
+                        function () {
+
+                            window.location.href =
+                                "studentmanuscript.html";
+
+                        },
+                        1200
+                    );
+
+                }
+
+            }
+
+        }
+
+
+        initializePage();
+
+    </script>
+
+
+</body>
+
+</html>

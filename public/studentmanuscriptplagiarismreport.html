@@ -1,0 +1,3070 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        TheSync - Student Similarity Report
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="student.css"
+    >
+    <style>
+    /* =========================================================
+       COPYLEAKS INFORMATION DISCLAIMER
+    ========================================================= */
+
+    .copyleaks-info-container {
+        position: relative;
+
+        display: inline-flex;
+        align-items: center;
+
+        flex-shrink: 0;
+
+        z-index: 100;
+    }
+
+    .copyleaks-info-button {
+        width: 20px;
+        height: 20px;
+
+        padding: 0;
+
+        border: 1.5px solid #d19a00;
+        border-radius: 50%;
+
+        background: #fff8df;
+        color: #9a6d00;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1;
+
+        cursor: help;
+
+        transition:
+            background-color 0.2s ease,
+            border-color 0.2s ease,
+            transform 0.2s ease;
+    }
+
+    .copyleaks-info-button:hover,
+    .copyleaks-info-button:focus-visible {
+        background: #ffefb3;
+        border-color: #b77c00;
+
+        transform: scale(1.05);
+
+        outline: none;
+    }
+
+    .copyleaks-info-tooltip {
+        position: absolute;
+
+        top: calc(100% + 10px);
+        bottom: auto;
+        right: 0;
+
+        width: min(
+            350px,
+            calc(100vw - 40px)
+        );
+
+        padding: 14px 15px;
+
+        border-radius: 10px;
+
+        background: #17211c;
+        color: #ffffff;
+
+        box-shadow:
+            0 12px 30px
+            rgba(0, 0, 0, 0.18);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transform: translateY(-4px);
+
+        transition:
+            opacity 0.18s ease,
+            visibility 0.18s ease,
+            transform 0.18s ease;
+
+        pointer-events: none;
+
+        z-index: 9999;
+    }
+
+    .copyleaks-info-tooltip::before {
+        content: "";
+
+        position: absolute;
+
+        top: -6px;
+        right: 4px;
+
+        width: 12px;
+        height: 12px;
+
+        background: #17211c;
+
+        transform: rotate(45deg);
+    }
+
+    .copyleaks-info-container:hover
+    .copyleaks-info-tooltip,
+    .copyleaks-info-container:focus-within
+    .copyleaks-info-tooltip {
+        opacity: 1;
+        visibility: visible;
+
+        transform: translateY(0);
+    }
+
+    .copyleaks-info-tooltip-title {
+        display: block;
+
+        margin-bottom: 7px;
+
+        color: #ffffff;
+
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    .copyleaks-info-tooltip-text {
+        display: block;
+
+        color:
+            rgba(
+                255,
+                255,
+                255,
+                0.82
+            );
+
+        font-size: 12.5px;
+        font-weight: 400;
+        line-height: 1.5;
+    }
+
+    .copyleaks-info-tooltip-note {
+        display: block;
+
+        margin-top: 9px;
+        padding-top: 9px;
+
+        border-top:
+            1px solid
+            rgba(
+                255,
+                255,
+                255,
+                0.13
+            );
+
+        color: #ffd875;
+
+        font-size: 11.5px;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    .similarity-submission-card,
+    .similarity-submission-header {
+        overflow: visible !important;
+    }
+
+    @media (max-width: 620px) {
+
+        .copyleaks-info-tooltip {
+            right: 0;
+
+            width: min(
+                300px,
+                calc(100vw - 35px)
+            );
+        }
+    }
+</style>
+</head>
+
+
+<body class="student-similarity-page">
+
+    <div class="app-container">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            id="studentSidebar"
+            class="sidebar"
+        >
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                    class="brand-logo"
+                >
+
+                <div class="sidebar-brand-text">
+
+                    <span class="brand-text">
+                        TheSync
+                    </span>
+
+                    <span class="brand-system-label">
+                        Student Portal
+                    </span>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="closeSidebarBtn"
+                    class="sidebar-close-btn"
+                    aria-label="Close navigation"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <div class="sidebar-section-label">
+                    Workspace
+                </div>
+
+
+                <a
+                    href="studentdb.html"
+                    class="nav-item"
+                >
+                    <img
+                        src="home.png"
+                        alt="Dashboard"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Dashboard
+                    </span>
+                </a>
+
+
+                <a
+                    href="studentmanuscript.html"
+                    class="nav-item active"
+                >
+                    <img
+                        src="manuscript.png"
+                        alt="Manuscript"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Manuscript
+                    </span>
+                </a>
+
+
+                <a
+                    href="studenttemplate.html"
+                    class="nav-item"
+                >
+                    <img
+                        src="template.png"
+                        alt="Template"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Template
+                    </span>
+                </a>
+
+
+                <a
+                    href="studentarchive.html"
+                    class="nav-item"
+                >
+                    <img
+                        src="archive.png"
+                        alt="Archive"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Repository
+                    </span>
+                </a>
+
+
+                <a
+                    href="studentannouncement.html"
+                    class="nav-item"
+                >
+                    <img
+                        src="announcement.png"
+                        alt="Announcements"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Announcements
+                    </span>
+                </a>
+
+
+                <div class="sidebar-section-label account-label">
+                    Account
+                </div>
+
+
+                <a
+                    href="studentprofile.html"
+                    class="nav-item"
+                >
+                    <img
+                        src="settings.png"
+                        alt="Profile"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Profile
+                    </span>
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="#"
+                    id="openLogoutModal"
+                    class="nav-item"
+                >
+                    <img
+                        src="logout.png"
+                        alt="Logout"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Logout
+                    </span>
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MOBILE BACKDROP
+        ====================================================== -->
+
+        <div
+            id="sidebarBackdrop"
+            class="sidebar-backdrop"
+        ></div>
+
+
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <header class="top-header">
+
+                <div class="top-header-left">
+
+                    <button
+                        type="button"
+                        id="openSidebarBtn"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div class="header-page-info">
+
+                        <strong>
+                            Similarity Report
+                        </strong>
+
+                        <span>
+                            Copyleaks Results
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="user-profile-pill">
+
+                    <div class="user-info">
+
+                        <span
+                            id="userName"
+                            class="user-name"
+                        >
+                            Student
+                        </span>
+
+                        <span
+                            id="userRole"
+                            class="user-role"
+                        >
+                            Student
+                        </span>
+
+                    </div>
+
+
+                    <img
+                        id="headerAvatar"
+                        src="/user-avatar.png"
+                        alt="User Profile"
+                        class="profile-avatar"
+                    >
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <div class="content-wrapper">
+
+
+                <!-- ===============================================
+                     BACK
+                ================================================ -->
+
+                <div class="similarity-page-toolbar">
+
+                    <button
+                        type="button"
+                        id="backToManuscriptBtn"
+                        class="similarity-back-button"
+                    >
+                        ← Back to Manuscript
+                    </button>
+
+                </div>
+
+
+                <!-- ===============================================
+                     PAGE HEADING
+                ================================================ -->
+
+                <div class="similarity-page-heading">
+
+                    <div class="similarity-page-heading-main">
+
+                        <span class="page-heading-label">
+                            Copyleaks
+                        </span>
+
+
+                        <h1
+                            id="manuscriptTitle"
+                            class="page-title"
+                        >
+                            Loading research group...
+                        </h1>
+
+
+                        <p class="page-description">
+                            Submit your final PDF manuscript for
+                            similarity checking and review completed
+                            Copyleaks results for your research group.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="groupInfoBtn"
+                        class="similarity-group-info-button"
+                    >
+                        Group Information
+
+                        <span>
+                            →
+                        </span>
+                    </button>
+
+                </div>
+
+
+                <!-- ===============================================
+                     CURRENT SUBMISSION
+                ================================================ -->
+
+                <section class="similarity-submission-card">
+
+
+                    <div class="similarity-submission-header">
+
+                        <div class="similarity-submission-title">
+
+                            <h2>
+                                Final Manuscript
+                            </h2>
+
+                            <p>
+                                PDF currently submitted for
+                                plagiarism and similarity checking.
+                            </p>
+
+                        </div>
+
+
+                        <div class="copyleaks-info-container">
+
+    <button
+        type="button"
+        class="copyleaks-info-button"
+        aria-label="About Copyleaks similarity checking"
+        aria-describedby="studentCopyleaksDisclaimer"
+    >
+        !
+    </button>
+
+
+    <div
+        id="studentCopyleaksDisclaimer"
+        class="copyleaks-info-tooltip"
+        role="tooltip"
+    >
+
+        <span class="copyleaks-info-tooltip-title">
+            Copyleaks Similarity Checking
+        </span>
+
+
+        <span class="copyleaks-info-tooltip-text">
+            Copyleaks analyzes the manuscript for different
+            types of text similarity, including identical
+            matches, minor changes, and paraphrased content,
+            using available online and academic sources.
+        </span>
+
+
+        <span class="copyleaks-info-tooltip-note">
+            Copyleaks does not publish one fixed accuracy percentage
+            for plagiarism detection. The similarity percentage shown
+            in TheSync represents the amount of content matched with
+            detected sources and is not an accuracy or confidence score.
+            Review the Identical, Minor Changes, and Paraphrased matches
+            in the detailed report before making a final assessment.
+        </span>
+
+    </div>
+
+
+    <span
+        id="submissionStatusBadge"
+        style="display: none !important;"
+        aria-hidden="true"
+    ></span>
+
+</div>
+
+                    </div>
+
+
+                    <div class="similarity-submission-body">
+
+
+                        <div class="similarity-file-row">
+
+
+                            <div class="similarity-file-info">
+
+                                <div class="similarity-file-icon">
+                                    PDF
+                                </div>
+
+
+                                <div class="similarity-file-details">
+
+                                    <span
+                                        id="fileDisplay"
+                                        class="similarity-file-name"
+                                    >
+                                        Loading manuscript...
+                                    </span>
+
+
+                                    <span
+                                        id="submissionDescription"
+                                        class="similarity-file-description"
+                                    >
+                                        Checking current submission status.
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="similarity-file-actions">
+
+                                <button
+                                    type="button"
+                                    id="viewFileBtn"
+                                    class="similarity-view-button"
+                                    disabled
+                                >
+                                    View File
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    id="chooseFileBtn"
+                                    class="similarity-upload-button"
+                                    disabled
+                                >
+                                    Choose PDF
+                                </button>
+
+
+                                <input
+                                    type="file"
+                                    id="finalManuscriptInput"
+                                    accept="application/pdf,.pdf"
+                                    hidden
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="similarity-student-notice">
+
+                            <strong>
+                                Student submission:
+                            </strong>
+
+                            You upload the final PDF here.
+                            The Chairperson starts the Copyleaks scan.
+                            Once the scan and detailed report are ready,
+                            you can review the results below.
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ===============================================
+                     SCAN HISTORY
+                ================================================ -->
+
+                <section class="similarity-history-card">
+
+
+                    <div class="similarity-history-header">
+
+                        <div class="similarity-history-heading">
+
+                            <h2>
+                                Scan History
+                            </h2>
+
+                            <p>
+                                Previous Copyleaks scans performed
+                                for your submitted manuscripts.
+                            </p>
+
+                        </div>
+
+
+                        <span
+                            id="scanCountBadge"
+                            class="
+                                status-badge
+                                status-neutral
+                            "
+                        >
+                            Loading
+                        </span>
+
+                    </div>
+
+
+                    <div class="similarity-table-scroll">
+
+
+                        <table class="similarity-history-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Manuscript
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+  <th>
+    Similarity
+</th>
+
+<th>
+    AI Detection
+</th>
+
+<th>
+    Scan Date
+</th>
+
+                                    <th>
+                                        Scanned By
+                                    </th>
+
+                                    <th>
+                                        Report
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="plagiarismHistoryBody">
+
+                                <tr>
+
+                                    <td
+                                        colspan="7"
+                                        class="similarity-history-empty"
+                                    >
+                                        Loading scan history...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div
+        id="logoutModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="logout-modal-card">
+
+            <div class="modal-icon">
+                !
+            </div>
+
+            <h2 class="modal-message">
+                Logout from TheSync?
+            </h2>
+
+            <p class="modal-description">
+                Your current session will be closed
+                and you will need to sign in again
+                to continue.
+            </p>
+
+            <div class="modal-action-row">
+
+                <button
+                    id="cancelLogout"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    id="confirmLogout"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         NOTIFICATION
+    ========================================================== -->
+
+    <div
+        id="popupNotif"
+        class="popup-notif"
+        aria-live="polite"
+    ></div>
+
+
+    <script>
+
+        /* =========================================================
+           DEPARTMENTS
+        ========================================================= */
+
+        const departmentNames = {
+            SIT:
+                "School of Information Technology",
+
+            SABM:
+                "School of Accountancy and Business Management",
+
+            SPHS:
+                "School of Psychology and Human Services",
+
+            STE:
+                "School of Teacher Education",
+
+            STHM:
+                "School of Tourism and Hospitality Management"
+        };
+
+
+        /* =========================================================
+           STATE
+        ========================================================= */
+
+        let currentSubmissionId =
+            null;
+
+        let currentSubmissionFileName =
+            null;
+
+        let currentSubmissionStatus =
+            null;
+
+        let currentGroupId =
+            null;
+
+        let pollingTimer =
+            null;
+
+        let notificationTimeout =
+            null;
+
+
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+        const manuscriptTitle =
+            document.getElementById(
+                "manuscriptTitle"
+            );
+
+        const fileDisplay =
+            document.getElementById(
+                "fileDisplay"
+            );
+
+        const submissionDescription =
+            document.getElementById(
+                "submissionDescription"
+            );
+
+        const submissionStatusBadge =
+            document.getElementById(
+                "submissionStatusBadge"
+            );
+
+        const finalManuscriptInput =
+            document.getElementById(
+                "finalManuscriptInput"
+            );
+
+        const chooseFileBtn =
+            document.getElementById(
+                "chooseFileBtn"
+            );
+
+        const viewFileBtn =
+            document.getElementById(
+                "viewFileBtn"
+            );
+
+        const plagiarismHistoryBody =
+            document.getElementById(
+                "plagiarismHistoryBody"
+            );
+
+        const scanCountBadge =
+            document.getElementById(
+                "scanCountBadge"
+            );
+
+
+        /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+        function showNotification(
+            message,
+            type = "info"
+        ) {
+
+            const popup =
+                document.getElementById(
+                    "popupNotif"
+                );
+
+
+            clearTimeout(
+                notificationTimeout
+            );
+
+
+            popup.textContent =
+                message;
+
+
+            popup.className =
+                "popup-notif";
+
+
+            if (
+                type === "success"
+            ) {
+
+                popup.classList.add(
+                    "popup-success"
+                );
+
+            }
+
+            else if (
+                type === "error"
+            ) {
+
+                popup.classList.add(
+                    "popup-error"
+                );
+
+            }
+
+            else if (
+                type === "warning"
+            ) {
+
+                popup.classList.add(
+                    "popup-warning"
+                );
+
+            }
+
+            else {
+
+                popup.classList.add(
+                    "popup-info"
+                );
+
+            }
+
+
+            popup.style.display =
+                "block";
+
+
+            notificationTimeout =
+                setTimeout(
+                    function () {
+
+                        popup.style.display =
+                            "none";
+
+                    },
+                    3000
+                );
+
+        }
+
+
+        /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+        const sidebar =
+            document.getElementById(
+                "studentSidebar"
+            );
+
+        const sidebarBackdrop =
+            document.getElementById(
+                "sidebarBackdrop"
+            );
+
+
+        function openSidebar() {
+
+            sidebar.classList.add(
+                "sidebar-open"
+            );
+
+            sidebarBackdrop.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove(
+                "sidebar-open"
+            );
+
+            sidebarBackdrop.classList.remove(
+                "show"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "openSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                openSidebar
+            );
+
+
+        document
+            .getElementById(
+                "closeSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                closeSidebar
+            );
+
+
+        sidebarBackdrop.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                if (
+                    window.innerWidth > 900
+                ) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+        window.addEventListener(
+            "pageshow",
+            function () {
+
+                fetch(
+                    "/student/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                )
+                    .then(
+                        response => {
+
+                            if (
+                                response.status === 401 ||
+                                response.status === 403
+                            ) {
+
+                                window.location.replace(
+                                    "/login.html"
+                                );
+
+                                return null;
+
+                            }
+
+
+                            if (
+                                !response.ok
+                            ) {
+
+                                throw new Error(
+                                    "Session check failed."
+                                );
+
+                            }
+
+
+                            return response.json();
+
+                        }
+                    )
+                    .catch(
+                        error => {
+
+                            console.error(
+                                "SESSION CHECK ERROR:",
+                                error
+                            );
+
+                            window.location.replace(
+                                "/login.html"
+                            );
+
+                        }
+                    );
+
+            }
+        );
+
+
+        /* =========================================================
+           PROFILE
+        ========================================================= */
+
+        async function loadStudentProfile() {
+
+            const response =
+                await fetch(
+                    "/student/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            if (
+                response.status === 401 ||
+                response.status === 403
+            ) {
+
+                window.location.replace(
+                    "/login.html"
+                );
+
+                throw new Error(
+                    "Unauthorized."
+                );
+
+            }
+
+
+            if (
+                !response.ok
+            ) {
+
+                throw new Error(
+                    "Unable to load Student profile."
+                );
+
+            }
+
+
+            const data =
+                await response.json();
+
+
+            const fullName =
+                [
+                    data.first_name,
+                    data.last_name
+                ]
+                    .filter(Boolean)
+                    .join(" ") ||
+                "Student";
+
+
+            document
+                .getElementById(
+                    "userName"
+                )
+                .textContent =
+                    fullName;
+
+
+            const studentDetails =
+                [
+                    data.department || "",
+                    data.year_level || "",
+                    data.block
+                        ? `- ${data.block}`
+                        : ""
+                ]
+                    .filter(Boolean)
+                    .join(" ");
+
+
+            document
+                .getElementById(
+                    "userRole"
+                )
+                .textContent =
+                    studentDetails ||
+                    "Student";
+
+
+            const avatar =
+                document.getElementById(
+                    "headerAvatar"
+                );
+
+
+            avatar.src =
+                data.profile_pic
+                    ? `/uploads/${data.profile_pic}`
+                    : "/user-avatar.png";
+
+
+            avatar.onerror =
+                function () {
+
+                    this.onerror =
+                        null;
+
+                    this.src =
+                        "/user-avatar.png";
+
+                };
+
+        }
+
+
+        /* =========================================================
+           SUBMISSION STATUS
+        ========================================================= */
+
+        function setSubmissionStatus(
+            status
+        ) {
+
+            submissionStatusBadge.className =
+                "status-badge";
+
+
+            switch (
+                status
+            ) {
+
+                case "waiting":
+
+                    submissionStatusBadge.classList.add(
+                        "status-warning"
+                    );
+
+                    submissionStatusBadge.textContent =
+                        "Waiting for Scan";
+
+                    break;
+
+
+                case "scanning":
+
+                    submissionStatusBadge.classList.add(
+                        "status-warning"
+                    );
+
+                    submissionStatusBadge.textContent =
+                        "Scanning";
+
+                    break;
+
+
+                case "completed":
+
+                    submissionStatusBadge.classList.add(
+                        "status-success"
+                    );
+
+                    submissionStatusBadge.textContent =
+                        "Completed";
+
+                    break;
+
+
+                case "error":
+
+                    submissionStatusBadge.classList.add(
+                        "status-danger"
+                    );
+
+                    submissionStatusBadge.textContent =
+                        "Error";
+
+                    break;
+
+
+                default:
+
+                    submissionStatusBadge.classList.add(
+                        "status-neutral"
+                    );
+
+                    submissionStatusBadge.textContent =
+                        "No Submission";
+
+            }
+
+        }
+
+
+        /* =========================================================
+           LOAD CURRENT SUBMISSION
+        ========================================================= */
+
+        async function loadFinalManuscript() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/student/plagiarism-manuscript",
+                        {
+                            credentials:
+                                "include",
+
+                            cache:
+                                "no-store"
+                        }
+                    );
+
+
+                if (
+                    response.status === 401 ||
+                    response.status === 403
+                ) {
+
+                    window.location.replace(
+                        "/login.html"
+                    );
+
+                    return;
+
+                }
+
+
+                const data =
+                    await response.json();
+
+
+                if (
+                    !response.ok
+                ) {
+
+                    throw new Error(
+                        data.message ||
+                        "Failed to load manuscript."
+                    );
+
+                }
+
+
+                /* =====================================
+                   GROUP
+                ====================================== */
+
+                manuscriptTitle.textContent =
+                    data.group_title ||
+                    "Untitled Research Group";
+
+
+                currentGroupId =
+                    data.group_id ||
+                    null;
+
+
+                /* =====================================
+                   SUBMISSION
+                ====================================== */
+
+                const submission =
+                    data.submission;
+
+
+                if (
+                    !submission
+                ) {
+
+                    currentSubmissionId =
+                        null;
+
+                    currentSubmissionFileName =
+                        null;
+
+                    currentSubmissionStatus =
+                        null;
+
+
+                    fileDisplay.textContent =
+                        "No final manuscript submitted";
+
+                    fileDisplay.title =
+                        "";
+
+
+                    submissionDescription.textContent =
+                        "Upload a PDF manuscript to make it available for the Chairperson's similarity scan.";
+
+
+                    setSubmissionStatus(
+                        null
+                    );
+
+
+                    viewFileBtn.disabled =
+                        true;
+
+
+                    chooseFileBtn.disabled =
+                        false;
+
+
+                    chooseFileBtn.textContent =
+                        "Choose PDF";
+
+
+                    return;
+
+                }
+
+
+                currentSubmissionId =
+                    submission.submission_id;
+
+
+                currentSubmissionFileName =
+    submission.file_name;
+
+
+currentSubmissionStatus =
+    submission.status;
+
+
+/* =====================================
+   WORD COUNT
+====================================== */
+
+const submissionWordCount =
+    submission.copyleaks_word_count !==
+        null &&
+    submission.copyleaks_word_count !==
+        undefined
+        ? Number(
+            submission.copyleaks_word_count
+        )
+        : null;
+
+
+const displayFileName =
+    currentSubmissionFileName ||
+    "Unnamed manuscript";
+
+
+if (
+    submissionWordCount !== null &&
+    Number.isFinite(
+        submissionWordCount
+    )
+) {
+
+    fileDisplay.textContent =
+        `${displayFileName} ` +
+        `(${submissionWordCount.toLocaleString(
+            "en-US"
+        )} ${
+            submissionWordCount === 1
+                ? "word"
+                : "words"
+        })`;
+
+}
+else {
+
+    fileDisplay.textContent =
+        displayFileName;
+
+}
+
+
+fileDisplay.title =
+    fileDisplay.textContent;
+
+
+                setSubmissionStatus(
+                    currentSubmissionStatus
+                );
+
+
+                viewFileBtn.disabled =
+                    false;
+
+
+                /* =====================================
+                   WAITING
+                ====================================== */
+
+                if (
+    currentSubmissionStatus ===
+    "waiting"
+) {
+
+    chooseFileBtn.disabled =
+        false;
+
+
+    chooseFileBtn.textContent =
+        "Replace PDF";
+
+
+    submissionDescription.textContent =
+        "Your manuscript is waiting for the Chairperson to start the Copyleaks scan. You may replace the PDF before scanning begins.";
+
+
+    return;
+
+}
+
+
+                /* =====================================
+                   SCANNING
+                ====================================== */
+
+                if (
+                    currentSubmissionStatus ===
+                    "scanning"
+                ) {
+
+                    chooseFileBtn.disabled =
+                        true;
+
+
+                    chooseFileBtn.textContent =
+                        "Scanning...";
+
+
+                    submissionDescription.textContent =
+                        "Copyleaks is currently processing your submitted manuscript.";
+
+
+                    return;
+
+                }
+
+
+                /* =====================================
+                   COMPLETED
+                ====================================== */
+
+                if (
+                    currentSubmissionStatus ===
+                    "completed"
+                ) {
+
+                    chooseFileBtn.disabled =
+                        false;
+
+
+                    chooseFileBtn.textContent =
+                        "Upload New Revision";
+
+
+                    submissionDescription.textContent =
+                        "The similarity scan is complete. You may review the result below or upload a revised PDF.";
+
+
+                    return;
+
+                }
+
+
+                /* =====================================
+                   ERROR
+                ====================================== */
+
+                if (
+                    currentSubmissionStatus ===
+                    "error"
+                ) {
+
+                    chooseFileBtn.disabled =
+                        false;
+
+
+                    chooseFileBtn.textContent =
+                        "Upload New Revision";
+
+
+                    submissionDescription.textContent =
+                        "The previous scan encountered an error. You may upload a new manuscript revision.";
+
+
+                    return;
+
+                }
+
+
+                chooseFileBtn.disabled =
+                    false;
+
+
+                chooseFileBtn.textContent =
+                    "Choose PDF";
+
+
+                submissionDescription.textContent =
+                    "Current manuscript submission is available.";
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "STUDENT PLAGIARISM MANUSCRIPT ERROR:",
+                    error
+                );
+
+
+                fileDisplay.textContent =
+                    "Unable to load manuscript";
+
+
+                submissionDescription.textContent =
+                    "The current manuscript information could not be loaded.";
+
+
+                setSubmissionStatus(
+                    "error"
+                );
+
+
+                viewFileBtn.disabled =
+                    true;
+
+
+                chooseFileBtn.disabled =
+                    true;
+
+            }
+
+        }
+
+
+ /* =========================================================
+   CHOOSE / REPLACE PDF
+========================================================= */
+
+chooseFileBtn.addEventListener(
+    "click",
+    function () {
+
+        if (
+            chooseFileBtn.disabled
+        ) {
+            return;
+        }
+
+        /*
+         * Open file chooser DIRECTLY from the user's click.
+         */
+        finalManuscriptInput.click();
+
+    }
+);
+
+
+        /* =========================================================
+           UPLOAD PDF
+        ========================================================= */
+
+        finalManuscriptInput.addEventListener(
+            "change",
+            async function () {
+
+                const file =
+                    finalManuscriptInput.files[0];
+
+
+                if (
+                    !file
+                ) {
+
+                    return;
+
+                }
+
+/*
+ * Ask for confirmation AFTER the user has already
+ * selected the replacement PDF.
+ */
+
+const isReplacing =
+    Boolean(
+        currentSubmissionId &&
+        currentSubmissionStatus === "waiting"
+    );
+
+
+if (
+    isReplacing
+) {
+
+    const confirmed =
+        window.confirm(
+            "Replace the currently submitted PDF?\n\n" +
+            "The existing PDF will be removed and replaced with:\n\n" +
+            file.name
+        );
+
+
+    if (
+        !confirmed
+    ) {
+
+        finalManuscriptInput.value =
+            "";
+
+        return;
+
+    }
+
+}
+                const extension =
+                    String(
+                        file.name ||
+                        ""
+                    )
+                        .toLowerCase()
+                        .split(".")
+                        .pop();
+
+
+                if (
+                    extension !== "pdf"
+                ) {
+
+                    showNotification(
+                        "Please select a PDF file.",
+                        "error"
+                    );
+
+
+                    finalManuscriptInput.value =
+                        "";
+
+
+                    return;
+
+                }
+
+
+const formData =
+    new FormData();
+
+
+formData.append(
+    "manuscript",
+    file
+);
+
+
+/*
+ * Existing waiting submission means
+ * the student wants to replace it.
+ */
+
+if (
+    currentSubmissionId &&
+    currentSubmissionStatus === "waiting"
+) {
+
+    formData.append(
+        "replaceSubmissionId",
+        currentSubmissionId
+    );
+
+}
+
+
+                chooseFileBtn.disabled =
+                    true;
+
+
+                chooseFileBtn.textContent =
+                    "Uploading...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/student/plagiarism-manuscript/upload",
+                            {
+                                method:
+                                    "POST",
+
+                                credentials:
+                                    "include",
+
+                                body:
+                                    formData
+                            }
+                        );
+
+
+                    if (
+                        response.status === 401 ||
+                        response.status === 403
+                    ) {
+
+                        window.location.replace(
+                            "/login.html"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    let data =
+                        {};
+
+
+                    const contentType =
+                        response.headers.get(
+                            "content-type"
+                        ) ||
+                        "";
+
+
+                    if (
+                        contentType.includes(
+                            "application/json"
+                        )
+                    ) {
+
+                        data =
+                            await response.json();
+
+                    }
+
+                    else {
+
+                        const responseText =
+                            await response.text();
+
+
+                        console.error(
+                            "NON-JSON UPLOAD RESPONSE:",
+                            responseText
+                        );
+
+                    }
+
+
+                    if (
+                        !response.ok
+                    ) {
+
+                        if (
+                            response.status === 413
+                        ) {
+
+                            throw new Error(
+                                "The selected PDF is too large for the server."
+                            );
+
+                        }
+
+
+                        throw new Error(
+                            data.message ||
+                            "Upload failed."
+                        );
+
+                    }
+
+
+showNotification(
+    isReplacing
+        ? "Manuscript replaced successfully. Waiting for the Chairperson to scan it."
+        : "Manuscript uploaded. Waiting for the Chairperson to scan it.",
+    "success"
+);
+
+
+                    await refreshSimilarityData();
+
+                }
+
+                catch (
+                    error
+                ) {
+
+                    console.error(
+                        "FINAL MANUSCRIPT UPLOAD ERROR:",
+                        error
+                    );
+
+
+                    showNotification(
+                        error.message ||
+                        "Failed to upload manuscript.",
+                        "error"
+                    );
+
+                }
+
+                finally {
+
+                    finalManuscriptInput.value =
+                        "";
+
+
+                    await refreshSimilarityData();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           VIEW SUBMITTED PDF
+        ========================================================= */
+
+        viewFileBtn.addEventListener(
+            "click",
+            function () {
+
+                if (
+                    !currentSubmissionId
+                ) {
+
+                    showNotification(
+                        "No final manuscript is available.",
+                        "error"
+                    );
+
+
+                    return;
+
+                }
+
+
+                window.open(
+                    `/student/plagiarism-manuscript/view/${
+                        encodeURIComponent(
+                            currentSubmissionId
+                        )
+                    }`,
+                    "_blank",
+                    "noopener"
+                );
+
+            }
+        );
+
+
+        /* =========================================================
+           SCAN STATUS BADGE
+        ========================================================= */
+
+       function createScanStatusBadge(status) {
+
+    const text =
+        document.createElement("span");
+
+    switch (status) {
+
+        case "completed":
+            text.textContent = "Completed";
+            break;
+
+        case "error":
+            text.textContent = "Error";
+            break;
+
+        case "queued":
+            text.textContent = "Queued";
+            break;
+
+        case "scanning":
+            text.textContent = "Scanning";
+            break;
+
+        default:
+            text.textContent =
+                status || "Unknown";
+    }
+
+    return text;
+}
+
+
+        /* =========================================================
+           FORMAT DATE
+        ========================================================= */
+
+        function formatScanDate(
+            value
+        ) {
+
+            if (
+                !value
+            ) {
+
+                return "—";
+
+            }
+
+
+            const date =
+                new Date(
+                    value
+                );
+
+
+            if (
+                Number.isNaN(
+                    date.getTime()
+                )
+            ) {
+
+                return "—";
+
+            }
+
+
+            return date.toLocaleString(
+                "en-PH",
+                {
+                    year:
+                        "numeric",
+
+                    month:
+                        "short",
+
+                    day:
+                        "numeric",
+
+                    hour:
+                        "numeric",
+
+                    minute:
+                        "2-digit"
+                }
+            );
+
+        }
+
+
+        /* =========================================================
+           CREATE HISTORY ROW
+        ========================================================= */
+
+        function createHistoryRow(
+            scan
+        ) {
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            /* =====================================
+               FILE
+            ====================================== */
+
+            const fileCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const fileWrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            fileWrapper.className =
+                "similarity-history-file-wrapper";
+
+
+
+
+
+
+
+            const fileName =
+                document.createElement(
+                    "span"
+                );
+
+
+            fileName.className =
+                "similarity-history-file";
+
+
+            fileName.textContent =
+                scan.file_name ||
+                "Unknown file";
+
+
+            fileName.title =
+                scan.file_name ||
+                "";
+
+
+
+
+            fileWrapper.appendChild(
+                fileName
+            );
+
+
+            fileCell.appendChild(
+                fileWrapper
+            );
+
+
+            /* =====================================
+               STATUS
+            ====================================== */
+
+            const statusCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            statusCell.appendChild(
+                createScanStatusBadge(
+                    scan.status
+                )
+            );
+
+
+            /* =====================================
+               SIMILARITY
+            ====================================== */
+
+            const similarityCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const similarity =
+                document.createElement(
+                    "span"
+                );
+
+
+
+            if (
+                scan.status === "completed" &&
+                scan.similarity_score !== null &&
+                scan.similarity_score !== undefined
+            ) {
+
+                similarity.textContent =
+                    `${Number(
+                        scan.similarity_score
+                    ).toFixed(2)}%`;
+
+            }
+
+            else if (
+                scan.status === "error"
+            ) {
+
+                similarity.textContent =
+                    "Error";
+
+
+
+            }
+
+            else {
+
+                similarity.textContent =
+                    "Pending";
+
+
+                similarity.classList.add(
+                    "pending"
+                );
+
+            }
+
+
+similarityCell.appendChild(
+    similarity
+);
+
+
+/* =====================================
+   AI DETECTION
+===================================== */
+
+const aiCell =
+    document.createElement(
+        "td"
+    );
+
+
+const aiDetection =
+    document.createElement(
+        "span"
+    );
+
+
+
+
+if (
+    scan.status === "completed" &&
+    scan.ai_score !== null &&
+    scan.ai_score !== undefined &&
+    Number.isFinite(
+        Number(
+            scan.ai_score
+        )
+    )
+) {
+
+    aiDetection.textContent =
+        `${Number(
+            scan.ai_score
+        ).toFixed(
+            2
+        )}% AI`;
+
+}
+
+else if (
+    scan.status === "completed"
+) {
+
+    /*
+     * Older scan completed before
+     * AI Detection was enabled.
+     */
+    aiDetection.textContent =
+        "Not Scanned";
+
+
+
+}
+
+else if (
+    scan.status === "error"
+) {
+
+    aiDetection.textContent =
+        "Error";
+
+
+
+}
+
+else {
+
+    aiDetection.textContent =
+        "Pending";
+
+
+
+}
+
+
+aiCell.appendChild(
+    aiDetection
+);
+
+
+/* =====================================
+   DATE
+===================================== */
+
+            const dateCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            dateCell.textContent =
+                formatScanDate(
+                    scan.created_at
+                );
+
+
+            /* =====================================
+               SCANNED BY
+            ====================================== */
+
+            const scannedByCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            scannedByCell.textContent =
+                scan.scanned_by ||
+                "Chairperson";
+
+
+            /* =====================================
+               REPORT
+            ====================================== */
+
+            const reportCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const reportButton =
+                document.createElement(
+                    "button"
+                );
+
+
+            reportButton.type =
+                "button";
+
+
+            reportButton.className =
+                "similarity-report-button";
+
+
+            const reportReady =
+                scan.status === "completed" &&
+                scan.export_status === "completed";
+
+
+            const reportError =
+                scan.status === "completed" &&
+                scan.export_status === "error";
+
+
+            if (
+                reportReady
+            ) {
+
+                reportButton.textContent =
+                    "View Report";
+
+
+                reportButton.addEventListener(
+                    "click",
+                    function () {
+
+                        openDetailedReport(
+                            scan.plagiarism_record_id
+                        );
+
+                    }
+                );
+
+            }
+
+            else {
+
+                reportButton.disabled =
+                    true;
+
+
+                if (
+                    scan.status === "error"
+                ) {
+
+                    reportButton.textContent =
+                        "Unavailable";
+
+                }
+
+                else if (
+                    reportError
+                ) {
+
+                    reportButton.textContent =
+                        "Report Error";
+
+                }
+
+                else if (
+                    scan.status === "completed"
+                ) {
+
+                    reportButton.textContent =
+                        "Preparing...";
+
+                }
+
+                else {
+
+                    reportButton.textContent =
+                        "Scanning...";
+
+                }
+
+            }
+
+
+            reportCell.appendChild(
+                reportButton
+            );
+
+
+            /* =====================================
+               APPEND
+            ====================================== */
+
+            row.appendChild(
+                fileCell
+            );
+
+            row.appendChild(
+                statusCell
+            );
+
+row.appendChild(
+    similarityCell
+);
+
+
+row.appendChild(
+    aiCell
+);
+
+
+row.appendChild(
+    dateCell
+);
+
+            row.appendChild(
+                scannedByCell
+            );
+
+            row.appendChild(
+                reportCell
+            );
+
+
+            return row;
+
+        }
+
+
+        /* =========================================================
+           LOAD HISTORY
+        ========================================================= */
+
+        async function loadPlagiarismHistory() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/student/copyleaks/history",
+                        {
+                            credentials:
+                                "include",
+
+                            cache:
+                                "no-store"
+                        }
+                    );
+
+
+                if (
+                    response.status === 401 ||
+                    response.status === 403
+                ) {
+
+                    window.location.replace(
+                        "/login.html"
+                    );
+
+
+                    return;
+
+                }
+
+
+                const data =
+                    await response.json();
+
+
+                if (
+                    !response.ok
+                ) {
+
+                    throw new Error(
+                        data.message ||
+                        "Failed to load plagiarism history."
+                    );
+
+                }
+
+
+                const scans =
+                    Array.isArray(
+                        data.scans
+                    )
+                        ? data.scans
+                        : [];
+
+
+                scanCountBadge.textContent =
+                    `${scans.length} ${
+                        scans.length === 1
+                            ? "Scan"
+                            : "Scans"
+                    }`;
+
+
+                scanCountBadge.className =
+                    "status-badge status-neutral";
+
+
+                plagiarismHistoryBody.innerHTML =
+                    "";
+
+
+                if (
+                    scans.length === 0
+                ) {
+
+                    plagiarismHistoryBody.innerHTML =
+                        `
+                            <tr>
+
+                                <td
+                                    colspan="7"
+                                    class="similarity-history-empty"
+                                >
+                                    No similarity scans have been performed yet.
+                                </td>
+
+                            </tr>
+                        `;
+
+
+                    return;
+
+                }
+
+
+                scans.forEach(
+                    scan => {
+
+                        plagiarismHistoryBody.appendChild(
+                            createHistoryRow(
+                                scan
+                            )
+                        );
+
+                    }
+                );
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "STUDENT SIMILARITY HISTORY ERROR:",
+                    error
+                );
+
+
+                scanCountBadge.textContent =
+                    "Unavailable";
+
+
+                scanCountBadge.className =
+                    "status-badge status-danger";
+
+
+                plagiarismHistoryBody.innerHTML =
+                    `
+                        <tr>
+
+                            <td
+                                colspan="7"
+                                class="
+                                    similarity-history-empty
+                                    error
+                                "
+                            >
+                                Failed to load similarity scan history.
+                            </td>
+
+                        </tr>
+                    `;
+
+            }
+
+        }
+
+
+        /* =========================================================
+           OPEN DETAILED REPORT
+        ========================================================= */
+
+        function openDetailedReport(
+            plagiarismRecordId
+        ) {
+
+            if (
+                !plagiarismRecordId
+            ) {
+
+                showNotification(
+                    "No similarity report was selected.",
+                    "error"
+                );
+
+
+                return;
+
+            }
+
+
+            if (
+                !currentGroupId
+            ) {
+
+                showNotification(
+                    "Unable to determine the research group.",
+                    "error"
+                );
+
+
+                return;
+
+            }
+
+
+            window.location.href =
+                `studentmanuscriptplagiarismreport2.html` +
+                `?groupId=${
+                    encodeURIComponent(
+                        currentGroupId
+                    )
+                }` +
+                `&plagiarismRecordId=${
+                    encodeURIComponent(
+                        plagiarismRecordId
+                    )
+                }`;
+
+        }
+
+
+        /* =========================================================
+           REFRESH
+        ========================================================= */
+
+        async function refreshSimilarityData() {
+
+            await Promise.all([
+                loadFinalManuscript(),
+                loadPlagiarismHistory()
+            ]);
+
+        }
+
+
+        /* =========================================================
+           POLLING
+        ========================================================= */
+
+        function startPolling() {
+
+            if (
+                pollingTimer
+            ) {
+
+                clearInterval(
+                    pollingTimer
+                );
+
+            }
+
+
+            pollingTimer =
+                setInterval(
+                    refreshSimilarityData,
+                    5000
+                );
+
+        }
+
+
+        function stopPolling() {
+
+            if (
+                pollingTimer
+            ) {
+
+                clearInterval(
+                    pollingTimer
+                );
+
+
+                pollingTimer =
+                    null;
+
+            }
+
+        }
+
+
+        document.addEventListener(
+            "visibilitychange",
+            function () {
+
+                if (
+                    document.hidden
+                ) {
+
+                    stopPolling();
+
+                }
+
+                else {
+
+                    refreshSimilarityData();
+
+
+                    startPolling();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           GROUP INFORMATION
+        ========================================================= */
+
+        document
+            .getElementById(
+                "groupInfoBtn"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        currentGroupId
+                    ) {
+
+                        window.location.href =
+                            `studentmanuscriptcreategroupedit.html` +
+                            `?groupId=${
+                                encodeURIComponent(
+                                    currentGroupId
+                                )
+                            }`;
+
+
+                        return;
+
+                    }
+
+
+                    window.location.href =
+                        "studentmanuscriptcreategroupedit.html";
+
+                }
+            );
+
+
+        /* =========================================================
+           BACK
+        ========================================================= */
+
+        document
+            .getElementById(
+                "backToManuscriptBtn"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.href =
+                        "studentmanuscriptmain.html";
+
+                }
+            );
+
+
+        /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+        const logoutModal =
+            document.getElementById(
+                "logoutModalOverlay"
+            );
+
+
+        document
+            .getElementById(
+                "openLogoutModal"
+            )
+            .addEventListener(
+                "click",
+                function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    logoutModal.classList.remove(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "cancelLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "confirmLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.replace(
+                        "/logout"
+                    );
+
+                }
+            );
+
+
+        logoutModal.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    logoutModal
+                ) {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           ESCAPE
+        ========================================================= */
+
+        document.addEventListener(
+            "keydown",
+            function (
+                event
+            ) {
+
+                if (
+                    event.key !== "Escape"
+                ) {
+
+                    return;
+
+                }
+
+
+                closeSidebar();
+
+
+                logoutModal.classList.add(
+                    "hidden"
+                );
+
+            }
+        );
+
+
+        /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+        async function initializePage() {
+
+            try {
+
+                await loadStudentProfile();
+
+
+                await refreshSimilarityData();
+
+
+                startPolling();
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "STUDENT SIMILARITY PAGE ERROR:",
+                    error
+                );
+
+
+                manuscriptTitle.textContent =
+                    "Unable to load research group";
+
+
+                showNotification(
+                    "Unable to load the Similarity Report page.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        initializePage();
+
+    </script>
+
+</body>
+
+</html>

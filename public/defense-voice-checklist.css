@@ -1,0 +1,612 @@
+/* =========================================================
+   THESYNC - VOICE COMMENT CHECKLIST
+   ========================================================= */
+
+/* Voice Record first, checklist second */
+.thesync-ai-layout > .thesync-ai-recording {
+  order: 0;
+  grid-column: 1 / -1;
+}
+
+.thesync-ai-layout > .thesync-ai-checklist-panel {
+  order: 1;
+  grid-column: 1 / -1;
+}
+
+.thesync-ai-layout > .thesync-ai-summary {
+  order: 2;
+  grid-column: 1 / -1;
+}
+
+.thesync-ai-layout > .thesync-ai-panel:not(
+  .thesync-ai-recording,
+  .thesync-ai-checklist-panel,
+  .thesync-ai-summary
+) {
+  order: 3;
+}
+
+/* Table */
+.ts-voice-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #dce6df;
+  border-radius: 10px;
+}
+
+.ts-voice-table {
+  width: 100%;
+  min-width: 530px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+}
+
+.ts-voice-table th,
+.ts-voice-table td {
+  border-bottom: 1px solid #e6ece8;
+  padding: 13px 12px;
+  vertical-align: middle;
+}
+
+.ts-voice-table th {
+  background: #f5f9f6;
+  color: #23372b;
+  font-weight: 750;
+  text-align: left;
+}
+
+.ts-voice-table th:nth-child(1),
+.ts-voice-table td:nth-child(1) {
+  width: 100px;
+  text-align: center;
+}
+
+.ts-voice-table th:nth-child(2),
+.ts-voice-table td:nth-child(2) {
+  width: 140px;
+  text-align: center;
+}
+
+.ts-voice-check-cell {
+  text-align: center;
+}
+
+.ts-voice-checkbox-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.ts-voice-checkbox-label input {
+  width: 19px;
+  height: 19px;
+  accent-color: #00843d;
+  cursor: pointer;
+}
+
+.ts-voice-checkbox-label input:disabled {
+  cursor: default;
+}
+
+.ts-voice-check-status {
+  font-size: 10px;
+  color: #64736a;
+}
+
+.ts-voice-comment-text {
+  margin: 8px 0 !important;
+  color: #21392a;
+  font-size: 12px !important;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.ts-voice-category {
+  display: inline-block;
+  padding: 3px 7px;
+  background: #edf5ef;
+  color: #145d36;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ts-voice-details {
+  font-size: 10px !important;
+  color: #66786c;
+}
+
+.ts-voice-evidence {
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+.ts-voice-evidence summary {
+  cursor: pointer;
+  color: #087b40;
+  font-weight: 650;
+}
+
+.ts-voice-evidence p {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.ts-voice-guidance,
+.ts-voice-foot,
+.ts-voice-state {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #53675c;
+}
+
+.ts-voice-error {
+  color: #a03427;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .thesync-ai-layout > .thesync-ai-recording,
+  .thesync-ai-layout > .thesync-ai-checklist-panel {
+    grid-column: 1;
+  }
+}
+
+/* =========================================================
+   THESYNC - AI REPORT CONSISTENCY UPDATE
+   Matches existing Completed Defense Comments
+========================================================= */
+
+/* Remove extra outer card appearance */
+.thesync-ai {
+    margin: 26px 0 36px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+/* Exact display order follows the HTML */
+.thesync-ai-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+.thesync-ai-layout > .thesync-ai-panel {
+    order: 0 !important;
+    grid-column: 1 / -1;
+}
+
+/* Same card style as the existing defense comments */
+.thesync-ai-panel {
+    min-width: 0;
+    border: 1px solid #e1e7e4;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(16, 32, 24, 0.03);
+}
+
+/* Checklist card */
+.thesync-ai-checklist-panel {
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Same heading as Completed Defense Comments */
+.thesync-ai-checklist-panel > h3 {
+    min-height: 70px;
+    margin: 0;
+    padding: 17px 21px;
+    display: flex;
+    align-items: center;
+
+    border-bottom: 1px solid #edf0ee;
+    color: #17211c;
+
+    font-size: 15px;
+    font-weight: 750;
+}
+
+/* Checklist instructions */
+.thesync-ai-checklist-panel .ts-voice-guidance {
+    margin: 0;
+    padding: 13px 21px;
+
+    border-bottom: 1px solid #edf0ee;
+
+    color: #8a948e;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* Table container */
+.thesync-ai-checklist-panel .ts-voice-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: none;
+    border-radius: 0;
+}
+
+/* Match completed-defense-comments-table */
+.thesync-ai-checklist-panel .ts-voice-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #ffffff;
+}
+
+/* Same header styling */
+.thesync-ai-checklist-panel .ts-voice-table thead {
+    background: #f8faf9;
+}
+
+.thesync-ai-checklist-panel .ts-voice-table th {
+    padding: 13px 17px;
+    border-bottom: 1px solid #e9eeeb;
+
+    background: #f8faf9;
+    color: #79847e;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: normal;
+}
+
+/* Same body cell styling */
+.thesync-ai-checklist-panel .ts-voice-table td {
+    padding: 15px 17px;
+    border-bottom: 1px solid #eef1ef;
+
+    color: #414d46;
+    font-size: 10px;
+    line-height: 1.6;
+    vertical-align: middle;
+}
+
+/* Row hover and last row */
+.thesync-ai-checklist-panel .ts-voice-table tbody tr:hover {
+    background: #fbfcfb;
+}
+
+.thesync-ai-checklist-panel .ts-voice-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Column widths */
+.thesync-ai-checklist-panel .ts-voice-table th:nth-child(1),
+.thesync-ai-checklist-panel .ts-voice-table td:nth-child(1) {
+    width: 105px;
+    text-align: center;
+}
+
+.thesync-ai-checklist-panel .ts-voice-table th:nth-child(2),
+.thesync-ai-checklist-panel .ts-voice-table td:nth-child(2) {
+    width: 170px;
+    text-align: center;
+}
+
+.thesync-ai-checklist-panel .ts-voice-table th:nth-child(3),
+.thesync-ai-checklist-panel .ts-voice-table td:nth-child(3) {
+    width: auto;
+    text-align: left;
+}
+
+/* Checkboxes */
+.thesync-ai-checklist-panel .ts-voice-checkbox-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.thesync-ai-checklist-panel .ts-voice-checkbox-label input {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: #00843d;
+}
+
+.thesync-ai-checklist-panel .ts-voice-check-status {
+    color: #7b8580;
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+/* Comment text */
+.thesync-ai-checklist-panel .ts-voice-comment-text {
+    margin: 5px 0 !important;
+    color: #354139;
+    font-size: 10px !important;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+/* Subtle labels instead of green badges */
+.thesync-ai-checklist-panel .ts-voice-category {
+    padding: 0;
+    background: transparent;
+    color: #727d77;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* Evidence and additional details */
+.thesync-ai-checklist-panel .ts-voice-details,
+.thesync-ai-checklist-panel .ts-voice-evidence {
+    color: #727d77;
+    font-size: 10px !important;
+    line-height: 1.5;
+}
+
+/* Verification count */
+.thesync-ai-checklist-panel .ts-voice-foot {
+    margin: 0;
+    padding: 13px 21px;
+    border-top: 1px solid #edf0ee;
+
+    color: #65716a;
+    font-size: 10px;
+    text-align: right;
+}
+
+/* Voice Record and Overall Summary */
+.thesync-ai-recording,
+.thesync-ai-summary {
+    padding: 20px 22px;
+}
+
+.thesync-ai-recording h3,
+.thesync-ai-summary h3 {
+    color: #17211c;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.thesync-ai-recording audio {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 12px 0;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+    .thesync-ai {
+        margin-top: 20px;
+    }
+
+    .thesync-ai-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .thesync-ai-checklist-panel .ts-voice-table {
+        min-width: 660px;
+    }
+
+    .thesync-ai-recording,
+    .thesync-ai-summary {
+        padding: 16px;
+    }
+}
+/* =========================================================
+   THESYNC - BOTTOM REPORT ACTION BUTTONS
+========================================================= */
+
+.completed-defense-footer-actions {
+    margin-top: 24px;
+    margin-bottom: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 560px) {
+    .completed-defense-footer-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .completed-defense-footer-actions
+    .completed-defense-transcript-button {
+        width: 100%;
+    }
+}
+/* =========================================================
+   STUDENT - COMPLETED DEFENSE BOTTOM ACTIONS
+========================================================= */
+
+.student-completed-defense-page
+.student-completed-defense-footer-actions {
+    margin-top: 24px;
+    margin-bottom: 12px;
+
+    padding-top: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+
+    .student-completed-defense-page
+    .student-completed-defense-footer-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .student-completed-defense-page
+    .student-completed-defense-transcript-button {
+        width: 100%;
+    }
+
+}
+
+/* =========================================================
+   THESYNC - VOICE COMMENTS TEXT SIZE CONSISTENCY
+   Chairperson / Panelist / Student
+========================================================= */
+
+.ts-voice-page #thesyncVoiceChecklistMount {
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+    color: #35463b;
+}
+
+/* Instructions, comments, status labels and evidence */
+.ts-voice-page #thesyncVoiceChecklistMount :is(
+    p, div, span, td, th, li,
+    strong, small, label, button, a, summary
+) {
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+}
+
+/* Keep table headers and labels bold */
+.ts-voice-page #thesyncVoiceChecklistMount th {
+    font-weight: 700 !important;
+    color: #34483b;
+}
+
+/* Improve spacing between table contents */
+.ts-voice-page #thesyncVoiceChecklistMount td,
+.ts-voice-page #thesyncVoiceChecklistMount th {
+    padding: 12px 14px !important;
+    vertical-align: top;
+}
+
+/* Allow longer comments to wrap */
+.ts-voice-page #thesyncVoiceChecklistMount td,
+.ts-voice-page #thesyncVoiceChecklistMount p {
+    overflow-wrap: anywhere;
+}
+
+/* Keep the verified comments counter readable */
+.ts-voice-page #thesyncVoiceChecklistMount {
+    padding-bottom: 4px;
+}
+
+/* =========================================================
+   THESYNC - CONSISTENT COMMENTS TABLE HEADER
+   Match the style of defensereport3
+========================================================= */
+
+/* Table structure */
+.ts-voice-page #thesyncVoiceChecklistMount .ts-voice-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #ffffff;
+}
+
+/* Same background as Manual Defense Comments */
+.ts-voice-page #thesyncVoiceChecklistMount
+.ts-voice-table thead {
+    background: #f7f9f8;
+}
+
+/* Same column header style as defensereport3 */
+.ts-voice-page #thesyncVoiceChecklistMount
+.ts-voice-table thead th {
+    padding: 12px 10px !important;
+
+    background: #f7f9f8 !important;
+    border-bottom: 1px solid #e6ebe8 !important;
+
+    color: #68736d !important;
+
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+
+    letter-spacing: 0.4px !important;
+    text-transform: uppercase !important;
+
+    vertical-align: middle;
+    white-space: normal;
+}
+
+
+/* =========================================================
+   THESYNC - COMPACT VERIFICATION COLUMNS
+========================================================= */
+
+/* Student checkbox */
+.ts-voice-page #thesyncVoiceChecklistMount
+.ts-voice-table th:nth-child(1),
+.ts-voice-page #thesyncVoiceChecklistMount
+.ts-voice-table td:nth-child(1) {
+    width: 90px !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    text-align: center;
+}
+
+/* Chairperson / Panelist verification */
+.ts-voice-page #thesyncVoiceChecklistMount
+.ts-voice-table th:nth-child(2),
+.ts-voice-page #thesyncVoiceChecklistMount
+.ts-voice-table td:nth-child(2) {
+    width: 150px !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    text-align: center;
+}
+
+/* Give more space to the comment */
+.ts-voice-page #thesyncVoiceChecklistMount
+.ts-voice-table th:nth-child(3),
+.ts-voice-page #thesyncVoiceChecklistMount
+.ts-voice-table td:nth-child(3) {
+    width: auto;
+    text-align: left;
+}
+
+/* Bring checkbox and status text closer */
+.ts-voice-page #thesyncVoiceChecklistMount
+.ts-voice-checkbox-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px !important;
+}
+
+/* =========================================================
+   THESYNC - SMALLER VERIFICATION STATUS LABELS
+========================================================= */
+
+.ts-voice-page #thesyncVoiceChecklistMount
+.ts-voice-checkbox-label .ts-voice-check-status {
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #7b8580;
+}
+
+/* Keep status close to the checkbox */
+.ts-voice-page #thesyncVoiceChecklistMount
+.ts-voice-checkbox-label {
+    gap: 3px !important;
+}
+

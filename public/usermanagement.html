@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<base href="/">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        TheSync - User Management
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="chairperson.css"
+    >
+
+</head>
+
+
+<body class="chairperson-page">
+
+
+    <div class="app-container">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            id="chairpersonSidebar"
+            class="sidebar"
+        >
+
+
+            <div class="sidebar-brand">
+
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                    class="brand-logo"
+                >
+
+
+                <div class="sidebar-brand-text">
+
+                    <span class="brand-text">
+                        TheSync
+                    </span>
+
+                    <span class="brand-system-label">
+                        Research Defense System
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="closeSidebarBtn"
+                    class="sidebar-close-btn"
+                    aria-label="Close navigation"
+                >
+                    ×
+                </button>
+
+
+            </div>
+
+
+
+            <nav class="sidebar-nav">
+
+
+                <div class="sidebar-section-label">
+                    Workspace
+                </div>
+
+
+                <a
+                    href="chairpersondb.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="home.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="chairpersonmanuscript.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="group.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Research Groups
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="chairpersontemplate.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="template.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Template
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="chairpersonarchive.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="archive.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Repository
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="chairpersonannouncement.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="announcement.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Announcements
+                    </span>
+
+                </a>
+
+
+
+                <div class="sidebar-section-label management-label">
+                    Management
+                </div>
+
+
+                <a
+                    href="usermanagement.html"
+                    class="nav-item active"
+                >
+
+                    <img
+                        src="usermanagement.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        User Management
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="chairpersonapproval.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="panelistapproval.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Panelist Approval
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="chairpersonprofile.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="settings.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Profile
+                    </span>
+
+                </a>
+
+
+            </nav>
+
+
+
+            <div class="sidebar-bottom">
+
+
+                <a
+                    href="#"
+                    id="openLogoutModal"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="logout.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Logout
+                    </span>
+
+                </a>
+
+
+            </div>
+
+
+        </aside>
+
+
+
+        <!-- =====================================================
+             MOBILE BACKDROP
+        ====================================================== -->
+
+        <div
+            id="sidebarBackdrop"
+            class="sidebar-backdrop"
+        ></div>
+
+
+
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <header class="top-header">
+
+
+                <div class="top-header-left">
+
+
+                    <button
+                        type="button"
+                        id="openSidebarBtn"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div class="header-page-info">
+
+                        <strong>
+                            User Management
+                        </strong>
+
+                        <span>
+                            Account Administration
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="user-profile-pill">
+
+
+                    <div class="user-info">
+
+
+                        <span
+                            id="chairpersonName"
+                            class="user-name"
+                        >
+                            Chairperson
+                        </span>
+
+
+                        <span
+                            id="chairpersonRole"
+                            class="user-role"
+                        >
+                            Chairperson
+                        </span>
+
+
+                    </div>
+
+
+                    <img
+                        id="profileAvatar"
+                        src="/user-avatar.png"
+                        alt="User Profile"
+                        class="profile-avatar"
+                    >
+
+
+                </div>
+
+
+            </header>
+
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <div class="content-wrapper">
+
+
+                <!-- ===============================================
+                     PAGE HEADING
+                ================================================ -->
+
+                <div class="user-management-page-heading">
+
+
+                    <div class="user-management-heading-main">
+
+
+                        <span class="page-heading-label">
+                            Account Administration
+                        </span>
+
+
+                        <h1 class="page-title">
+                            User Management
+                        </h1>
+
+
+                        <p class="page-description">
+                            Review department user counts and
+                            manage Chairperson accounts available
+                            within your administrative scope.
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ===============================================
+                     SUMMARY
+                ================================================ -->
+
+                <div class="user-management-summary-grid">
+
+
+                    <article class="user-management-summary-card">
+
+
+                        <span class="user-management-summary-label">
+                            Departments
+                        </span>
+
+
+                        <strong
+                            id="summaryDepartmentCount"
+                            class="user-management-summary-value"
+                        >
+                            —
+                        </strong>
+
+
+                        <span class="user-management-summary-caption">
+                            Departments currently visible
+                            to your account.
+                        </span>
+
+
+                    </article>
+
+
+
+                    <article class="user-management-summary-card">
+
+
+                        <span class="user-management-summary-label">
+                            Students
+                        </span>
+
+
+                        <strong
+                            id="summaryStudentCount"
+                            class="user-management-summary-value"
+                        >
+                            —
+                        </strong>
+
+
+                        <span class="user-management-summary-caption">
+                            Registered students across
+                            your visible departments.
+                        </span>
+
+
+                    </article>
+
+
+
+                    <article class="user-management-summary-card">
+
+
+                        <span class="user-management-summary-label">
+                            Panelists
+                        </span>
+
+
+                        <strong
+                            id="summaryPanelistCount"
+                            class="user-management-summary-value"
+                        >
+                            —
+                        </strong>
+
+
+                        <span class="user-management-summary-caption">
+                            Registered Panelists across
+                            your visible departments.
+                        </span>
+
+
+                    </article>
+
+
+                </div>
+
+
+
+                <!-- ===============================================
+                     DEPARTMENTS
+                ================================================ -->
+
+                <section class="user-management-card">
+
+
+                    <div class="user-management-card-header">
+
+
+                        <div class="user-management-card-heading">
+
+
+                            <h2>
+                                Department Users
+                            </h2>
+
+
+                            <p>
+                                Open a department to review its
+                                Student and Panelist accounts.
+                            </p>
+
+
+                        </div>
+
+
+                        <span
+                            id="departmentCountBadge"
+                            class="status-badge status-neutral"
+                        >
+                            Loading
+                        </span>
+
+
+                    </div>
+
+
+
+                    <div class="table-scroll">
+
+
+                        <table class="user-management-department-table">
+
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Department
+                                    </th>
+
+                                    <th>
+                                        Students
+                                    </th>
+
+                                    <th>
+                                        Panelists
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+
+                            <tbody id="departmentMetricsBody">
+
+
+                                <tr>
+
+                                    <td
+                                        colspan="4"
+                                        class="user-management-state"
+                                    >
+                                        Loading department users...
+                                    </td>
+
+                                </tr>
+
+
+                            </tbody>
+
+
+                        </table>
+
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- ===============================================
+                     CHAIRPERSON DIRECTORY
+                ================================================ -->
+
+                <section class="user-management-card">
+
+
+                    <div class="user-management-card-header">
+
+
+                        <div class="user-management-card-heading">
+
+
+                            <h2>
+                                Chairperson Accounts
+                            </h2>
+
+
+                            <p>
+                                View Chairperson accounts registered
+                                in the system.
+                            </p>
+
+
+                        </div>
+
+
+                        <div>
+
+
+                            <span
+                                id="chairpersonCountBadge"
+                                class="status-badge status-neutral"
+                            >
+                                Loading
+                            </span>
+
+
+                            <div
+                                id="chairpersonPermissionNote"
+                                class="user-management-rd-note"
+                            ></div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="table-scroll">
+
+
+                        <table class="user-management-chair-table">
+
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Chairperson
+                                    </th>
+
+                                    <th>
+                                        Department
+                                    </th>
+
+                                    <th>
+                                        Email
+                                    </th>
+
+                                    <th>
+                                        Actions
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+
+                            <tbody id="chairpersonsListBody">
+
+
+                                <tr>
+
+                                    <td
+                                        colspan="4"
+                                        class="user-management-state"
+                                    >
+                                        Loading Chairperson accounts...
+                                    </td>
+
+                                </tr>
+
+
+                            </tbody>
+
+
+                        </table>
+
+
+                    </div>
+
+
+                </section>
+
+
+            </div>
+
+
+        </main>
+
+
+    </div>
+
+
+
+    <!-- =========================================================
+         DELETE MODAL
+    ========================================================== -->
+
+    <div
+        id="deleteModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+
+        <div class="modal-card">
+
+
+            <div class="modal-icon">
+                !
+            </div>
+
+
+            <h2 class="modal-message">
+                Delete this Chairperson account?
+            </h2>
+
+
+            <p class="modal-description">
+                This account will be permanently removed
+                from the system.
+            </p>
+
+
+            <div
+                id="deleteUserName"
+                class="user-management-delete-name"
+            >
+                Selected Chairperson
+            </div>
+
+
+            <div class="modal-action-row">
+
+
+                <button
+                    id="cancelDelete"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmDelete"
+                    type="button"
+                    class="btn-modal-action btn-modal-danger"
+                >
+                    Delete
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div
+        id="logoutModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+
+        <div class="logout-modal-card">
+
+
+            <div class="logout-modal-icon">
+                ↗
+            </div>
+
+
+            <h2 class="modal-message">
+                Log out of TheSync?
+            </h2>
+
+
+            <p class="logout-modal-description">
+                You will need to sign in again
+                to access your Chairperson workspace.
+            </p>
+
+
+            <div class="modal-action-row">
+
+
+                <button
+                    id="cancelLogout"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmLogout"
+                    type="button"
+                    class="btn-modal-action btn-modal-danger"
+                >
+                    Log Out
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div
+        id="popupNotif"
+        class="popup-notif"
+        aria-live="polite"
+    ></div>
+
+
+
+    <script>
+
+        /* =========================================================
+           DEPARTMENTS
+        ========================================================= */
+
+        const departmentNames = {
+
+            SIT:
+                "School of Information Technology",
+
+            SABM:
+                "School of Accountancy and Business Management",
+
+            SPHS:
+                "School of Psychology and Human Services",
+
+            STE:
+                "School of Teacher Education",
+
+            STHM:
+                "School of Tourism and Hospitality Management",
+
+            RD:
+                "Research Department"
+
+        };
+
+
+        const departmentPages = {
+
+            SIT:
+                "usermanagementIT.html",
+
+            SABM:
+                "usermanagementSABM.html",
+
+            SPHS:
+                "usermanagementSPHS.html",
+
+            STE:
+                "usermanagementSTE.html",
+
+            STHM:
+                "usermanagementSTHM.html"
+
+        };
+
+
+        const schoolDepartments = [
+            "SABM",
+            "SIT",
+            "SPHS",
+            "STE",
+            "STHM"
+        ];
+
+
+
+        /* =========================================================
+           STATE
+        ========================================================= */
+
+let loggedInDepartment =
+    "";
+
+let loggedInUserId =
+    null;
+
+
+        let userIdToDelete =
+            null;
+
+
+        let userTypeToDelete =
+            null;
+
+
+        let userNameToDelete =
+            "";
+
+
+        let notificationTimeout =
+            null;
+
+
+
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+        const departmentMetricsBody =
+            document.getElementById(
+                "departmentMetricsBody"
+            );
+
+
+        const chairpersonsListBody =
+            document.getElementById(
+                "chairpersonsListBody"
+            );
+
+
+        const deleteModalOverlay =
+            document.getElementById(
+                "deleteModalOverlay"
+            );
+
+
+        const deleteUserName =
+            document.getElementById(
+                "deleteUserName"
+            );
+
+
+        const confirmDeleteBtn =
+            document.getElementById(
+                "confirmDelete"
+            );
+
+
+
+        /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+        function showNotification(
+            message,
+            type = "info"
+        ) {
+
+            const popup =
+                document.getElementById(
+                    "popupNotif"
+                );
+
+
+            clearTimeout(
+                notificationTimeout
+            );
+
+
+            popup.textContent =
+                message;
+
+
+            popup.className =
+                "popup-notif";
+
+
+            if (
+                type === "success"
+            ) {
+
+                popup.classList.add(
+                    "popup-success"
+                );
+
+            }
+
+            else if (
+                type === "error"
+            ) {
+
+                popup.classList.add(
+                    "popup-error"
+                );
+
+            }
+
+            else {
+
+                popup.classList.add(
+                    "popup-info"
+                );
+
+            }
+
+
+            popup.style.display =
+                "block";
+
+
+            notificationTimeout =
+                setTimeout(
+                    function () {
+
+                        popup.style.display =
+                            "none";
+
+                    },
+                    3000
+                );
+
+        }
+
+
+
+        /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+        const sidebar =
+            document.getElementById(
+                "chairpersonSidebar"
+            );
+
+
+        const sidebarBackdrop =
+            document.getElementById(
+                "sidebarBackdrop"
+            );
+
+
+        function openSidebar() {
+
+            sidebar.classList.add(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.remove(
+                "show"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "openSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                openSidebar
+            );
+
+
+        document
+            .getElementById(
+                "closeSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                closeSidebar
+            );
+
+
+        sidebarBackdrop.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (
+                    event.key ===
+                    "Escape"
+                ) {
+
+                    closeSidebar();
+
+
+                    if (
+                        !deleteModalOverlay.classList.contains(
+                            "hidden"
+                        )
+                    ) {
+
+                        closeDeleteModal();
+
+                    }
+
+                }
+
+            }
+        );
+
+
+
+        /* =========================================================
+           PROFILE
+        ========================================================= */
+
+        async function loadProfile() {
+
+            const response =
+                await fetch(
+                    "/chairperson/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            if (
+                response.status === 401 ||
+                response.status === 403
+            ) {
+
+                window.location.replace(
+                    "/login.html"
+                );
+
+
+                throw new Error(
+                    "Unauthorized."
+                );
+
+            }
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Failed to load Chairperson profile."
+                );
+
+            }
+
+
+            const data =
+                await response.json();
+
+
+            loggedInDepartment =
+                data.department ||
+                "";
+
+loggedInUserId =
+    data.id
+        ? Number(data.id)
+        : null;
+            document
+                .getElementById(
+                    "chairpersonName"
+                )
+                .textContent =
+                    `${
+                        data.first_name ||
+                        ""
+                    } ${
+                        data.last_name ||
+                        ""
+                    }`
+                        .trim() ||
+                    "Chairperson";
+
+
+            document
+                .getElementById(
+                    "chairpersonRole"
+                )
+                .textContent =
+                    `${
+                        data.department ||
+                        ""
+                    } • ${
+                        data.role ||
+                        "Chairperson"
+                    }`;
+
+
+            const avatar =
+                document.getElementById(
+                    "profileAvatar"
+                );
+
+
+            avatar.src =
+                data.profile_pic
+                    ? `/uploads/${
+                        data.profile_pic
+                    }`
+                    : "/user-avatar.png";
+
+
+            avatar.onerror =
+                function () {
+
+                    this.onerror =
+                        null;
+
+
+                    this.src =
+                        "/user-avatar.png";
+
+                };
+
+        }
+
+
+
+        /* =========================================================
+           PAGE SHOW SESSION CHECK
+        ========================================================= */
+
+        window.addEventListener(
+            "pageshow",
+            function () {
+
+                fetch(
+                    "/chairperson/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                )
+                    .then(response => {
+
+                        if (
+                            response.status === 401 ||
+                            response.status === 403
+                        ) {
+
+                            window.location.replace(
+                                "/login.html"
+                            );
+
+
+                            return null;
+
+                        }
+
+
+                        if (!response.ok) {
+
+                            throw new Error(
+                                "Session check failed."
+                            );
+
+                        }
+
+
+                        return response.json();
+
+                    })
+                    .catch(error => {
+
+                        console.error(
+                            "SESSION CHECK ERROR:",
+                            error
+                        );
+
+
+                        window.location.replace(
+                            "/login.html"
+                        );
+
+                    });
+
+            }
+        );
+
+
+
+        /* =========================================================
+           CREATE DEPARTMENT ROW
+        ========================================================= */
+
+        function createDepartmentRow(
+            code,
+            metrics
+        ) {
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+
+            /* DEPARTMENT */
+
+            const departmentCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const departmentWrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            departmentWrapper.className =
+                "user-management-department";
+
+
+            const codeBadge =
+                document.createElement(
+                    "span"
+                );
+
+
+            codeBadge.className =
+                "user-management-department-code";
+
+
+            codeBadge.textContent =
+                code;
+
+
+            const name =
+                document.createElement(
+                    "span"
+                );
+
+
+            name.className =
+                "user-management-department-name";
+
+
+            name.textContent =
+                departmentNames[
+                    code
+                ] ||
+                code;
+
+
+            departmentWrapper.appendChild(
+                codeBadge
+            );
+
+
+            departmentWrapper.appendChild(
+                name
+            );
+
+
+            departmentCell.appendChild(
+                departmentWrapper
+            );
+
+
+
+            /* STUDENTS */
+
+            const studentCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            studentCell.className =
+                "user-management-metric";
+
+
+            studentCell.textContent =
+                Number(
+                    metrics.students
+                ) || 0;
+
+
+
+            /* PANELISTS */
+
+            const panelistCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            panelistCell.className =
+                "user-management-metric";
+
+
+            panelistCell.textContent =
+                Number(
+                    metrics.panelists
+                ) || 0;
+
+
+
+            /* ACTION */
+
+            const actionCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            actionCell.className =
+                "action-btn-cell";
+
+
+            const page =
+                departmentPages[
+                    code
+                ];
+
+
+            if (page) {
+
+                const viewButton =
+                    document.createElement(
+                        "a"
+                    );
+
+
+                viewButton.href =
+                    page;
+
+
+                viewButton.className =
+                    "user-management-view-button";
+
+
+                viewButton.textContent =
+                    "View Users";
+
+
+                actionCell.appendChild(
+                    viewButton
+                );
+
+            }
+
+
+
+            row.appendChild(
+                departmentCell
+            );
+
+
+            row.appendChild(
+                studentCell
+            );
+
+
+            row.appendChild(
+                panelistCell
+            );
+
+
+            row.appendChild(
+                actionCell
+            );
+
+
+            return row;
+
+        }
+
+
+
+        /* =========================================================
+           CREATE CHAIRPERSON ROW
+        ========================================================= */
+
+        function createChairpersonRow(
+            chairperson
+        ) {
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+
+            /* PERSON */
+
+            const personCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const personWrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            personWrapper.className =
+                "user-management-person";
+
+
+            const avatar =
+                document.createElement(
+                    "img"
+                );
+
+
+            avatar.className =
+                "user-management-avatar";
+
+
+            avatar.alt =
+                "Chairperson profile";
+
+
+            avatar.src =
+                chairperson.profile_pic
+                    ? `/uploads/${
+                        chairperson.profile_pic
+                    }`
+                    : "/user-avatar.png";
+
+
+            avatar.onerror =
+                function () {
+
+                    this.onerror =
+                        null;
+
+
+                    this.src =
+                        "/user-avatar.png";
+
+                };
+
+
+            const personDetails =
+                document.createElement(
+                    "div"
+                );
+
+
+            personDetails.className =
+                "user-management-person-details";
+
+
+            const fullName =
+                [
+                    chairperson.first_name,
+                    chairperson.middle_initial,
+                    chairperson.last_name
+                ]
+                    .filter(Boolean)
+                    .join(" ")
+                    .trim();
+
+
+            const name =
+                document.createElement(
+                    "span"
+                );
+
+
+            name.className =
+                "user-management-person-name";
+
+
+            name.textContent =
+                fullName ||
+                "Unknown Chairperson";
+
+
+            const caption =
+                document.createElement(
+                    "span"
+                );
+
+
+            caption.className =
+                "user-management-person-caption";
+
+
+            caption.textContent =
+                "Chairperson account";
+
+
+            personDetails.appendChild(
+                name
+            );
+
+
+            personDetails.appendChild(
+                caption
+            );
+
+
+            personWrapper.appendChild(
+                avatar
+            );
+
+
+            personWrapper.appendChild(
+                personDetails
+            );
+
+
+            personCell.appendChild(
+                personWrapper
+            );
+
+
+
+            /* DEPARTMENT */
+
+            const departmentCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const departmentWrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            departmentWrapper.className =
+                "user-management-chair-department";
+
+
+            const code =
+                document.createElement(
+                    "span"
+                );
+
+
+            code.className =
+                "user-management-chair-code";
+
+
+            code.textContent =
+                chairperson.department ||
+                "—";
+
+
+            const departmentName =
+                document.createElement(
+                    "span"
+                );
+
+
+            departmentName.className =
+                "user-management-chair-department-name";
+
+
+            departmentName.textContent =
+                departmentNames[
+                    chairperson.department
+                ] ||
+                chairperson.department ||
+                "Unknown Department";
+
+
+            departmentWrapper.appendChild(
+                code
+            );
+
+
+            departmentWrapper.appendChild(
+                departmentName
+            );
+
+
+            departmentCell.appendChild(
+                departmentWrapper
+            );
+
+
+
+            /* EMAIL */
+
+            const emailCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            emailCell.className =
+                "user-management-email";
+
+
+            emailCell.textContent =
+                chairperson.email ||
+                "—";
+
+
+
+            /* ACTION */
+
+            const actionCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            actionCell.className =
+                "action-btn-cell";
+
+
+            if (
+    loggedInDepartment ===
+    "RD"
+) {
+
+    const isCurrentUser =
+        Number(chairperson.id) ===
+        Number(loggedInUserId);
+
+
+    if (isCurrentUser) {
+
+    const currentAccount =
+        document.createElement("div");
+
+    currentAccount.className =
+        "user-management-current-account";
+
+
+    const statusIcon =
+        document.createElement("span");
+
+    statusIcon.className =
+        "user-management-current-account-icon";
+
+    statusIcon.innerHTML = `
+        <svg
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            aria-hidden="true"
+        >
+            <path
+                d="M20 6L9 17l-5-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+        </svg>
+    `;
+
+
+    const statusContent =
+        document.createElement("div");
+
+    statusContent.className =
+        "user-management-current-account-content";
+
+
+    const statusTitle =
+        document.createElement("span");
+
+    statusTitle.className =
+        "user-management-current-account-title";
+
+    statusTitle.textContent =
+        "Your Account";
+
+
+    const statusCaption =
+        document.createElement("span");
+
+    statusCaption.className =
+        "user-management-current-account-caption";
+
+    statusCaption.textContent =
+        "Currently signed in";
+
+
+    statusContent.appendChild(
+        statusTitle
+    );
+
+    statusContent.appendChild(
+        statusCaption
+    );
+
+
+    currentAccount.appendChild(
+        statusIcon
+    );
+
+    currentAccount.appendChild(
+        statusContent
+    );
+
+
+    currentAccount.title =
+        "This is your currently signed-in account.";
+
+    actionCell.appendChild(
+        currentAccount
+    );
+}
+
+    else {
+
+        const actions =
+            document.createElement(
+                "div"
+            );
+
+
+        actions.className =
+            "user-management-actions";
+
+
+
+        /* EDIT */
+
+        const editButton =
+            document.createElement(
+                "a"
+            );
+
+
+        editButton.className =
+            "user-management-edit-button";
+
+
+        editButton.href =
+            `usermanagementchairpersonedit.html?id=${
+                encodeURIComponent(
+                    chairperson.id
+                )
+            }`;
+
+
+        editButton.textContent =
+            "Edit";
+
+
+
+        /* DELETE */
+
+        const deleteButton =
+            document.createElement(
+                "button"
+            );
+
+
+        deleteButton.type =
+            "button";
+
+
+        deleteButton.className =
+            "user-management-delete-button";
+
+
+        deleteButton.textContent =
+            "Delete";
+
+
+        deleteButton.addEventListener(
+            "click",
+            function () {
+
+                openDeleteModal(
+                    chairperson.id,
+                    "Chairperson",
+                    fullName ||
+                    "Selected Chairperson"
+                );
+
+            }
+        );
+
+
+        actions.appendChild(
+            editButton
+        );
+
+
+        actions.appendChild(
+            deleteButton
+        );
+
+
+        actionCell.appendChild(
+            actions
+        );
+
+    }
+
+}
+
+
+            row.appendChild(
+                personCell
+            );
+
+
+            row.appendChild(
+                departmentCell
+            );
+
+
+            row.appendChild(
+                emailCell
+            );
+
+
+            row.appendChild(
+                actionCell
+            );
+
+
+            return row;
+
+        }
+
+
+
+        /* =========================================================
+           LOAD USER MANAGEMENT
+        ========================================================= */
+
+        async function loadUserManagement() {
+
+            departmentMetricsBody.innerHTML =
+                `
+                    <tr>
+                        <td
+                            colspan="4"
+                            class="user-management-state"
+                        >
+                            Loading department users...
+                        </td>
+                    </tr>
+                `;
+
+
+            chairpersonsListBody.innerHTML =
+                `
+                    <tr>
+                        <td
+                            colspan="4"
+                            class="user-management-state"
+                        >
+                            Loading Chairperson accounts...
+                        </td>
+                    </tr>
+                `;
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/chairperson/user-management-data",
+                        {
+                            credentials:
+                                "include",
+
+                            cache:
+                                "no-store"
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (
+                    response.status === 401 ||
+                    response.status === 403
+                ) {
+
+                    window.location.replace(
+                        "/login.html"
+                    );
+
+
+                    return;
+
+                }
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message ||
+                        "Failed to load User Management data."
+                    );
+
+                }
+
+
+
+                /* =====================================
+                   DEPARTMENTS
+                ====================================== */
+
+                const departments =
+                    loggedInDepartment ===
+                        "RD"
+                        ? schoolDepartments
+                        : schoolDepartments.includes(
+                            loggedInDepartment
+                        )
+                            ? [
+                                loggedInDepartment
+                            ]
+                            : [];
+
+
+                const departmentMap =
+                    {};
+
+
+                const serverDepartments =
+                    Array.isArray(
+                        data.departments
+                    )
+                        ? data.departments
+                        : [];
+
+
+                serverDepartments.forEach(
+                    item => {
+
+                        if (
+                            item &&
+                            item.department
+                        ) {
+
+                            departmentMap[
+                                item.department
+                            ] =
+                                item;
+
+                        }
+
+                    }
+                );
+
+
+                departmentMetricsBody.innerHTML =
+                    "";
+
+
+                let totalStudents =
+                    0;
+
+
+                let totalPanelists =
+                    0;
+
+
+                departments.forEach(
+                    code => {
+
+                        const metrics =
+                            departmentMap[
+                                code
+                            ] ||
+                            {
+                                students:
+                                    0,
+
+                                panelists:
+                                    0
+                            };
+
+
+                        const students =
+                            Number(
+                                metrics.students
+                            ) || 0;
+
+
+                        const panelists =
+                            Number(
+                                metrics.panelists
+                            ) || 0;
+
+
+                        totalStudents +=
+                            students;
+
+
+                        totalPanelists +=
+                            panelists;
+
+
+                        departmentMetricsBody.appendChild(
+                            createDepartmentRow(
+                                code,
+                                {
+                                    students:
+                                        students,
+
+                                    panelists:
+                                        panelists
+                                }
+                            )
+                        );
+
+                    }
+                );
+
+
+                if (
+                    departments.length ===
+                    0
+                ) {
+
+                    departmentMetricsBody.innerHTML =
+                        `
+                            <tr>
+                                <td
+                                    colspan="4"
+                                    class="user-management-state"
+                                >
+                                    No departments are available for this account.
+                                </td>
+                            </tr>
+                        `;
+
+                }
+
+
+                document
+                    .getElementById(
+                        "departmentCountBadge"
+                    )
+                    .textContent =
+                        `${departments.length} ${
+                            departments.length === 1
+                                ? "Department"
+                                : "Departments"
+                        }`;
+
+
+                document
+                    .getElementById(
+                        "summaryDepartmentCount"
+                    )
+                    .textContent =
+                        departments.length;
+
+
+                document
+                    .getElementById(
+                        "summaryStudentCount"
+                    )
+                    .textContent =
+                        totalStudents;
+
+
+                document
+                    .getElementById(
+                        "summaryPanelistCount"
+                    )
+                    .textContent =
+                        totalPanelists;
+
+
+
+                /* =====================================
+                   CHAIRPERSONS
+                ====================================== */
+
+                const chairpersons =
+                    Array.isArray(
+                        data.chairpersons
+                    )
+                        ? data.chairpersons
+                        : [];
+
+
+                chairpersonsListBody.innerHTML =
+                    "";
+
+
+                document
+                    .getElementById(
+                        "chairpersonCountBadge"
+                    )
+                    .textContent =
+                        `${chairpersons.length} ${
+                            chairpersons.length === 1
+                                ? "Chairperson"
+                                : "Chairpersons"
+                        }`;
+
+
+                const permissionNote =
+                    document.getElementById(
+                        "chairpersonPermissionNote"
+                    );
+
+
+                if (
+                    loggedInDepartment ===
+                    "RD"
+                ) {
+
+                    permissionNote.textContent =
+                        "RD can edit and delete Chairperson accounts.";
+
+                }
+
+                else {
+
+                    permissionNote.textContent =
+                        "Chairperson accounts are view-only.";
+
+                }
+
+
+                if (
+                    chairpersons.length ===
+                    0
+                ) {
+
+                    chairpersonsListBody.innerHTML =
+                        `
+                            <tr>
+                                <td
+                                    colspan="4"
+                                    class="user-management-state"
+                                >
+                                    No Chairperson accounts found.
+                                </td>
+                            </tr>
+                        `;
+
+
+                    return;
+
+                }
+
+
+                chairpersons.forEach(
+                    chairperson => {
+
+                        chairpersonsListBody.appendChild(
+                            createChairpersonRow(
+                                chairperson
+                            )
+                        );
+
+                    }
+                );
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "USER MANAGEMENT ERROR:",
+                    error
+                );
+
+
+                document
+                    .getElementById(
+                        "departmentCountBadge"
+                    )
+                    .textContent =
+                        "Unavailable";
+
+
+                document
+                    .getElementById(
+                        "departmentCountBadge"
+                    )
+                    .className =
+                        "status-badge status-danger";
+
+
+                document
+                    .getElementById(
+                        "chairpersonCountBadge"
+                    )
+                    .textContent =
+                        "Unavailable";
+
+
+                document
+                    .getElementById(
+                        "chairpersonCountBadge"
+                    )
+                    .className =
+                        "status-badge status-danger";
+
+
+                departmentMetricsBody.innerHTML =
+                    `
+                        <tr>
+                            <td
+                                colspan="4"
+                                class="user-management-state"
+                            >
+                                Unable to load department user counts.
+                            </td>
+                        </tr>
+                    `;
+
+
+                chairpersonsListBody.innerHTML =
+                    `
+                        <tr>
+                            <td
+                                colspan="4"
+                                class="user-management-state"
+                            >
+                                Unable to load Chairperson accounts.
+                            </td>
+                        </tr>
+                    `;
+
+
+                showNotification(
+                    "Unable to load User Management data.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+
+        /* =========================================================
+           DELETE MODAL
+        ========================================================= */
+
+        function openDeleteModal(
+            id,
+            type,
+            name
+        ) {
+
+            /*
+             * Preserve the exact type value
+             * expected by the current route.
+             */
+            userIdToDelete =
+                id;
+
+
+            userTypeToDelete =
+                type;
+
+
+            userNameToDelete =
+                name;
+
+
+            deleteUserName.textContent =
+                name;
+
+
+            deleteModalOverlay.classList.remove(
+                "hidden"
+            );
+
+        }
+
+
+        function closeDeleteModal() {
+
+            userIdToDelete =
+                null;
+
+
+            userTypeToDelete =
+                null;
+
+
+            userNameToDelete =
+                "";
+
+
+            deleteUserName.textContent =
+                "Selected Chairperson";
+
+
+            deleteModalOverlay.classList.add(
+                "hidden"
+            );
+
+
+            confirmDeleteBtn.disabled =
+                false;
+
+
+            confirmDeleteBtn.textContent =
+                "Delete";
+
+        }
+
+
+        document
+            .getElementById(
+                "cancelDelete"
+            )
+            .addEventListener(
+                "click",
+                closeDeleteModal
+            );
+
+
+        deleteModalOverlay.addEventListener(
+            "click",
+            function (event) {
+
+                if (
+                    event.target ===
+                    deleteModalOverlay
+                ) {
+
+                    closeDeleteModal();
+
+                }
+
+            }
+        );
+
+
+
+        /* =========================================================
+           DELETE USER
+        ========================================================= */
+
+        confirmDeleteBtn.addEventListener(
+            "click",
+            async function () {
+
+                if (
+                    !userIdToDelete ||
+                    !userTypeToDelete
+                ) {
+
+                    return;
+
+                }
+
+
+                /*
+                 * Extra frontend restriction.
+                 * Backend must remain the real
+                 * authorization layer.
+                 */
+                if (
+                    loggedInDepartment !==
+                    "RD"
+                ) {
+
+                    closeDeleteModal();
+
+
+                    showNotification(
+                        "Only the Research Department can delete Chairperson accounts.",
+                        "error"
+                    );
+
+
+                    return;
+
+                }
+
+
+                const id =
+                    userIdToDelete;
+
+
+                const type =
+                    userTypeToDelete;
+
+
+                confirmDeleteBtn.disabled =
+                    true;
+
+
+                confirmDeleteBtn.textContent =
+                    "Deleting...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            `/api/users/${
+                                encodeURIComponent(
+                                    type
+                                )
+                            }/${
+                                encodeURIComponent(
+                                    id
+                                )
+                            }/delete`,
+                            {
+                                method:
+                                    "DELETE",
+
+                                credentials:
+                                    "include"
+                            }
+                        );
+
+
+                    if (
+                        response.status === 401 ||
+                        response.status === 403
+                    ) {
+
+                        window.location.replace(
+                            "/login.html"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    let result =
+                        {};
+
+
+                    try {
+
+                        result =
+                            await response.json();
+
+                    }
+
+                    catch {
+
+                        result =
+                            {};
+
+                    }
+
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            result.message ||
+                            "Failed to delete Chairperson account."
+                        );
+
+                    }
+
+
+                    closeDeleteModal();
+
+
+                    showNotification(
+                        "Chairperson account deleted successfully.",
+                        "success"
+                    );
+
+
+                    await loadUserManagement();
+
+                }
+
+                catch (error) {
+
+                    console.error(
+                        "DELETE CHAIRPERSON ERROR:",
+                        error
+                    );
+
+
+                    showNotification(
+                        error.message ||
+                        "Unable to delete Chairperson account.",
+                        "error"
+                    );
+
+
+                    confirmDeleteBtn.disabled =
+                        false;
+
+
+                    confirmDeleteBtn.textContent =
+                        "Delete";
+
+                }
+
+            }
+        );
+
+
+
+        /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+        const logoutModal =
+            document.getElementById(
+                "logoutModalOverlay"
+            );
+
+
+        document
+            .getElementById(
+                "openLogoutModal"
+            )
+            .addEventListener(
+                "click",
+                function (event) {
+
+                    event.preventDefault();
+
+
+                    logoutModal.classList.remove(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "cancelLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "confirmLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.href =
+                        "/logout";
+
+                }
+            );
+
+
+        logoutModal.addEventListener(
+            "click",
+            function (event) {
+
+                if (
+                    event.target ===
+                    logoutModal
+                ) {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+
+        /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+async function initializePage() {
+
+    try {
+
+        await loadProfile();
+
+
+        await loadUserManagement();
+
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        if (
+            params.get("error") ===
+            "self-management"
+        ) {
+
+            showNotification(
+                "You cannot edit your own account through User Management. Use Settings instead.",
+                "error"
+            );
+
+
+            window.history.replaceState(
+                {},
+                document.title,
+                "usermanagement.html"
+            );
+
+        }
+
+    }
+
+    catch (error) {
+
+                console.error(
+                    "USER MANAGEMENT PAGE ERROR:",
+                    error
+                );
+
+
+                showNotification(
+                    "Unable to load the User Management page.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        initializePage();
+
+    </script>
+
+
+</body>
+
+</html>

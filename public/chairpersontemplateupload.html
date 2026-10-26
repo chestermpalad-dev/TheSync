@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/" />
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TheSync - Chairperson Upload Template</title>
+
+    <link rel="stylesheet" href="chairperson.css" />
+  </head>
+
+  <body class="chairperson-page">
+    <div class="app-container">
+      <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+      <aside id="chairpersonSidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <img src="logo.png" alt="TheSync Logo" class="brand-logo" />
+
+          <div class="sidebar-brand-text">
+            <span class="brand-text"> TheSync </span>
+
+            <span class="brand-system-label"> Research Defense System </span>
+          </div>
+
+          <button
+            type="button"
+            id="closeSidebarBtn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation"
+          >
+            ×
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Workspace</div>
+
+          <a href="chairpersondb.html" class="nav-item">
+            <img src="home.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Dashboard </span>
+          </a>
+
+          <a href="chairpersonmanuscript.html" class="nav-item">
+            <img src="group.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Research Groups </span>
+          </a>
+
+          <a href="chairpersontemplate.html" class="nav-item active">
+            <img src="template.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Template </span>
+          </a>
+
+          <a href="chairpersonarchive.html" class="nav-item">
+            <img src="archive.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Repository </span>
+          </a>
+
+          <a href="chairpersonannouncement.html" class="nav-item">
+            <img src="announcement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Announcements </span>
+          </a>
+
+          <div class="sidebar-section-label management-label">Management</div>
+
+          <a href="usermanagement.html" class="nav-item">
+            <img src="usermanagement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> User Management </span>
+          </a>
+
+          <a href="chairpersonapproval.html" class="nav-item">
+            <img src="panelistapproval.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Panelist Approval </span>
+          </a>
+
+          <a href="chairpersonprofile.html" class="nav-item">
+            <img src="settings.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Profile </span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#" id="openLogoutModal" class="nav-item">
+            <img src="logout.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Logout </span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- =====================================================
+             MOBILE SIDEBAR BACKDROP
+        ====================================================== -->
+
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+      <main class="main-content">
+        <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+        <header class="top-header">
+          <div class="top-header-left">
+            <button
+              type="button"
+              id="openSidebarBtn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation"
+            >
+              ☰
+            </button>
+
+            <div class="header-page-info">
+              <strong> Upload Template </strong>
+
+              <span> Template Library </span>
+            </div>
+          </div>
+
+          <div class="user-profile-pill">
+            <div class="user-info">
+              <span id="chairpersonName" class="user-name"> Chairperson </span>
+
+              <span id="chairpersonRole" class="user-role"> Chairperson </span>
+            </div>
+
+            <img
+              id="profileAvatar"
+              src="/user-avatar.png"
+              alt="User Profile"
+              class="profile-avatar"
+            />
+          </div>
+        </header>
+
+        <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+        <div class="content-wrapper">
+          <!-- ===============================================
+                     BACK
+                ================================================ -->
+
+          <div class="template-upload-toolbar">
+            <button
+              type="button"
+              id="backToTemplatesBtn"
+              class="template-upload-back-button"
+            >
+              ← Back to Department Templates
+            </button>
+          </div>
+
+          <!-- ===============================================
+                     HEADING
+                ================================================ -->
+
+          <div class="template-upload-page-heading">
+            <span
+              id="departmentCodeBadge"
+              class="template-upload-department-code"
+            >
+              —
+            </span>
+
+            <h1 id="departmentTitle" class="page-title">
+              Loading department...
+            </h1>
+
+            <p class="page-description">
+              Upload a new research template for this department.
+            </p>
+          </div>
+
+          <!-- ===============================================
+                     UPLOAD CARD
+                ================================================ -->
+
+          <section class="template-upload-card">
+            <div class="template-upload-card-header">
+              <div class="template-upload-card-heading">
+                <h2>Template Information</h2>
+
+                <p>Enter the template title and select the file to upload.</p>
+              </div>
+
+              <span
+                id="uploadDepartmentBadge"
+                class="status-badge status-neutral"
+              >
+                Department
+              </span>
+            </div>
+
+            <div class="template-upload-card-body">
+              <!-- INVALID DEPARTMENT -->
+
+              <div
+                id="invalidDepartmentMessage"
+                class="template-upload-invalid"
+              >
+                A valid department was not selected. Return to the Template
+                Library and choose a department first.
+              </div>
+
+              <form
+                id="templateUploadForm"
+                action="/template/upload"
+                method="POST"
+                enctype="multipart/form-data"
+                class="template-upload-form"
+              >
+                <input type="hidden" name="department" id="department" />
+
+                <!-- ===============================
+                                 TITLE
+                            ================================ -->
+
+                <div class="template-upload-field">
+                  <label
+                    for="templateTitle"
+                    class="template-upload-field-label"
+                  >
+                    Template Title
+                    <span class="template-upload-required"> * </span>
+                  </label>
+
+                  <input
+                    type="text"
+                    id="templateTitle"
+                    name="title"
+                    class="template-upload-input"
+                    placeholder="Enter template title"
+                    autocomplete="off"
+                  />
+
+                  <span class="template-upload-field-help">
+                    Use a clear title that helps students identify the template.
+                  </span>
+
+                  <div id="titleError" class="template-upload-error"></div>
+                </div>
+
+                <!-- ===============================
+                                 FILE
+                            ================================ -->
+
+                <div class="template-upload-field">
+                  <label class="template-upload-field-label">
+                    Template File
+                    <span class="template-upload-required"> * </span>
+                  </label>
+
+                  <div class="template-file-picker">
+                    <div id="fileNameDisplay" class="template-file-display">
+                      No file selected
+                    </div>
+
+                    <button
+                      type="button"
+                      id="btnChooseFile"
+                      class="template-file-choose-button"
+                    >
+                      Choose File
+                    </button>
+                  </div>
+
+ <input
+  type="file"
+  id="actualFileInput"
+  name="template_file"
+  accept=".pdf,.doc,.docx,.jpg,.jpeg,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg"
+  hidden
+/>
+
+                  <div
+                    id="selectedFileInfo"
+                    class="template-selected-file-info"
+                  ></div>
+
+ <span class="template-upload-field-help">
+  Accepted file types: PDF, DOC, DOCX, JPG, and JPEG.
+  Maximum file size: 50 MB.
+</span>
+
+                  <div id="fileError" class="template-upload-error"></div>
+                </div>
+
+                <!-- ===============================
+                                 ACTIONS
+                            ================================ -->
+
+                <div class="template-upload-actions">
+                  <button
+                    type="button"
+                    id="btnCancel"
+                    class="template-upload-cancel-button"
+                  >
+                    Cancel
+                  </button>
+
+                  <button
+                    type="submit"
+                    id="btnUpload"
+                    class="template-upload-submit-button"
+                  >
+                    Upload Template
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div id="logoutModalOverlay" class="modal-overlay hidden">
+      <div class="logout-modal-card">
+        <div class="logout-modal-icon">↗</div>
+
+        <h2 class="modal-message">Log out of TheSync?</h2>
+
+        <p class="logout-modal-description">
+          You will need to sign in again to access your Chairperson workspace.
+        </p>
+
+        <div class="modal-action-row">
+          <button id="cancelLogout" type="button" class="btn-modal-action">
+            Cancel
+          </button>
+
+          <button
+            id="confirmLogout"
+            type="button"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div id="popupNotif" class="popup-notif" aria-live="polite"></div>
+
+    <script>
+      /* =========================================================
+           URL / DEPARTMENT
+        ========================================================= */
+
+      const params = new URLSearchParams(window.location.search);
+
+      const department = params.get("dept");
+
+      const departmentNames = {
+        SABM: "School of Accountancy and Business Management",
+
+        SIT: "School of Information Technology",
+
+        SPHS: "School of Psychology and Human Services",
+
+        STE: "School of Teacher Education",
+
+        STHM: "School of Tourism and Hospitality Management",
+      };
+
+      const validDepartments = new Set(["SABM", "SIT", "SPHS", "STE", "STHM"]);
+
+      let notificationTimeout = null;
+
+ const MAX_TEMPLATE_FILE_SIZE = 50 * 1024 * 1024;
+ const ALLOWED_TEMPLATE_EXTENSIONS = [
+  "pdf",
+  "doc",
+  "docx",
+  "jpg",
+  "jpeg",
+];
+
+function isAllowedTemplateFile(file) {
+  if (!file || !file.name) {
+    return false;
+  }
+
+  const extension = file.name
+    .split(".")
+    .pop()
+    .toLowerCase();
+
+  return ALLOWED_TEMPLATE_EXTENSIONS.includes(extension);
+}
+
+      /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+      const form = document.getElementById("templateUploadForm");
+
+      const titleInput = document.getElementById("templateTitle");
+
+      const actualFileInput = document.getElementById("actualFileInput");
+
+      const fileNameDisplay = document.getElementById("fileNameDisplay");
+
+      const selectedFileInfo = document.getElementById("selectedFileInfo");
+
+      const titleError = document.getElementById("titleError");
+
+      const fileError = document.getElementById("fileError");
+
+      const uploadButton = document.getElementById("btnUpload");
+
+      const departmentInput = document.getElementById("department");
+
+      /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+      function showNotification(message, type = "info") {
+        const popup = document.getElementById("popupNotif");
+
+        clearTimeout(notificationTimeout);
+
+        popup.textContent = message;
+
+        popup.className = "popup-notif";
+
+        if (type === "success") {
+          popup.classList.add("popup-success");
+        } else if (type === "error") {
+          popup.classList.add("popup-error");
+        } else {
+          popup.classList.add("popup-info");
+        }
+
+        popup.style.display = "block";
+
+        notificationTimeout = setTimeout(function () {
+          popup.style.display = "none";
+        }, 3000);
+      }
+
+      /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+      const sidebar = document.getElementById("chairpersonSidebar");
+
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+      function openSidebar() {
+        sidebar.classList.add("sidebar-open");
+
+        sidebarBackdrop.classList.add("show");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("sidebar-open");
+
+        sidebarBackdrop.classList.remove("show");
+      }
+
+      document
+        .getElementById("openSidebarBtn")
+        .addEventListener("click", openSidebar);
+
+      document
+        .getElementById("closeSidebarBtn")
+        .addEventListener("click", closeSidebar);
+
+      sidebarBackdrop.addEventListener("click", closeSidebar);
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeSidebar();
+        }
+      });
+
+      /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+      window.addEventListener("pageshow", function () {
+        fetch("/chairperson/profile-data", {
+          method: "GET",
+
+          credentials: "include",
+
+          cache: "no-store",
+        })
+          .then((response) => {
+            if (response.status === 401 || response.status === 403) {
+              window.location.replace("/login.html");
+
+              return null;
+            }
+
+            if (!response.ok) {
+              throw new Error("Session check failed.");
+            }
+
+            return response.json();
+          })
+          .catch((error) => {
+            console.error("SESSION CHECK ERROR:", error);
+
+            window.location.replace("/login.html");
+          });
+      });
+
+      /* =========================================================
+           PROFILE
+        ========================================================= */
+
+      async function loadProfile() {
+        const response = await fetch("/chairperson/profile-data", {
+          credentials: "include",
+
+          cache: "no-store",
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          window.location.replace("/login.html");
+
+          throw new Error("Unauthorized.");
+        }
+
+        if (!response.ok) {
+          throw new Error("Failed to load Chairperson profile.");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("chairpersonName").textContent =
+          `${data.first_name || ""} ${data.last_name || ""}`.trim() ||
+          "Chairperson";
+
+        document.getElementById("chairpersonRole").textContent = `${
+          data.department || ""
+        } • ${data.role || "Chairperson"}`;
+
+        document.getElementById("profileAvatar").src = data.profile_pic
+          ? `/uploads/${data.profile_pic}`
+          : "/user-avatar.png";
+      }
+
+      /* =========================================================
+           TEMPLATE VIEW PAGE
+        ========================================================= */
+
+      function getTemplateViewPage() {
+        if (validDepartments.has(department)) {
+          return (
+            "chairpersontemplateview.html" +
+            `?dept=${encodeURIComponent(department)}`
+          );
+        }
+
+        return "chairpersontemplate.html";
+      }
+
+      /* =========================================================
+           DEPARTMENT SETUP
+        ========================================================= */
+
+      function setupDepartment() {
+        const departmentCodeBadge = document.getElementById(
+          "departmentCodeBadge",
+        );
+
+        const departmentTitle = document.getElementById("departmentTitle");
+
+        const uploadDepartmentBadge = document.getElementById(
+          "uploadDepartmentBadge",
+        );
+
+        const invalidDepartmentMessage = document.getElementById(
+          "invalidDepartmentMessage",
+        );
+
+        if (!validDepartments.has(department)) {
+          departmentCodeBadge.textContent = "INVALID";
+
+          departmentTitle.textContent = "Department not found";
+
+          uploadDepartmentBadge.textContent = "Unavailable";
+
+          uploadDepartmentBadge.className = "status-badge status-danger";
+
+          invalidDepartmentMessage.classList.add("show");
+
+          form.style.display = "none";
+
+          return false;
+        }
+
+        departmentInput.value = department;
+
+        departmentCodeBadge.textContent = department;
+
+        departmentTitle.textContent = departmentNames[department] || department;
+
+        uploadDepartmentBadge.textContent = department;
+
+        uploadDepartmentBadge.className = "status-badge status-neutral";
+
+        return true;
+      }
+
+      /* =========================================================
+           FORMAT FILE SIZE
+        ========================================================= */
+
+      function formatFileSize(bytes) {
+        const size = Number(bytes);
+
+        if (!Number.isFinite(size) || size <= 0) {
+          return "0 KB";
+        }
+
+        if (size < 1024) {
+          return `${size} bytes`;
+        }
+
+        if (size < 1024 * 1024) {
+          return `${(size / 1024).toFixed(1)} KB`;
+        }
+
+        return `${(size / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      /* =========================================================
+           CHOOSE FILE
+        ========================================================= */
+
+      document
+        .getElementById("btnChooseFile")
+        .addEventListener("click", function () {
+          actualFileInput.click();
+        });
+
+      actualFileInput.addEventListener("change", function () {
+        fileError.textContent = "";
+
+        if (!actualFileInput.files.length) {
+          fileNameDisplay.textContent = "No file selected";
+
+          fileNameDisplay.classList.remove("has-file");
+
+          selectedFileInfo.textContent = "";
+
+          selectedFileInfo.classList.remove("show");
+
+          return;
+        }
+
+        const file = actualFileInput.files[0];
+// ==========================================
+// ALLOWED FILE TYPES
+// ==========================================
+
+if (!isAllowedTemplateFile(file)) {
+  fileError.textContent =
+    "Only PDF, DOC, DOCX, JPG, and JPEG files are allowed.";
+
+  showNotification(
+    "Please select a PDF, DOC, DOCX, JPG, or JPEG file.",
+    "error"
+  );
+
+  actualFileInput.value = "";
+
+  fileNameDisplay.textContent = "No file selected";
+
+  fileNameDisplay.removeAttribute("title");
+
+  fileNameDisplay.classList.remove("has-file");
+
+  selectedFileInfo.textContent = "";
+
+  selectedFileInfo.classList.remove("show");
+
+  return;
+}
+        // ==========================================
+        // MAXIMUM 50 MB
+        // ==========================================
+
+        if (file.size > MAX_TEMPLATE_FILE_SIZE) {
+          fileError.textContent = "The selected file exceeds the 50 MB limit.";
+
+          showNotification("Template file must not exceed 50 MB.", "error");
+
+          actualFileInput.value = "";
+
+          fileNameDisplay.textContent = "No file selected";
+
+          fileNameDisplay.removeAttribute("title");
+
+          fileNameDisplay.classList.remove("has-file");
+
+          selectedFileInfo.textContent = "";
+
+          selectedFileInfo.classList.remove("show");
+
+          return;
+        }
+
+        // ==========================================
+        // SHOW ORIGINAL FILE NAME
+        // ==========================================
+
+        fileNameDisplay.textContent = file.name;
+
+        fileNameDisplay.title = file.name;
+
+        fileNameDisplay.classList.add("has-file");
+
+        selectedFileInfo.textContent = `Selected file: ${file.name} • ${formatFileSize(file.size)}`;
+
+        selectedFileInfo.classList.add("show");
+      });
+
+      /* =========================================================
+           CLEAR FIELD ERRORS
+        ========================================================= */
+
+      titleInput.addEventListener("input", function () {
+        if (titleInput.value.trim()) {
+          titleError.textContent = "";
+        }
+      });
+
+      /* =========================================================
+           UPLOAD TEMPLATE
+        ========================================================= */
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        titleError.textContent = "";
+
+        fileError.textContent = "";
+
+        /* =====================================
+                   DEPARTMENT
+                ====================================== */
+
+        if (!validDepartments.has(department)) {
+          showNotification("Invalid department selected.", "error");
+
+          return;
+        }
+
+        /* =====================================
+                   TITLE
+                ====================================== */
+
+        const title = titleInput.value.trim();
+
+        if (!title) {
+          titleError.textContent = "Template title is required.";
+
+          titleInput.focus();
+
+          return;
+        }
+
+        /* =====================================
+                   FILE
+                ====================================== */
+
+        if (!actualFileInput.files.length) {
+          fileError.textContent = "Please select a template file.";
+
+          return;
+        }
+        const selectedFile = actualFileInput.files[0];
+if (!isAllowedTemplateFile(selectedFile)) {
+  fileError.textContent =
+    "Only PDF, DOC, DOCX, JPG, and JPEG files are allowed.";
+
+  showNotification(
+    "Invalid template file type.",
+    "error"
+  );
+
+  return;
+}
+        if (selectedFile.size > MAX_TEMPLATE_FILE_SIZE) {
+          fileError.textContent = "The selected file exceeds the 50 MB limit.";
+
+          showNotification("Template file must not exceed 50 MB.", "error");
+
+          return;
+        }
+
+        uploadButton.disabled = true;
+
+        uploadButton.textContent = "Uploading...";
+
+        try {
+          const formData = new FormData(form);
+
+          /*
+           * Make sure trimmed title
+           * is submitted.
+           */
+
+          formData.set("title", title);
+
+          formData.set("department", department);
+
+          const response = await fetch("/template/upload", {
+            method: "POST",
+
+            credentials: "include",
+
+            body: formData,
+          });
+
+          let data = {};
+
+          try {
+            data = await response.json();
+          } catch {
+            data = {};
+          }
+
+          if (!response.ok || !data.success) {
+            throw new Error(data.message || "Template upload failed.");
+          }
+
+          showNotification(
+            data.message || "Template uploaded successfully.",
+            "success",
+          );
+
+          setTimeout(function () {
+            window.location.href = getTemplateViewPage();
+          }, 900);
+        } catch (error) {
+          console.error("TEMPLATE UPLOAD ERROR:", error);
+
+          showNotification(
+            error.message || "Unable to upload template.",
+            "error",
+          );
+
+          uploadButton.disabled = false;
+
+          uploadButton.textContent = "Upload Template";
+        }
+      });
+
+      /* =========================================================
+           CANCEL / BACK
+        ========================================================= */
+
+      document
+        .getElementById("btnCancel")
+        .addEventListener("click", function () {
+          window.location.href = getTemplateViewPage();
+        });
+
+      document
+        .getElementById("backToTemplatesBtn")
+        .addEventListener("click", function () {
+          window.location.href = getTemplateViewPage();
+        });
+
+      /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+      const logoutModal = document.getElementById("logoutModalOverlay");
+
+      document
+        .getElementById("openLogoutModal")
+        .addEventListener("click", function (event) {
+          event.preventDefault();
+
+          logoutModal.classList.remove("hidden");
+        });
+
+      document
+        .getElementById("cancelLogout")
+        .addEventListener("click", function () {
+          logoutModal.classList.add("hidden");
+        });
+
+      document
+        .getElementById("confirmLogout")
+        .addEventListener("click", function () {
+          window.location.href = "/logout";
+        });
+
+      logoutModal.addEventListener("click", function (event) {
+        if (event.target === logoutModal) {
+          logoutModal.classList.add("hidden");
+        }
+      });
+
+      /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+      async function initializePage() {
+        try {
+          await loadProfile();
+
+          const validDepartment = setupDepartment();
+
+          if (!validDepartment) {
+            showNotification(
+              "Select a valid department before uploading a template.",
+              "error",
+            );
+          }
+        } catch (error) {
+          console.error("TEMPLATE UPLOAD PAGE ERROR:", error);
+
+          showNotification("Unable to load the template upload page.", "error");
+        }
+      }
+
+      initializePage();
+    </script>
+  </body>
+</html>
