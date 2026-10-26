@@ -1,0 +1,4579 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+
+<head>
+
+<base href="/">
+
+    <meta charset="UTF-8">
+
+
+
+    <meta
+
+        name="viewport"
+
+        content="width=device-width, initial-scale=1.0"
+
+    >
+
+
+
+    <title>
+
+        TheSync - Chairperson Full Transcripts
+
+    </title>
+
+
+
+    <link
+
+        rel="stylesheet"
+
+        href="chairperson.css"
+
+    >
+
+<style>
+
+    /* =========================================================
+
+       TRANSCRIPT AI DISCLAIMER
+
+    ========================================================= */
+
+
+
+    .full-transcript-title-row {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 8px;
+
+    }
+
+
+
+    .transcript-ai-disclaimer {
+
+        position: relative;
+
+
+
+        display: inline-flex;
+
+        align-items: center;
+
+
+
+        flex-shrink: 0;
+
+    }
+
+
+
+    .transcript-ai-disclaimer-button {
+
+        width: 20px;
+
+        height: 20px;
+
+
+
+        padding: 0;
+
+
+
+        border: 1.5px solid #d19a00;
+
+        border-radius: 50%;
+
+
+
+        background: #fff8df;
+
+        color: #9a6d00;
+
+
+
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+
+
+        font-family: inherit;
+
+        font-size: 13px;
+
+        font-weight: 800;
+
+        line-height: 1;
+
+
+
+        cursor: help;
+
+
+
+        transition:
+
+            background-color 0.2s ease,
+
+            border-color 0.2s ease,
+
+            transform 0.2s ease;
+
+    }
+
+
+
+    .transcript-ai-disclaimer-button:hover,
+
+    .transcript-ai-disclaimer-button:focus-visible {
+
+        background: #ffefb3;
+
+        border-color: #b77c00;
+
+
+
+        transform: scale(1.05);
+
+
+
+        outline: none;
+
+    }
+
+
+
+    .transcript-ai-disclaimer-tooltip {
+
+        position: absolute;
+
+
+
+        top: calc(100% + 10px);
+
+        left: 50%;
+
+
+
+        width: min(
+
+            340px,
+
+            calc(100vw - 40px)
+
+        );
+
+
+
+        padding: 14px 15px;
+
+
+
+        border-radius: 10px;
+
+
+
+        background: #17211c;
+
+        color: #ffffff;
+
+
+
+        box-shadow:
+
+            0 12px 30px
+
+            rgba(0, 0, 0, 0.18);
+
+
+
+        opacity: 0;
+
+        visibility: hidden;
+
+
+
+        transform:
+
+            translateX(-50%)
+
+            translateY(-4px);
+
+
+
+        transition:
+
+            opacity 0.18s ease,
+
+            visibility 0.18s ease,
+
+            transform 0.18s ease;
+
+
+
+        pointer-events: none;
+
+
+
+        z-index: 1000;
+
+    }
+
+
+
+    .transcript-ai-disclaimer-tooltip::before {
+
+        content: "";
+
+
+
+        position: absolute;
+
+
+
+        top: -6px;
+
+        left: 50%;
+
+
+
+        width: 12px;
+
+        height: 12px;
+
+
+
+        background: #17211c;
+
+
+
+        transform:
+
+            translateX(-50%)
+
+            rotate(45deg);
+
+    }
+
+
+
+    .transcript-ai-disclaimer:hover
+
+    .transcript-ai-disclaimer-tooltip,
+
+    .transcript-ai-disclaimer:focus-within
+
+    .transcript-ai-disclaimer-tooltip {
+
+        opacity: 1;
+
+        visibility: visible;
+
+
+
+        transform:
+
+            translateX(-50%)
+
+            translateY(0);
+
+    }
+
+
+
+    .transcript-ai-disclaimer-tooltip-title {
+
+        display: block;
+
+
+
+        margin-bottom: 7px;
+
+
+
+        color: #ffffff;
+
+
+
+        font-size: 13px;
+
+        font-weight: 700;
+
+        line-height: 1.4;
+
+    }
+
+
+
+    .transcript-ai-disclaimer-tooltip-text {
+
+        display: block;
+
+
+
+        color:
+
+            rgba(
+
+                255,
+
+                255,
+
+                255,
+
+                0.82
+
+            );
+
+
+
+        font-size: 12.5px;
+
+        font-weight: 400;
+
+        line-height: 1.5;
+
+    }
+
+
+
+    @media (max-width: 620px) {
+
+
+
+        .transcript-ai-disclaimer-tooltip {
+
+            left: 0;
+
+
+
+            width: min(
+
+                300px,
+
+                calc(100vw - 35px)
+
+            );
+
+
+
+            transform:
+
+                translateX(0)
+
+                translateY(-4px);
+
+        }
+
+
+
+        .transcript-ai-disclaimer:hover
+
+        .transcript-ai-disclaimer-tooltip,
+
+        .transcript-ai-disclaimer:focus-within
+
+        .transcript-ai-disclaimer-tooltip {
+
+            transform:
+
+                translateX(0)
+
+                translateY(0);
+
+        }
+
+
+
+        .transcript-ai-disclaimer-tooltip::before {
+
+            left: 5px;
+
+
+
+            transform:
+
+                translateX(0)
+
+                rotate(45deg);
+
+        }
+
+    }
+
+</style>
+
+<link rel="stylesheet" href="/defense-fulltranscript-assemblyai.css" />
+<style>
+    /* Transcript controls: search removed, download at the bottom. */
+    .full-transcript-download-footer {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 18px 22px 22px;
+        margin-top: 12px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .full-transcript-download-footer[hidden],
+    .full-transcript-card [hidden] {
+        display: none !important;
+    }
+
+    .full-transcript-download-footer a,
+    .full-transcript-download-footer button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        max-width: 100%;
+        padding: 11px 18px;
+        border: 0;
+        border-radius: 8px;
+        background: #176b42;
+        color: #fff;
+        text-decoration: none;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .full-transcript-download-footer a:hover,
+    .full-transcript-download-footer button:hover {
+        background: #115432;
+    }
+
+    @media (max-width: 620px) {
+        .full-transcript-download-footer { padding: 16px; }
+        .full-transcript-download-footer a,
+        .full-transcript-download-footer button { width: 100%; }
+    }
+</style>
+
+</head>
+
+
+
+
+
+<body class="chairperson-page">
+
+
+
+
+
+    <div class="app-container">
+
+
+
+
+
+        <!-- =====================================================
+
+             SIDEBAR
+
+        ====================================================== -->
+
+
+
+        <aside
+
+            id="chairpersonSidebar"
+
+            class="sidebar"
+
+        >
+
+
+
+
+
+            <div class="sidebar-brand">
+
+
+
+
+
+                <img
+
+                    src="logo.png"
+
+                    alt="TheSync Logo"
+
+                    class="brand-logo"
+
+                >
+
+
+
+
+
+                <div class="sidebar-brand-text">
+
+
+
+                    <span class="brand-text">
+
+                        TheSync
+
+                    </span>
+
+
+
+                    <span class="brand-system-label">
+
+                        Research Defense System
+
+                    </span>
+
+
+
+                </div>
+
+
+
+
+
+                <button
+
+                    type="button"
+
+                    id="closeSidebarBtn"
+
+                    class="sidebar-close-btn"
+
+                    aria-label="Close navigation"
+
+                >
+
+                    ×
+
+                </button>
+
+
+
+
+
+            </div>
+
+
+
+
+
+
+
+            <nav class="sidebar-nav">
+
+
+
+
+
+                <div class="sidebar-section-label">
+
+                    Workspace
+
+                </div>
+
+
+
+
+
+                <a
+
+                    href="chairpersondb.html"
+
+                    class="nav-item"
+
+                >
+
+
+
+                    <img
+
+                        src="home.png"
+
+                        alt=""
+
+                        class="nav-icon"
+
+                    >
+
+
+
+                    <span class="nav-label">
+
+                        Dashboard
+
+                    </span>
+
+
+
+                </a>
+
+
+
+
+
+                <a
+
+                    href="chairpersonmanuscript.html"
+
+                    class="nav-item active"
+
+                >
+
+
+
+                    <img
+
+                        src="group.png"
+
+                        alt=""
+
+                        class="nav-icon"
+
+                    >
+
+
+
+                    <span class="nav-label">
+
+                        Research Groups
+
+                    </span>
+
+
+
+                </a>
+
+
+
+
+
+                <a
+
+                    href="chairpersontemplate.html"
+
+                    class="nav-item"
+
+                >
+
+
+
+                    <img
+
+                        src="template.png"
+
+                        alt=""
+
+                        class="nav-icon"
+
+                    >
+
+
+
+                    <span class="nav-label">
+
+                        Template
+
+                    </span>
+
+
+
+                </a>
+
+
+
+
+
+                <a
+
+                    href="chairpersonarchive.html"
+
+                    class="nav-item"
+
+                >
+
+
+
+                    <img
+
+                        src="archive.png"
+
+                        alt=""
+
+                        class="nav-icon"
+
+                    >
+
+
+
+                    <span class="nav-label">
+
+                        Repository
+
+                    </span>
+
+
+
+                </a>
+
+
+
+
+
+                <a
+
+                    href="chairpersonannouncement.html"
+
+                    class="nav-item"
+
+                >
+
+
+
+                    <img
+
+                        src="announcement.png"
+
+                        alt=""
+
+                        class="nav-icon"
+
+                    >
+
+
+
+                    <span class="nav-label">
+
+                        Announcements
+
+                    </span>
+
+
+
+                </a>
+
+
+
+
+
+
+
+                <div class="sidebar-section-label management-label">
+
+                    Management
+
+                </div>
+
+
+
+
+
+                <a
+
+                    href="usermanagement.html"
+
+                    class="nav-item"
+
+                >
+
+
+
+                    <img
+
+                        src="usermanagement.png"
+
+                        alt=""
+
+                        class="nav-icon"
+
+                    >
+
+
+
+                    <span class="nav-label">
+
+                        User Management
+
+                    </span>
+
+
+
+                </a>
+
+
+
+
+
+                <a
+
+                    href="chairpersonapproval.html"
+
+                    class="nav-item"
+
+                >
+
+
+
+                    <img
+
+                        src="panelistapproval.png"
+
+                        alt=""
+
+                        class="nav-icon"
+
+                    >
+
+
+
+                    <span class="nav-label">
+
+                        Panelist Approval
+
+                    </span>
+
+
+
+                </a>
+
+
+
+
+
+                <a
+
+                    href="chairpersonprofile.html"
+
+                    class="nav-item"
+
+                >
+
+
+
+                    <img
+
+                        src="settings.png"
+
+                        alt=""
+
+                        class="nav-icon"
+
+                    >
+
+
+
+                    <span class="nav-label">
+
+                        Profile
+
+                    </span>
+
+
+
+                </a>
+
+
+
+
+
+            </nav>
+
+
+
+
+
+
+
+            <div class="sidebar-bottom">
+
+
+
+
+
+                <a
+
+                    href="#"
+
+                    id="openLogoutModal"
+
+                    class="nav-item"
+
+                >
+
+
+
+                    <img
+
+                        src="logout.png"
+
+                        alt=""
+
+                        class="nav-icon"
+
+                    >
+
+
+
+                    <span class="nav-label">
+
+                        Logout
+
+                    </span>
+
+
+
+                </a>
+
+
+
+
+
+            </div>
+
+
+
+
+
+        </aside>
+
+
+
+
+
+
+
+        <!-- =====================================================
+
+             MOBILE SIDEBAR BACKDROP
+
+        ====================================================== -->
+
+
+
+        <div
+
+            id="sidebarBackdrop"
+
+            class="sidebar-backdrop"
+
+        ></div>
+
+
+
+
+
+
+
+        <!-- =====================================================
+
+             MAIN
+
+        ====================================================== -->
+
+
+
+        <main class="main-content">
+
+
+
+
+
+            <!-- =================================================
+
+                 HEADER
+
+            ================================================== -->
+
+
+
+            <header class="top-header">
+
+
+
+
+
+                <div class="top-header-left">
+
+
+
+
+
+                    <button
+
+                        type="button"
+
+                        id="openSidebarBtn"
+
+                        class="mobile-menu-btn"
+
+                        aria-label="Open navigation"
+
+                    >
+
+                        ☰
+
+                    </button>
+
+
+
+
+
+                    <div class="header-page-info">
+
+
+
+                        <strong>
+
+                            Full Transcripts
+
+                        </strong>
+
+
+
+                        <span>
+
+                            Completed Defense
+
+                        </span>
+
+
+
+                    </div>
+
+
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <div class="user-profile-pill">
+
+
+
+
+
+                    <div class="user-info">
+
+
+
+
+
+                        <span
+
+                            id="chairpersonName"
+
+                            class="user-name"
+
+                        >
+
+                            Chairperson
+
+                        </span>
+
+
+
+
+
+                        <span
+
+                            id="chairpersonRole"
+
+                            class="user-role"
+
+                        >
+
+                            Chairperson
+
+                        </span>
+
+
+
+
+
+                    </div>
+
+
+
+
+
+                    <img
+
+                        id="profileAvatar"
+
+                        src="/user-avatar.png"
+
+                        alt="User Profile"
+
+                        class="profile-avatar"
+
+                    >
+
+
+
+
+
+                </div>
+
+
+
+
+
+            </header>
+
+
+
+
+
+
+
+            <!-- =================================================
+
+                 CONTENT
+
+            ================================================== -->
+
+
+
+            <div class="content-wrapper">
+
+
+
+
+
+                <!-- ===============================================
+
+                     BACK
+
+                ================================================ -->
+
+
+
+                <div class="full-transcript-toolbar">
+
+
+
+
+
+                    <button
+
+                        type="button"
+
+                        id="backToDefenseReportBtn"
+
+                        class="full-transcript-back-button"
+
+                    >
+
+                        ← Back to Defense Report
+
+                    </button>
+
+
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <!-- ===============================================
+
+                     HEADING
+
+                ================================================ -->
+
+
+
+                <div class="full-transcript-heading">
+
+
+
+
+
+                    <div class="full-transcript-heading-main">
+
+
+
+
+
+                        <span class="page-heading-label">
+
+                            Full Transcripts
+
+                        </span>
+
+
+
+
+
+                        <h1
+
+                            id="manuscriptTitle"
+
+                            class="page-title"
+
+                        >
+
+                            Loading manuscript...
+
+                        </h1>
+
+
+
+
+
+                        <p class="page-description">
+
+                            Review the complete voice transcripts
+
+                            recorded during this exact defense session.
+
+                        </p>
+
+
+
+
+
+                    </div>
+
+
+
+
+
+
+
+                    <button
+
+                        type="button"
+
+                        id="groupInfoBtn"
+
+                        class="full-transcript-group-button"
+
+                    >
+
+                        Group Information
+
+                        <span>→</span>
+
+                    </button>
+
+
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <!-- ===============================================
+
+                     DEFENSE INFORMATION
+
+                ================================================ -->
+
+
+
+                <div class="full-transcript-summary-grid">
+
+
+
+
+
+                    <div class="full-transcript-summary-card">
+
+
+
+
+
+                        <span class="full-transcript-summary-label">
+
+                            Activity
+
+                        </span>
+
+
+
+
+
+                        <span
+
+                            id="activityNameDisplay"
+
+                            class="full-transcript-summary-value"
+
+                        >
+
+                            Loading...
+
+                        </span>
+
+
+
+
+
+                    </div>
+
+
+
+
+
+
+
+                    <div class="full-transcript-summary-card">
+
+
+
+
+
+                        <span class="full-transcript-summary-label">
+
+                            Completed Date
+
+                        </span>
+
+
+
+
+
+                        <span
+
+                            id="defenseDateDisplay"
+
+                            class="full-transcript-summary-value"
+
+                        >
+
+                            Loading...
+
+                        </span>
+
+
+
+
+
+                    </div>
+
+
+
+
+
+
+
+                    <div class="full-transcript-summary-card">
+
+
+
+
+
+                        <span class="full-transcript-summary-label">
+
+                            Remarks
+
+                        </span>
+
+
+
+
+
+                        <span
+
+                            id="remarksDisplay"
+
+                            class="full-transcript-summary-value"
+
+                        >
+
+                            Loading...
+
+                        </span>
+
+
+
+
+
+                    </div>
+
+
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <!-- ===============================================
+
+                     TRANSCRIPTS
+
+                ================================================ -->
+
+
+
+                <section class="full-transcript-card">
+
+
+
+
+
+                    <div class="full-transcript-card-header">
+
+
+
+<div class="full-transcript-card-heading">
+
+
+
+    <div class="full-transcript-title-row">
+
+
+
+        <h2>
+
+            Defense Conversation
+
+        </h2>
+
+
+
+
+
+        <div class="transcript-ai-disclaimer">
+
+
+
+            <button
+
+                type="button"
+
+                class="transcript-ai-disclaimer-button"
+
+                aria-label="About AI-generated transcript"
+
+                aria-describedby="chairpersonTranscriptAiDisclaimer"
+
+            >
+
+                !
+
+            </button>
+
+
+
+
+
+            <div
+
+                id="chairpersonTranscriptAiDisclaimer"
+
+                class="transcript-ai-disclaimer-tooltip"
+
+                role="tooltip"
+
+            >
+
+
+
+                <span class="transcript-ai-disclaimer-tooltip-title">
+
+                    AI-Generated Transcript
+
+                </span>
+
+
+
+
+
+                <span class="transcript-ai-disclaimer-tooltip-text">
+
+                    Generated from the completed defense recording using AssemblyAI speech recognition and speaker diarization.
+
+                    Transcripts may contain inaccuracies due to background noise,
+
+                    overlapping speech, accents, microphone quality, or technical terminology.
+
+                    Please verify important information when necessary.
+
+                </span>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+    <p>
+
+        AssemblyAI identifies speakers by voice, not by their real names.
+        Confirm the transcript and the speakers before using it as defense evidence.
+
+    </p>
+
+
+
+</div>
+
+
+
+    <div class="full-transcript-card-badges">
+
+
+
+        <span
+
+            id="speakerCountBadge"
+
+            class="status-badge status-neutral"
+
+        >
+
+            Loading
+
+        </span>
+
+
+
+        <span
+
+            id="transcriptStatusBadge"
+
+            class="status-badge status-neutral"
+
+        >
+
+            Loading
+
+        </span>
+
+
+
+    </div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<div
+
+    id="transcriptsContainer"
+
+    class="transcripts-display-card"
+
+>
+
+
+
+
+
+
+
+                    
+
+
+
+
+
+                
+                </div>
+
+                <!-- The original download control is moved here after rendering. -->
+                <div id="transcriptDownloadFooter"
+                     class="full-transcript-download-footer"
+                     hidden></div>
+
+                </section>
+
+
+
+
+
+            </div>
+
+
+
+
+
+        </main>
+
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+    <!-- =========================================================
+
+         LOGOUT MODAL
+
+    ========================================================== -->
+
+
+
+    <div
+
+        id="logoutModalOverlay"
+
+        class="modal-overlay hidden"
+
+    >
+
+
+
+
+
+        <div class="logout-modal-card">
+
+
+
+
+
+            <div class="logout-modal-icon">
+
+                ↗
+
+            </div>
+
+
+
+
+
+            <h2 class="modal-message">
+
+                Log out of TheSync?
+
+            </h2>
+
+
+
+
+
+            <p class="logout-modal-description">
+
+                You will need to sign in again
+
+                to access your Chairperson workspace.
+
+            </p>
+
+
+
+
+
+            <div class="modal-action-row">
+
+
+
+
+
+                <button
+
+                    id="cancelLogout"
+
+                    type="button"
+
+                    class="btn-modal-action"
+
+                >
+
+                    Cancel
+
+                </button>
+
+
+
+
+
+                <button
+
+                    id="confirmLogout"
+
+                    type="button"
+
+                    class="btn-modal-action btn-modal-danger"
+
+                >
+
+                    Log Out
+
+                </button>
+
+
+
+
+
+            </div>
+
+
+
+
+
+        </div>
+
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+    <!-- =========================================================
+
+         POPUP
+
+    ========================================================== -->
+
+
+
+    <div
+
+        id="popupNotif"
+
+        class="popup-notif"
+
+        aria-live="polite"
+
+    ></div>
+
+
+
+
+
+
+
+    <script src="/defense-fulltranscript-assemblyai.js"></script>
+    <script>
+
+
+
+        /* =========================================================
+
+           URL PARAMETERS
+
+        ========================================================= */
+
+
+
+        const params =
+
+            new URLSearchParams(
+
+                window.location.search
+
+            );
+
+
+
+
+
+        const groupId =
+
+            params.get(
+
+                "groupId"
+
+            );
+
+
+
+
+
+        const defenseRecordId =
+
+            params.get(
+
+                "defenseRecordId"
+
+            );
+
+
+
+
+
+        let notificationTimeout =
+
+            null;
+
+
+
+
+
+        /* =========================================================
+
+           ELEMENTS
+
+        ========================================================= */
+
+
+
+        const manuscriptTitle =
+
+            document.getElementById(
+
+                "manuscriptTitle"
+
+            );
+
+
+
+
+
+        const activityNameDisplay =
+
+            document.getElementById(
+
+                "activityNameDisplay"
+
+            );
+
+
+
+
+
+        const defenseDateDisplay =
+
+            document.getElementById(
+
+                "defenseDateDisplay"
+
+            );
+
+
+
+
+
+        const remarksDisplay =
+
+            document.getElementById(
+
+                "remarksDisplay"
+
+            );
+
+
+
+
+
+        const transcriptsContainer =
+
+            document.getElementById(
+
+                "transcriptsContainer"
+
+            );
+
+
+
+
+
+        const speakerCountBadge =
+
+            document.getElementById(
+
+                "speakerCountBadge"
+
+            );
+
+
+
+
+
+        const transcriptStatusBadge =
+
+            document.getElementById(
+
+                "transcriptStatusBadge"
+
+            );
+
+
+
+
+
+        /* =========================================================
+
+           NOTIFICATION
+
+        ========================================================= */
+
+
+
+        function showNotification(
+
+            message,
+
+            type = "info"
+
+        ) {
+
+
+
+            const popup =
+
+                document.getElementById(
+
+                    "popupNotif"
+
+                );
+
+
+
+
+
+            clearTimeout(
+
+                notificationTimeout
+
+            );
+
+
+
+
+
+            popup.textContent =
+
+                message;
+
+
+
+
+
+            popup.className =
+
+                "popup-notif";
+
+
+
+
+
+            if (
+
+                type ===
+
+                "success"
+
+            ) {
+
+
+
+                popup.classList.add(
+
+                    "popup-success"
+
+                );
+
+
+
+            }
+
+
+
+            else if (
+
+                type ===
+
+                "error"
+
+            ) {
+
+
+
+                popup.classList.add(
+
+                    "popup-error"
+
+                );
+
+
+
+            }
+
+
+
+            else if (
+
+                type ===
+
+                "warning"
+
+            ) {
+
+
+
+                popup.classList.add(
+
+                    "popup-warning"
+
+                );
+
+
+
+            }
+
+
+
+            else {
+
+
+
+                popup.classList.add(
+
+                    "popup-info"
+
+                );
+
+
+
+            }
+
+
+
+
+
+            popup.style.display =
+
+                "block";
+
+
+
+
+
+            notificationTimeout =
+
+                setTimeout(
+
+                    function () {
+
+
+
+                        popup.style.display =
+
+                            "none";
+
+
+
+                    },
+
+                    3000
+
+                );
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           MOBILE SIDEBAR
+
+        ========================================================= */
+
+
+
+        const sidebar =
+
+            document.getElementById(
+
+                "chairpersonSidebar"
+
+            );
+
+
+
+
+
+        const sidebarBackdrop =
+
+            document.getElementById(
+
+                "sidebarBackdrop"
+
+            );
+
+
+
+
+
+        function openSidebar() {
+
+
+
+            sidebar.classList.add(
+
+                "sidebar-open"
+
+            );
+
+
+
+
+
+            sidebarBackdrop.classList.add(
+
+                "show"
+
+            );
+
+
+
+        }
+
+
+
+
+
+        function closeSidebar() {
+
+
+
+            sidebar.classList.remove(
+
+                "sidebar-open"
+
+            );
+
+
+
+
+
+            sidebarBackdrop.classList.remove(
+
+                "show"
+
+            );
+
+
+
+        }
+
+
+
+
+
+        document
+
+            .getElementById(
+
+                "openSidebarBtn"
+
+            )
+
+            .addEventListener(
+
+                "click",
+
+                openSidebar
+
+            );
+
+
+
+
+
+        document
+
+            .getElementById(
+
+                "closeSidebarBtn"
+
+            )
+
+            .addEventListener(
+
+                "click",
+
+                closeSidebar
+
+            );
+
+
+
+
+
+        sidebarBackdrop.addEventListener(
+
+            "click",
+
+            closeSidebar
+
+        );
+
+
+
+
+
+        window.addEventListener(
+
+            "resize",
+
+            function () {
+
+
+
+                if (
+
+                    window.innerWidth >
+
+                    900
+
+                ) {
+
+
+
+                    closeSidebar();
+
+
+
+                }
+
+
+
+            }
+
+        );
+
+
+
+
+
+        /* =========================================================
+
+           SESSION CHECK
+
+        ========================================================= */
+
+
+
+        window.addEventListener(
+
+            "pageshow",
+
+            function () {
+
+
+
+                fetch(
+
+                    "/chairperson/profile-data",
+
+                    {
+
+                        method:
+
+                            "GET",
+
+
+
+                        credentials:
+
+                            "include",
+
+
+
+                        cache:
+
+                            "no-store"
+
+                    }
+
+                )
+
+                    .then(
+
+                        response => {
+
+
+
+                            if (
+
+                                response.status ===
+
+                                    401 ||
+
+                                response.status ===
+
+                                    403
+
+                            ) {
+
+
+
+                                window.location.replace(
+
+                                    "/login.html"
+
+                                );
+
+
+
+
+
+                                return null;
+
+
+
+                            }
+
+
+
+
+
+                            if (
+
+                                !response.ok
+
+                            ) {
+
+
+
+                                throw new Error(
+
+                                    "Session check failed."
+
+                                );
+
+
+
+                            }
+
+
+
+
+
+                            return response.json();
+
+
+
+                        }
+
+                    )
+
+                    .catch(
+
+                        error => {
+
+
+
+                            console.error(
+
+                                "SESSION CHECK ERROR:",
+
+                                error
+
+                            );
+
+
+
+
+
+                            window.location.replace(
+
+                                "/login.html"
+
+                            );
+
+
+
+                        }
+
+                    );
+
+
+
+            }
+
+        );
+
+
+
+
+
+        /* =========================================================
+
+           PROFILE
+
+        ========================================================= */
+
+
+
+        async function loadProfile() {
+
+
+
+            const response =
+
+                await fetch(
+
+                    "/chairperson/profile-data",
+
+                    {
+
+                        method:
+
+                            "GET",
+
+
+
+                        credentials:
+
+                            "include",
+
+
+
+                        cache:
+
+                            "no-store"
+
+                    }
+
+                );
+
+
+
+
+
+            if (
+
+                response.status ===
+
+                    401 ||
+
+                response.status ===
+
+                    403
+
+            ) {
+
+
+
+                window.location.replace(
+
+                    "/login.html"
+
+                );
+
+
+
+
+
+                throw new Error(
+
+                    "Unauthorized."
+
+                );
+
+
+
+            }
+
+
+
+
+
+            if (
+
+                !response.ok
+
+            ) {
+
+
+
+                throw new Error(
+
+                    "Failed to load Chairperson profile."
+
+                );
+
+
+
+            }
+
+
+
+
+
+            const data =
+
+                await response.json();
+
+
+
+
+
+            document
+
+                .getElementById(
+
+                    "chairpersonName"
+
+                )
+
+                .textContent =
+
+                    `${data.first_name || ""} ${data.last_name || ""}`
+
+                        .trim() ||
+
+                    "Chairperson";
+
+
+
+
+
+            document
+
+                .getElementById(
+
+                    "chairpersonRole"
+
+                )
+
+                .textContent =
+
+                    `${data.department || ""} • ${
+
+                        data.role ||
+
+                        "Chairperson"
+
+                    }`;
+
+
+
+
+
+            document
+
+                .getElementById(
+
+                    "profileAvatar"
+
+                )
+
+                .src =
+
+                    data.profile_pic
+
+                        ? `/uploads/${data.profile_pic}`
+
+                        : "/user-avatar.png";
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           DEFENSE INFORMATION
+
+        ========================================================= */
+
+
+
+        async function loadDefenseInformation() {
+
+
+
+            manuscriptTitle.textContent =
+
+                "Loading manuscript...";
+
+
+
+
+
+            activityNameDisplay.textContent =
+
+                "Loading...";
+
+
+
+
+
+            defenseDateDisplay.textContent =
+
+                "Loading...";
+
+
+
+
+
+            remarksDisplay.textContent =
+
+                "Loading...";
+
+
+
+
+
+            const response =
+
+                await fetch(
+
+                    `/chairperson/defense-report/${
+
+                        encodeURIComponent(
+
+                            defenseRecordId
+
+                        )
+
+                    }`,
+
+                    {
+
+                        method:
+
+                            "GET",
+
+
+
+                        credentials:
+
+                            "include",
+
+
+
+                        cache:
+
+                            "no-store"
+
+                    }
+
+                );
+
+
+
+
+
+            const result =
+
+                await response.json();
+
+
+
+
+
+            if (
+
+                !response.ok
+
+            ) {
+
+
+
+                throw new Error(
+
+                    result.message ||
+
+                    "Failed to load defense information."
+
+                );
+
+
+
+            }
+
+
+
+
+
+            const defense =
+
+                result.defense;
+
+
+
+
+
+            if (
+
+                !defense
+
+            ) {
+
+
+
+                throw new Error(
+
+                    "Defense record was not returned."
+
+                );
+
+
+
+            }
+
+
+
+
+
+            /* =====================================
+
+               VERIFY GROUP
+
+            ====================================== */
+
+
+
+            if (
+
+                Number(
+
+                    defense.group_id
+
+                ) !==
+
+                Number(
+
+                    groupId
+
+                )
+
+            ) {
+
+
+
+                throw new Error(
+
+                    "This defense does not belong to the selected research group."
+
+                );
+
+
+
+            }
+
+
+
+
+
+            /*
+
+             * IMPORTANT:
+
+             *
+
+             * Use defense.title.
+
+             *
+
+             * Do not use the current group title
+
+             * because this is an historical defense.
+
+             */
+
+
+
+            manuscriptTitle.textContent =
+
+                defense.title ||
+
+                "Untitled Manuscript";
+
+
+
+
+
+            activityNameDisplay.textContent =
+
+                defense.activity_name ||
+
+                "Defense";
+
+
+
+
+
+            /* =====================================
+
+               COMPLETED DATE
+
+            ====================================== */
+
+
+
+            if (
+
+                defense.completed_at
+
+            ) {
+
+
+
+                const completedDate =
+
+                    new Date(
+
+                        defense.completed_at
+
+                    );
+
+
+
+
+
+                if (
+
+                    !Number.isNaN(
+
+                        completedDate.getTime()
+
+                    )
+
+                ) {
+
+
+
+                    defenseDateDisplay.textContent =
+
+                        completedDate.toLocaleDateString(
+
+                            "en-PH",
+
+                            {
+
+                                year:
+
+                                    "numeric",
+
+
+
+                                month:
+
+                                    "long",
+
+
+
+                                day:
+
+                                    "numeric"
+
+                            }
+
+                        );
+
+
+
+                }
+
+
+
+                else {
+
+
+
+                    defenseDateDisplay.textContent =
+
+                        "—";
+
+
+
+                }
+
+
+
+            }
+
+
+
+            else {
+
+
+
+                defenseDateDisplay.textContent =
+
+                    "—";
+
+
+
+            }
+
+
+
+
+
+            remarksDisplay.textContent =
+
+                defense.remarks ||
+
+                "No remarks";
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           TRANSCRIPT STATE
+
+        ========================================================= */
+
+
+
+        function showTranscriptState(
+
+            title,
+
+            message,
+
+            type = "normal"
+
+        ) {
+
+
+
+            transcriptsContainer.innerHTML =
+
+                "";
+
+
+
+
+
+            const state =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            state.className =
+
+                "full-transcript-state";
+
+
+
+
+
+            const icon =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            icon.className =
+
+                "full-transcript-state-icon";
+
+
+
+
+
+            icon.textContent =
+
+                type === "error"
+
+                    ? "!"
+
+                    : "TXT";
+
+
+
+
+
+            const titleElement =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            titleElement.className =
+
+                "full-transcript-state-title";
+
+
+
+
+
+            titleElement.textContent =
+
+                title;
+
+
+
+
+
+            const textElement =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            textElement.className =
+
+                "full-transcript-state-text";
+
+
+
+
+
+            textElement.textContent =
+
+                message;
+
+
+
+
+
+            state.appendChild(
+
+                icon
+
+            );
+
+
+
+
+
+            state.appendChild(
+
+                titleElement
+
+            );
+
+
+
+
+
+            state.appendChild(
+
+                textElement
+
+            );
+
+
+
+
+
+            transcriptsContainer.appendChild(
+
+                state
+
+            );
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           INITIALS
+
+        ========================================================= */
+
+
+
+        function getSpeakerInitials(
+
+            item
+
+        ) {
+
+
+
+            const first =
+
+                String(
+
+                    item.first_name ||
+
+                    ""
+
+                )
+
+                    .trim()
+
+                    .charAt(
+
+                        0
+
+                    );
+
+
+
+
+
+            const last =
+
+                String(
+
+                    item.last_name ||
+
+                    ""
+
+                )
+
+                    .trim()
+
+                    .charAt(
+
+                        0
+
+                    );
+
+
+
+
+
+            const initials =
+
+                `${first}${last}`
+
+                    .trim();
+
+
+
+
+
+            return initials ||
+
+                "?";
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           WORD COUNT
+
+        ========================================================= */
+
+
+
+        function countWords(
+
+            value
+
+        ) {
+
+
+
+            const text =
+
+                String(
+
+                    value ||
+
+                    ""
+
+                )
+
+                    .trim();
+
+
+
+
+
+            if (
+
+                !text
+
+            ) {
+
+
+
+                return 0;
+
+
+
+            }
+
+
+
+
+
+            return text
+
+                .split(
+
+                    /\s+/
+
+                )
+
+                .filter(
+
+                    Boolean
+
+                )
+
+                .length;
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           CREATE TRANSCRIPT BLOCK
+
+        ========================================================= */
+
+
+
+        function createTranscriptBlock(
+
+            item,
+
+            index
+
+        ) {
+
+
+
+            const block =
+
+                document.createElement(
+
+                    "article"
+
+                );
+
+
+
+
+
+            block.className =
+
+                "transcript-group-block";
+
+
+
+
+
+            /* =====================================
+
+               SPEAKER HEADER
+
+            ====================================== */
+
+
+
+            const header =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            header.className =
+
+                "transcript-speaker-header";
+
+
+
+
+
+            const speakerInfo =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            speakerInfo.className =
+
+                "transcript-speaker-info";
+
+
+
+
+
+            const avatar =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            avatar.className =
+
+                "transcript-speaker-avatar";
+
+
+
+
+
+            avatar.textContent =
+
+                getSpeakerInitials(
+
+                    item
+
+                );
+
+
+
+
+
+            const speakerDetails =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            speakerDetails.className =
+
+                "transcript-speaker-details";
+
+
+
+
+
+            const userLabel =
+
+                document.createElement(
+
+                    "span"
+
+                );
+
+
+
+
+
+            userLabel.className =
+
+                "transcript-user-label";
+
+
+
+
+
+            const fullName =
+
+                [
+
+                    item.first_name,
+
+                    item.middle_initial,
+
+                    item.last_name
+
+                ]
+
+                    .filter(
+
+                        Boolean
+
+                    )
+
+                    .join(
+
+                        " "
+
+                    )
+
+                    .trim();
+
+
+
+
+
+            userLabel.textContent =
+
+                fullName ||
+
+                "Unknown Speaker";
+
+
+
+
+
+            const roleLabel =
+
+                document.createElement(
+
+                    "span"
+
+                );
+
+
+
+
+
+            roleLabel.className =
+
+                "transcript-role-label";
+
+
+
+
+
+            roleLabel.textContent =
+
+                item.role ||
+
+                "Defense Participant";
+
+
+
+
+
+            speakerDetails.appendChild(
+
+                userLabel
+
+            );
+
+
+
+
+
+            speakerDetails.appendChild(
+
+                roleLabel
+
+            );
+
+
+
+
+
+            speakerInfo.appendChild(
+
+                avatar
+
+            );
+
+
+
+
+
+            speakerInfo.appendChild(
+
+                speakerDetails
+
+            );
+
+
+
+
+
+            const number =
+
+                document.createElement(
+
+                    "span"
+
+                );
+
+
+
+
+
+            number.className =
+
+                "transcript-entry-number";
+
+
+
+
+
+            number.textContent =
+
+                `Speaker ${index + 1}`;
+
+
+
+
+
+            header.appendChild(
+
+                speakerInfo
+
+            );
+
+
+
+
+
+            header.appendChild(
+
+                number
+
+            );
+
+
+
+
+
+            /* =====================================
+
+               TRANSCRIPT
+
+            ====================================== */
+
+
+
+            const body =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            body.className =
+
+                "transcript-body-wrapper";
+
+
+
+
+
+            const transcriptText =
+
+                document.createElement(
+
+                    "p"
+
+                );
+
+
+
+
+
+            transcriptText.className =
+
+                "transcript-body-text";
+
+
+
+
+
+            transcriptText.textContent =
+
+                item.transcript ||
+
+                "No transcript available.";
+
+
+
+
+
+            const totalWords =
+
+                countWords(
+
+                    item.transcript
+
+                );
+
+
+
+
+
+            const wordCount =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+
+
+
+            wordCount.className =
+
+                "transcript-word-count";
+
+
+
+
+
+            wordCount.textContent =
+
+                `${totalWords} ${
+
+                    totalWords === 1
+
+                        ? "word"
+
+                        : "words"
+
+                }`;
+
+
+
+
+
+            body.appendChild(
+
+                transcriptText
+
+            );
+
+
+
+
+
+            body.appendChild(
+
+                wordCount
+
+            );
+
+
+
+
+
+            block.appendChild(
+
+                header
+
+            );
+
+
+
+
+
+            block.appendChild(
+
+                body
+
+            );
+
+
+
+
+
+            return block;
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           LOAD TRANSCRIPTS
+
+        ========================================================= */
+
+
+
+        async function loadTranscripts() {
+    await window.TheSyncFullTranscript.load({
+      defenseRecordId,
+      container: transcriptsContainer,
+      speakerBadge: speakerCountBadge,
+      statusBadge: transcriptStatusBadge
+    });
+  }
+
+        /* =========================================================
+
+           GROUP INFO
+
+        ========================================================= */
+
+
+
+        document
+
+            .getElementById(
+
+                "groupInfoBtn"
+
+            )
+
+            .addEventListener(
+
+                "click",
+
+                function () {
+
+
+
+                    if (
+
+                        !groupId
+
+                    ) {
+
+
+
+                        showNotification(
+
+                            "No research group was selected.",
+
+                            "error"
+
+                        );
+
+
+
+
+
+                        return;
+
+
+
+                    }
+
+
+
+
+
+                    window.location.href =
+
+                        `chairpersonmanuscriptgroupinfo.html?groupId=${
+
+                            encodeURIComponent(
+
+                                groupId
+
+                            )
+
+                        }`;
+
+
+
+                }
+
+            );
+
+
+
+
+
+        /* =========================================================
+
+           BACK TO COMPLETED DEFENSE REPORT
+
+        ========================================================= */
+
+
+
+        document
+
+            .getElementById(
+
+                "backToDefenseReportBtn"
+
+            )
+
+            .addEventListener(
+
+                "click",
+
+                function () {
+
+
+
+                    if (
+
+                        groupId &&
+
+                        defenseRecordId
+
+                    ) {
+
+
+
+                        window.location.href =
+
+                            `chairpersonmanuscriptdefensereport2.html` +
+
+                            `?groupId=${
+
+                                encodeURIComponent(
+
+                                    groupId
+
+                                )
+
+                            }` +
+
+                            `&defenseRecordId=${
+
+                                encodeURIComponent(
+
+                                    defenseRecordId
+
+                                )
+
+                            }`;
+
+
+
+                    }
+
+
+
+                    else if (
+
+                        groupId
+
+                    ) {
+
+
+
+                        window.location.href =
+
+                            `chairpersonmanuscriptdefensereport.html?groupId=${
+
+                                encodeURIComponent(
+
+                                    groupId
+
+                                )
+
+                            }`;
+
+
+
+                    }
+
+
+
+                    else {
+
+
+
+                        window.location.href =
+
+                            "chairpersonmanuscript.html";
+
+
+
+                    }
+
+
+
+                }
+
+            );
+
+
+
+
+
+        /* =========================================================
+
+           LOGOUT
+
+        ========================================================= */
+
+
+
+        const logoutModal =
+
+            document.getElementById(
+
+                "logoutModalOverlay"
+
+            );
+
+
+
+
+
+        document
+
+            .getElementById(
+
+                "openLogoutModal"
+
+            )
+
+            .addEventListener(
+
+                "click",
+
+                function (
+
+                    event
+
+                ) {
+
+
+
+                    event.preventDefault();
+
+
+
+
+
+                    logoutModal.classList.remove(
+
+                        "hidden"
+
+                    );
+
+
+
+                }
+
+            );
+
+
+
+
+
+        document
+
+            .getElementById(
+
+                "cancelLogout"
+
+            )
+
+            .addEventListener(
+
+                "click",
+
+                function () {
+
+
+
+                    logoutModal.classList.add(
+
+                        "hidden"
+
+                    );
+
+
+
+                }
+
+            );
+
+
+
+
+
+        document
+
+            .getElementById(
+
+                "confirmLogout"
+
+            )
+
+            .addEventListener(
+
+                "click",
+
+                function () {
+
+
+
+                    window.location.replace(
+
+                        "/logout"
+
+                    );
+
+
+
+                }
+
+            );
+
+
+
+
+
+        logoutModal.addEventListener(
+
+            "click",
+
+            function (
+
+                event
+
+            ) {
+
+
+
+                if (
+
+                    event.target ===
+
+                    logoutModal
+
+                ) {
+
+
+
+                    logoutModal.classList.add(
+
+                        "hidden"
+
+                    );
+
+
+
+                }
+
+
+
+            }
+
+        );
+
+
+
+
+
+        /* =========================================================
+
+           ESCAPE
+
+        ========================================================= */
+
+
+
+        document.addEventListener(
+
+            "keydown",
+
+            function (
+
+                event
+
+            ) {
+
+
+
+                if (
+
+                    event.key !==
+
+                    "Escape"
+
+                ) {
+
+
+
+                    return;
+
+
+
+                }
+
+
+
+
+
+                closeSidebar();
+
+
+
+
+
+                logoutModal.classList.add(
+
+                    "hidden"
+
+                );
+
+
+
+            }
+
+        );
+
+
+
+
+
+        /* =========================================================
+
+           INVALID DEFENSE
+
+        ========================================================= */
+
+
+
+        function showInvalidDefense() {
+
+
+
+            manuscriptTitle.textContent =
+
+                "No defense selected";
+
+
+
+
+
+            activityNameDisplay.textContent =
+
+                "—";
+
+
+
+
+
+            defenseDateDisplay.textContent =
+
+                "—";
+
+
+
+
+
+            remarksDisplay.textContent =
+
+                "—";
+
+
+
+
+
+            speakerCountBadge.textContent =
+
+                "0 Speakers";
+
+
+
+
+
+            speakerCountBadge.className =
+
+                "status-badge status-neutral";
+
+
+
+
+
+            transcriptStatusBadge.textContent =
+
+                "Unavailable";
+
+
+
+
+
+            transcriptStatusBadge.className =
+
+                "status-badge status-danger";
+
+
+
+
+
+            showTranscriptState(
+
+                "No defense selected",
+
+                "A valid completed defense must be selected before transcripts can be viewed.",
+
+                "error"
+
+            );
+
+
+
+        }
+
+
+
+
+
+        /* =========================================================
+
+           INITIALIZE
+
+        ========================================================= */
+
+
+
+        async function initializePage() {
+
+
+
+            try {
+
+
+
+                if (
+
+                    !groupId ||
+
+                    !defenseRecordId
+
+                ) {
+
+
+
+                    showInvalidDefense();
+
+
+
+
+
+                    showNotification(
+
+                        "No completed defense was selected.",
+
+                        "error"
+
+                    );
+
+
+
+
+
+                    return;
+
+
+
+                }
+
+
+
+
+
+                await loadProfile();
+
+
+
+
+
+                await Promise.all([
+
+                    loadDefenseInformation(),
+
+                    loadTranscripts()
+
+                ]);
+
+
+
+            }
+
+
+
+            catch (
+
+                error
+
+            ) {
+
+
+
+                console.error(
+
+                    "CHAIRPERSON FULL TRANSCRIPT PAGE ERROR:",
+
+                    error
+
+                );
+
+
+
+
+
+                manuscriptTitle.textContent =
+
+                    "Unable to load defense";
+
+
+
+
+
+                activityNameDisplay.textContent =
+
+                    "—";
+
+
+
+
+
+                defenseDateDisplay.textContent =
+
+                    "—";
+
+
+
+
+
+                remarksDisplay.textContent =
+
+                    "—";
+
+
+
+
+
+                showNotification(
+
+                    error.message ||
+
+                    "Unable to load full transcripts.",
+
+                    "error"
+
+                );
+
+
+
+            }
+
+
+
+        }
+
+
+
+
+
+        initializePage();
+
+
+
+    </script>
+
+<script>
+/* Keep the actual download control and its existing click handler.
+   The shared AssemblyAI script renders controls asynchronously, so observe
+   its output and relocate Download after the transcript content. */
+(() => {
+    'use strict';
+
+    const section = document.querySelector('.full-transcript-card');
+    const transcriptRoot = document.getElementById('transcriptsContainer');
+    const footer = document.getElementById('transcriptDownloadFooter');
+    if (!section || !transcriptRoot || !footer) return;
+
+    function controlName(element) {
+        return [
+            element.textContent,
+            element.id,
+            typeof element.className === 'string' ? element.className : '',
+            element.getAttribute('title'),
+            element.getAttribute('aria-label'),
+            element.getAttribute('data-action'),
+            element.getAttribute('download')
+        ].filter(Boolean).join(' ');
+    }
+
+    function updateControls() {
+        // Hide search inputs and their dedicated wrappers; leave the
+        // JavaScript-created input in the DOM so its code does not break.
+        section.querySelectorAll('input, [role="searchbox"]').forEach(input => {
+            const hint = [input.type, input.id, input.name,
+                input.placeholder, input.getAttribute('aria-label'),
+                input.getAttribute('role')].filter(Boolean).join(' ');
+            if (!/search|find\s+(?:in\s+)?transcript/i.test(hint)) return;
+
+            const wrapper = input.closest('[class*="search" i], [id*="search" i], form, label')
+                || input.parentElement;
+            const containsDownload = wrapper && [...wrapper.querySelectorAll('a,button')]
+                .some(button => /download/i.test(controlName(button)));
+            const target = wrapper && wrapper !== transcriptRoot &&
+                wrapper !== section && !containsDownload ? wrapper : input;
+            target.hidden = true;
+            target.setAttribute('aria-hidden', 'true');
+
+            if (input.id) {
+                section.querySelectorAll('label[for]').forEach(label => {
+                    if (label.htmlFor === input.id) label.hidden = true;
+                });
+            }
+        });
+
+        // Some versions of the transcript component render a search button
+        // or separate search label beside the search field.
+        section.querySelectorAll('button, a, label').forEach(control => {
+            if (/^\s*(?:search(?:\s+transcripts?)?|find\s+in\s+transcript)\s*$/i
+                .test(control.textContent || '') ||
+                /^(?:searchTranscript|transcriptSearch)(?:Btn|Button)?$/i.test(control.id)) {
+                control.hidden = true;
+            }
+        });
+
+        // Hide the entry summary (such as “1 of 1 entries”) beneath the
+        // transcript. Do not remove transcript items or touch the download control.
+        // The shared script may generate this again after each poll.
+        const entrySummaryPattern = /^(?:showing\s+)?\d+\s+of\s+\d+\s+entries\.?$/i;
+        transcriptRoot.querySelectorAll('*').forEach(element => {
+            if (element.children.length || footer.contains(element)) return;
+            const summary = (element.textContent || '').replace(/\s+/g, ' ').trim();
+            if (!entrySummaryPattern.test(summary)) return;
+
+            const parent = element.parentElement;
+            const parentText = (parent?.textContent || '').replace(/\s+/g, ' ').trim();
+            // Hide the enclosing entry-count footer when it contains only the
+            // summary, preventing an empty-looking strip below the transcripts.
+            const target = parent && parent !== transcriptRoot &&
+                parentText === summary && !parent.querySelector('button, a, input')
+                ? parent : element;
+            if (!target.hidden) {
+                target.hidden = true;
+                target.setAttribute('aria-hidden', 'true');
+            }
+        });
+
+        const downloadControls = [...section.querySelectorAll('button, a')]
+            .filter(control => /download/i.test(controlName(control)));
+
+        // If the transcript library rerenders, replace the older control
+        // with the newest one. Moving the actual element preserves listeners.
+        const newDownload = downloadControls.find(control => !footer.contains(control));
+        if (newDownload) footer.replaceChildren(newDownload);
+        footer.hidden = !footer.querySelector('button, a');
+    }
+
+    let scheduled = false;
+    const observer = new MutationObserver(() => {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(() => {
+            scheduled = false;
+            updateControls();
+        });
+    });
+    observer.observe(section, { childList: true, subtree: true });
+    updateControls();
+})();
+</script>
+
+</body>
+</html>

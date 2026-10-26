@@ -1,0 +1,2639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<base href="/">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        TheSync - Student Manuscript Workspace
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="student.css"
+    >
+
+</head>
+
+
+<body class="student-manuscript-main-page">
+
+    <div class="app-container">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            id="studentSidebar"
+            class="sidebar"
+        >
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                    class="brand-logo"
+                >
+
+
+                <div class="sidebar-brand-text">
+
+                    <span class="brand-text">
+                        TheSync
+                    </span>
+
+                    <span class="brand-system-label">
+                        Student Portal
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="closeSidebarBtn"
+                    class="sidebar-close-btn"
+                    aria-label="Close navigation"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+
+                <div class="sidebar-section-label">
+                    Workspace
+                </div>
+
+
+                <a
+                    href="studentdb.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="home.png"
+                        alt="Dashboard"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studentmanuscript.html"
+                    class="nav-item active"
+                >
+
+                    <img
+                        src="manuscript.png"
+                        alt="Manuscript"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Manuscript
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studenttemplate.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="template.png"
+                        alt="Template"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Template
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studentarchive.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="archive.png"
+                        alt="Archive"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Repository
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studentannouncement.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="announcement.png"
+                        alt="Announcements"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Announcements
+                    </span>
+
+                </a>
+
+
+                <div class="sidebar-section-label account-label">
+                    Account
+                </div>
+
+
+                <a
+                    href="studentprofile.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="settings.png"
+                        alt="Profile"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Profile
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="#"
+                    id="openLogoutModal"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="logout.png"
+                        alt="Logout"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Logout
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MOBILE BACKDROP
+        ====================================================== -->
+
+        <div
+            id="sidebarBackdrop"
+            class="sidebar-backdrop"
+        ></div>
+
+
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <header class="top-header">
+
+
+                <div class="top-header-left">
+
+                    <button
+                        type="button"
+                        id="openSidebarBtn"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div class="header-page-info">
+
+                        <strong>
+                            Manuscript Workspace
+                        </strong>
+
+                        <span>
+                            Research Group
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="user-profile-pill">
+
+                    <div class="user-info">
+
+                        <span
+                            id="userName"
+                            class="user-name"
+                        >
+                            Student
+                        </span>
+
+
+                        <span
+                            id="userRole"
+                            class="user-role"
+                        >
+                            Student
+                        </span>
+
+                    </div>
+
+
+                    <img
+                        id="headerAvatar"
+                        src="/user-avatar.png"
+                        alt="User Profile"
+                        class="profile-avatar"
+                    >
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <div class="content-wrapper">
+
+
+                <!-- ===============================================
+                     GROUP HEADING
+                ================================================ -->
+
+                <div class="group-workspace-heading">
+
+
+                    <div class="group-workspace-heading-main">
+
+                        <span class="page-heading-label">
+                            Research Group
+                        </span>
+
+
+                        <h1
+                            id="workspaceTitle"
+                            class="page-title group-title-loading"
+                        >
+                            Loading group...
+                        </h1>
+
+
+                        <p class="page-description">
+                            Manage your manuscript files,
+                            view your paper status, review similarity
+                            results, and access defense documentation.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="groupInfoBtn"
+                        class="group-info-button"
+                    >
+                        Group Information
+
+                        <span>
+                            →
+                        </span>
+                    </button>
+
+                </div>
+
+
+                <!-- ===============================================
+                     WORKSPACE GRID
+                ================================================ -->
+
+                <div class="manuscript-workspace-grid">
+
+
+                    <!-- ===========================================
+                         LEFT
+                    ============================================ -->
+
+                    <div class="manuscript-workspace-main">
+
+
+                        <!-- =======================================
+                             PAPER STATUS
+                        ======================================== -->
+
+                        <section class="paper-status-card">
+
+
+<div class="paper-status-left">
+
+    <span class="paper-status-label">
+        Paper Status:
+    </span>
+
+    <span
+        id="paperStatus"
+        class="paper-status-display"
+    >
+        Not Yet Reviewed
+    </span>
+
+</div>
+
+
+
+                        </section>
+
+
+                        <!-- =======================================
+                             MANUSCRIPT FILES
+                        ======================================== -->
+
+                        <section class="manuscript-files-card">
+
+
+                            <div class="manuscript-files-header">
+
+
+                                <div class="manuscript-files-heading">
+
+                                    <h2>
+                                        Manuscript Files
+                                    </h2>
+
+
+                                    <p>
+                                        Upload, open, rename, and manage
+                                        manuscript versions for your
+                                        research group.
+                                    </p>
+
+                                </div>
+
+
+                                <button
+                                    type="button"
+                                    id="uploadBtn"
+                                    class="manuscript-upload-button"
+                                >
+                                    <span>
+                                        +
+                                    </span>
+
+                                    Upload Manuscript
+                                </button>
+
+
+                                <input
+                                    type="file"
+                                    id="manuscriptFile"
+                                    accept=".doc,.docx"
+                                    hidden
+                                >
+
+                            </div>
+
+
+                            <div class="manuscript-table-scroll">
+
+
+                                <table class="manuscript-file-table">
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th>
+                                                File
+                                            </th>
+
+                                            <th>
+                                                Last Updated
+                                            </th>
+
+                                            <th>
+                                                Action
+                                            </th>
+
+                                        </tr>
+
+                                    </thead>
+
+
+                                    <tbody id="manuscriptRowsContainer">
+
+                                        <tr>
+
+                                            <td
+                                                colspan="3"
+                                                class="manuscript-file-empty"
+                                            >
+                                                Loading manuscript files...
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+
+                    <!-- ===========================================
+                         RIGHT SIDEBAR
+                    ============================================ -->
+
+                    <aside class="manuscript-workspace-sidebar">
+
+
+                        <!-- =======================================
+                             SIMILARITY
+                        ======================================== -->
+
+                        <section class="manuscript-side-card">
+
+
+                            <h3>
+                                Similarity Report
+                            </h3>
+
+
+                            <p>
+                                Review Copyleaks similarity results,
+                                scan history, similarity percentages,
+                                and available plagiarism reports for
+                                your final manuscript.
+                            </p>
+
+
+                            <button
+                                type="button"
+                                id="viewPlagiarismReportBtn"
+                                class="manuscript-side-button"
+                            >
+                                View Similarity Report
+                            </button>
+
+                        </section>
+
+
+                        <!-- =======================================
+                             DEFENSE DOCUMENTATION
+                        ======================================== -->
+
+                        <section class="manuscript-side-card">
+
+
+
+                            <h3>
+                                Defense Documentation
+                            </h3>
+
+
+                            <p>
+                                Access your final defense manuscript,
+                                defense transcripts, annotations,
+                                comments, and documentation.
+                            </p>
+
+
+
+                            <button
+                                type="button"
+                                id="viewDocumentationBtn"
+                                class="manuscript-side-button"
+                            >
+                                View Documentation
+                            </button>
+
+                        </section>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         DELETE FILE MODAL
+    ========================================================== -->
+
+    <div
+        id="deleteModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="modal-card">
+
+
+            <div class="modal-icon">
+                !
+            </div>
+
+
+            <h2 class="modal-message">
+                Delete this manuscript file?
+            </h2>
+
+
+            <p class="modal-description">
+                This manuscript file will be permanently removed.
+                This action cannot be undone.
+            </p>
+
+
+            <div class="modal-action-row">
+
+                <button
+                    id="cancelDelete"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmDelete"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         RENAME FILE MODAL
+    ========================================================== -->
+
+    <div
+        id="renameModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="modal-card">
+
+
+            <h2 class="modal-message">
+                Rename Manuscript
+            </h2>
+
+
+            <p class="modal-description">
+                Enter a new filename for this manuscript.
+            </p>
+
+
+            <input
+                type="text"
+                id="renameFileInput"
+                class="rename-file-input"
+                placeholder="Enter new filename"
+                autocomplete="off"
+            >
+
+
+            <div class="modal-action-row">
+
+                <button
+                    id="cancelRename"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmRename"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        manuscript-modal-primary
+                    "
+                >
+                    Save
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div
+        id="logoutModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="logout-modal-card">
+
+
+            <div class="modal-icon">
+                !
+            </div>
+
+
+            <h2 class="modal-message">
+                Logout from TheSync?
+            </h2>
+
+
+            <p class="modal-description">
+                Your current session will be closed
+                and you will need to sign in again
+                to continue.
+            </p>
+
+
+            <div class="modal-action-row">
+
+                <button
+                    id="cancelLogout"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmLogout"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         NOTIFICATION
+    ========================================================== -->
+
+    <div
+        id="popupNotif"
+        class="popup-notif"
+        aria-live="polite"
+    ></div>
+
+
+    <script>
+
+        /* =========================================================
+           GLOBAL STATE
+        ========================================================= */
+
+        let manuscriptToDelete =
+            null;
+
+
+        let manuscriptToRename =
+            null;
+
+
+        let notificationTimeout =
+            null;
+
+
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+        const manuscriptContainer =
+            document.getElementById(
+                "manuscriptRowsContainer"
+            );
+
+
+        const uploadButton =
+            document.getElementById(
+                "uploadBtn"
+            );
+
+
+        const manuscriptFile =
+            document.getElementById(
+                "manuscriptFile"
+            );
+
+
+        const workspaceTitle =
+            document.getElementById(
+                "workspaceTitle"
+            );
+
+
+        const paperStatus =
+            document.getElementById(
+                "paperStatus"
+            );
+
+
+
+
+
+        /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+        function showNotification(
+            message,
+            type = "info"
+        ) {
+
+            const popup =
+                document.getElementById(
+                    "popupNotif"
+                );
+
+
+            clearTimeout(
+                notificationTimeout
+            );
+
+
+            popup.textContent =
+                message;
+
+
+            popup.className =
+                "popup-notif";
+
+
+            if (
+                type === "success"
+            ) {
+
+                popup.classList.add(
+                    "popup-success"
+                );
+
+            }
+
+            else if (
+                type === "error"
+            ) {
+
+                popup.classList.add(
+                    "popup-error"
+                );
+
+            }
+
+            else if (
+                type === "warning"
+            ) {
+
+                popup.classList.add(
+                    "popup-warning"
+                );
+
+            }
+
+            else {
+
+                popup.classList.add(
+                    "popup-info"
+                );
+
+            }
+
+
+            popup.style.display =
+                "block";
+
+
+            notificationTimeout =
+                setTimeout(
+                    function () {
+
+                        popup.style.display =
+                            "none";
+
+                    },
+                    3000
+                );
+
+        }
+
+
+        /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+        const sidebar =
+            document.getElementById(
+                "studentSidebar"
+            );
+
+
+        const sidebarBackdrop =
+            document.getElementById(
+                "sidebarBackdrop"
+            );
+
+
+        function openSidebar() {
+
+            sidebar.classList.add(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.remove(
+                "show"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "openSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                openSidebar
+            );
+
+
+        document
+            .getElementById(
+                "closeSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                closeSidebar
+            );
+
+
+        sidebarBackdrop.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                if (
+                    window.innerWidth > 900
+                ) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           LOAD STUDENT PROFILE
+        ========================================================= */
+
+        async function loadStudentProfile() {
+
+            const response =
+                await fetch(
+                    "/student/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            if (
+                response.status === 401 ||
+                response.status === 403
+            ) {
+
+                window.location.replace(
+                    "/login.html"
+                );
+
+
+                throw new Error(
+                    "Unauthorized."
+                );
+
+            }
+
+
+            if (
+                !response.ok
+            ) {
+
+                throw new Error(
+                    "Unable to load Student profile."
+                );
+
+            }
+
+
+            const data =
+                await response.json();
+
+
+            const fullName =
+                [
+                    data.first_name,
+                    data.last_name
+                ]
+                    .filter(Boolean)
+                    .join(" ") ||
+                "Student";
+
+
+            document
+                .getElementById(
+                    "userName"
+                )
+                .textContent =
+                    fullName;
+
+
+            const studentDetails =
+                [
+                    data.department || "",
+                    data.year_level || "",
+                    data.block
+                        ? `- ${data.block}`
+                        : ""
+                ]
+                    .filter(Boolean)
+                    .join(" ");
+
+
+            document
+                .getElementById(
+                    "userRole"
+                )
+                .textContent =
+                    studentDetails ||
+                    "Student";
+
+
+            const avatar =
+                document.getElementById(
+                    "headerAvatar"
+                );
+
+
+            avatar.src =
+                data.profile_pic
+                    ? `/uploads/${data.profile_pic}`
+                    : "/user-avatar.png";
+
+
+            avatar.onerror =
+                function () {
+
+                    this.onerror =
+                        null;
+
+
+                    this.src =
+                        "/user-avatar.png";
+
+                };
+
+        }
+
+
+        /* =========================================================
+           PAPER STATUS STYLE
+        ========================================================= */
+
+function updatePaperStatus(value) {
+
+    const status =
+        value &&
+        String(value).trim()
+            ? String(value).trim()
+            : "Not Yet Reviewed";
+
+    paperStatus.textContent =
+        status;
+}
+
+
+        /* =========================================================
+           FORMAT DATE
+        ========================================================= */
+
+        function formatManuscriptDate(
+            value
+        ) {
+
+            if (
+                !value
+            ) {
+
+                return "—";
+
+            }
+
+
+            const date =
+                new Date(
+                    value
+                );
+
+
+            if (
+                Number.isNaN(
+                    date.getTime()
+                )
+            ) {
+
+                return "—";
+
+            }
+
+
+            return date.toLocaleDateString(
+                "en-PH",
+                {
+                    year:
+                        "numeric",
+
+                    month:
+                        "short",
+
+                    day:
+                        "numeric"
+                }
+            );
+
+        }
+
+
+        /* =========================================================
+           CREATE FILE ROW
+        ========================================================= */
+
+        function createFileRow(
+            file
+        ) {
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            /* =====================================
+               FILE
+            ====================================== */
+
+            const fileCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const fileWrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            fileWrapper.className =
+                "manuscript-file-name-wrapper";
+
+
+            const fileIcon =
+                document.createElement(
+                    "span"
+                );
+
+
+            fileIcon.className =
+                "manuscript-file-icon";
+
+
+            fileIcon.textContent =
+                "DOC";
+
+
+            const fileName =
+                document.createElement(
+                    "span"
+                );
+
+
+            fileName.className =
+                "manuscript-file-name";
+
+
+            fileName.textContent =
+                file.file_name ||
+                "Unnamed manuscript";
+
+
+            fileName.title =
+                file.file_name ||
+                "";
+
+
+            const renameButton =
+                document.createElement(
+                    "button"
+                );
+
+
+            renameButton.type =
+                "button";
+
+
+            renameButton.className =
+                "manuscript-rename-button";
+
+
+            renameButton.title =
+                "Rename file";
+
+
+            const renameIcon =
+                document.createElement(
+                    "img"
+                );
+
+
+            renameIcon.src =
+                "edit2.png";
+
+
+            renameIcon.alt =
+                "Rename";
+
+
+            renameButton.appendChild(
+                renameIcon
+            );
+
+
+            renameButton.addEventListener(
+                "click",
+                function () {
+
+                    openRenameModal(
+                        file.manuscript_id,
+                        file.file_name ||
+                        ""
+                    );
+
+                }
+            );
+
+
+            fileWrapper.appendChild(
+                fileIcon
+            );
+
+
+            fileWrapper.appendChild(
+                fileName
+            );
+
+
+            fileWrapper.appendChild(
+                renameButton
+            );
+
+
+            fileCell.appendChild(
+                fileWrapper
+            );
+
+
+            /* =====================================
+               DATE
+            ====================================== */
+
+            const dateCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const date =
+                document.createElement(
+                    "span"
+                );
+
+
+            date.className =
+                "manuscript-file-date";
+
+
+            date.textContent =
+                formatManuscriptDate(
+                    file.updated_at
+                );
+
+
+            dateCell.appendChild(
+                date
+            );
+
+
+            /* =====================================
+               ACTIONS
+            ====================================== */
+
+            const actionCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const actions =
+                document.createElement(
+                    "div"
+                );
+
+
+            actions.className =
+                "manuscript-file-actions";
+
+
+            const openButton =
+                document.createElement(
+                    "button"
+                );
+
+
+            openButton.type =
+                "button";
+
+
+            openButton.className =
+                "manuscript-file-open";
+
+
+            openButton.textContent =
+                "Edit";
+
+
+            openButton.addEventListener(
+                "click",
+                function () {
+
+                    openManuscript(
+                        file.google_doc_url
+                    );
+
+                }
+            );
+
+
+            const deleteButton =
+                document.createElement(
+                    "button"
+                );
+
+
+            deleteButton.type =
+                "button";
+
+
+            deleteButton.className =
+                "manuscript-file-delete";
+
+
+            deleteButton.textContent =
+                "Delete";
+
+
+            deleteButton.addEventListener(
+                "click",
+                function () {
+
+                    openDeleteModal(
+                        file.manuscript_id
+                    );
+
+                }
+            );
+
+
+            actions.appendChild(
+                openButton
+            );
+
+
+            actions.appendChild(
+                deleteButton
+            );
+
+
+            actionCell.appendChild(
+                actions
+            );
+
+
+            row.appendChild(
+                fileCell
+            );
+
+
+            row.appendChild(
+                dateCell
+            );
+
+
+            row.appendChild(
+                actionCell
+            );
+
+
+            return row;
+
+        }
+
+
+        /* =========================================================
+           LOAD MANUSCRIPTS
+        ========================================================= */
+
+        async function loadManuscripts() {
+
+            manuscriptContainer.innerHTML =
+                `
+                    <tr>
+
+                        <td
+                            colspan="3"
+                            class="manuscript-file-empty"
+                        >
+                            Loading manuscript files...
+                        </td>
+
+                    </tr>
+                `;
+
+
+            const response =
+                await fetch(
+                    "/student/my-manuscripts",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            if (
+                response.status === 401 ||
+                response.status === 403
+            ) {
+
+                window.location.replace(
+                    "/login.html"
+                );
+
+
+                return;
+
+            }
+
+
+            if (
+                !response.ok
+            ) {
+
+                throw new Error(
+                    "Unable to load manuscript data."
+                );
+
+            }
+
+
+            const result =
+                await response.json();
+
+
+            const data =
+                Array.isArray(
+                    result
+                )
+                    ? result
+                    : (
+                        Array.isArray(
+                            result.manuscripts
+                        )
+                            ? result.manuscripts
+                            : []
+                    );
+
+
+            manuscriptContainer.innerHTML =
+                "";
+
+
+            /* =====================================
+               NO GROUP
+            ====================================== */
+
+            if (
+                data.length === 0
+            ) {
+
+                workspaceTitle.textContent =
+                    "No Research Group";
+
+
+                workspaceTitle.classList.remove(
+                    "group-title-loading"
+                );
+
+
+                updatePaperStatus(
+                    "Not Yet Reviewed"
+                );
+
+
+                manuscriptContainer.innerHTML =
+                    `
+                        <tr>
+
+                            <td
+                                colspan="3"
+                                class="manuscript-file-empty"
+                            >
+                                No manuscript file uploaded.
+                            </td>
+
+                        </tr>
+                    `;
+
+
+                return;
+
+            }
+
+
+            const firstRow =
+                data[0];
+
+
+            /* =====================================
+               GROUP TITLE
+            ====================================== */
+
+            workspaceTitle.textContent =
+                firstRow.title ||
+                "Untitled Research Group";
+
+
+            workspaceTitle.classList.remove(
+                "group-title-loading"
+            );
+
+
+            /* =====================================
+               STATUS
+            ====================================== */
+
+            updatePaperStatus(
+                firstRow.paper_status ||
+                "Not Yet Reviewed"
+            );
+
+
+            /* =====================================
+               FILES
+            ====================================== */
+
+            const files =
+                data.filter(
+                    item =>
+                        item.manuscript_id &&
+                        item.file_name &&
+                        String(
+                            item.file_name
+                        ).trim()
+                );
+
+
+            if (
+                files.length === 0
+            ) {
+
+                manuscriptContainer.innerHTML =
+                    `
+                        <tr>
+
+                            <td
+                                colspan="3"
+                                class="manuscript-file-empty"
+                            >
+                                No manuscript file uploaded.
+                            </td>
+
+                        </tr>
+                    `;
+
+
+                return;
+
+            }
+
+
+            files.forEach(
+                file => {
+
+                    manuscriptContainer.appendChild(
+                        createFileRow(
+                            file
+                        )
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =========================================================
+           OPEN MANUSCRIPT
+        ========================================================= */
+
+        function openManuscript(
+            url
+        ) {
+
+            if (
+                !url
+            ) {
+
+                showNotification(
+                    "Google Document link is unavailable for this manuscript.",
+                    "error"
+                );
+
+
+                return;
+
+            }
+
+
+            window.open(
+                url,
+                "_blank",
+                "noopener"
+            );
+
+        }
+
+
+        /* =========================================================
+           UPLOAD
+        ========================================================= */
+
+        uploadButton.addEventListener(
+            "click",
+            function () {
+
+                manuscriptFile.click();
+
+            }
+        );
+
+
+        manuscriptFile.addEventListener(
+            "change",
+            async function () {
+
+                if (
+                    !manuscriptFile.files.length
+                ) {
+
+                    return;
+
+                }
+
+
+                const selectedFile =
+                    manuscriptFile.files[0];
+const maxFileSize =
+    50 * 1024 * 1024;
+
+if (
+    selectedFile.size >
+    maxFileSize
+) {
+    showNotification(
+        "The manuscript file must not exceed 50 MB.",
+        "error"
+    );
+
+    manuscriptFile.value = "";
+
+    return;
+}
+
+                const extension =
+                    String(
+                        selectedFile.name ||
+                        ""
+                    )
+                        .toLowerCase()
+                        .split(".")
+                        .pop();
+
+
+                if (
+                    ![
+                        "doc",
+                        "docx"
+                    ].includes(
+                        extension
+                    )
+                ) {
+
+                    showNotification(
+                        "Only .doc and .docx files are allowed.",
+                        "error"
+                    );
+
+
+                    manuscriptFile.value =
+                        "";
+
+
+                    return;
+
+                }
+
+
+                const formData =
+                    new FormData();
+
+
+                formData.append(
+                    "file",
+                    selectedFile
+                );
+
+
+                uploadButton.disabled =
+                    true;
+
+
+                uploadButton.textContent =
+                    "Uploading...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/student/upload-manuscript",
+                            {
+                                method:
+                                    "POST",
+
+                                credentials:
+                                    "include",
+
+                                body:
+                                    formData
+                            }
+                        );
+
+
+                    if (
+                        response.status === 401 ||
+                        response.status === 403
+                    ) {
+
+                        window.location.replace(
+                            "/login.html"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    let data =
+                        {};
+
+
+                    try {
+
+                        data =
+                            await response.json();
+
+                    }
+
+                    catch {
+
+                        data =
+                            {};
+
+                    }
+
+
+                    if (
+                        !response.ok ||
+                        !data.success
+                    ) {
+
+                        throw new Error(
+                            data.message ||
+                            "Failed to upload manuscript."
+                        );
+
+                    }
+
+
+                    showNotification(
+                        data.message ||
+                        "Manuscript uploaded successfully.",
+                        "success"
+                    );
+
+
+                    await loadManuscripts();
+
+                }
+
+                catch (
+                    error
+                ) {
+
+                    console.error(
+                        "STUDENT MANUSCRIPT UPLOAD ERROR:",
+                        error
+                    );
+
+
+                    showNotification(
+                        error.message ||
+                        "Unable to upload manuscript.",
+                        "error"
+                    );
+
+                }
+
+                finally {
+
+                    manuscriptFile.value =
+                        "";
+
+
+                    uploadButton.disabled =
+                        false;
+
+
+                    uploadButton.innerHTML =
+                        `
+                            <span>+</span>
+                            Upload Manuscript
+                        `;
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           RENAME MODAL
+        ========================================================= */
+
+        const renameModalOverlay =
+            document.getElementById(
+                "renameModalOverlay"
+            );
+
+
+        const renameFileInput =
+            document.getElementById(
+                "renameFileInput"
+            );
+
+
+        const confirmRenameButton =
+            document.getElementById(
+                "confirmRename"
+            );
+
+
+        function openRenameModal(
+            manuscriptId,
+            currentFileName
+        ) {
+
+            manuscriptToRename =
+                manuscriptId;
+
+
+            renameFileInput.value =
+                currentFileName;
+
+
+            renameModalOverlay.classList.remove(
+                "hidden"
+            );
+
+
+            setTimeout(
+                function () {
+
+                    renameFileInput.focus();
+
+
+                    renameFileInput.select();
+
+                },
+                50
+            );
+
+        }
+
+
+        function closeRenameModal() {
+
+            manuscriptToRename =
+                null;
+
+
+            renameFileInput.value =
+                "";
+
+
+            renameModalOverlay.classList.add(
+                "hidden"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "cancelRename"
+            )
+            .addEventListener(
+                "click",
+                closeRenameModal
+            );
+
+
+        renameModalOverlay.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    renameModalOverlay
+                ) {
+
+                    closeRenameModal();
+
+                }
+
+            }
+        );
+
+
+        confirmRenameButton.addEventListener(
+            "click",
+            async function () {
+
+                if (
+                    !manuscriptToRename
+                ) {
+
+                    return;
+
+                }
+
+
+                const newName =
+                    renameFileInput
+                        .value
+                        .trim();
+
+
+                if (
+                    !newName
+                ) {
+
+                    showNotification(
+                        "Filename cannot be empty.",
+                        "error"
+                    );
+
+
+                    renameFileInput.focus();
+
+
+                    return;
+
+                }
+
+
+                confirmRenameButton.disabled =
+                    true;
+
+
+                confirmRenameButton.textContent =
+                    "Saving...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/student/rename-manuscript",
+                            {
+                                method:
+                                    "PUT",
+
+                                credentials:
+                                    "include",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body:
+                                    JSON.stringify({
+                                        manuscript_id:
+                                            manuscriptToRename,
+
+                                        file_name:
+                                            newName
+                                    })
+                            }
+                        );
+
+
+                    if (
+                        response.status === 401 ||
+                        response.status === 403
+                    ) {
+
+                        window.location.replace(
+                            "/login.html"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    const data =
+                        await response.json();
+
+
+                    if (
+                        !response.ok ||
+                        !data.success
+                    ) {
+
+                        throw new Error(
+                            data.message ||
+                            "Failed to update filename."
+                        );
+
+                    }
+
+
+                    closeRenameModal();
+
+
+                    showNotification(
+                        "Filename updated successfully.",
+                        "success"
+                    );
+
+
+                    await loadManuscripts();
+
+                }
+
+                catch (
+                    error
+                ) {
+
+                    console.error(
+                        "STUDENT MANUSCRIPT RENAME ERROR:",
+                        error
+                    );
+
+
+                    showNotification(
+                        error.message ||
+                        "Failed to update filename.",
+                        "error"
+                    );
+
+                }
+
+                finally {
+
+                    confirmRenameButton.disabled =
+                        false;
+
+
+                    confirmRenameButton.textContent =
+                        "Save";
+
+                }
+
+            }
+        );
+
+
+        renameFileInput.addEventListener(
+            "keydown",
+            function (
+                event
+            ) {
+
+                if (
+                    event.key === "Enter"
+                ) {
+
+                    event.preventDefault();
+
+
+                    confirmRenameButton.click();
+
+                }
+
+
+                if (
+                    event.key === "Escape"
+                ) {
+
+                    closeRenameModal();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           DELETE MODAL
+        ========================================================= */
+
+        const deleteModalOverlay =
+            document.getElementById(
+                "deleteModalOverlay"
+            );
+
+
+        const confirmDeleteButton =
+            document.getElementById(
+                "confirmDelete"
+            );
+
+
+        function openDeleteModal(
+            manuscriptId
+        ) {
+
+            manuscriptToDelete =
+                manuscriptId;
+
+
+            deleteModalOverlay.classList.remove(
+                "hidden"
+            );
+
+        }
+
+
+        function closeDeleteModal() {
+
+            manuscriptToDelete =
+                null;
+
+
+            deleteModalOverlay.classList.add(
+                "hidden"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "cancelDelete"
+            )
+            .addEventListener(
+                "click",
+                closeDeleteModal
+            );
+
+
+        deleteModalOverlay.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    deleteModalOverlay
+                ) {
+
+                    closeDeleteModal();
+
+                }
+
+            }
+        );
+
+
+        confirmDeleteButton.addEventListener(
+            "click",
+            async function () {
+
+                if (
+                    !manuscriptToDelete
+                ) {
+
+                    return;
+
+                }
+
+
+                const manuscriptId =
+                    manuscriptToDelete;
+
+
+                confirmDeleteButton.disabled =
+                    true;
+
+
+                confirmDeleteButton.textContent =
+                    "Deleting...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            `/student/delete-manuscript/${
+                                encodeURIComponent(
+                                    manuscriptId
+                                )
+                            }`,
+                            {
+                                method:
+                                    "DELETE",
+
+                                credentials:
+                                    "include"
+                            }
+                        );
+
+
+                    if (
+                        response.status === 401 ||
+                        response.status === 403
+                    ) {
+
+                        window.location.replace(
+                            "/login.html"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    const data =
+                        await response.json();
+
+
+                    if (
+                        !response.ok ||
+                        !data.success
+                    ) {
+
+                        throw new Error(
+                            data.message ||
+                            "Failed to delete manuscript."
+                        );
+
+                    }
+
+
+                    closeDeleteModal();
+
+
+                    showNotification(
+                        data.message ||
+                        "Manuscript deleted successfully.",
+                        "success"
+                    );
+
+
+                    await loadManuscripts();
+
+                }
+
+                catch (
+                    error
+                ) {
+
+                    console.error(
+                        "STUDENT MANUSCRIPT DELETE ERROR:",
+                        error
+                    );
+
+
+                    showNotification(
+                        error.message ||
+                        "Unable to delete manuscript.",
+                        "error"
+                    );
+
+                }
+
+                finally {
+
+                    confirmDeleteButton.disabled =
+                        false;
+
+
+                    confirmDeleteButton.textContent =
+                        "Delete";
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           PAGE NAVIGATION
+        ========================================================= */
+
+        document
+            .getElementById(
+                "groupInfoBtn"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.href =
+                        "studentmanuscriptcreategroupedit.html";
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "viewPlagiarismReportBtn"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.href =
+                        "studentmanuscriptplagiarismreport.html";
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "viewDocumentationBtn"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.href =
+                        "studentmanuscriptdefensereport.html";
+
+                }
+            );
+
+
+        /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+        const logoutModalOverlay =
+            document.getElementById(
+                "logoutModalOverlay"
+            );
+
+
+        document
+            .getElementById(
+                "openLogoutModal"
+            )
+            .addEventListener(
+                "click",
+                function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    logoutModalOverlay.classList.remove(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "cancelLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    logoutModalOverlay.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "confirmLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.replace(
+                        "/logout"
+                    );
+
+                }
+            );
+
+
+        logoutModalOverlay.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    logoutModalOverlay
+                ) {
+
+                    logoutModalOverlay.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           ESCAPE
+        ========================================================= */
+
+        document.addEventListener(
+            "keydown",
+            function (
+                event
+            ) {
+
+                if (
+                    event.key !== "Escape"
+                ) {
+
+                    return;
+
+                }
+
+
+                logoutModalOverlay.classList.add(
+                    "hidden"
+                );
+
+
+                closeRenameModal();
+
+
+                closeDeleteModal();
+
+
+                closeSidebar();
+
+            }
+        );
+
+
+        /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+        async function initializePage() {
+
+            try {
+
+                await loadStudentProfile();
+
+
+                await loadManuscripts();
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "STUDENT MANUSCRIPT WORKSPACE ERROR:",
+                    error
+                );
+
+
+                workspaceTitle.textContent =
+                    "Unable to load group";
+
+
+                workspaceTitle.classList.remove(
+                    "group-title-loading"
+                );
+
+
+                manuscriptContainer.innerHTML =
+                    `
+                        <tr>
+
+                            <td
+                                colspan="3"
+                                class="manuscript-file-empty"
+                            >
+                                Unable to load manuscript files.
+                            </td>
+
+                        </tr>
+                    `;
+
+
+                showNotification(
+                    "Unable to load the manuscript workspace.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        window.addEventListener(
+            "pageshow",
+            function () {
+
+                initializePage();
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

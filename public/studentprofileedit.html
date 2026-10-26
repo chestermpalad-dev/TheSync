@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<base href="/">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        TheSync - Edit Student Profile
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="student.css"
+    >
+
+</head>
+
+
+<body class="student-profile-edit-page">
+
+    <div class="app-container">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            id="studentSidebar"
+            class="sidebar"
+        >
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                    class="brand-logo"
+                >
+
+
+                <div class="sidebar-brand-text">
+
+                    <span class="brand-text">
+                        TheSync
+                    </span>
+
+                    <span class="brand-system-label">
+                        Student Portal
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="closeSidebarBtn"
+                    class="sidebar-close-btn"
+                    aria-label="Close navigation"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+
+                <div class="sidebar-section-label">
+                    Workspace
+                </div>
+
+
+                <a
+                    href="studentdb.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="home.png"
+                        alt="Dashboard"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studentmanuscript.html"
+                    id="manuscriptNav"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="manuscript.png"
+                        alt="Manuscript"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Manuscript
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studenttemplate.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="template.png"
+                        alt="Template"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Template
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studentarchive.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="archive.png"
+                        alt="Archive"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Archive
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studentannouncement.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="announcement.png"
+                        alt="Announcements"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Announcements
+                    </span>
+
+                </a>
+
+
+                <div class="sidebar-section-label account-label">
+                    Account
+                </div>
+
+
+                <a
+                    href="studentprofile.html"
+                    class="nav-item active"
+                >
+
+                    <img
+                        src="settings.png"
+                        alt="Profile"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Profile
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="#"
+                    id="openLogoutModal"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="logout.png"
+                        alt="Logout"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Logout
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MOBILE BACKDROP
+        ====================================================== -->
+
+        <div
+            id="sidebarBackdrop"
+            class="sidebar-backdrop"
+        ></div>
+
+
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <header class="top-header">
+
+
+                <div class="top-header-left">
+
+                    <button
+                        type="button"
+                        id="openSidebarBtn"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div class="header-page-info">
+
+                        <strong>
+                            Edit Profile
+                        </strong>
+
+                        <span>
+                            Student Account
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="user-profile-pill">
+
+                    <div class="user-info">
+
+                        <span
+                            id="studentName"
+                            class="user-name"
+                        >
+                            Student
+                        </span>
+
+
+                        <span
+                            id="studentRole"
+                            class="user-role"
+                        >
+                            Student
+                        </span>
+
+                    </div>
+
+
+                    <img
+                        id="headerAvatar"
+                        src="/user-avatar.png"
+                        alt="User Profile"
+                        class="profile-avatar"
+                    >
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <div class="content-wrapper">
+
+
+                <!-- ===============================================
+                     BACK
+                ================================================ -->
+
+                <div class="student-profile-edit-toolbar">
+
+                    <button
+                        type="button"
+                        id="backToProfileBtn"
+                        class="student-profile-edit-back-button"
+                    >
+                        ← Back to Profile
+                    </button>
+
+                </div>
+
+
+                <!-- ===============================================
+                     HEADING
+                ================================================ -->
+
+                <div class="student-profile-edit-heading">
+
+                    <span class="page-heading-label">
+                        Account Settings
+                    </span>
+
+
+                    <h1 class="page-title">
+                        Edit Profile
+                    </h1>
+
+
+                    <p class="page-description">
+                        Update your personal information,
+                        academic details, and profile picture.
+                    </p>
+
+                </div>
+
+
+                <!-- ===============================================
+                     LOAD ERROR
+                ================================================ -->
+
+                <div
+                    id="profileLoadError"
+                    class="student-profile-edit-load-error"
+                >
+                    Unable to load your profile information.
+                </div>
+
+
+                <!-- ===============================================
+                     LAYOUT
+                ================================================ -->
+
+                <div class="student-profile-edit-layout">
+
+
+                    <!-- ===========================================
+                         FORM CARD
+                    ============================================ -->
+
+                    <section class="student-profile-edit-card">
+
+
+                        <div class="student-profile-edit-card-header">
+
+
+                            <div class="student-profile-edit-card-heading">
+
+                                <h2>
+                                    Personal Information
+                                </h2>
+
+
+                                <p>
+                                    Update your name, year level,
+                                    and block. Your assigned department
+                                    cannot be changed here.
+                                </p>
+
+                            </div>
+
+
+                            <span
+                                id="profileEditStatus"
+                                class="
+                                    status-badge
+                                    status-neutral
+                                "
+                            >
+                                Loading
+                            </span>
+
+                        </div>
+
+
+                        <div class="student-profile-edit-card-body">
+
+
+                            <form
+                                id="profileEditForm"
+                                class="student-profile-edit-form"
+                                novalidate
+                            >
+
+
+                                <!-- ===================================
+                                     NAME
+                                ==================================== -->
+
+                                <div class="student-profile-edit-name-grid">
+
+
+                                    <div class="student-profile-edit-field">
+
+                                        <label
+                                            for="first_name"
+                                            class="student-profile-edit-label"
+                                        >
+                                            First Name
+
+                                            <span class="student-profile-edit-required">
+                                                *
+                                            </span>
+                                        </label>
+
+
+                                        <input
+                                            type="text"
+                                            id="first_name"
+                                            name="first_name"
+                                            class="student-profile-edit-input"
+                                            autocomplete="given-name"
+                                            disabled
+                                        >
+
+
+                                        <div
+                                            id="first_name-error"
+                                            class="student-profile-edit-error"
+                                        ></div>
+
+                                    </div>
+
+
+                                    <div class="student-profile-edit-field">
+
+                                        <label
+                                            for="middle_initial"
+                                            class="student-profile-edit-label"
+                                        >
+                                            Middle Initial
+                                        </label>
+
+
+                                        <input
+                                            type="text"
+                                            id="middle_initial"
+                                            name="middle_initial"
+                                            class="student-profile-edit-input"
+                                            maxlength="1"
+                                            autocomplete="additional-name"
+                                            disabled
+                                        >
+
+
+                                        <span class="student-profile-edit-help">
+                                            Optional
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="student-profile-edit-field">
+
+                                        <label
+                                            for="last_name"
+                                            class="student-profile-edit-label"
+                                        >
+                                            Last Name
+
+                                            <span class="student-profile-edit-required">
+                                                *
+                                            </span>
+                                        </label>
+
+
+                                        <input
+                                            type="text"
+                                            id="last_name"
+                                            name="last_name"
+                                            class="student-profile-edit-input"
+                                            autocomplete="family-name"
+                                            disabled
+                                        >
+
+
+                                        <div
+                                            id="last_name-error"
+                                            class="student-profile-edit-error"
+                                        ></div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- ===================================
+                                     DEPARTMENT / YEAR / BLOCK
+                                ==================================== -->
+
+                                <div class="student-profile-edit-info-grid">
+
+
+                                    <div class="student-profile-edit-field">
+
+                                        <label
+                                            for="departmentDisplay"
+                                            class="student-profile-edit-label"
+                                        >
+                                            Department
+                                        </label>
+
+
+                                        <input
+                                            type="text"
+                                            id="departmentDisplay"
+                                            class="student-profile-edit-input"
+                                            readonly
+                                        >
+
+
+                                        <span class="student-profile-edit-help">
+                                            Your assigned department
+                                            cannot be changed here.
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="student-profile-edit-field">
+
+                                        <label
+                                            for="year_level"
+                                            class="student-profile-edit-label"
+                                        >
+                                            Year Level
+
+                                            <span class="student-profile-edit-required">
+                                                *
+                                            </span>
+                                        </label>
+
+
+                                        <select
+                                            id="year_level"
+                                            name="year_level"
+                                            class="student-profile-edit-input"
+                                            disabled
+                                        >
+
+                                            <option value="">
+                                                Select Year Level
+                                            </option>
+
+                                            <option value="1st Year">
+                                                1st Year
+                                            </option>
+
+                                            <option value="2nd Year">
+                                                2nd Year
+                                            </option>
+
+                                            <option value="3rd Year">
+                                                3rd Year
+                                            </option>
+
+                                            <option value="4th Year">
+                                                4th Year
+                                            </option>
+
+                                        </select>
+
+
+                                        <div
+                                            id="year_level-error"
+                                            class="student-profile-edit-error"
+                                        ></div>
+
+                                    </div>
+
+
+                                    <div class="student-profile-edit-field">
+
+                                        <label
+                                            for="block"
+                                            class="student-profile-edit-label"
+                                        >
+                                            Block
+
+                                            <span class="student-profile-edit-required">
+                                                *
+                                            </span>
+                                        </label>
+
+
+                                        <select
+                                            id="block"
+                                            name="block"
+                                            class="student-profile-edit-input"
+                                            disabled
+                                        >
+
+                                            <option value="">
+                                                Select Block
+                                            </option>
+
+                                            <option value="Block 1">
+                                                Block 1
+                                            </option>
+
+                                            <option value="Block 2">
+                                                Block 2
+                                            </option>
+
+                                            <option value="Block 3">
+                                                Block 3
+                                            </option>
+
+                                            <option value="Block 4">
+                                                Block 4
+                                            </option>
+
+                                            <option value="Block 5">
+                                                Block 5
+                                            </option>
+
+                                            <option value="Block 6">
+                                                Block 6
+                                            </option>
+
+                                            <option value="Block 7">
+                                                Block 7
+                                            </option>
+
+                                        </select>
+
+
+                                        <div
+                                            id="block-error"
+                                            class="student-profile-edit-error"
+                                        ></div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- ===================================
+                                     ACTIONS
+                                ==================================== -->
+
+                                <div class="student-profile-edit-actions">
+
+
+                                    <button
+                                        type="button"
+                                        id="btnCancel"
+                                        class="student-profile-edit-cancel-button"
+                                    >
+                                        Cancel
+                                    </button>
+
+
+                                    <button
+                                        type="submit"
+                                        id="btnSaveChanges"
+                                        class="student-profile-edit-save-button"
+                                        disabled
+                                    >
+                                        Save Changes
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ===========================================
+                         PHOTO CARD
+                    ============================================ -->
+
+                    <aside class="student-profile-photo-card">
+
+
+                        <div class="student-profile-photo-card-header">
+
+                            <h2>
+                                Profile Picture
+                            </h2>
+
+
+                            <p>
+                                Update the photo displayed
+                                throughout your Student workspace.
+                            </p>
+
+                        </div>
+
+
+                        <div class="student-profile-photo-card-body">
+
+
+                            <div class="student-profile-photo-wrapper">
+
+                                <img
+                                    id="profileAvatar"
+                                    src="/user-avatar.png"
+                                    alt="Profile Picture"
+                                    class="student-profile-edit-avatar"
+                                >
+
+
+                                <span
+                                    class="student-profile-photo-status"
+                                    aria-hidden="true"
+                                ></span>
+
+                            </div>
+
+
+                            <div>
+
+                                <button
+                                    type="button"
+                                    id="uploadAvatarBtn"
+                                    class="student-profile-change-photo-button"
+                                    disabled
+                                >
+                                    Change Photo
+                                </button>
+
+
+                                <input
+                                    type="file"
+                                    id="avatarInput"
+                                    accept="image/png,image/jpeg"
+                                    hidden
+                                >
+
+
+                                <p class="student-profile-photo-help">
+                                    Select a PNG or JPEG image.
+                                    The new picture is uploaded
+                                    immediately after you choose it.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div
+        id="logoutModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="logout-modal-card">
+
+
+            <div class="modal-icon">
+                !
+            </div>
+
+
+            <h2 class="modal-message">
+                Logout from TheSync?
+            </h2>
+
+
+            <p class="modal-description">
+                Your current session will be closed
+                and you will need to sign in again
+                to continue.
+            </p>
+
+
+            <div class="modal-action-row">
+
+                <button
+                    id="cancelLogout"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmLogout"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div
+        id="popupNotif"
+        class="popup-notif"
+        aria-live="polite"
+    ></div>
+
+
+    <script>
+
+        /* =========================================================
+           DEPARTMENTS
+        ========================================================= */
+
+        const departmentNames = {
+
+            SIT:
+                "School of Information Technology",
+
+            SABM:
+                "School of Accountancy and Business Management",
+
+            SPHS:
+                "School of Psychology and Human Services",
+
+            STE:
+                "School of Teacher Education",
+
+            STHM:
+                "School of Tourism and Hospitality Management"
+
+        };
+
+
+        /* =========================================================
+           STATE
+        ========================================================= */
+
+        let notificationTimeout =
+            null;
+
+
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+        const profileEditForm =
+            document.getElementById(
+                "profileEditForm"
+            );
+
+
+        const firstNameInput =
+            document.getElementById(
+                "first_name"
+            );
+
+
+        const middleInitialInput =
+            document.getElementById(
+                "middle_initial"
+            );
+
+
+        const lastNameInput =
+            document.getElementById(
+                "last_name"
+            );
+
+
+        const departmentDisplay =
+            document.getElementById(
+                "departmentDisplay"
+            );
+
+
+        const yearLevelSelect =
+            document.getElementById(
+                "year_level"
+            );
+
+
+        const blockSelect =
+            document.getElementById(
+                "block"
+            );
+
+
+        const profileAvatar =
+            document.getElementById(
+                "profileAvatar"
+            );
+
+
+        const headerAvatar =
+            document.getElementById(
+                "headerAvatar"
+            );
+
+
+        const uploadAvatarBtn =
+            document.getElementById(
+                "uploadAvatarBtn"
+            );
+
+
+        const avatarInput =
+            document.getElementById(
+                "avatarInput"
+            );
+
+
+        const saveButton =
+            document.getElementById(
+                "btnSaveChanges"
+            );
+
+
+        const statusBadge =
+            document.getElementById(
+                "profileEditStatus"
+            );
+
+
+        /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+        function showNotification(
+            message,
+            type = "info"
+        ) {
+
+            const popup =
+                document.getElementById(
+                    "popupNotif"
+                );
+
+
+            clearTimeout(
+                notificationTimeout
+            );
+
+
+            popup.textContent =
+                message;
+
+
+            popup.className =
+                "popup-notif";
+
+
+            if (
+                type === "success"
+            ) {
+
+                popup.classList.add(
+                    "popup-success"
+                );
+
+            }
+
+            else if (
+                type === "error"
+            ) {
+
+                popup.classList.add(
+                    "popup-error"
+                );
+
+            }
+
+            else if (
+                type === "warning"
+            ) {
+
+                popup.classList.add(
+                    "popup-warning"
+                );
+
+            }
+
+            else {
+
+                popup.classList.add(
+                    "popup-info"
+                );
+
+            }
+
+
+            popup.style.display =
+                "block";
+
+
+            notificationTimeout =
+                setTimeout(
+                    function () {
+
+                        popup.style.display =
+                            "none";
+
+                    },
+                    3000
+                );
+
+        }
+
+
+        /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+        const sidebar =
+            document.getElementById(
+                "studentSidebar"
+            );
+
+
+        const sidebarBackdrop =
+            document.getElementById(
+                "sidebarBackdrop"
+            );
+
+
+        function openSidebar() {
+
+            sidebar.classList.add(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.remove(
+                "show"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "openSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                openSidebar
+            );
+
+
+        document
+            .getElementById(
+                "closeSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                closeSidebar
+            );
+
+
+        sidebarBackdrop.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                if (
+                    window.innerWidth > 900
+                ) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           MANUSCRIPT NAVIGATION
+        ========================================================= */
+
+        document
+            .getElementById(
+                "manuscriptNav"
+            )
+            .addEventListener(
+                "click",
+                function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    fetch(
+                        "/student/check-group",
+                        {
+                            credentials:
+                                "include",
+
+                            cache:
+                                "no-store"
+                        }
+                    )
+                        .then(
+                            response => {
+
+                                if (
+                                    !response.ok
+                                ) {
+
+                                    throw new Error(
+                                        "Failed to check group."
+                                    );
+
+                                }
+
+
+                                return response.json();
+
+                            }
+                        )
+                        .then(
+                            data => {
+
+                                if (
+                                    data.hasGroup
+                                ) {
+
+                                    window.location.href =
+                                        "studentmanuscriptmain.html";
+
+                                }
+
+                                else {
+
+                                    window.location.href =
+                                        "studentmanuscriptcreategroup.html";
+
+                                }
+
+                            }
+                        )
+                        .catch(
+                            error => {
+
+                                console.error(
+                                    "GROUP CHECK ERROR:",
+                                    error
+                                );
+
+
+                                window.location.href =
+                                    "studentmanuscriptcreategroup.html";
+
+                            }
+                        );
+
+                }
+            );
+
+
+        /* =========================================================
+           DEPARTMENT NAME
+        ========================================================= */
+
+        function getDepartmentName(
+            code
+        ) {
+
+            return (
+                departmentNames[
+                    code
+                ] ||
+                code ||
+                ""
+            );
+
+        }
+
+
+        /* =========================================================
+           CAPITALIZE WORDS
+        ========================================================= */
+
+        function capitalizeWords(
+            value
+        ) {
+
+            return value.replace(
+                /\b[a-z]/g,
+                letter =>
+                    letter.toUpperCase()
+            );
+
+        }
+
+
+        /* =========================================================
+           NORMALIZE NAME
+        ========================================================= */
+
+        function normalizeNameInput(
+            input
+        ) {
+
+            input.value =
+                input.value
+                    .replace(
+                        /[^A-Za-z ]/g,
+                        ""
+                    )
+                    .replace(
+                        /^\s+/,
+                        ""
+                    )
+                    .replace(
+                        /\s{2,}/g,
+                        " "
+                    );
+
+
+            input.value =
+                capitalizeWords(
+                    input.value
+                );
+
+        }
+
+
+        /* =========================================================
+           VALIDATE NAME
+        ========================================================= */
+
+        function validateName(
+            input,
+            errorElement,
+            fieldName
+        ) {
+
+            const value =
+                input.value;
+
+
+            if (
+                !value.trim()
+            ) {
+
+                errorElement.textContent =
+                    `${fieldName} is required.`;
+
+
+                return false;
+
+            }
+
+
+            if (
+                /\s{2,}/.test(
+                    value
+                )
+            ) {
+
+                errorElement.textContent =
+                    "Multiple spaces are not allowed.";
+
+
+                return false;
+
+            }
+
+
+            if (
+                /\d/.test(
+                    value
+                )
+            ) {
+
+                errorElement.textContent =
+                    `${fieldName} cannot contain numbers.`;
+
+
+                return false;
+
+            }
+
+
+            if (
+                !/^[A-Za-z ]+$/.test(
+                    value
+                )
+            ) {
+
+                errorElement.textContent =
+                    `${fieldName} cannot contain special characters.`;
+
+
+                return false;
+
+            }
+
+
+            errorElement.textContent =
+                "";
+
+
+            return true;
+
+        }
+
+
+        /* =========================================================
+           VALIDATE SELECT
+        ========================================================= */
+
+        function validateSelect(
+            select,
+            errorElement,
+            fieldName
+        ) {
+
+            if (
+                !select.value
+            ) {
+
+                errorElement.textContent =
+                    `${fieldName} is required.`;
+
+
+                return false;
+
+            }
+
+
+            errorElement.textContent =
+                "";
+
+
+            return true;
+
+        }
+
+
+        /* =========================================================
+           NAME INPUT LISTENERS
+        ========================================================= */
+
+        firstNameInput.addEventListener(
+            "input",
+            function () {
+
+                normalizeNameInput(
+                    firstNameInput
+                );
+
+
+                validateName(
+                    firstNameInput,
+                    document.getElementById(
+                        "first_name-error"
+                    ),
+                    "First name"
+                );
+
+            }
+        );
+
+
+        lastNameInput.addEventListener(
+            "input",
+            function () {
+
+                normalizeNameInput(
+                    lastNameInput
+                );
+
+
+                validateName(
+                    lastNameInput,
+                    document.getElementById(
+                        "last_name-error"
+                    ),
+                    "Last name"
+                );
+
+            }
+        );
+
+
+        /* =========================================================
+           MIDDLE INITIAL
+        ========================================================= */
+
+        middleInitialInput.addEventListener(
+            "input",
+            function () {
+
+                middleInitialInput.value =
+                    middleInitialInput.value
+                        .replace(
+                            /[^A-Za-z]/g,
+                            ""
+                        )
+                        .toUpperCase()
+                        .slice(
+                            0,
+                            1
+                        );
+
+            }
+        );
+
+
+        /* =========================================================
+           SELECT VALIDATION
+        ========================================================= */
+
+        yearLevelSelect.addEventListener(
+            "change",
+            function () {
+
+                validateSelect(
+                    yearLevelSelect,
+                    document.getElementById(
+                        "year_level-error"
+                    ),
+                    "Year level"
+                );
+
+            }
+        );
+
+
+        blockSelect.addEventListener(
+            "change",
+            function () {
+
+                validateSelect(
+                    blockSelect,
+                    document.getElementById(
+                        "block-error"
+                    ),
+                    "Block"
+                );
+
+            }
+        );
+
+
+        /* =========================================================
+           AVATAR
+        ========================================================= */
+
+        function setAvatar(
+            path
+        ) {
+
+            const avatarPath =
+                path ||
+                "/user-avatar.png";
+
+
+            profileAvatar.src =
+                avatarPath;
+
+
+            headerAvatar.src =
+                avatarPath;
+
+
+            profileAvatar.onerror =
+                function () {
+
+                    this.onerror =
+                        null;
+
+
+                    this.src =
+                        "/user-avatar.png";
+
+                };
+
+
+            headerAvatar.onerror =
+                function () {
+
+                    this.onerror =
+                        null;
+
+
+                    this.src =
+                        "/user-avatar.png";
+
+                };
+
+        }
+
+
+        /* =========================================================
+           LOAD PROFILE
+        ========================================================= */
+
+        async function loadProfile() {
+
+            const errorBox =
+                document.getElementById(
+                    "profileLoadError"
+                );
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/student/profile-data",
+                        {
+                            method:
+                                "GET",
+
+                            credentials:
+                                "include",
+
+                            cache:
+                                "no-store"
+                        }
+                    );
+
+
+                if (
+                    response.status === 401 ||
+                    response.status === 403
+                ) {
+
+                    window.location.replace(
+                        "/login.html"
+                    );
+
+
+                    return false;
+
+                }
+
+
+                if (
+                    !response.ok
+                ) {
+
+                    throw new Error(
+                        "Failed to load profile information."
+                    );
+
+                }
+
+
+                const data =
+                    await response.json();
+
+
+                /* =====================================
+                   FORM
+                ====================================== */
+
+                firstNameInput.value =
+                    data.first_name ||
+                    "";
+
+
+                middleInitialInput.value =
+                    data.middle_initial
+                        ? String(
+                            data.middle_initial
+                        )
+                            .replace(
+                                /[^A-Za-z]/g,
+                                ""
+                            )
+                            .toUpperCase()
+                            .slice(
+                                0,
+                                1
+                            )
+                        : "";
+
+
+                lastNameInput.value =
+                    data.last_name ||
+                    "";
+
+
+                departmentDisplay.value =
+                    getDepartmentName(
+                        data.department
+                    );
+
+
+                yearLevelSelect.value =
+                    data.year_level ||
+                    "";
+
+
+                blockSelect.value =
+                    data.block ||
+                    "";
+
+
+                /* =====================================
+                   HEADER
+                ====================================== */
+
+                const fullName =
+                    [
+                        data.first_name,
+                        data.last_name
+                    ]
+                        .filter(Boolean)
+                        .join(" ") ||
+                    "Student";
+
+
+                document
+                    .getElementById(
+                        "studentName"
+                    )
+                    .textContent =
+                        fullName;
+
+
+                const studentDetails =
+                    [
+                        data.department || "",
+                        data.year_level || "",
+                        data.block
+                            ? `- ${data.block}`
+                            : ""
+                    ]
+                        .filter(Boolean)
+                        .join(" ");
+
+
+                document
+                    .getElementById(
+                        "studentRole"
+                    )
+                    .textContent =
+                        studentDetails ||
+                        "Student";
+
+
+                /* =====================================
+                   AVATAR
+                ====================================== */
+
+                setAvatar(
+                    data.profile_pic
+                        ? `/uploads/${data.profile_pic}`
+                        : "/user-avatar.png"
+                );
+
+
+                /* =====================================
+                   ENABLE
+                ====================================== */
+
+                firstNameInput.disabled =
+                    false;
+
+
+                middleInitialInput.disabled =
+                    false;
+
+
+                lastNameInput.disabled =
+                    false;
+
+
+                yearLevelSelect.disabled =
+                    false;
+
+
+                blockSelect.disabled =
+                    false;
+
+
+                uploadAvatarBtn.disabled =
+                    false;
+
+
+                saveButton.disabled =
+                    false;
+
+
+                statusBadge.textContent =
+                    "Ready";
+
+
+                statusBadge.className =
+                    "status-badge status-success";
+
+
+                errorBox.classList.remove(
+                    "show"
+                );
+
+
+                return true;
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "STUDENT PROFILE LOAD ERROR:",
+                    error
+                );
+
+
+                statusBadge.textContent =
+                    "Unavailable";
+
+
+                statusBadge.className =
+                    "status-badge status-danger";
+
+
+                errorBox.textContent =
+                    error.message ||
+                    "Unable to load your profile information.";
+
+
+                errorBox.classList.add(
+                    "show"
+                );
+
+
+                firstNameInput.disabled =
+                    true;
+
+
+                middleInitialInput.disabled =
+                    true;
+
+
+                lastNameInput.disabled =
+                    true;
+
+
+                yearLevelSelect.disabled =
+                    true;
+
+
+                blockSelect.disabled =
+                    true;
+
+
+                uploadAvatarBtn.disabled =
+                    true;
+
+
+                saveButton.disabled =
+                    true;
+
+
+                showNotification(
+                    error.message ||
+                    "Unable to load profile information.",
+                    "error"
+                );
+
+
+                return false;
+
+            }
+
+        }
+
+
+        /* =========================================================
+           SESSION / PAGE SHOW
+        ========================================================= */
+
+        window.addEventListener(
+            "pageshow",
+            function () {
+
+                loadProfile();
+
+            }
+        );
+
+
+        /* =========================================================
+           OPEN PHOTO PICKER
+        ========================================================= */
+
+        uploadAvatarBtn.addEventListener(
+            "click",
+            function () {
+
+                if (
+                    uploadAvatarBtn.disabled
+                ) {
+
+                    return;
+
+                }
+
+
+                avatarInput.click();
+
+            }
+        );
+
+
+        /* =========================================================
+           UPLOAD PHOTO
+        ========================================================= */
+
+        avatarInput.addEventListener(
+            "change",
+            async function () {
+
+                const file =
+                    avatarInput.files[0];
+
+
+                if (
+                    !file
+                ) {
+
+                    return;
+
+                }
+
+
+                const allowedTypes =
+                    new Set([
+                        "image/png",
+                        "image/jpeg"
+                    ]);
+
+
+                if (
+                    !allowedTypes.has(
+                        file.type
+                    )
+                ) {
+
+                    avatarInput.value =
+                        "";
+
+
+                    showNotification(
+                        "Please select a PNG or JPEG image.",
+                        "error"
+                    );
+
+
+                    return;
+
+                }
+
+
+                uploadAvatarBtn.disabled =
+                    true;
+
+
+                uploadAvatarBtn.textContent =
+                    "Uploading...";
+
+
+                try {
+
+                    const formData =
+                        new FormData();
+
+
+                    formData.append(
+                        "avatar",
+                        file
+                    );
+
+
+                    const response =
+                        await fetch(
+                            "/student/upload-avatar",
+                            {
+                                method:
+                                    "POST",
+
+                                credentials:
+                                    "include",
+
+                                body:
+                                    formData
+                            }
+                        );
+
+
+                    if (
+                        response.status === 401 ||
+                        response.status === 403
+                    ) {
+
+                        window.location.replace(
+                            "/login.html"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    let result =
+                        {};
+
+
+                    try {
+
+                        result =
+                            await response.json();
+
+                    }
+
+                    catch {
+
+                        result =
+                            {};
+
+                    }
+
+
+                    if (
+                        !response.ok ||
+                        result.status !== "success"
+                    ) {
+
+                        throw new Error(
+                            result.message ||
+                            "Profile picture upload failed."
+                        );
+
+                    }
+
+
+                    setAvatar(
+                        `/uploads/${result.filename}`
+                    );
+
+
+                    showNotification(
+                        "Profile picture updated successfully.",
+                        "success"
+                    );
+
+                }
+
+                catch (
+                    error
+                ) {
+
+                    console.error(
+                        "STUDENT AVATAR UPLOAD ERROR:",
+                        error
+                    );
+
+
+                    showNotification(
+                        error.message ||
+                        "Unable to update profile picture.",
+                        "error"
+                    );
+
+                }
+
+                finally {
+
+                    avatarInput.value =
+                        "";
+
+
+                    uploadAvatarBtn.disabled =
+                        false;
+
+
+                    uploadAvatarBtn.textContent =
+                        "Change Photo";
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           SAVE PROFILE
+        ========================================================= */
+
+        profileEditForm.addEventListener(
+            "submit",
+            async function (
+                event
+            ) {
+
+                event.preventDefault();
+
+
+                const firstNameError =
+                    document.getElementById(
+                        "first_name-error"
+                    );
+
+
+                const lastNameError =
+                    document.getElementById(
+                        "last_name-error"
+                    );
+
+
+                const yearLevelError =
+                    document.getElementById(
+                        "year_level-error"
+                    );
+
+
+                const blockError =
+                    document.getElementById(
+                        "block-error"
+                    );
+
+
+                normalizeNameInput(
+                    firstNameInput
+                );
+
+
+                normalizeNameInput(
+                    lastNameInput
+                );
+
+
+                const firstNameValid =
+                    validateName(
+                        firstNameInput,
+                        firstNameError,
+                        "First name"
+                    );
+
+
+                const lastNameValid =
+                    validateName(
+                        lastNameInput,
+                        lastNameError,
+                        "Last name"
+                    );
+
+
+                const yearLevelValid =
+                    validateSelect(
+                        yearLevelSelect,
+                        yearLevelError,
+                        "Year level"
+                    );
+
+
+                const blockValid =
+                    validateSelect(
+                        blockSelect,
+                        blockError,
+                        "Block"
+                    );
+
+
+                if (
+                    !firstNameValid ||
+                    !lastNameValid ||
+                    !yearLevelValid ||
+                    !blockValid
+                ) {
+
+                    showNotification(
+                        "Please correct the highlighted fields.",
+                        "error"
+                    );
+
+
+                    return;
+
+                }
+
+
+                saveButton.disabled =
+                    true;
+
+
+                saveButton.textContent =
+                    "Saving...";
+
+
+                statusBadge.textContent =
+                    "Saving";
+
+
+                statusBadge.className =
+                    "status-badge status-warning";
+
+
+                try {
+
+                    /*
+                     * Student-editable fields only.
+                     *
+                     * Department is intentionally not sent.
+                     */
+
+                    const data = {
+
+                        first_name:
+                            firstNameInput
+                                .value
+                                .trim(),
+
+                        middle_initial:
+                            middleInitialInput
+                                .value
+                                .trim(),
+
+                        last_name:
+                            lastNameInput
+                                .value
+                                .trim(),
+
+                        year_level:
+                            yearLevelSelect
+                                .value,
+
+                        block:
+                            blockSelect
+                                .value
+
+                    };
+
+
+                    const response =
+                        await fetch(
+                            "/student/update-profile",
+                            {
+                                method:
+                                    "POST",
+
+                                credentials:
+                                    "include",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body:
+                                    JSON.stringify(
+                                        data
+                                    )
+                            }
+                        );
+
+
+                    if (
+                        response.status === 401 ||
+                        response.status === 403
+                    ) {
+
+                        window.location.replace(
+                            "/login.html"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    let result =
+                        {};
+
+
+                    try {
+
+                        result =
+                            await response.json();
+
+                    }
+
+                    catch {
+
+                        result =
+                            {};
+
+                    }
+
+
+                    if (
+                        !response.ok ||
+                        result.status !== "success"
+                    ) {
+
+                        throw new Error(
+                            result.message ||
+                            "Failed to update profile."
+                        );
+
+                    }
+
+
+                    statusBadge.textContent =
+                        "Updated";
+
+
+                    statusBadge.className =
+                        "status-badge status-success";
+
+
+                    showNotification(
+                        "Profile updated successfully.",
+                        "success"
+                    );
+
+
+                    setTimeout(
+                        function () {
+
+                            window.location.href =
+                                "studentprofile.html";
+
+                        },
+                        900
+                    );
+
+                }
+
+                catch (
+                    error
+                ) {
+
+                    console.error(
+                        "STUDENT PROFILE UPDATE ERROR:",
+                        error
+                    );
+
+
+                    statusBadge.textContent =
+                        "Ready";
+
+
+                    statusBadge.className =
+                        "status-badge status-success";
+
+
+                    saveButton.disabled =
+                        false;
+
+
+                    saveButton.textContent =
+                        "Save Changes";
+
+
+                    showNotification(
+                        error.message ||
+                        "Unable to update profile.",
+                        "error"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           BACK / CANCEL
+        ========================================================= */
+
+        function returnToProfile() {
+
+            window.location.href =
+                "studentprofile.html";
+
+        }
+
+
+        document
+            .getElementById(
+                "backToProfileBtn"
+            )
+            .addEventListener(
+                "click",
+                returnToProfile
+            );
+
+
+        document
+            .getElementById(
+                "btnCancel"
+            )
+            .addEventListener(
+                "click",
+                returnToProfile
+            );
+
+
+        /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+        const logoutModal =
+            document.getElementById(
+                "logoutModalOverlay"
+            );
+
+
+        document
+            .getElementById(
+                "openLogoutModal"
+            )
+            .addEventListener(
+                "click",
+                function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    logoutModal.classList.remove(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "cancelLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "confirmLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.replace(
+                        "/logout"
+                    );
+
+                }
+            );
+
+
+        logoutModal.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    logoutModal
+                ) {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           ESCAPE
+        ========================================================= */
+
+        document.addEventListener(
+            "keydown",
+            function (
+                event
+            ) {
+
+                if (
+                    event.key !== "Escape"
+                ) {
+
+                    return;
+
+                }
+
+
+                closeSidebar();
+
+
+                logoutModal.classList.add(
+                    "hidden"
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

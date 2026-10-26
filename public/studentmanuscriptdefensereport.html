@@ -1,0 +1,1738 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <base href="/" />
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TheSync - Student Defense Documentation</title>
+
+    <link rel="stylesheet" href="student.css" />
+  </head>
+
+  <body class="student-defense-report-page">
+    <div class="app-container">
+      <!-- =====================================================
+
+             SIDEBAR
+
+        ====================================================== -->
+
+      <aside id="studentSidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <img src="logo.png" alt="TheSync Logo" class="brand-logo" />
+
+          <div class="sidebar-brand-text">
+            <span class="brand-text"> TheSync </span>
+
+            <span class="brand-system-label"> Student Portal </span>
+          </div>
+
+          <button
+            type="button"
+            id="closeSidebarBtn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation"
+          >
+            ×
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Workspace</div>
+
+          <a href="studentdb.html" class="nav-item">
+            <img src="home.png" alt="Dashboard" class="nav-icon" />
+
+            <span class="nav-label"> Dashboard </span>
+          </a>
+
+          <a
+            href="studentmanuscript.html"
+            id="manuscriptNav"
+            class="nav-item active"
+          >
+            <img src="manuscript.png" alt="Manuscript" class="nav-icon" />
+
+            <span class="nav-label">Research Groups</span>
+          </a>
+
+          <a href="studenttemplate.html" class="nav-item">
+            <img src="template.png" alt="Template" class="nav-icon" />
+
+            <span class="nav-label"> Template </span>
+          </a>
+
+          <a href="studentarchive.html" class="nav-item">
+            <img src="archive.png" alt="Archive" class="nav-icon" />
+
+            <span class="nav-label">Repository</span>
+          </a>
+
+          <a href="studentannouncement.html" class="nav-item">
+            <img src="announcement.png" alt="Announcements" class="nav-icon" />
+
+            <span class="nav-label"> Announcements </span>
+          </a>
+
+          <div class="sidebar-section-label account-label">Account</div>
+
+          <a href="studentprofile.html" class="nav-item">
+            <img src="settings.png" alt="Profile" class="nav-icon" />
+
+            <span class="nav-label"> Profile </span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#" id="openLogoutModal" class="nav-item">
+            <img src="logout.png" alt="Logout" class="nav-icon" />
+
+            <span class="nav-label"> Logout </span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- =====================================================
+
+             MOBILE BACKDROP
+
+        ====================================================== -->
+
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <!-- =====================================================
+
+             MAIN
+
+        ====================================================== -->
+
+      <main class="main-content">
+        <!-- =================================================
+
+                 HEADER
+
+            ================================================== -->
+
+        <header class="top-header">
+          <div class="top-header-left">
+            <button
+              type="button"
+              id="openSidebarBtn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation"
+            >
+              ☰
+            </button>
+
+            <div class="header-page-info">
+              <strong> Defense Documentation </strong>
+
+              <span> Research Group </span>
+            </div>
+          </div>
+
+          <div class="user-profile-pill">
+            <div class="user-info">
+              <span id="studentName" class="user-name"> Student </span>
+
+              <span id="studentRole" class="user-role"> Student </span>
+            </div>
+
+            <img
+              id="studentAvatar"
+              src="/user-avatar.png"
+              alt="User Profile"
+              class="profile-avatar"
+            />
+          </div>
+        </header>
+
+        <!-- =================================================
+
+                 CONTENT
+
+            ================================================== -->
+
+        <div class="content-wrapper">
+          <!-- ===============================================
+
+                     BACK
+
+                ================================================ -->
+
+          <div class="student-defense-toolbar">
+            <button
+              type="button"
+              id="backToManuscriptBtn"
+              class="student-defense-back-button"
+            >
+              ← Back to Manuscript
+            </button>
+          </div>
+
+          <!-- ===============================================
+
+                     HEADING
+
+                ================================================ -->
+
+          <div class="student-defense-heading">
+            <div class="student-defense-heading-main">
+              <span class="page-heading-label"> Defense Documentation </span>
+
+              <h1 id="manuscriptTitle" class="page-title">
+                Loading research group...
+              </h1>
+
+              <p class="page-description">
+                Submit the final defense manuscript, monitor the current defense
+                status, and review documentation from completed defense
+                sessions.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="groupInfoBtn"
+              class="student-defense-group-button"
+            >
+              Group Information
+
+              <span> → </span>
+            </button>
+          </div>
+
+          <!-- ===============================================
+
+                     CURRENT DEFENSE
+
+                ================================================ -->
+
+          <section class="student-current-defense-card">
+            <div class="student-current-defense-header">
+              <div class="student-current-defense-heading">
+                <h2>Current Defense Manuscript</h2>
+
+                <p>
+                  PDF currently submitted for your next or ongoing defense
+                  session.
+                </p>
+              </div>
+
+              <span
+                id="currentDefenseStatus"
+                class="status-badge status-neutral student-current-defense-status"
+              >
+                Loading
+              </span>
+            </div>
+
+            <div class="student-current-defense-body">
+              <div class="student-current-defense-file-row">
+                <!-- FILE -->
+
+                <div class="student-current-defense-file-info">
+                  <div class="student-current-defense-file-icon">PDF</div>
+
+                  <div class="student-current-defense-file-details">
+                    <span
+                      id="fileDisplay"
+                      class="student-current-defense-file-name"
+                    >
+                      Loading manuscript...
+                    </span>
+
+                    <span
+                      id="currentDefenseDescription"
+                      class="student-current-defense-description"
+                    >
+                      Checking the current defense manuscript.
+                    </span>
+                  </div>
+                </div>
+
+                <!-- ACTIONS -->
+
+                <div class="student-current-defense-actions">
+                  <button
+                    type="button"
+                    id="viewFileBtn"
+                    class="student-defense-view-button"
+                    disabled
+                  >
+                    View File
+                  </button>
+
+                  <button
+                    type="button"
+                    id="chooseFileBtn"
+                    class="student-defense-upload-button"
+                    disabled
+                  >
+                    Upload Manuscript
+                  </button>
+
+                  <input
+                    type="file"
+                    id="defenseFile"
+                    accept=".pdf,application/pdf"
+                    hidden
+                  />
+                </div>
+              </div>
+
+              <div
+                id="uploadMessage"
+                class="student-defense-upload-message"
+              ></div>
+
+              <div class="student-defense-notice">
+                <strong> Student submission: </strong>
+
+                You may upload or replace the defense manuscript while it is
+                marked Ready. Once the Chairperson starts the defense and its
+                status becomes Ongoing, the manuscript is locked until that
+                defense session is completed.
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================
+
+                     DEFENSE HISTORY
+
+                ================================================ -->
+
+          <section class="student-defense-history-card">
+            <div class="student-defense-history-header">
+              <div class="student-defense-history-heading">
+                <h2>Defense History</h2>
+
+                <p>
+                  Completed defense sessions and their available documentation
+                  reports.
+                </p>
+              </div>
+
+              <span
+                id="defenseHistoryCount"
+                class="status-badge status-neutral"
+              >
+                Loading
+              </span>
+            </div>
+
+            <div class="student-defense-history-scroll">
+              <table class="student-defense-history-table">
+                <thead>
+                  <tr>
+                    <th>Activity</th>
+
+                    <th>Completed Date</th>
+
+                    <th>Remarks</th>
+
+                    <th>Action</th>
+                  </tr>
+                </thead>
+
+                <tbody id="defenseHistoryBody">
+                  <tr>
+                    <td colspan="4" class="student-defense-history-empty">
+                      Loading defense history...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- =========================================================
+
+         LOGOUT MODAL
+
+    ========================================================== -->
+
+    <div id="logoutModalOverlay" class="modal-overlay hidden">
+      <div class="logout-modal-card">
+        <div class="modal-icon">!</div>
+
+        <h2 class="modal-message">Logout from TheSync?</h2>
+
+        <p class="modal-description">
+          Your current session will be closed and you will need to sign in again
+          to continue.
+        </p>
+
+        <div class="modal-action-row">
+          <button id="cancelLogout" type="button" class="btn-modal-action">
+            Cancel
+          </button>
+
+          <button
+            id="confirmLogout"
+            type="button"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+
+         POPUP
+
+    ========================================================== -->
+
+    <div id="popupNotif" class="popup-notif" aria-live="polite"></div>
+
+    <script>
+      /* =========================================================
+
+           STATE
+
+        ========================================================= */
+
+      let defenseRecord = null;
+
+      let currentGroupId = null;
+
+      let notificationTimeout = null;
+
+      /* =========================================================
+
+           ELEMENTS
+
+        ========================================================= */
+
+      const manuscriptTitle = document.getElementById("manuscriptTitle");
+
+      const fileDisplay = document.getElementById("fileDisplay");
+
+      const currentDefenseDescription = document.getElementById(
+        "currentDefenseDescription",
+      );
+
+      const currentDefenseStatus = document.getElementById(
+        "currentDefenseStatus",
+      );
+
+      const chooseFileBtn = document.getElementById("chooseFileBtn");
+
+      const viewFileBtn = document.getElementById("viewFileBtn");
+
+      const defenseFileInput = document.getElementById("defenseFile");
+
+      const uploadMessage = document.getElementById("uploadMessage");
+
+      const defenseHistoryBody = document.getElementById("defenseHistoryBody");
+
+      const defenseHistoryCount = document.getElementById(
+        "defenseHistoryCount",
+      );
+
+      /* =========================================================
+
+           NOTIFICATION
+
+        ========================================================= */
+
+      function showNotification(
+        message,
+
+        type = "info",
+      ) {
+        const popup = document.getElementById("popupNotif");
+
+        clearTimeout(notificationTimeout);
+
+        popup.textContent = message;
+
+        popup.className = "popup-notif";
+
+        if (type === "success") {
+          popup.classList.add("popup-success");
+        } else if (type === "error") {
+          popup.classList.add("popup-error");
+        } else if (type === "warning") {
+          popup.classList.add("popup-warning");
+        } else {
+          popup.classList.add("popup-info");
+        }
+
+        popup.style.display = "block";
+
+        notificationTimeout = setTimeout(
+          function () {
+            popup.style.display = "none";
+          },
+
+          3000,
+        );
+      }
+
+      /* =========================================================
+
+           UPLOAD MESSAGE
+
+        ========================================================= */
+
+      function setUploadMessage(
+        message = "",
+
+        type = "",
+      ) {
+        uploadMessage.className = "student-defense-upload-message";
+
+        uploadMessage.textContent = message;
+
+        if (message && type) {
+          uploadMessage.classList.add(type);
+        }
+      }
+
+      /* =========================================================
+
+           MOBILE SIDEBAR
+
+        ========================================================= */
+
+      const sidebar = document.getElementById("studentSidebar");
+
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+      function openSidebar() {
+        sidebar.classList.add("sidebar-open");
+
+        sidebarBackdrop.classList.add("show");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("sidebar-open");
+
+        sidebarBackdrop.classList.remove("show");
+      }
+
+      document
+
+        .getElementById("openSidebarBtn")
+
+        .addEventListener(
+          "click",
+
+          openSidebar,
+        );
+
+      document
+
+        .getElementById("closeSidebarBtn")
+
+        .addEventListener(
+          "click",
+
+          closeSidebar,
+        );
+
+      sidebarBackdrop.addEventListener(
+        "click",
+
+        closeSidebar,
+      );
+
+      window.addEventListener(
+        "resize",
+
+        function () {
+          if (window.innerWidth > 900) {
+            closeSidebar();
+          }
+        },
+      );
+
+      /* =========================================================
+
+           SESSION CHECK
+
+        ========================================================= */
+
+      window.addEventListener(
+        "pageshow",
+
+        function () {
+          fetch(
+            "/student/profile-data",
+
+            {
+              method: "GET",
+
+              credentials: "include",
+
+              cache: "no-store",
+            },
+          )
+            .then((response) => {
+              if (response.status === 401 || response.status === 403) {
+                window.location.replace("/login.html");
+
+                return null;
+              }
+
+              if (!response.ok) {
+                throw new Error("Session check failed.");
+              }
+
+              return response.json();
+            })
+
+            .catch((error) => {
+              console.error(
+                "STUDENT SESSION CHECK ERROR:",
+
+                error,
+              );
+
+              window.location.replace("/login.html");
+            });
+        },
+      );
+
+      /* =========================================================
+
+           LOAD PROFILE
+
+        ========================================================= */
+
+      async function loadStudentProfile() {
+        const response = await fetch(
+          "/student/profile-data",
+
+          {
+            credentials: "include",
+
+            cache: "no-store",
+          },
+        );
+
+        if (response.status === 401 || response.status === 403) {
+          window.location.replace("/login.html");
+
+          throw new Error("Unauthorized.");
+        }
+
+        if (!response.ok) {
+          throw new Error("Failed to load Student profile.");
+        }
+
+        const data = await response.json();
+
+        const fullName =
+          [data.first_name, data.last_name]
+
+            .filter(Boolean)
+
+            .join(" ") || "Student";
+
+        document.getElementById("studentName").textContent = fullName;
+
+        const studentDetails = [
+          data.department || "",
+
+          data.year_level || "",
+
+          data.block ? `- ${data.block}` : "",
+        ]
+
+          .filter(Boolean)
+
+          .join(" ");
+
+        document.getElementById("studentRole").textContent =
+          studentDetails || "Student";
+
+        const avatar = document.getElementById("studentAvatar");
+
+        avatar.src = data.profile_pic
+          ? `/uploads/${data.profile_pic}`
+          : "/user-avatar.png";
+
+        avatar.onerror = function () {
+          this.onerror = null;
+
+          this.src = "/user-avatar.png";
+        };
+      }
+
+      /* =========================================================
+
+           MANUSCRIPT NAVIGATION
+
+        ========================================================= */
+
+      document
+
+        .getElementById("manuscriptNav")
+
+        .addEventListener(
+          "click",
+
+          function (event) {
+            event.preventDefault();
+
+            fetch(
+              "/student/check-group",
+
+              {
+                credentials: "include",
+
+                cache: "no-store",
+              },
+            )
+              .then((response) => {
+                if (!response.ok) {
+                  throw new Error("Failed to check group.");
+                }
+
+                return response.json();
+              })
+
+              .then((data) => {
+                if (data.hasGroup) {
+                  window.location.href = "studentmanuscriptmain.html";
+                } else {
+                  window.location.href = "studentmanuscriptcreategroup.html";
+                }
+              })
+
+              .catch((error) => {
+                console.error(
+                  "GROUP CHECK ERROR:",
+
+                  error,
+                );
+
+                window.location.href = "studentmanuscriptcreategroup.html";
+              });
+          },
+        );
+
+      /* =========================================================
+
+           DEFENSE STATUS
+
+        ========================================================= */
+
+      function setDefenseStatus(
+        status,
+
+        label,
+      ) {
+        currentDefenseStatus.className =
+          "status-badge student-current-defense-status";
+
+        if (status === "READY") {
+          currentDefenseStatus.classList.add("status-success");
+
+          currentDefenseStatus.textContent = label || "Ready";
+
+          return;
+        }
+
+        if (status === "ONGOING") {
+          currentDefenseStatus.classList.add("status-warning");
+
+          currentDefenseStatus.textContent = label || "Defense Ongoing";
+
+          return;
+        }
+
+        if (status === "ERROR") {
+          currentDefenseStatus.classList.add("status-danger");
+
+          currentDefenseStatus.textContent = label || "Unavailable";
+
+          return;
+        }
+
+        currentDefenseStatus.classList.add("status-neutral");
+
+        currentDefenseStatus.textContent = label || "Upload Required";
+      }
+
+      function getOriginalFileName(fileName) {
+        if (!fileName) {
+          return "";
+        }
+
+        let cleanName = String(fileName)
+          .split("/")
+
+          .pop()
+
+          .split("\\")
+
+          .pop();
+
+        cleanName = cleanName.replace(
+          /^(?:\d+[-_])+/,
+
+          "",
+        );
+
+        return cleanName;
+      }
+
+      /* =========================================================
+
+           LOAD CURRENT DEFENSE RECORD
+
+        ========================================================= */
+
+      async function loadCurrentDefenseRecord() {
+        try {
+          const response = await fetch(
+            "/student/defense-record",
+
+            {
+              method: "GET",
+
+              credentials: "include",
+
+              cache: "no-store",
+            },
+          );
+
+          if (response.status === 401 || response.status === 403) {
+            window.location.replace("/login.html");
+
+            return;
+          }
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(
+              data.message || "Failed to load defense manuscript.",
+            );
+          }
+
+          /* =====================================
+
+                   GROUP
+
+                ====================================== */
+
+          manuscriptTitle.textContent =
+            data.group_title || "Untitled Research Group";
+
+          if (data.group_id) {
+            currentGroupId = data.group_id;
+          }
+
+          /* =====================================
+
+                   RESET
+
+                ====================================== */
+
+          defenseRecord = null;
+
+          /* =====================================
+
+                   NO CURRENT DEFENSE RECORD
+
+                ====================================== */
+
+          if (!data.defense_record_id) {
+            fileDisplay.textContent = "No new defense manuscript uploaded";
+
+            fileDisplay.title = "";
+
+            currentDefenseDescription.textContent =
+              "Upload a PDF manuscript before your next defense session can be prepared.";
+
+            viewFileBtn.disabled = true;
+
+            chooseFileBtn.disabled = false;
+
+            chooseFileBtn.textContent = "Upload Manuscript";
+
+            chooseFileBtn.title = "Upload your next defense manuscript";
+
+            setDefenseStatus(
+              "NONE",
+
+              "Upload Required",
+            );
+
+            return;
+          }
+
+          /* =====================================
+
+                   CURRENT RECORD
+
+                ====================================== */
+
+          defenseRecord = data;
+
+          fileDisplay.textContent = data.final_file_name
+            ? getOriginalFileName(data.final_file_name)
+            : "No file uploaded";
+
+          fileDisplay.title = data.final_file_name
+            ? getOriginalFileName(data.final_file_name)
+            : "";
+
+          viewFileBtn.disabled = !data.final_file_name;
+
+          /* =====================================
+
+                   READY
+
+                ====================================== */
+
+          if (data.status === "READY") {
+            setDefenseStatus("READY");
+
+            chooseFileBtn.disabled = false;
+
+            chooseFileBtn.textContent = data.final_file_name
+              ? "Replace Manuscript"
+              : "Upload Manuscript";
+
+            chooseFileBtn.title =
+              "You may replace this PDF before the defense begins";
+
+            currentDefenseDescription.textContent =
+              "This manuscript is ready for defense. You may still replace it before the Chairperson starts the defense session.";
+
+            return;
+          }
+
+          /* =====================================
+
+                   ONGOING
+
+                ====================================== */
+
+          if (data.status === "ONGOING") {
+            setDefenseStatus("ONGOING");
+
+            chooseFileBtn.disabled = true;
+
+            chooseFileBtn.textContent = "Defense Ongoing";
+
+            chooseFileBtn.title =
+              "The manuscript is locked while the defense is ongoing";
+
+            currentDefenseDescription.textContent =
+              "A defense session is currently active. This manuscript cannot be replaced until the session is completed.";
+
+            return;
+          }
+/* =====================================
+   FINALIZING
+====================================== */
+if (data.status === "FINALIZING") {
+
+    setDefenseStatus(
+        "FINALIZING",
+        "Finalizing Defense"
+    );
+
+    chooseFileBtn.disabled = true;
+
+    chooseFileBtn.textContent =
+        "Defense Finalizing";
+
+    chooseFileBtn.title =
+        "The previous defense is still being finalized";
+
+    currentDefenseDescription.textContent =
+        "The Chairperson is completing the defense. " +
+        "The manuscript cannot be replaced until " +
+        "finalization is finished.";
+
+    return;
+}
+          /* =====================================
+
+                   OTHER
+
+                ====================================== */
+
+          setDefenseStatus(
+            data.status || "NONE",
+
+            data.status || "Unavailable",
+          );
+
+          chooseFileBtn.disabled = true;
+
+          chooseFileBtn.textContent = "Upload Unavailable";
+
+          currentDefenseDescription.textContent =
+            "This manuscript cannot currently be replaced.";
+        } catch (error) {
+          console.error(
+            "STUDENT CURRENT DEFENSE ERROR:",
+
+            error,
+          );
+
+          defenseRecord = null;
+
+          fileDisplay.textContent = "Unable to load defense manuscript";
+
+          currentDefenseDescription.textContent =
+            "The current defense manuscript information could not be loaded.";
+
+          viewFileBtn.disabled = true;
+
+          chooseFileBtn.disabled = true;
+
+          chooseFileBtn.textContent = "Upload Unavailable";
+
+          setDefenseStatus("ERROR");
+        }
+      }
+
+      /* =========================================================
+
+           CHOOSE FILE
+
+        ========================================================= */
+
+      chooseFileBtn.addEventListener(
+        "click",
+
+        function () {
+          if (chooseFileBtn.disabled) {
+            return;
+          }
+
+          defenseFileInput.click();
+        },
+      );
+
+      function uploadDefenseManuscript(formData) {
+        return new Promise(
+          (
+            resolve,
+
+            reject,
+          ) => {
+            const xhr = new XMLHttpRequest();
+
+            xhr.open(
+              "POST",
+
+              "/student/upload-defense-manuscript",
+
+              true,
+            );
+
+            xhr.withCredentials = true;
+
+            xhr.upload.addEventListener(
+              "progress",
+
+              function (event) {
+                if (!event.lengthComputable) {
+                  return;
+                }
+
+                const percent = Math.round((event.loaded / event.total) * 100);
+
+                chooseFileBtn.textContent = `Uploading... ${percent}%`;
+
+                setUploadMessage(
+                  `Uploading defense manuscript... ${percent}%`,
+
+                  "info",
+                );
+              },
+            );
+
+            xhr.upload.addEventListener(
+              "load",
+
+              function () {
+                chooseFileBtn.textContent = "Processing...";
+
+                setUploadMessage(
+                  "Upload complete. Saving manuscript...",
+
+                  "info",
+                );
+              },
+            );
+
+            xhr.addEventListener(
+              "load",
+
+              function () {
+                let result = {};
+
+                try {
+                  result = JSON.parse(xhr.responseText || "{}");
+                } catch {
+                  result = {};
+                }
+
+                if (xhr.status === 401 || xhr.status === 403) {
+                  window.location.replace("/login.html");
+
+                  return;
+                }
+
+                if (xhr.status >= 200 && xhr.status < 300) {
+                  resolve(result);
+
+                  return;
+                }
+
+                reject(
+                  new Error(
+                    result.message || "Failed to upload defense manuscript.",
+                  ),
+                );
+              },
+            );
+
+            xhr.addEventListener(
+              "error",
+
+              function () {
+                reject(new Error("Network error while uploading manuscript."));
+              },
+            );
+
+            xhr.send(formData);
+          },
+        );
+      }
+
+      /* =========================================================
+
+           UPLOAD DEFENSE MANUSCRIPT
+
+        ========================================================= */
+
+      defenseFileInput.addEventListener(
+        "change",
+
+        async function () {
+          const file = defenseFileInput.files[0];
+
+          if (!file) {
+            return;
+          }
+
+          /* =====================================
+
+                   PDF VALIDATION
+
+                ====================================== */
+
+          const extension = String(file.name || "")
+            .toLowerCase()
+
+            .split(".")
+
+            .pop();
+
+          if (extension !== "pdf") {
+            setUploadMessage(
+              "Please upload a PDF manuscript.",
+
+              "error",
+            );
+
+            showNotification(
+              "Only PDF manuscripts are allowed.",
+
+              "error",
+            );
+
+            defenseFileInput.value = "";
+
+            return;
+          }
+
+          /* =====================================
+
+                   BLOCK REPLACEMENT DURING DEFENSE
+
+                ====================================== */
+
+         if (
+    defenseRecord &&
+    (
+        defenseRecord.status === "ONGOING" ||
+        defenseRecord.status === "FINALIZING"
+    )
+) {
+            setUploadMessage(
+              "You cannot replace the manuscript while the defense is ongoing.",
+
+              "error",
+            );
+
+            defenseFileInput.value = "";
+
+            return;
+          }
+
+          const formData = new FormData();
+
+          formData.append(
+            "title",
+
+            manuscriptTitle.textContent.trim(),
+          );
+
+          formData.append(
+            "file",
+
+            file,
+          );
+
+          chooseFileBtn.disabled = true;
+
+          chooseFileBtn.textContent = "Uploading...";
+
+          viewFileBtn.disabled = true;
+
+          fileDisplay.textContent = file.name;
+
+          setUploadMessage(
+            "Uploading defense manuscript...",
+
+            "info",
+          );
+
+          try {
+            const result = await uploadDefenseManuscript(formData);
+
+            if (result.success === false) {
+              throw new Error(
+                result.message || "Failed to upload defense manuscript.",
+              );
+            }
+
+            setUploadMessage(
+              result.message || "Defense manuscript uploaded successfully.",
+
+              "success",
+            );
+
+            showNotification(
+              result.message || "Defense manuscript uploaded successfully.",
+
+              "success",
+            );
+
+            await loadCurrentDefenseRecord();
+          } catch (error) {
+            console.error(
+              "STUDENT DEFENSE UPLOAD ERROR:",
+
+              error,
+            );
+
+            setUploadMessage(
+              error.message || "Failed to upload defense manuscript.",
+
+              "error",
+            );
+
+            showNotification(
+              error.message || "Failed to upload defense manuscript.",
+
+              "error",
+            );
+
+            await loadCurrentDefenseRecord();
+          } finally {
+            defenseFileInput.value = "";
+          }
+        },
+      );
+
+      /* =========================================================
+
+           VIEW CURRENT MANUSCRIPT
+
+        ========================================================= */
+
+      viewFileBtn.addEventListener(
+        "click",
+
+        function () {
+          if (!defenseRecord || !defenseRecord.defense_record_id) {
+            showNotification(
+              "No defense manuscript is available.",
+
+              "error",
+            );
+
+            return;
+          }
+
+          window.open(
+            `/student/view-defense/${encodeURIComponent(
+              defenseRecord.defense_record_id,
+            )}`,
+
+            "_blank",
+
+            "noopener",
+          );
+        },
+      );
+
+      /* =========================================================
+
+           FORMAT DEFENSE DATE
+
+        ========================================================= */
+
+      function formatDefenseDate(value) {
+        if (!value) {
+          return "—";
+        }
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+          return "—";
+        }
+
+        return date.toLocaleDateString(
+          "en-PH",
+
+          {
+            year: "numeric",
+
+            month: "long",
+
+            day: "numeric",
+          },
+        );
+      }
+
+      /* =========================================================
+
+           CREATE DEFENSE HISTORY ROW
+
+        ========================================================= */
+
+      function createDefenseHistoryRow(defense) {
+        const row = document.createElement("tr");
+
+        /* =====================================
+
+               ACTIVITY
+
+            ====================================== */
+
+        const activityCell = document.createElement("td");
+
+        const activity = document.createElement("span");
+
+        activity.className = "student-defense-history-activity";
+
+        activity.textContent = defense.activity_name || "Defense";
+
+        activityCell.appendChild(activity);
+
+        /* =====================================
+
+               DATE
+
+            ====================================== */
+
+        const dateCell = document.createElement("td");
+
+        dateCell.className = "student-defense-history-date";
+
+        dateCell.textContent = formatDefenseDate(defense.completed_at);
+
+        /* =====================================
+
+               REMARKS
+
+            ====================================== */
+
+        const remarksCell = document.createElement("td");
+
+        remarksCell.className = "student-defense-history-remarks";
+
+        remarksCell.textContent = defense.remarks || "No remarks";
+
+        /* =====================================
+
+               ACTION
+
+            ====================================== */
+
+        const actionCell = document.createElement("td");
+
+        const viewReportButton = document.createElement("button");
+
+        viewReportButton.type = "button";
+
+        viewReportButton.className = "student-defense-report-view-button";
+
+        viewReportButton.textContent = "View Report";
+
+        viewReportButton.addEventListener(
+          "click",
+
+          function () {
+            const reportGroupId = defense.group_id || currentGroupId || "";
+
+            window.location.href =
+              `studentmanuscriptdefensereport2.html` +
+              `?groupId=${encodeURIComponent(reportGroupId)}` +
+              `&defenseRecordId=${encodeURIComponent(
+                defense.defense_record_id,
+              )}`;
+          },
+        );
+
+        actionCell.appendChild(viewReportButton);
+
+        /* =====================================
+
+               APPEND
+
+            ====================================== */
+
+        row.appendChild(activityCell);
+
+        row.appendChild(dateCell);
+
+        row.appendChild(remarksCell);
+
+        row.appendChild(actionCell);
+
+        return row;
+      }
+
+      /* =========================================================
+
+           LOAD DEFENSE HISTORY
+
+        ========================================================= */
+
+      async function loadDefenseHistory() {
+        defenseHistoryBody.innerHTML = `
+
+                    <tr>
+
+
+
+                        <td
+
+                            colspan="4"
+
+                            class="student-defense-history-empty"
+
+                        >
+
+                            Loading defense history...
+
+                        </td>
+
+
+
+                    </tr>
+
+                `;
+
+        defenseHistoryCount.textContent = "Loading";
+
+        defenseHistoryCount.className = "status-badge status-neutral";
+
+        try {
+          const response = await fetch(
+            "/student/defense-history",
+
+            {
+              method: "GET",
+
+              credentials: "include",
+
+              cache: "no-store",
+            },
+          );
+
+          if (response.status === 401 || response.status === 403) {
+            window.location.replace("/login.html");
+
+            return;
+          }
+
+          const result = await response.json();
+
+          if (!response.ok) {
+            throw new Error(
+              result.message || "Failed to load defense history.",
+            );
+          }
+
+          const defenses = Array.isArray(result)
+            ? result
+            : Array.isArray(result.defenses)
+              ? result.defenses
+              : [];
+
+          defenseHistoryCount.textContent = `${defenses.length} ${
+            defenses.length === 1 ? "Defense" : "Defenses"
+          }`;
+
+          defenseHistoryCount.className = "status-badge status-neutral";
+
+          defenseHistoryBody.innerHTML = "";
+
+          if (defenses.length === 0) {
+            defenseHistoryBody.innerHTML = `
+
+                            <tr>
+
+
+
+                                <td
+
+                                    colspan="4"
+
+                                    class="student-defense-history-empty"
+
+                                >
+
+                                    No completed defense sessions yet.
+
+                                </td>
+
+
+
+                            </tr>
+
+                        `;
+
+            return;
+          }
+
+          if (!currentGroupId && defenses[0].group_id) {
+            currentGroupId = defenses[0].group_id;
+          }
+
+          defenses.forEach((defense) => {
+            defenseHistoryBody.appendChild(createDefenseHistoryRow(defense));
+          });
+        } catch (error) {
+          console.error(
+            "STUDENT DEFENSE HISTORY ERROR:",
+
+            error,
+          );
+
+          defenseHistoryCount.textContent = "Unavailable";
+
+          defenseHistoryCount.className = "status-badge status-danger";
+
+          defenseHistoryBody.innerHTML = `
+
+                        <tr>
+
+
+
+                            <td
+
+                                colspan="4"
+
+                                class="
+
+                                    student-defense-history-empty
+
+                                    error
+
+                                "
+
+                            >
+
+                                Failed to load defense history.
+
+                            </td>
+
+
+
+                        </tr>
+
+                    `;
+        }
+      }
+
+      /* =========================================================
+
+           GROUP INFO
+
+        ========================================================= */
+
+      document
+
+        .getElementById("groupInfoBtn")
+
+        .addEventListener(
+          "click",
+
+          function () {
+            if (currentGroupId) {
+              window.location.href =
+                `studentmanuscriptcreategroupedit.html` +
+                `?groupId=${encodeURIComponent(currentGroupId)}`;
+
+              return;
+            }
+
+            window.location.href = "studentmanuscriptcreategroupedit.html";
+          },
+        );
+
+      /* =========================================================
+
+           BACK TO MANUSCRIPT
+
+        ========================================================= */
+
+      document
+
+        .getElementById("backToManuscriptBtn")
+
+        .addEventListener(
+          "click",
+
+          function () {
+            window.location.href = "studentmanuscriptmain.html";
+          },
+        );
+
+      /* =========================================================
+
+           LOGOUT
+
+        ========================================================= */
+
+      const logoutModal = document.getElementById("logoutModalOverlay");
+
+      document
+
+        .getElementById("openLogoutModal")
+
+        .addEventListener(
+          "click",
+
+          function (event) {
+            event.preventDefault();
+
+            logoutModal.classList.remove("hidden");
+          },
+        );
+
+      document
+
+        .getElementById("cancelLogout")
+
+        .addEventListener(
+          "click",
+
+          function () {
+            logoutModal.classList.add("hidden");
+          },
+        );
+
+      document
+
+        .getElementById("confirmLogout")
+
+        .addEventListener(
+          "click",
+
+          function () {
+            window.location.replace("/logout");
+          },
+        );
+
+      logoutModal.addEventListener(
+        "click",
+
+        function (event) {
+          if (event.target === logoutModal) {
+            logoutModal.classList.add("hidden");
+          }
+        },
+      );
+
+      /* =========================================================
+
+           ESCAPE
+
+        ========================================================= */
+
+      document.addEventListener(
+        "keydown",
+
+        function (event) {
+          if (event.key !== "Escape") {
+            return;
+          }
+
+          closeSidebar();
+
+          logoutModal.classList.add("hidden");
+        },
+      );
+
+      /* =========================================================
+
+           INITIALIZE
+
+        ========================================================= */
+
+      async function initializePage() {
+        try {
+          await loadStudentProfile();
+
+          await Promise.all([loadCurrentDefenseRecord(), loadDefenseHistory()]);
+        } catch (error) {
+          console.error(
+            "STUDENT DEFENSE DOCUMENTATION ERROR:",
+
+            error,
+          );
+
+          manuscriptTitle.textContent = "Unable to load research group";
+
+          showNotification(
+            "Unable to load Defense Documentation.",
+
+            "error",
+          );
+        }
+      }
+
+      initializePage();
+    </script>
+  </body>
+</html>

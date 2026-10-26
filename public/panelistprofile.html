@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<base href="/">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        TheSync - Panelist Profile
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="panelist.css"
+    >
+
+</head>
+
+
+<body class="panelist-profile-page">
+
+    <div class="app-container">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            id="panelistSidebar"
+            class="sidebar"
+        >
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                    class="brand-logo"
+                >
+
+
+                <div class="sidebar-brand-text">
+
+                    <span class="brand-text">
+                        TheSync
+                    </span>
+
+                    <span class="brand-system-label">
+                        Panelist Portal
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="closeSidebarBtn"
+                    class="sidebar-close-btn"
+                    aria-label="Close navigation"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+
+                <div class="sidebar-section-label">
+                    Workspace
+                </div>
+
+
+                <a
+                    href="panelistdb.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="home.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistmanuscript.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="group.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Research Groups
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelisttemplate.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="template.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Template
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistarchive.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="archive.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Repository
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistannouncement.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="announcement.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Announcements
+                    </span>
+
+                </a>
+
+
+                <div class="sidebar-section-label account-label">
+                    Account
+                </div>
+
+
+                <a
+                    href="panelistprofile.html"
+                    class="nav-item active"
+                >
+
+                    <img
+                        src="settings.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Profile
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="#"
+                    id="openLogoutModal"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="logout.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Logout
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MOBILE BACKDROP
+        ====================================================== -->
+
+        <div
+            id="sidebarBackdrop"
+            class="sidebar-backdrop"
+        ></div>
+
+
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <header class="top-header">
+
+
+                <div class="top-header-left">
+
+                    <button
+                        type="button"
+                        id="openSidebarBtn"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div class="header-page-info">
+
+                        <strong>
+                            Profile
+                        </strong>
+
+                        <span>
+                            Panelist Account
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="user-profile-pill">
+
+                    <div class="user-info">
+
+                        <span
+                            id="panelistName"
+                            class="user-name"
+                        >
+                            Panelist
+                        </span>
+
+
+                        <span
+                            id="panelistRole"
+                            class="user-role"
+                        >
+                            Panelist
+                        </span>
+
+                    </div>
+
+
+                    <img
+                        id="headerAvatar"
+                        src="/user-avatar.png"
+                        alt="User Profile"
+                        class="profile-avatar"
+                    >
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <div class="content-wrapper">
+
+
+                <!-- ===============================================
+                     PAGE HEADING
+                ================================================ -->
+
+                <div class="panelist-profile-page-heading">
+
+                    <div class="panelist-profile-heading-main">
+
+                        <span class="page-heading-label">
+                            Account Settings
+                        </span>
+
+
+                        <h1 class="page-title">
+                            Profile
+                        </h1>
+
+
+                        <p class="page-description">
+                            View your Panelist account information
+                            and update your personal profile when needed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ===============================================
+                     ERROR
+                ================================================ -->
+
+                <div
+                    id="profileError"
+                    class="panelist-profile-error"
+                >
+                    Unable to load your profile information.
+                </div>
+
+
+                <!-- ===============================================
+                     PROFILE LAYOUT
+                ================================================ -->
+
+                <div class="panelist-profile-layout">
+
+
+                    <!-- ===========================================
+                         INFORMATION CARD
+                    ============================================ -->
+
+                    <section class="panelist-profile-card">
+
+
+                        <div class="panelist-profile-card-header">
+
+
+                            <div class="panelist-profile-card-heading">
+
+                                <h2>
+                                    Personal Information
+                                </h2>
+
+
+                                <p>
+                                    Basic account information associated
+                                    with your Panelist profile.
+                                </p>
+
+                            </div>
+
+
+                            <span
+                                id="profileStatusBadge"
+                                class="
+                                    status-badge
+                                    status-neutral
+                                "
+                            >
+                                Loading
+                            </span>
+
+                        </div>
+
+
+                        <div class="panelist-profile-card-body">
+
+
+                            <!-- ===================================
+                                 NAME
+                            ==================================== -->
+
+                            <div class="panelist-profile-name-grid">
+
+
+                                <div class="panelist-profile-field">
+
+                                    <span class="panelist-profile-field-label">
+                                        First Name
+                                    </span>
+
+                                    <div
+                                        id="firstName"
+                                        class="panelist-profile-field-value"
+                                    >
+                                        —
+                                    </div>
+
+                                </div>
+
+
+                                <div class="panelist-profile-field">
+
+                                    <span class="panelist-profile-field-label">
+                                        Middle Initial
+                                    </span>
+
+                                    <div
+                                        id="middleInitial"
+                                        class="panelist-profile-field-value"
+                                    >
+                                        —
+                                    </div>
+
+                                </div>
+
+
+                                <div class="panelist-profile-field">
+
+                                    <span class="panelist-profile-field-label">
+                                        Last Name
+                                    </span>
+
+                                    <div
+                                        id="lastName"
+                                        class="panelist-profile-field-value"
+                                    >
+                                        —
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ===================================
+                                 DEPARTMENT / POSITION
+                            ==================================== -->
+
+                            <div class="panelist-profile-info-grid">
+
+
+                                <div class="panelist-profile-field">
+
+                                    <span class="panelist-profile-field-label">
+                                        Department
+                                    </span>
+
+                                    <div
+                                        id="department"
+                                        class="panelist-profile-field-value"
+                                    >
+                                        —
+                                    </div>
+
+                                </div>
+
+
+                                <div class="panelist-profile-field">
+
+                                    <span class="panelist-profile-field-label">
+                                        Position
+                                    </span>
+
+                                    <div
+                                        id="position"
+                                        class="panelist-profile-field-value"
+                                    >
+                                        —
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ===================================
+                                 ACTION
+                            ==================================== -->
+
+                            <div class="panelist-profile-actions">
+
+                                <button
+                                    type="button"
+                                    id="btnEditProfile"
+                                    class="panelist-profile-edit-button"
+                                >
+                                    Edit Profile
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ===========================================
+                         SUMMARY CARD
+                    ============================================ -->
+
+                    <aside class="panelist-profile-summary-card">
+
+
+                        <div class="panelist-profile-summary-top">
+
+
+                            <div class="panelist-profile-avatar-wrapper">
+
+                                <img
+                                    id="profileAvatar"
+                                    src="/user-avatar.png"
+                                    alt="Profile"
+                                    class="panelist-profile-large-avatar"
+                                >
+
+                                <span
+                                    class="panelist-profile-avatar-status"
+                                    aria-hidden="true"
+                                ></span>
+
+                            </div>
+
+
+                            <div>
+
+                                <h2
+                                    id="profileFullName"
+                                    class="panelist-profile-summary-name"
+                                >
+                                    Panelist
+                                </h2>
+
+
+                                <div
+                                    id="profileRoleSummary"
+                                    class="panelist-profile-summary-role"
+                                >
+                                    Panelist
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="panelist-profile-summary-body">
+
+
+                            <div class="panelist-profile-summary-item">
+
+                                <span class="panelist-profile-summary-label">
+                                    Department Code
+                                </span>
+
+                                <span
+                                    id="profileDepartmentCode"
+                                    class="panelist-profile-summary-value"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="panelist-profile-summary-item">
+
+                                <span class="panelist-profile-summary-label">
+                                    Department
+                                </span>
+
+                                <span
+                                    id="profileDepartmentName"
+                                    class="panelist-profile-summary-value"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="panelist-profile-summary-item">
+
+                                <span class="panelist-profile-summary-label">
+                                    Account Role
+                                </span>
+
+                                <span
+                                    id="profileRoleValue"
+                                    class="panelist-profile-summary-value"
+                                >
+                                    Panelist
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div
+        id="logoutModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="logout-modal-card">
+
+
+            <div class="modal-icon">
+                !
+            </div>
+
+
+            <h2 class="modal-message">
+                Logout from TheSync?
+            </h2>
+
+
+            <p class="modal-description">
+                Your current session will be closed
+                and you will need to sign in again
+                to continue.
+            </p>
+
+
+            <div class="modal-action-row">
+
+                <button
+                    id="cancelLogout"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmLogout"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div
+        id="popupNotif"
+        class="popup-notif"
+        aria-live="polite"
+    ></div>
+
+
+    <script>
+
+        /* =========================================================
+           DEPARTMENTS
+        ========================================================= */
+
+        const departmentNames = {
+
+            SIT:
+                "School of Information Technology",
+
+            SABM:
+                "School of Accountancy and Business Management",
+
+            SPHS:
+                "School of Psychology and Human Services",
+
+            STE:
+                "School of Teacher Education",
+
+            STHM:
+                "School of Tourism and Hospitality Management"
+
+        };
+
+
+        let notificationTimeout =
+            null;
+
+
+        /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+        function showNotification(
+            message,
+            type = "info"
+        ) {
+
+            const popup =
+                document.getElementById(
+                    "popupNotif"
+                );
+
+
+            clearTimeout(
+                notificationTimeout
+            );
+
+
+            popup.textContent =
+                message;
+
+
+            popup.className =
+                "popup-notif";
+
+
+            if (
+                type ===
+                "success"
+            ) {
+
+                popup.classList.add(
+                    "popup-success"
+                );
+
+            }
+
+            else if (
+                type ===
+                "error"
+            ) {
+
+                popup.classList.add(
+                    "popup-error"
+                );
+
+            }
+
+            else {
+
+                popup.classList.add(
+                    "popup-info"
+                );
+
+            }
+
+
+            popup.style.display =
+                "block";
+
+
+            notificationTimeout =
+                setTimeout(
+                    function () {
+
+                        popup.style.display =
+                            "none";
+
+                    },
+                    3000
+                );
+
+        }
+
+
+        /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+        const sidebar =
+            document.getElementById(
+                "panelistSidebar"
+            );
+
+
+        const sidebarBackdrop =
+            document.getElementById(
+                "sidebarBackdrop"
+            );
+
+
+        function openSidebar() {
+
+            sidebar.classList.add(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.remove(
+                "show"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "openSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                openSidebar
+            );
+
+
+        document
+            .getElementById(
+                "closeSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                closeSidebar
+            );
+
+
+        sidebarBackdrop.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                if (
+                    window.innerWidth >
+                    900
+                ) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+        window.addEventListener(
+            "pageshow",
+            function () {
+
+                fetch(
+                    "/panelist/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                )
+                    .then(
+                        response => {
+
+                            if (
+                                response.status ===
+                                    401 ||
+                                response.status ===
+                                    403
+                            ) {
+
+                                window.location.replace(
+                                    "/login.html"
+                                );
+
+
+                                return null;
+
+                            }
+
+
+                            if (
+                                !response.ok
+                            ) {
+
+                                throw new Error(
+                                    "Session check failed."
+                                );
+
+                            }
+
+
+                            return response.json();
+
+                        }
+                    )
+                    .catch(
+                        error => {
+
+                            console.error(
+                                "SESSION CHECK ERROR:",
+                                error
+                            );
+
+
+                            window.location.replace(
+                                "/login.html"
+                            );
+
+                        }
+                    );
+
+            }
+        );
+
+
+        /* =========================================================
+           DEPARTMENT NAME
+        ========================================================= */
+
+        function getDepartmentName(
+            code
+        ) {
+
+            return (
+                departmentNames[
+                    code
+                ] ||
+                code ||
+                "—"
+            );
+
+        }
+
+
+        /* =========================================================
+           SET FIELD
+        ========================================================= */
+
+        function setViewField(
+            elementId,
+            value
+        ) {
+
+            const element =
+                document.getElementById(
+                    elementId
+                );
+
+
+            const displayValue =
+                value &&
+                String(
+                    value
+                ).trim()
+                    ? String(
+                        value
+                    ).trim()
+                    : "—";
+
+
+            element.textContent =
+                displayValue;
+
+
+            element.classList.toggle(
+                "empty",
+                displayValue ===
+                    "—"
+            );
+
+        }
+
+
+        /* =========================================================
+           LOAD PROFILE
+        ========================================================= */
+
+        async function loadProfile() {
+
+            const statusBadge =
+                document.getElementById(
+                    "profileStatusBadge"
+                );
+
+
+            const errorBox =
+                document.getElementById(
+                    "profileError"
+                );
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/panelist/profile-data",
+                        {
+                            method:
+                                "GET",
+
+                            credentials:
+                                "include",
+
+                            cache:
+                                "no-store"
+                        }
+                    );
+
+
+                if (
+                    response.status ===
+                        401 ||
+                    response.status ===
+                        403
+                ) {
+
+                    window.location.replace(
+                        "/login.html"
+                    );
+
+
+                    return;
+
+                }
+
+
+                if (
+                    !response.ok
+                ) {
+
+                    throw new Error(
+                        "Unable to load profile information."
+                    );
+
+                }
+
+
+                const data =
+                    await response.json();
+
+
+                errorBox.classList.remove(
+                    "show"
+                );
+
+
+                /* =====================================
+                   FULL NAME
+                ====================================== */
+
+                const fullName =
+                    [
+                        data.first_name,
+                        data.middle_initial,
+                        data.last_name
+                    ]
+                        .filter(
+                            value =>
+                                value &&
+                                String(
+                                    value
+                                ).trim()
+                        )
+                        .join(
+                            " "
+                        )
+                        .trim() ||
+                    "Panelist";
+
+
+                /* =====================================
+                   FIELDS
+                ====================================== */
+
+                setViewField(
+                    "firstName",
+                    data.first_name
+                );
+
+
+                setViewField(
+                    "middleInitial",
+                    data.middle_initial
+                );
+
+
+                setViewField(
+                    "lastName",
+                    data.last_name
+                );
+
+
+                const departmentName =
+                    getDepartmentName(
+                        data.department
+                    );
+
+
+                setViewField(
+                    "department",
+                    departmentName
+                );
+
+
+                setViewField(
+                    "position",
+                    data.role ||
+                    "Panelist"
+                );
+
+
+                /* =====================================
+                   HEADER
+                ====================================== */
+
+                document
+                    .getElementById(
+                        "panelistName"
+                    )
+                    .textContent =
+                        fullName;
+
+
+                document
+                    .getElementById(
+                        "panelistRole"
+                    )
+                    .textContent =
+                        `${
+                            data.department ||
+                            ""
+                        } • ${
+                            data.role ||
+                            "Panelist"
+                        }`;
+
+
+                /* =====================================
+                   AVATAR
+                ====================================== */
+
+                const avatarPath =
+                    data.profile_pic
+                        ? `/uploads/${
+                            data.profile_pic
+                        }`
+                        : "/user-avatar.png";
+
+
+                const headerAvatar =
+                    document.getElementById(
+                        "headerAvatar"
+                    );
+
+
+                const profileAvatar =
+                    document.getElementById(
+                        "profileAvatar"
+                    );
+
+
+                headerAvatar.src =
+                    avatarPath;
+
+
+                profileAvatar.src =
+                    avatarPath;
+
+
+                headerAvatar.addEventListener(
+                    "error",
+                    function () {
+
+                        headerAvatar.src =
+                            "/user-avatar.png";
+
+                    },
+                    {
+                        once:
+                            true
+                    }
+                );
+
+
+                profileAvatar.addEventListener(
+                    "error",
+                    function () {
+
+                        profileAvatar.src =
+                            "/user-avatar.png";
+
+                    },
+                    {
+                        once:
+                            true
+                    }
+                );
+
+
+                /* =====================================
+                   SUMMARY
+                ====================================== */
+
+                document
+                    .getElementById(
+                        "profileFullName"
+                    )
+                    .textContent =
+                        fullName;
+
+
+                document
+                    .getElementById(
+                        "profileRoleSummary"
+                    )
+                    .textContent =
+                        data.role ||
+                        "Panelist";
+
+
+                document
+                    .getElementById(
+                        "profileDepartmentCode"
+                    )
+                    .textContent =
+                        data.department ||
+                        "—";
+
+
+                document
+                    .getElementById(
+                        "profileDepartmentName"
+                    )
+                    .textContent =
+                        departmentName;
+
+
+                document
+                    .getElementById(
+                        "profileRoleValue"
+                    )
+                    .textContent =
+                        data.role ||
+                        "Panelist";
+
+
+                /* =====================================
+                   STATUS
+                ====================================== */
+
+                statusBadge.textContent =
+                    "Active";
+
+
+                statusBadge.className =
+                    "status-badge status-success";
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "PANELIST PROFILE LOAD ERROR:",
+                    error
+                );
+
+
+                statusBadge.textContent =
+                    "Unavailable";
+
+
+                statusBadge.className =
+                    "status-badge status-danger";
+
+
+                errorBox.textContent =
+                    error.message ||
+                    "Unable to load your profile information.";
+
+
+                errorBox.classList.add(
+                    "show"
+                );
+
+
+                showNotification(
+                    error.message ||
+                    "Unable to load profile information.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        /* =========================================================
+           EDIT PROFILE
+        ========================================================= */
+
+        document
+            .getElementById(
+                "btnEditProfile"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.href =
+                        "panelistprofileedit.html";
+
+                }
+            );
+
+
+        /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+        const logoutModal =
+            document.getElementById(
+                "logoutModalOverlay"
+            );
+
+
+        document
+            .getElementById(
+                "openLogoutModal"
+            )
+            .addEventListener(
+                "click",
+                function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    logoutModal.classList.remove(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "cancelLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "confirmLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.replace(
+                        "/logout"
+                    );
+
+                }
+            );
+
+
+        logoutModal.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    logoutModal
+                ) {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           ESCAPE
+        ========================================================= */
+
+        document.addEventListener(
+            "keydown",
+            function (
+                event
+            ) {
+
+                if (
+                    event.key !==
+                    "Escape"
+                ) {
+
+                    return;
+
+                }
+
+
+                closeSidebar();
+
+
+                logoutModal.classList.add(
+                    "hidden"
+                );
+
+            }
+        );
+
+
+        /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+        loadProfile();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <base href="/">
+    <title>Manuscript</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .loader-box {
+            text-align: center;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #ccc;
+            border-top: 5px solid #009639;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: auto;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .text {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="loader-box">
+    <div class="spinner"></div>
+    <div class="text">Checking your group...</div>
+</div>
+
+<script>
+    window.addEventListener('pageshow', function () {
+
+    fetch('/student/profile-data', {
+        method: 'GET',
+        credentials: 'include',
+        cache: 'no-store'
+    })
+    .then(response => {
+
+        if (response.status === 401 || response.status === 403) {
+            window.location.replace('/login.html');
+            return null;
+        }
+
+        if (!response.ok) {
+            throw new Error('Session check failed');
+        }
+
+        return response.json();
+    })
+    .then(data => {
+
+        if (!data) return;
+
+        console.log('Student session is valid');
+
+    })
+    .catch(error => {
+
+        console.error(error);
+        window.location.replace('/login.html');
+
+    });
+
+});
+fetch("/student/check-group")
+.then(res => res.json())
+.then(data => {
+    if (data.hasGroup) {
+        window.location.href = "studentmanuscriptmain.html";
+    } else {
+        window.location.href = "studentmanuscriptcreategroup.html";
+    }
+});
+</script>
+
+</body>
+</html>

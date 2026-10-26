@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<base href="/">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        TheSync - Panelist Templates
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="panelist.css"
+    >
+
+</head>
+
+
+<body class="panelist-template-page">
+
+    <div class="app-container">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            id="panelistSidebar"
+            class="sidebar"
+        >
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                    class="brand-logo"
+                >
+
+
+                <div class="sidebar-brand-text">
+
+                    <span class="brand-text">
+                        TheSync
+                    </span>
+
+                    <span class="brand-system-label">
+                        Panelist Portal
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="closeSidebarBtn"
+                    class="sidebar-close-btn"
+                    aria-label="Close navigation"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+
+                <div class="sidebar-section-label">
+                    Workspace
+                </div>
+
+
+                <a
+                    href="panelistdb.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="home.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistmanuscript.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="group.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Research Groups
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelisttemplate.html"
+                    class="nav-item active"
+                >
+
+                    <img
+                        src="template.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Template
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistarchive.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="archive.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Repository
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistannouncement.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="announcement.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Announcements
+                    </span>
+
+                </a>
+
+
+                <div class="sidebar-section-label account-label">
+                    Account
+                </div>
+
+
+                <a
+                    href="panelistprofile.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="settings.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Profile
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="#"
+                    id="openLogoutModal"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="logout.png"
+                        alt=""
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Logout
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MOBILE SIDEBAR BACKDROP
+        ====================================================== -->
+
+        <div
+            id="sidebarBackdrop"
+            class="sidebar-backdrop"
+        ></div>
+
+
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <header class="top-header">
+
+
+                <div class="top-header-left">
+
+                    <button
+                        type="button"
+                        id="openSidebarBtn"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div class="header-page-info">
+
+                        <strong>
+                            Templates
+                        </strong>
+
+                        <span>
+                            Panelist Workspace
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="user-profile-pill">
+
+                    <div class="user-info">
+
+                        <span
+                            id="user_name"
+                            class="user-name"
+                        >
+                            Panelist
+                        </span>
+
+
+                        <span
+                            id="user_role"
+                            class="user-role"
+                        >
+                            Panelist
+                        </span>
+
+                    </div>
+
+
+                    <img
+                        id="header_avatar"
+                        src="/user-avatar.png"
+                        alt="User Profile"
+                        class="profile-avatar"
+                    >
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <div class="content-wrapper">
+
+
+                <!-- ===============================================
+                     PAGE HEADING
+                ================================================ -->
+
+                <div class="template-page-heading">
+
+                    <div class="template-page-heading-main">
+
+                        <span class="page-heading-label">
+                            Research Templates
+                        </span>
+
+
+                        <h1 class="page-title">
+                            Template Library
+                        </h1>
+
+
+                        <p class="page-description">
+                            View and manage research templates
+                            available for your department.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ===============================================
+                     PANELIST DEPARTMENT
+                ================================================ -->
+
+                <section class="panelist-template-department-card">
+
+
+                    <div class="panelist-template-department-info">
+
+
+                        <span
+                            id="departmentCode"
+                            class="panelist-template-department-code"
+                        >
+                            —
+                        </span>
+
+
+                        <div class="panelist-template-department-details">
+
+                            <span class="panelist-template-department-label">
+                                Your Department
+                            </span>
+
+
+                            <span
+                                id="departmentTitle"
+                                class="panelist-template-department-name"
+                            >
+                                Loading department...
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <a
+                        id="uploadBtn"
+                        class="panelist-template-upload-button"
+                        href="#"
+                    >
+                        Upload Template
+                        <span>＋</span>
+                    </a>
+
+                </section>
+
+
+                <!-- ===============================================
+                     TEMPLATE LIST
+                ================================================ -->
+
+                <section class="panelist-template-card">
+
+
+                    <div class="panelist-template-card-header">
+
+
+                        <div class="panelist-template-card-heading">
+
+                            <h2>
+                                Department Templates
+                            </h2>
+
+
+                            <p>
+                                Research templates uploaded
+                                for your department.
+                            </p>
+
+                        </div>
+
+
+                        <span
+                            id="templateCountBadge"
+                            class="
+                                status-badge
+                                status-neutral
+                            "
+                        >
+                            Loading
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-scroll">
+
+
+                        <table class="panelist-template-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Template
+                                    </th>
+
+                                    <th>
+                                        Author
+                                    </th>
+
+                                    <th>
+                                        Date
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="templateBody">
+
+                                <tr>
+
+                                    <td
+                                        colspan="4"
+                                        class="panelist-template-table-state"
+                                    >
+                                        Loading templates...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div
+        id="logoutModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="logout-modal-card">
+
+
+            <div class="modal-icon">
+                !
+            </div>
+
+
+            <h2 class="modal-message">
+                Logout from TheSync?
+            </h2>
+
+
+            <p class="modal-description">
+                Your current session will be closed
+                and you will need to sign in again
+                to continue.
+            </p>
+
+
+            <div class="modal-action-row">
+
+                <button
+                    id="cancelLogout"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmLogout"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         DELETE TEMPLATE MODAL
+    ========================================================== -->
+
+    <div
+        id="deleteModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="logout-modal-card">
+
+
+            <div class="modal-icon">
+                !
+            </div>
+
+
+            <h2 class="modal-message">
+                Delete this template?
+            </h2>
+
+
+            <p class="modal-description">
+                This template will be permanently removed.
+
+                <span
+                    id="deleteTemplateName"
+                    class="template-delete-name"
+                ></span>
+            </p>
+
+
+            <div class="modal-action-row">
+
+                <button
+                    id="cancelDelete"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmDelete"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div
+        id="popupNotif"
+        class="popup-notif"
+        aria-live="polite"
+    ></div>
+
+
+    <script>
+
+        /* =========================================================
+           DEPARTMENT NAMES
+        ========================================================= */
+
+        const departmentNames = {
+
+            SABM:
+                "School of Accountancy and Business Management",
+
+            SIT:
+                "School of Information Technology",
+
+            SPHS:
+                "School of Psychology and Human Services",
+
+            STE:
+                "School of Teacher Education",
+
+            STHM:
+                "School of Tourism and Hospitality Management"
+
+        };
+
+
+        /* =========================================================
+           STATE
+        ========================================================= */
+
+        let templateIdToDelete =
+            null;
+
+
+        let templateNameToDelete =
+            "";
+
+
+        let currentDepartment =
+            null;
+
+
+        let notificationTimeout =
+            null;
+
+
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+        const templateBody =
+            document.getElementById(
+                "templateBody"
+            );
+
+
+        const templateCountBadge =
+            document.getElementById(
+                "templateCountBadge"
+            );
+
+
+        const departmentCode =
+            document.getElementById(
+                "departmentCode"
+            );
+
+
+        const departmentTitle =
+            document.getElementById(
+                "departmentTitle"
+            );
+
+
+        const uploadBtn =
+            document.getElementById(
+                "uploadBtn"
+            );
+
+
+        const deleteModal =
+            document.getElementById(
+                "deleteModalOverlay"
+            );
+
+
+        const deleteTemplateName =
+            document.getElementById(
+                "deleteTemplateName"
+            );
+
+
+        const confirmDeleteBtn =
+            document.getElementById(
+                "confirmDelete"
+            );
+
+
+        const cancelDeleteBtn =
+            document.getElementById(
+                "cancelDelete"
+            );
+
+
+        /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+        function showNotification(
+            message,
+            type = "info"
+        ) {
+
+            const popup =
+                document.getElementById(
+                    "popupNotif"
+                );
+
+
+            clearTimeout(
+                notificationTimeout
+            );
+
+
+            popup.textContent =
+                message;
+
+
+            popup.className =
+                "popup-notif";
+
+
+            if (
+                type ===
+                "success"
+            ) {
+
+                popup.classList.add(
+                    "popup-success"
+                );
+
+            }
+
+            else if (
+                type ===
+                "error"
+            ) {
+
+                popup.classList.add(
+                    "popup-error"
+                );
+
+            }
+
+            else if (
+                type ===
+                "warning"
+            ) {
+
+                popup.classList.add(
+                    "popup-warning"
+                );
+
+            }
+
+            else {
+
+                popup.classList.add(
+                    "popup-info"
+                );
+
+            }
+
+
+            popup.style.display =
+                "block";
+
+
+            notificationTimeout =
+                setTimeout(
+                    function () {
+
+                        popup.style.display =
+                            "none";
+
+                    },
+                    3000
+                );
+
+        }
+
+
+        /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+        const sidebar =
+            document.getElementById(
+                "panelistSidebar"
+            );
+
+
+        const sidebarBackdrop =
+            document.getElementById(
+                "sidebarBackdrop"
+            );
+
+
+        function openSidebar() {
+
+            sidebar.classList.add(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.remove(
+                "show"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "openSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                openSidebar
+            );
+
+
+        document
+            .getElementById(
+                "closeSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                closeSidebar
+            );
+
+
+        sidebarBackdrop.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                if (
+                    window.innerWidth >
+                    900
+                ) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+        window.addEventListener(
+            "pageshow",
+            function () {
+
+                fetch(
+                    "/panelist/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                )
+                    .then(
+                        response => {
+
+                            if (
+                                response.status ===
+                                    401 ||
+                                response.status ===
+                                    403
+                            ) {
+
+                                window.location.replace(
+                                    "/login.html"
+                                );
+
+
+                                return null;
+
+                            }
+
+
+                            if (
+                                !response.ok
+                            ) {
+
+                                throw new Error(
+                                    "Session check failed."
+                                );
+
+                            }
+
+
+                            return response.json();
+
+                        }
+                    )
+                    .catch(
+                        error => {
+
+                            console.error(
+                                "SESSION CHECK ERROR:",
+                                error
+                            );
+
+
+                            window.location.replace(
+                                "/login.html"
+                            );
+
+                        }
+                    );
+
+            }
+        );
+
+
+        /* =========================================================
+           LOAD PROFILE
+        ========================================================= */
+
+        async function loadProfile() {
+
+            const response =
+                await fetch(
+                    "/panelist/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            if (
+                response.status ===
+                    401 ||
+                response.status ===
+                    403
+            ) {
+
+                window.location.replace(
+                    "/login.html"
+                );
+
+
+                throw new Error(
+                    "Unauthorized."
+                );
+
+            }
+
+
+            if (
+                !response.ok
+            ) {
+
+                throw new Error(
+                    "Failed to load Panelist profile."
+                );
+
+            }
+
+
+            const profile =
+                await response.json();
+
+
+            document
+                .getElementById(
+                    "user_name"
+                )
+                .textContent =
+                    `${profile.first_name || ""} ${profile.last_name || ""}`
+                        .trim() ||
+                    "Panelist";
+
+
+            document
+                .getElementById(
+                    "user_role"
+                )
+                .textContent =
+                    `${profile.department || ""} • ${
+                        profile.role ||
+                        "Panelist"
+                    }`;
+
+
+            document
+                .getElementById(
+                    "header_avatar"
+                )
+                .src =
+                    profile.profile_pic
+                        ? `/uploads/${profile.profile_pic}`
+                        : "/user-avatar.png";
+
+
+            currentDepartment =
+                profile.department ||
+                null;
+
+
+            if (
+                !currentDepartment
+            ) {
+
+                throw new Error(
+                    "Panelist department was not returned."
+                );
+
+            }
+
+
+            departmentCode.textContent =
+                currentDepartment;
+
+
+            departmentTitle.textContent =
+                departmentNames[
+                    currentDepartment
+                ] ||
+                currentDepartment;
+
+
+            uploadBtn.href =
+                `panelisttemplateupload.html?dept=${
+                    encodeURIComponent(
+                        currentDepartment
+                    )
+                }`;
+
+
+            return profile;
+
+        }
+
+
+        /* =========================================================
+           FORMAT DATE
+        ========================================================= */
+
+        function formatTemplateDate(
+            value
+        ) {
+
+            if (
+                !value
+            ) {
+
+                return "—";
+
+            }
+
+
+            const date =
+                new Date(
+                    value
+                );
+
+
+            if (
+                Number.isNaN(
+                    date.getTime()
+                )
+            ) {
+
+                return "—";
+
+            }
+
+
+            return date.toLocaleDateString(
+                "en-PH",
+                {
+                    year:
+                        "numeric",
+
+                    month:
+                        "short",
+
+                    day:
+                        "numeric"
+                }
+            );
+
+        }
+
+
+        /* =========================================================
+           CREATE TEMPLATE ROW
+        ========================================================= */
+
+        function createTemplateRow(
+            item
+        ) {
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            /* =====================================
+               TEMPLATE
+            ====================================== */
+
+            const templateCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const titleWrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            titleWrapper.className =
+                "panelist-template-title-cell";
+
+
+            const fileIcon =
+                document.createElement(
+                    "div"
+                );
+
+
+            fileIcon.className =
+                "panelist-template-file-icon";
+
+
+            fileIcon.textContent =
+                "FILE";
+
+
+            const titleDetails =
+                document.createElement(
+                    "div"
+                );
+
+
+            titleDetails.className =
+                "panelist-template-title-details";
+
+
+            const title =
+                document.createElement(
+                    "span"
+                );
+
+
+            title.className =
+                "panelist-template-title";
+
+
+            title.textContent =
+                item.title ||
+                "Untitled Template";
+
+
+            title.title =
+                item.title ||
+                "Untitled Template";
+
+
+
+
+            titleDetails.appendChild(
+                title
+            );
+
+
+
+
+            titleWrapper.appendChild(
+                fileIcon
+            );
+
+
+            titleWrapper.appendChild(
+                titleDetails
+            );
+
+
+            templateCell.appendChild(
+                titleWrapper
+            );
+
+
+            /* =====================================
+               AUTHOR
+            ====================================== */
+
+            const authorCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const authorWrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            authorWrapper.className =
+                "template-author-cell";
+
+
+            const avatar =
+                document.createElement(
+                    "img"
+                );
+
+
+            avatar.className =
+                "template-author-avatar";
+
+
+            avatar.alt =
+                "";
+
+
+            avatar.src =
+                item.author_pic
+                    ? `/uploads/${item.author_pic}`
+                    : "/user-avatar.png";
+
+
+            avatar.addEventListener(
+                "error",
+                function () {
+
+                    avatar.src =
+                        "/user-avatar.png";
+
+                },
+                {
+                    once:
+                        true
+                }
+            );
+
+
+            const authorName =
+                document.createElement(
+                    "span"
+                );
+
+
+            authorName.className =
+                "template-author-name";
+
+
+            authorName.textContent =
+                item.author ||
+                "Unknown";
+
+
+            authorWrapper.appendChild(
+                avatar
+            );
+
+
+            authorWrapper.appendChild(
+                authorName
+            );
+
+
+            authorCell.appendChild(
+                authorWrapper
+            );
+
+
+            /* =====================================
+               DATE
+            ====================================== */
+
+            const dateCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const dateText =
+                document.createElement(
+                    "span"
+                );
+
+
+            dateText.className =
+                "panelist-template-date";
+
+
+            dateText.textContent =
+                formatTemplateDate(
+                    item.template_date
+                );
+
+
+            dateCell.appendChild(
+                dateText
+            );
+
+
+            /* =====================================
+               ACTION
+            ====================================== */
+
+            const actionCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const actionWrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            actionWrapper.className =
+                "panelist-template-actions";
+
+
+            /* VIEW */
+
+            const viewButton =
+                document.createElement(
+                    "button"
+                );
+
+
+            viewButton.type =
+                "button";
+
+
+            viewButton.className =
+                `
+                    panelist-template-action-button
+                    template-action-view
+                `;
+
+
+            viewButton.textContent =
+                "View";
+
+
+            viewButton.addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        !item.file_name
+                    ) {
+
+                        showNotification(
+                            "Template file is unavailable.",
+                            "error"
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    window.open(
+                        `/uploads/template/${
+                            encodeURIComponent(
+                                item.file_name
+                            )
+                        }`,
+                        "_blank",
+                        "noopener"
+                    );
+
+                }
+            );
+
+
+            actionWrapper.appendChild(
+                viewButton
+            );
+
+
+            /* =====================================
+               EDIT / DELETE ONLY WHEN ALLOWED
+            ====================================== */
+
+            if (
+                item.can_edit
+            ) {
+
+                const editButton =
+                    document.createElement(
+                        "button"
+                    );
+
+
+                editButton.type =
+                    "button";
+
+
+                editButton.className =
+                    `
+                        panelist-template-action-button
+                        template-action-edit
+                    `;
+
+
+                editButton.textContent =
+                    "Edit";
+
+
+                editButton.addEventListener(
+                    "click",
+                    function () {
+
+                        window.location.href =
+                            `panelisttemplateedit.html?id=${
+                                encodeURIComponent(
+                                    item.template_id
+                                )
+                            }`;
+
+                    }
+                );
+
+
+                const deleteButton =
+                    document.createElement(
+                        "button"
+                    );
+
+
+                deleteButton.type =
+                    "button";
+
+
+                deleteButton.className =
+                    `
+                        panelist-template-action-button
+                        template-action-delete
+                    `;
+
+
+                deleteButton.textContent =
+                    "Delete";
+
+
+                deleteButton.addEventListener(
+                    "click",
+                    function () {
+
+                        openDeleteTemplateModal(
+                            item.template_id,
+                            item.title ||
+                            "Untitled Template"
+                        );
+
+                    }
+                );
+
+
+                actionWrapper.appendChild(
+                    editButton
+                );
+
+
+                actionWrapper.appendChild(
+                    deleteButton
+                );
+
+            }
+
+
+            actionCell.appendChild(
+                actionWrapper
+            );
+
+
+            row.appendChild(
+                templateCell
+            );
+
+
+            row.appendChild(
+                authorCell
+            );
+
+
+            row.appendChild(
+                dateCell
+            );
+
+
+            row.appendChild(
+                actionCell
+            );
+
+
+            return row;
+
+        }
+
+
+        /* =========================================================
+           LOAD TEMPLATES
+        ========================================================= */
+
+        async function loadTemplates() {
+
+            if (
+                !currentDepartment
+            ) {
+
+                return;
+
+            }
+
+
+            templateBody.innerHTML =
+                `
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            class="panelist-template-table-state"
+                        >
+                            Loading templates...
+                        </td>
+
+                    </tr>
+                `;
+
+
+            templateCountBadge.textContent =
+                "Loading";
+
+
+            templateCountBadge.className =
+                "status-badge status-neutral";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        `/template/list/${
+                            encodeURIComponent(
+                                currentDepartment
+                            )
+                        }`,
+                        {
+                            method:
+                                "GET",
+
+                            credentials:
+                                "include",
+
+                            cache:
+                                "no-store"
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (
+                    !response.ok
+                ) {
+
+                    throw new Error(
+                        result.message ||
+                        "Failed to load templates."
+                    );
+
+                }
+
+
+                const templates =
+                    Array.isArray(
+                        result
+                    )
+                        ? result
+                        : [];
+
+
+                templateBody.innerHTML =
+                    "";
+
+
+                templateCountBadge.textContent =
+                    `${templates.length} ${
+                        templates.length ===
+                        1
+                            ? "Template"
+                            : "Templates"
+                    }`;
+
+
+                templateCountBadge.className =
+                    "status-badge status-neutral";
+
+
+                /* =====================================
+                   EMPTY
+                ====================================== */
+
+                if (
+                    templates.length ===
+                    0
+                ) {
+
+                    templateBody.innerHTML =
+                        `
+                            <tr>
+
+                                <td
+                                    colspan="4"
+                                    class="panelist-template-table-state"
+                                >
+                                    No templates have been posted
+                                    for this department yet.
+                                </td>
+
+                            </tr>
+                        `;
+
+
+                    return;
+
+                }
+
+
+                /* =====================================
+                   DISPLAY
+                ====================================== */
+
+                templates.forEach(
+                    item => {
+
+                        templateBody.appendChild(
+                            createTemplateRow(
+                                item
+                            )
+                        );
+
+                    }
+                );
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "TEMPLATE LOAD ERROR:",
+                    error
+                );
+
+
+                templateCountBadge.textContent =
+                    "Unavailable";
+
+
+                templateCountBadge.className =
+                    "status-badge status-danger";
+
+
+                templateBody.innerHTML =
+                    `
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="
+                                    panelist-template-table-state
+                                    error
+                                "
+                            >
+                                Failed to load templates.
+                            </td>
+
+                        </tr>
+                    `;
+
+
+                showNotification(
+                    error.message ||
+                    "Unable to load templates.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        /* =========================================================
+           DELETE MODAL
+        ========================================================= */
+
+        function openDeleteTemplateModal(
+            templateId,
+            templateTitle
+        ) {
+
+            templateIdToDelete =
+                templateId;
+
+
+            templateNameToDelete =
+                templateTitle;
+
+
+            deleteTemplateName.textContent =
+                templateTitle;
+
+
+            deleteModal.classList.remove(
+                "hidden"
+            );
+
+        }
+
+
+        function closeDeleteTemplateModal() {
+
+            deleteModal.classList.add(
+                "hidden"
+            );
+
+
+            templateIdToDelete =
+                null;
+
+
+            templateNameToDelete =
+                "";
+
+
+            deleteTemplateName.textContent =
+                "";
+
+        }
+
+
+        cancelDeleteBtn.addEventListener(
+            "click",
+            closeDeleteTemplateModal
+        );
+
+
+        deleteModal.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    deleteModal
+                ) {
+
+                    closeDeleteTemplateModal();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           CONFIRM DELETE
+        ========================================================= */
+
+        confirmDeleteBtn.addEventListener(
+            "click",
+            async function () {
+
+                if (
+                    !templateIdToDelete
+                ) {
+
+                    return;
+
+                }
+
+
+                const templateId =
+                    templateIdToDelete;
+
+
+                confirmDeleteBtn.disabled =
+                    true;
+
+
+                confirmDeleteBtn.textContent =
+                    "Deleting...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            `/template/delete/${
+                                encodeURIComponent(
+                                    templateId
+                                )
+                            }`,
+                            {
+                                method:
+                                    "DELETE",
+
+                                credentials:
+                                    "include"
+                            }
+                        );
+
+
+                    const result =
+                        await response.json();
+
+
+                    if (
+                        !response.ok ||
+                        !result.success
+                    ) {
+
+                        throw new Error(
+                            result.message ||
+                            "Failed to delete template."
+                        );
+
+                    }
+
+
+                    closeDeleteTemplateModal();
+
+
+                    showNotification(
+                        "Template deleted successfully.",
+                        "success"
+                    );
+
+
+                    await loadTemplates();
+
+                }
+
+                catch (
+                    error
+                ) {
+
+                    console.error(
+                        "DELETE TEMPLATE ERROR:",
+                        error
+                    );
+
+
+                    showNotification(
+                        error.message ||
+                        "Failed to delete template.",
+                        "error"
+                    );
+
+                }
+
+                finally {
+
+                    confirmDeleteBtn.disabled =
+                        false;
+
+
+                    confirmDeleteBtn.textContent =
+                        "Delete";
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+        const logoutModal =
+            document.getElementById(
+                "logoutModalOverlay"
+            );
+
+
+        document
+            .getElementById(
+                "openLogoutModal"
+            )
+            .addEventListener(
+                "click",
+                function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    logoutModal.classList.remove(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "cancelLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "confirmLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.replace(
+                        "/logout"
+                    );
+
+                }
+            );
+
+
+        logoutModal.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    logoutModal
+                ) {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           ESCAPE
+        ========================================================= */
+
+        document.addEventListener(
+            "keydown",
+            function (
+                event
+            ) {
+
+                if (
+                    event.key !==
+                    "Escape"
+                ) {
+
+                    return;
+
+                }
+
+
+                closeSidebar();
+
+
+                logoutModal.classList.add(
+                    "hidden"
+                );
+
+
+                closeDeleteTemplateModal();
+
+            }
+        );
+
+
+        /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+        async function initializePage() {
+
+            try {
+
+                await loadProfile();
+
+
+                await loadTemplates();
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "PANELIST TEMPLATE PAGE ERROR:",
+                    error
+                );
+
+
+                departmentCode.textContent =
+                    "—";
+
+
+                departmentTitle.textContent =
+                    "Unable to load department";
+
+
+                uploadBtn.removeAttribute(
+                    "href"
+                );
+
+
+                templateCountBadge.textContent =
+                    "Unavailable";
+
+
+                templateCountBadge.className =
+                    "status-badge status-danger";
+
+
+                templateBody.innerHTML =
+                    `
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="
+                                    panelist-template-table-state
+                                    error
+                                "
+                            >
+                                Unable to load the template library.
+                            </td>
+
+                        </tr>
+                    `;
+
+
+                showNotification(
+                    error.message ||
+                    "Unable to load the template page.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        initializePage();
+
+    </script>
+
+</body>
+
+</html>

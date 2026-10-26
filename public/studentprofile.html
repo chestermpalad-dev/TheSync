@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<base href="/">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        TheSync - Student Profile
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="student.css"
+    >
+
+</head>
+
+
+<body class="student-profile-page">
+
+    <div class="app-container">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            id="studentSidebar"
+            class="sidebar"
+        >
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                    class="brand-logo"
+                >
+
+
+                <div class="sidebar-brand-text">
+
+                    <span class="brand-text">
+                        TheSync
+                    </span>
+
+                    <span class="brand-system-label">
+                        Student Portal
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="closeSidebarBtn"
+                    class="sidebar-close-btn"
+                    aria-label="Close navigation"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+
+                <div class="sidebar-section-label">
+                    Workspace
+                </div>
+
+
+                <a
+                    href="studentdb.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="home.png"
+                        alt="Dashboard"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studentmanuscript.html"
+                    id="manuscriptNav"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="manuscript.png"
+                        alt="Manuscript"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Manuscript
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studenttemplate.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="template.png"
+                        alt="Template"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Template
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studentarchive.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="archive.png"
+                        alt="Archive"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Archive
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="studentannouncement.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="announcement.png"
+                        alt="Announcements"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Announcements
+                    </span>
+
+                </a>
+
+
+                <div class="sidebar-section-label account-label">
+                    Account
+                </div>
+
+
+                <a
+                    href="studentprofile.html"
+                    class="nav-item active"
+                >
+
+                    <img
+                        src="settings.png"
+                        alt="Profile"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Profile
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="#"
+                    id="openLogoutModal"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="logout.png"
+                        alt="Logout"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Logout
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MOBILE BACKDROP
+        ====================================================== -->
+
+        <div
+            id="sidebarBackdrop"
+            class="sidebar-backdrop"
+        ></div>
+
+
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <header class="top-header">
+
+
+                <div class="top-header-left">
+
+                    <button
+                        type="button"
+                        id="openSidebarBtn"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div class="header-page-info">
+
+                        <strong>
+                            Profile
+                        </strong>
+
+                        <span>
+                            Student Account
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="user-profile-pill">
+
+                    <div class="user-info">
+
+                        <span
+                            id="studentName"
+                            class="user-name"
+                        >
+                            Student
+                        </span>
+
+
+                        <span
+                            id="studentRole"
+                            class="user-role"
+                        >
+                            Student
+                        </span>
+
+                    </div>
+
+
+                    <img
+                        id="headerAvatar"
+                        src="/user-avatar.png"
+                        alt="User Profile"
+                        class="profile-avatar"
+                    >
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <div class="content-wrapper">
+
+
+                <!-- ===============================================
+                     PAGE HEADING
+                ================================================ -->
+
+                <div class="student-profile-page-heading">
+
+                    <div class="student-profile-heading-main">
+
+                        <span class="page-heading-label">
+                            Account Settings
+                        </span>
+
+
+                        <h1 class="page-title">
+                            Profile
+                        </h1>
+
+
+                        <p class="page-description">
+                            View your Student account information
+                            and update your personal profile when needed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ===============================================
+                     ERROR
+                ================================================ -->
+
+                <div
+                    id="profileError"
+                    class="student-profile-error"
+                >
+                    Unable to load your profile information.
+                </div>
+
+
+                <!-- ===============================================
+                     PROFILE LAYOUT
+                ================================================ -->
+
+                <div class="student-profile-layout">
+
+
+                    <!-- ===========================================
+                         INFORMATION CARD
+                    ============================================ -->
+
+                    <section class="student-profile-card">
+
+
+                        <div class="student-profile-card-header">
+
+
+                            <div class="student-profile-card-heading">
+
+                                <h2>
+                                    Personal Information
+                                </h2>
+
+
+                                <p>
+                                    Basic account information associated
+                                    with your Student profile.
+                                </p>
+
+                            </div>
+
+
+                            <span
+                                id="profileStatusBadge"
+                                class="
+                                    status-badge
+                                    status-neutral
+                                "
+                            >
+                                Loading
+                            </span>
+
+                        </div>
+
+
+                        <div class="student-profile-card-body">
+
+
+                            <!-- ===================================
+                                 NAME
+                            ==================================== -->
+
+                            <div class="student-profile-name-grid">
+
+
+                                <div class="student-profile-field">
+
+                                    <span class="student-profile-field-label">
+                                        First Name
+                                    </span>
+
+                                    <div
+                                        id="firstName"
+                                        class="student-profile-field-value"
+                                    >
+                                        —
+                                    </div>
+
+                                </div>
+
+
+                                <div class="student-profile-field">
+
+                                    <span class="student-profile-field-label">
+                                        Middle Initial
+                                    </span>
+
+                                    <div
+                                        id="middleInitial"
+                                        class="student-profile-field-value"
+                                    >
+                                        —
+                                    </div>
+
+                                </div>
+
+
+                                <div class="student-profile-field">
+
+                                    <span class="student-profile-field-label">
+                                        Last Name
+                                    </span>
+
+                                    <div
+                                        id="lastName"
+                                        class="student-profile-field-value"
+                                    >
+                                        —
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ===================================
+                                 DEPARTMENT / YEAR / BLOCK
+                            ==================================== -->
+
+                            <div class="student-profile-info-grid">
+
+
+                                <div class="student-profile-field">
+
+                                    <span class="student-profile-field-label">
+                                        Department
+                                    </span>
+
+                                    <div
+                                        id="department"
+                                        class="student-profile-field-value"
+                                    >
+                                        —
+                                    </div>
+
+                                </div>
+
+
+                                <div class="student-profile-field">
+
+                                    <span class="student-profile-field-label">
+                                        Year Level
+                                    </span>
+
+                                    <div
+                                        id="yearLevel"
+                                        class="student-profile-field-value"
+                                    >
+                                        —
+                                    </div>
+
+                                </div>
+
+
+                                <div class="student-profile-field">
+
+                                    <span class="student-profile-field-label">
+                                        Block
+                                    </span>
+
+                                    <div
+                                        id="block"
+                                        class="student-profile-field-value"
+                                    >
+                                        —
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ===================================
+                                 ACTION
+                            ==================================== -->
+
+                            <div class="student-profile-actions">
+
+                                <button
+                                    type="button"
+                                    id="btnEditProfile"
+                                    class="student-profile-edit-button"
+                                >
+                                    Edit Profile
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ===========================================
+                         SUMMARY CARD
+                    ============================================ -->
+
+                    <aside class="student-profile-summary-card">
+
+
+                        <div class="student-profile-summary-top">
+
+
+                            <div class="student-profile-avatar-wrapper">
+
+                                <img
+                                    id="profileAvatar"
+                                    src="/user-avatar.png"
+                                    alt="Profile"
+                                    class="student-profile-large-avatar"
+                                >
+
+                                <span
+                                    class="student-profile-avatar-status"
+                                    aria-hidden="true"
+                                ></span>
+
+                            </div>
+
+
+                            <div>
+
+                                <h2
+                                    id="profileFullName"
+                                    class="student-profile-summary-name"
+                                >
+                                    Student
+                                </h2>
+
+
+                                <div
+                                    id="profileRoleSummary"
+                                    class="student-profile-summary-role"
+                                >
+                                    Student
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="student-profile-summary-body">
+
+
+                            <div class="student-profile-summary-item">
+
+                                <span class="student-profile-summary-label">
+                                    Department Code
+                                </span>
+
+                                <span
+                                    id="profileDepartmentCode"
+                                    class="student-profile-summary-value"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="student-profile-summary-item">
+
+                                <span class="student-profile-summary-label">
+                                    Department
+                                </span>
+
+                                <span
+                                    id="profileDepartmentName"
+                                    class="student-profile-summary-value"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="student-profile-summary-item">
+
+                                <span class="student-profile-summary-label">
+                                    Year & Block
+                                </span>
+
+                                <span
+                                    id="profileYearBlock"
+                                    class="student-profile-summary-value"
+                                >
+                                    —
+                                </span>
+
+                            </div>
+
+
+                            <div class="student-profile-summary-item">
+
+                                <span class="student-profile-summary-label">
+                                    Account Role
+                                </span>
+
+                                <span
+                                    id="profileRoleValue"
+                                    class="student-profile-summary-value"
+                                >
+                                    Student
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div
+        id="logoutModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="logout-modal-card">
+
+
+            <div class="modal-icon">
+                !
+            </div>
+
+
+            <h2 class="modal-message">
+                Logout from TheSync?
+            </h2>
+
+
+            <p class="modal-description">
+                Your current session will be closed
+                and you will need to sign in again
+                to continue.
+            </p>
+
+
+            <div class="modal-action-row">
+
+                <button
+                    id="cancelLogout"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmLogout"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* =========================================================
+           DEPARTMENTS
+        ========================================================= */
+
+        const departmentNames = {
+
+            SIT:
+                "School of Information Technology",
+
+            SABM:
+                "School of Accountancy and Business Management",
+
+            SPHS:
+                "School of Psychology and Human Services",
+
+            STE:
+                "School of Teacher Education",
+
+            STHM:
+                "School of Tourism and Hospitality Management"
+
+        };
+
+
+        /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+        const sidebar =
+            document.getElementById(
+                "studentSidebar"
+            );
+
+
+        const sidebarBackdrop =
+            document.getElementById(
+                "sidebarBackdrop"
+            );
+
+
+        function openSidebar() {
+
+            sidebar.classList.add(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.remove(
+                "show"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "openSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                openSidebar
+            );
+
+
+        document
+            .getElementById(
+                "closeSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                closeSidebar
+            );
+
+
+        sidebarBackdrop.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                if (
+                    window.innerWidth > 900
+                ) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+        window.addEventListener(
+            "pageshow",
+            function () {
+
+                fetch(
+                    "/student/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                )
+                    .then(
+                        response => {
+
+                            if (
+                                response.status === 401 ||
+                                response.status === 403
+                            ) {
+
+                                window.location.replace(
+                                    "/login.html"
+                                );
+
+
+                                return null;
+
+                            }
+
+
+                            if (
+                                !response.ok
+                            ) {
+
+                                throw new Error(
+                                    "Session check failed."
+                                );
+
+                            }
+
+
+                            return response.json();
+
+                        }
+                    )
+                    .catch(
+                        error => {
+
+                            console.error(
+                                "SESSION CHECK ERROR:",
+                                error
+                            );
+
+
+                            window.location.replace(
+                                "/login.html"
+                            );
+
+                        }
+                    );
+
+            }
+        );
+
+
+        /* =========================================================
+           MANUSCRIPT NAVIGATION
+        ========================================================= */
+
+        document
+            .getElementById(
+                "manuscriptNav"
+            )
+            .addEventListener(
+                "click",
+                function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    fetch(
+                        "/student/check-group",
+                        {
+                            credentials:
+                                "include",
+
+                            cache:
+                                "no-store"
+                        }
+                    )
+                        .then(
+                            response => {
+
+                                if (
+                                    !response.ok
+                                ) {
+
+                                    throw new Error(
+                                        "Failed to check group."
+                                    );
+
+                                }
+
+
+                                return response.json();
+
+                            }
+                        )
+                        .then(
+                            data => {
+
+                                if (
+                                    data.hasGroup
+                                ) {
+
+                                    window.location.href =
+                                        "studentmanuscriptmain.html";
+
+                                }
+
+                                else {
+
+                                    window.location.href =
+                                        "studentmanuscriptcreategroup.html";
+
+                                }
+
+                            }
+                        )
+                        .catch(
+                            error => {
+
+                                console.error(
+                                    "GROUP CHECK ERROR:",
+                                    error
+                                );
+
+
+                                window.location.href =
+                                    "studentmanuscriptcreategroup.html";
+
+                            }
+                        );
+
+                }
+            );
+
+
+        /* =========================================================
+           DEPARTMENT NAME
+        ========================================================= */
+
+        function getDepartmentName(
+            code
+        ) {
+
+            return (
+                departmentNames[
+                    code
+                ] ||
+                code ||
+                "—"
+            );
+
+        }
+
+
+        /* =========================================================
+           SET VIEW FIELD
+        ========================================================= */
+
+        function setViewField(
+            elementId,
+            value
+        ) {
+
+            const element =
+                document.getElementById(
+                    elementId
+                );
+
+
+            const displayValue =
+                value &&
+                String(
+                    value
+                ).trim()
+                    ? String(
+                        value
+                    ).trim()
+                    : "—";
+
+
+            element.textContent =
+                displayValue;
+
+
+            element.classList.toggle(
+                "empty",
+                displayValue === "—"
+            );
+
+        }
+
+
+        /* =========================================================
+           LOAD PROFILE
+        ========================================================= */
+
+        async function loadProfile() {
+
+            const statusBadge =
+                document.getElementById(
+                    "profileStatusBadge"
+                );
+
+
+            const errorBox =
+                document.getElementById(
+                    "profileError"
+                );
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/student/profile-data",
+                        {
+                            method:
+                                "GET",
+
+                            credentials:
+                                "include",
+
+                            cache:
+                                "no-store"
+                        }
+                    );
+
+
+                if (
+                    response.status === 401 ||
+                    response.status === 403
+                ) {
+
+                    window.location.replace(
+                        "/login.html"
+                    );
+
+
+                    return;
+
+                }
+
+
+                if (
+                    !response.ok
+                ) {
+
+                    throw new Error(
+                        "Unable to load profile information."
+                    );
+
+                }
+
+
+                const data =
+                    await response.json();
+
+
+                errorBox.classList.remove(
+                    "show"
+                );
+
+
+                /* =====================================
+                   FULL NAME
+                ====================================== */
+
+                const fullName =
+                    [
+                        data.first_name,
+                        data.middle_initial,
+                        data.last_name
+                    ]
+                        .filter(
+                            value =>
+                                value &&
+                                String(
+                                    value
+                                ).trim()
+                        )
+                        .join(" ")
+                        .trim() ||
+                    "Student";
+
+
+                /* =====================================
+                   FIELDS
+                ====================================== */
+
+                setViewField(
+                    "firstName",
+                    data.first_name
+                );
+
+
+                setViewField(
+                    "middleInitial",
+                    data.middle_initial
+                );
+
+
+                setViewField(
+                    "lastName",
+                    data.last_name
+                );
+
+
+                const departmentName =
+                    getDepartmentName(
+                        data.department
+                    );
+
+
+                setViewField(
+                    "department",
+                    departmentName
+                );
+
+
+                setViewField(
+                    "yearLevel",
+                    data.year_level
+                );
+
+
+                setViewField(
+                    "block",
+                    data.block
+                );
+
+
+                /* =====================================
+                   HEADER
+                ====================================== */
+
+                document
+                    .getElementById(
+                        "studentName"
+                    )
+                    .textContent =
+                        [
+                            data.first_name,
+                            data.last_name
+                        ]
+                            .filter(Boolean)
+                            .join(" ") ||
+                        "Student";
+
+
+                const headerDetails =
+                    [
+                        data.department || "",
+                        data.year_level || "",
+                        data.block
+                            ? `- ${data.block}`
+                            : ""
+                    ]
+                        .filter(Boolean)
+                        .join(" ");
+
+
+                document
+                    .getElementById(
+                        "studentRole"
+                    )
+                    .textContent =
+                        headerDetails ||
+                        "Student";
+
+
+                /* =====================================
+                   AVATAR
+                ====================================== */
+
+                const avatarPath =
+                    data.profile_pic
+                        ? `/uploads/${data.profile_pic}`
+                        : "/user-avatar.png";
+
+
+                const headerAvatar =
+                    document.getElementById(
+                        "headerAvatar"
+                    );
+
+
+                const profileAvatar =
+                    document.getElementById(
+                        "profileAvatar"
+                    );
+
+
+                headerAvatar.src =
+                    avatarPath;
+
+
+                profileAvatar.src =
+                    avatarPath;
+
+
+                headerAvatar.addEventListener(
+                    "error",
+                    function () {
+
+                        headerAvatar.src =
+                            "/user-avatar.png";
+
+                    },
+                    {
+                        once: true
+                    }
+                );
+
+
+                profileAvatar.addEventListener(
+                    "error",
+                    function () {
+
+                        profileAvatar.src =
+                            "/user-avatar.png";
+
+                    },
+                    {
+                        once: true
+                    }
+                );
+
+
+                /* =====================================
+                   SUMMARY CARD
+                ====================================== */
+
+                document
+                    .getElementById(
+                        "profileFullName"
+                    )
+                    .textContent =
+                        fullName;
+
+
+                document
+                    .getElementById(
+                        "profileRoleSummary"
+                    )
+                    .textContent =
+                        data.role ||
+                        "Student";
+
+
+                document
+                    .getElementById(
+                        "profileDepartmentCode"
+                    )
+                    .textContent =
+                        data.department ||
+                        "—";
+
+
+                document
+                    .getElementById(
+                        "profileDepartmentName"
+                    )
+                    .textContent =
+                        departmentName;
+
+
+                const yearBlock =
+                    [
+                        data.year_level,
+                        data.block
+                    ]
+                        .filter(Boolean)
+                        .join(" - ");
+
+
+                document
+                    .getElementById(
+                        "profileYearBlock"
+                    )
+                    .textContent =
+                        yearBlock ||
+                        "—";
+
+
+                document
+                    .getElementById(
+                        "profileRoleValue"
+                    )
+                    .textContent =
+                        data.role ||
+                        "Student";
+
+
+                /* =====================================
+                   STATUS
+                ====================================== */
+
+                statusBadge.textContent =
+                    "Active";
+
+
+                statusBadge.className =
+                    "status-badge status-success";
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "STUDENT PROFILE LOAD ERROR:",
+                    error
+                );
+
+
+                statusBadge.textContent =
+                    "Unavailable";
+
+
+                statusBadge.className =
+                    "status-badge status-danger";
+
+
+                errorBox.textContent =
+                    error.message ||
+                    "Unable to load your profile information.";
+
+
+                errorBox.classList.add(
+                    "show"
+                );
+
+            }
+
+        }
+
+
+        /* =========================================================
+           EDIT PROFILE
+        ========================================================= */
+
+        document
+            .getElementById(
+                "btnEditProfile"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.href =
+                        "studentprofileedit.html";
+
+                }
+            );
+
+
+        /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+        const logoutModal =
+            document.getElementById(
+                "logoutModalOverlay"
+            );
+
+
+        document
+            .getElementById(
+                "openLogoutModal"
+            )
+            .addEventListener(
+                "click",
+                function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    logoutModal.classList.remove(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "cancelLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "confirmLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.replace(
+                        "/logout"
+                    );
+
+                }
+            );
+
+
+        logoutModal.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    logoutModal
+                ) {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           ESCAPE
+        ========================================================= */
+
+        document.addEventListener(
+            "keydown",
+            function (
+                event
+            ) {
+
+                if (
+                    event.key !== "Escape"
+                ) {
+
+                    return;
+
+                }
+
+
+                closeSidebar();
+
+
+                logoutModal.classList.add(
+                    "hidden"
+                );
+
+            }
+        );
+
+
+        /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+        loadProfile();
+
+    </script>
+
+</body>
+
+</html>

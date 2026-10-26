@@ -1,0 +1,1481 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/" />
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TheSync - Chairperson Department Repository</title>
+
+    <link rel="stylesheet" href="chairperson.css" />
+  </head>
+
+  <body class="chairperson-page">
+    <div class="app-container">
+      <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+      <aside id="chairpersonSidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <img src="logo.png" alt="TheSync Logo" class="brand-logo" />
+
+          <div class="sidebar-brand-text">
+            <span class="brand-text"> TheSync </span>
+
+            <span class="brand-system-label"> Research Defense System </span>
+          </div>
+
+          <button
+            type="button"
+            id="closeSidebarBtn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation"
+          >
+            ×
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Workspace</div>
+
+          <a href="chairpersondb.html" class="nav-item">
+            <img src="home.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Dashboard </span>
+          </a>
+
+          <a href="chairpersonmanuscript.html" class="nav-item">
+            <img src="group.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Research Groups </span>
+          </a>
+
+          <a href="chairpersontemplate.html" class="nav-item">
+            <img src="template.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Template </span>
+          </a>
+
+          <a href="chairpersonarchive.html" class="nav-item active">
+            <img src="archive.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Repository </span>
+          </a>
+
+          <a href="chairpersonannouncement.html" class="nav-item">
+            <img src="announcement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Announcements </span>
+          </a>
+
+          <div class="sidebar-section-label management-label">Management</div>
+
+          <a href="usermanagement.html" class="nav-item">
+            <img src="usermanagement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> User Management </span>
+          </a>
+
+          <a href="chairpersonapproval.html" class="nav-item">
+            <img src="panelistapproval.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Panelist Approval </span>
+          </a>
+
+          <a href="chairpersonprofile.html" class="nav-item">
+            <img src="settings.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Profile </span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#" id="openLogoutModal" class="nav-item">
+            <img src="logout.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Logout </span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- =====================================================
+             MOBILE BACKDROP
+        ====================================================== -->
+
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+      <main class="main-content">
+        <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+        <header class="top-header">
+          <div class="top-header-left">
+            <button
+              type="button"
+              id="openSidebarBtn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation"
+            >
+              ☰
+            </button>
+
+            <div class="header-page-info">
+              <strong> Department Repository </strong>
+
+              <span> Research Repository </span>
+            </div>
+          </div>
+
+          <div class="user-profile-pill">
+            <div class="user-info">
+              <span id="chairpersonName" class="user-name"> Chairperson </span>
+
+              <span id="chairpersonRole" class="user-role"> Chairperson </span>
+            </div>
+
+            <img
+              id="profileAvatar"
+              src="/user-avatar.png"
+              alt="User Profile"
+              class="profile-avatar"
+            />
+          </div>
+        </header>
+
+        <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+        <div class="content-wrapper">
+          <!-- ===============================================
+                     BACK
+                ================================================ -->
+
+          <div class="archive-view-toolbar">
+            <button
+              type="button"
+              id="backToArchiveBtn"
+              class="archive-view-back-button"
+            >
+              ← Back to Repository
+            </button>
+          </div>
+
+          <!-- ===============================================
+                     HEADING
+                ================================================ -->
+
+          <div class="archive-view-heading">
+            <div class="archive-view-heading-main">
+              <span
+                id="departmentCodeBadge"
+                class="archive-view-department-code"
+              >
+                —
+              </span>
+
+              <h1 id="deptTitle" class="page-title">Loading department...</h1>
+
+              <p class="page-description">
+                View and manage research manuscripts stored in this department
+                repository.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="openUploadBtn"
+              class="archive-upload-open-button"
+            >
+              + Upload Completed Thesis
+            </button>
+          </div>
+
+          <!-- ===============================================
+                     ARCHIVE LIST
+                ================================================ -->
+
+          <section id="archiveTableContainer" class="archive-list-card">
+            <div class="archive-list-header">
+              <div class="archive-list-heading">
+                <h2>Completed Theses</h2>
+
+                <p>
+                  Completed thesis manuscripts stored in this department
+                  repository.
+                </p>
+              </div>
+
+              <span id="archiveCountBadge" class="status-badge status-neutral">
+                Loading
+              </span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="archive-list-table">
+                <thead>
+                  <tr>
+                    <th>Thesis Title</th>
+
+                    <th>Authors</th>
+
+                    <th>Year</th>
+
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="archiveTableBody">
+                  <tr>
+                    <td colspan="4" class="archive-list-state">
+                      Loading completed theses...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ===============================================
+                     UPLOAD ARCHIVE
+                ================================================ -->
+
+          <section id="uploadFormContainer" class="archive-upload-card">
+            <div class="archive-upload-card-header">
+              <div class="archive-upload-card-heading">
+                <h2>Upload Completed Thesis</h2>
+
+                <p>
+                  Add a completed thesis manuscript to this department
+                  repository.
+                </p>
+              </div>
+
+              <span
+                id="uploadDepartmentBadge"
+                class="status-badge status-neutral"
+              >
+                Department
+              </span>
+            </div>
+
+            <div class="archive-upload-card-body">
+              <form
+                id="archiveUploadForm"
+                class="archive-upload-form"
+                novalidate
+              >
+                <input type="hidden" name="department" id="departmentInput" />
+
+                <!-- TITLE -->
+
+                <div class="archive-upload-field">
+                  <label for="titleInput" class="archive-upload-label">
+                    Thesis Title
+                    <span class="archive-upload-required"> * </span>
+                  </label>
+
+                  <input
+                    type="text"
+                    name="title"
+                    id="titleInput"
+                    class="archive-upload-input"
+                    placeholder="Enter complete research title"
+                    autocomplete="off"
+                  />
+
+                  <div id="title-error" class="archive-upload-error"></div>
+                </div>
+
+                <div class="archive-form-grid">
+                  <!-- AUTHORS -->
+
+                  <div class="archive-upload-field">
+                    <label for="studentNames" class="archive-upload-label">
+                      Student Authors
+                      <span class="archive-upload-required"> * </span>
+                    </label>
+
+                    <textarea
+                      name="student_names"
+                      id="studentNames"
+                      class="archive-upload-textarea"
+                      placeholder="Enter one student name per line"
+                    ></textarea>
+
+                    <span class="archive-upload-help">
+                      Enter each student name on a separate line.
+                    </span>
+
+                    <div
+                      id="student_names-error"
+                      class="archive-upload-error"
+                    ></div>
+                  </div>
+
+                  <div class="archive-form-right">
+                    <!-- YEAR -->
+
+                    <div class="archive-upload-field">
+                      <label for="yearInput" class="archive-upload-label">
+                        Completion Year
+                        <span class="archive-upload-required"> * </span>
+                      </label>
+
+                      <input
+                        type="number"
+                        name="year"
+                        id="yearInput"
+                        class="archive-upload-input"
+                        placeholder="Example: 2026"
+                      />
+
+                      <div id="year-error" class="archive-upload-error"></div>
+                    </div>
+
+                    <!-- FILE -->
+
+                    <div class="archive-upload-field">
+                      <label class="archive-upload-label">
+                        Completed Thesis File
+                        <span class="archive-upload-required"> * </span>
+                      </label>
+
+                      <div class="archive-file-picker">
+                        <div id="fileNameDisplay" class="archive-file-display">
+                          No file selected
+                        </div>
+
+                        <button
+                          type="button"
+                          id="btnChooseFile"
+                          class="archive-file-button"
+                        >
+                          Choose File
+                        </button>
+                      </div>
+
+<input
+  type="file"
+  id="realFileInput"
+  name="archive_file"
+  accept=".pdf,application/pdf"
+  hidden
+/>
+
+                      <div
+                        id="selectedFileInfo"
+                        class="archive-selected-file"
+                      ></div>
+<span class="archive-upload-help">
+  PDF files only. Maximum file size: 100 MB.
+</span>
+
+                      <div id="file-error" class="archive-upload-error"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ACTIONS -->
+
+                <div class="archive-upload-actions">
+                  <button
+                    type="button"
+                    id="cancelUploadBtn"
+                    class="archive-upload-cancel-button"
+                  >
+                    Cancel
+                  </button>
+
+                  <button
+                    type="submit"
+                    id="submitArchiveBtn"
+                    class="archive-upload-submit-button"
+                  >
+                    Upload Completed Thesis
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- =========================================================
+         DELETE MODAL
+    ========================================================== -->
+
+    <div id="deleteModalOverlay" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-icon">!</div>
+
+        <h2 class="modal-message">Delete this completed thesis?</h2>
+
+        <p class="modal-description">
+          This completed thesis will be permanently removed from the repository.
+        </p>
+
+        <div id="deleteArchiveTitle" class="archive-delete-title">
+          Selected research
+        </div>
+
+        <div class="modal-action-row">
+          <button id="cancelDelete" type="button" class="btn-modal-action">
+            Cancel
+          </button>
+
+          <button
+            id="confirmDelete"
+            type="button"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div id="logoutModalOverlay" class="modal-overlay hidden">
+      <div class="logout-modal-card">
+        <div class="logout-modal-icon">↗</div>
+
+        <h2 class="modal-message">Log out of TheSync?</h2>
+
+        <p class="logout-modal-description">
+          You will need to sign in again to access your Chairperson workspace.
+        </p>
+
+        <div class="modal-action-row">
+          <button id="cancelLogout" type="button" class="btn-modal-action">
+            Cancel
+          </button>
+
+          <button
+            id="confirmLogout"
+            type="button"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div id="popupNotif" class="popup-notif" aria-live="polite"></div>
+
+    <script>
+      /* =========================================================
+           URL / DEPARTMENT
+        ========================================================= */
+
+      const params = new URLSearchParams(window.location.search);
+
+      const department = params.get("dept");
+
+      const departmentNames = {
+        SABM: "School of Accountancy and Business Management",
+
+        SIT: "School of Information Technology",
+
+        SPHS: "School of Psychology and Human Services",
+
+        STE: "School of Teacher Education",
+
+        STHM: "School of Tourism and Hospitality Management",
+      };
+
+      const validDepartments = new Set(["SABM", "SIT", "SPHS", "STE", "STHM"]);
+
+      let selectedArchiveId = null;
+
+      let selectedArchiveTitle = "";
+
+      let notificationTimeout = null;
+
+      let archiveRequestRunning = false;
+      const MAX_ARCHIVE_FILE_SIZE = 100 * 1024 * 1024;
+
+      /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+      const archiveTableContainer = document.getElementById(
+        "archiveTableContainer",
+      );
+
+      const uploadFormContainer = document.getElementById(
+        "uploadFormContainer",
+      );
+
+      const openUploadBtn = document.getElementById("openUploadBtn");
+
+      const archiveTableBody = document.getElementById("archiveTableBody");
+
+      const archiveCountBadge = document.getElementById("archiveCountBadge");
+
+      const archiveUploadForm = document.getElementById("archiveUploadForm");
+
+      const realFileInput = document.getElementById("realFileInput");
+
+      const fileNameDisplay = document.getElementById("fileNameDisplay");
+
+      const selectedFileInfo = document.getElementById("selectedFileInfo");
+
+      const submitArchiveBtn = document.getElementById("submitArchiveBtn");
+
+      /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+      function showNotification(message, type = "info") {
+        const popup = document.getElementById("popupNotif");
+
+        clearTimeout(notificationTimeout);
+
+        popup.textContent = message;
+
+        popup.className = "popup-notif";
+
+        if (type === "success") {
+          popup.classList.add("popup-success");
+        } else if (type === "error") {
+          popup.classList.add("popup-error");
+        } else {
+          popup.classList.add("popup-info");
+        }
+
+        popup.style.display = "block";
+
+        notificationTimeout = setTimeout(function () {
+          popup.style.display = "none";
+        }, 3000);
+      }
+
+      /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+      const sidebar = document.getElementById("chairpersonSidebar");
+
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+      function openSidebar() {
+        sidebar.classList.add("sidebar-open");
+
+        sidebarBackdrop.classList.add("show");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("sidebar-open");
+
+        sidebarBackdrop.classList.remove("show");
+      }
+
+      document
+        .getElementById("openSidebarBtn")
+        .addEventListener("click", openSidebar);
+
+      document
+        .getElementById("closeSidebarBtn")
+        .addEventListener("click", closeSidebar);
+
+      sidebarBackdrop.addEventListener("click", closeSidebar);
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeSidebar();
+        }
+      });
+
+      /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+      window.addEventListener("pageshow", function () {
+        fetch("/chairperson/profile-data", {
+          method: "GET",
+
+          credentials: "include",
+
+          cache: "no-store",
+        })
+          .then((response) => {
+            if (response.status === 401 || response.status === 403) {
+              window.location.replace("/login.html");
+
+              return null;
+            }
+
+            if (!response.ok) {
+              throw new Error("Session check failed.");
+            }
+
+            return response.json();
+          })
+          .catch((error) => {
+            console.error("SESSION CHECK ERROR:", error);
+
+            window.location.replace("/login.html");
+          });
+      });
+
+      /* =========================================================
+           PROFILE
+        ========================================================= */
+
+      async function loadProfile() {
+        const response = await fetch("/chairperson/profile-data", {
+          credentials: "include",
+
+          cache: "no-store",
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          window.location.replace("/login.html");
+
+          throw new Error("Unauthorized.");
+        }
+
+        if (!response.ok) {
+          throw new Error("Failed to load Chairperson profile.");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("chairpersonName").textContent =
+          `${data.first_name || ""} ${data.last_name || ""}`.trim() ||
+          "Chairperson";
+
+        document.getElementById("chairpersonRole").textContent = `${
+          data.department || ""
+        } • ${data.role || "Chairperson"}`;
+
+        document.getElementById("profileAvatar").src = data.profile_pic
+          ? `/uploads/${data.profile_pic}`
+          : "/user-avatar.png";
+      }
+
+      /* =========================================================
+           FILE SIZE
+        ========================================================= */
+
+      function formatFileSize(bytes) {
+        const size = Number(bytes);
+
+        if (!Number.isFinite(size) || size <= 0) {
+          return "";
+        }
+
+        if (size < 1024) {
+          return `${size} bytes`;
+        }
+
+        if (size < 1024 * 1024) {
+          return `${(size / 1024).toFixed(1)} KB`;
+        }
+
+        return `${(size / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      /* =========================================================
+           ARCHIVE YEAR
+        ========================================================= */
+
+      function getArchiveYear(item) {
+        if (
+          item.year !== null &&
+          item.year !== undefined &&
+          String(item.year).trim() !== ""
+        ) {
+          return String(item.year);
+        }
+
+        return "—";
+      }
+
+      /* =========================================================
+           CREATE AUTHORS
+        ========================================================= */
+
+      function createAuthorsElement(studentNames) {
+        const wrapper = document.createElement("div");
+
+        wrapper.className = "archive-authors";
+
+        const names = String(studentNames || "")
+          .split(/\r?\n/)
+          .map((name) => name.trim())
+          .filter(Boolean);
+
+        if (names.length === 0) {
+          const empty = document.createElement("span");
+
+          empty.className = "archive-author-name";
+
+          empty.textContent = "Unknown";
+
+          wrapper.appendChild(empty);
+
+          return wrapper;
+        }
+
+        names.forEach((name) => {
+          const author = document.createElement("span");
+
+          author.className = "archive-author-name";
+
+          author.textContent = name;
+
+          wrapper.appendChild(author);
+        });
+
+        return wrapper;
+      }
+
+      /* =========================================================
+           CREATE ARCHIVE ROW
+        ========================================================= */
+
+      function createArchiveRow(item) {
+        const row = document.createElement("tr");
+
+        /* TITLE */
+
+        const titleCell = document.createElement("td");
+
+        const title = document.createElement("span");
+
+        title.className = "archive-title-text";
+
+        title.textContent = item.title || "Untitled Research";
+
+        titleCell.appendChild(title);
+
+        /* AUTHORS */
+
+        const authorsCell = document.createElement("td");
+
+        authorsCell.appendChild(createAuthorsElement(item.student_names));
+
+        /* YEAR */
+
+        const yearCell = document.createElement("td");
+
+        yearCell.className = "archive-year";
+
+        yearCell.textContent = getArchiveYear(item);
+
+        /* ACTIONS */
+
+        const actionsCell = document.createElement("td");
+
+        const actions = document.createElement("div");
+
+        actions.className = "archive-row-actions";
+
+        /* VIEW */
+
+        const viewButton = document.createElement("button");
+
+        viewButton.type = "button";
+
+        viewButton.className = "archive-row-button";
+
+        viewButton.textContent = "View";
+
+        viewButton.addEventListener("click", function () {
+          if (!item.file_name) {
+            showNotification("No thesis file is available.", "error");
+
+            return;
+          }
+
+          window.open(
+            `/uploads/archive/${encodeURIComponent(item.file_name)}`,
+            "_blank",
+            "noopener",
+          );
+        });
+
+        /* EDIT */
+
+        const editButton = document.createElement("button");
+
+        editButton.type = "button";
+
+        editButton.className = "archive-row-button";
+
+        editButton.textContent = "Edit";
+
+        editButton.addEventListener("click", function () {
+          window.location.href =
+            `chairpersonarchiveedit.html` +
+            `?id=${encodeURIComponent(item.archive_id)}` +
+            `&dept=${encodeURIComponent(department)}`;
+        });
+
+        /* DELETE */
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+
+        deleteButton.className = "archive-row-button archive-row-delete";
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", function () {
+          openDeleteModal(item.archive_id, item.title || "Selected thesis");
+        });
+
+        actions.appendChild(viewButton);
+
+        actions.appendChild(editButton);
+
+        actions.appendChild(deleteButton);
+
+        actionsCell.appendChild(actions);
+
+        row.appendChild(titleCell);
+
+        row.appendChild(authorsCell);
+
+        row.appendChild(yearCell);
+
+        row.appendChild(actionsCell);
+
+        return row;
+      }
+
+      /* =========================================================
+           LOAD ARCHIVES
+        ========================================================= */
+
+      async function loadArchives() {
+        if (archiveRequestRunning || !validDepartments.has(department)) {
+          return;
+        }
+
+        archiveRequestRunning = true;
+
+        archiveTableBody.innerHTML = `
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            class="archive-list-state"
+                        >
+                            Loading archived research...
+                        </td>
+
+                    </tr>
+                `;
+
+        try {
+          const response = await fetch(
+            `/archive/list/${encodeURIComponent(department)}`,
+            {
+              credentials: "include",
+
+              cache: "no-store",
+            },
+          );
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.message || "Failed to load archives.");
+          }
+
+          const archives = Array.isArray(data) ? data : [];
+
+          archiveCountBadge.textContent = `${archives.length} ${
+            archives.length === 1 ? "Thesis" : "Theses"
+          }`;
+
+          archiveCountBadge.className = "status-badge status-neutral";
+
+          archiveTableBody.innerHTML = "";
+
+          if (archives.length === 0) {
+            archiveTableBody.innerHTML = `
+                            <tr>
+
+                                <td
+                                    colspan="4"
+                                    class="archive-list-state"
+                                >
+                                    No completed theses are available for this department.
+                                </td>
+
+                            </tr>
+                        `;
+
+            return;
+          }
+
+          archives.forEach((item) => {
+            archiveTableBody.appendChild(createArchiveRow(item));
+          });
+        } catch (error) {
+          console.error("ARCHIVE LOAD ERROR:", error);
+
+          archiveCountBadge.textContent = "Unavailable";
+
+          archiveCountBadge.className = "status-badge status-danger";
+
+          archiveTableBody.innerHTML = `
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="archive-list-state"
+                            >
+                                Unable to load research manuscripts.
+                            </td>
+
+                        </tr>
+                    `;
+
+          showNotification(
+            error.message || "Unable to load completed theses.",
+            "error",
+          );
+        } finally {
+          archiveRequestRunning = false;
+        }
+      }
+
+      /* =========================================================
+           SHOW / HIDE UPLOAD
+        ========================================================= */
+
+      function showUploadForm() {
+        archiveTableContainer.style.display = "none";
+
+        uploadFormContainer.classList.add("show");
+
+        openUploadBtn.style.display = "none";
+
+        document.getElementById("titleInput").focus();
+      }
+
+      function hideUploadForm() {
+        uploadFormContainer.classList.remove("show");
+
+        archiveTableContainer.style.display = "";
+
+        openUploadBtn.style.display = "";
+
+        resetArchiveForm();
+      }
+
+      openUploadBtn.addEventListener("click", showUploadForm);
+
+      document
+        .getElementById("cancelUploadBtn")
+        .addEventListener("click", hideUploadForm);
+
+      /* =========================================================
+           RESET UPLOAD FORM
+        ========================================================= */
+
+      function clearArchiveErrors() {
+        document
+          .querySelectorAll(".archive-upload-error")
+          .forEach((element) => {
+            element.textContent = "";
+          });
+      }
+
+      function resetArchiveForm() {
+        archiveUploadForm.reset();
+
+        document.getElementById("departmentInput").value = department || "";
+
+        fileNameDisplay.textContent = "No file selected";
+
+        fileNameDisplay.title = "";
+
+        fileNameDisplay.classList.remove("has-file");
+
+        selectedFileInfo.textContent = "";
+
+        selectedFileInfo.classList.remove("show");
+
+        clearArchiveErrors();
+      }
+
+      /* =========================================================
+           FILE PICKER
+        ========================================================= */
+
+      document
+        .getElementById("btnChooseFile")
+        .addEventListener("click", function () {
+          realFileInput.click();
+        });
+
+      realFileInput.addEventListener("change", function () {
+        const fileError = document.getElementById("file-error");
+
+        fileError.textContent = "";
+
+        if (!realFileInput.files.length) {
+          fileNameDisplay.textContent = "No file selected";
+
+          fileNameDisplay.title = "";
+
+          fileNameDisplay.classList.remove("has-file");
+
+          selectedFileInfo.textContent = "";
+
+          selectedFileInfo.classList.remove("show");
+
+          return;
+        }
+
+        const file = realFileInput.files[0];
+const isPdfExtension = /\.pdf$/i.test(file.name);
+const isPdfMime =
+  !file.type || file.type.toLowerCase() === "application/pdf";
+
+if (!isPdfExtension || !isPdfMime) {
+  fileError.textContent = "Only PDF files are allowed.";
+
+  showNotification("Only PDF files are allowed.", "error");
+
+  realFileInput.value = "";
+
+  fileNameDisplay.textContent = "No file selected";
+  fileNameDisplay.title = "";
+  fileNameDisplay.classList.remove("has-file");
+
+  selectedFileInfo.textContent = "";
+  selectedFileInfo.classList.remove("show");
+
+  return;
+}
+        // ==========================================
+        // MAXIMUM 100 MB
+        // ==========================================
+
+        if (file.size > MAX_ARCHIVE_FILE_SIZE) {
+          fileError.textContent = "The manuscript file must not exceed 100 MB.";
+
+          showNotification("Manuscript file must not exceed 100 MB.", "error");
+
+          realFileInput.value = "";
+
+          fileNameDisplay.textContent = "No file selected";
+
+          fileNameDisplay.title = "";
+
+          fileNameDisplay.classList.remove("has-file");
+
+          selectedFileInfo.textContent = "";
+
+          selectedFileInfo.classList.remove("show");
+
+          return;
+        }
+
+        // ==========================================
+        // VALID FILE
+        // ==========================================
+
+        fileNameDisplay.textContent = file.name;
+
+        fileNameDisplay.title = file.name;
+
+        fileNameDisplay.classList.add("has-file");
+
+        const sizeText = formatFileSize(file.size);
+
+        selectedFileInfo.textContent = sizeText
+          ? `Selected file: ${file.name} • ${sizeText}`
+          : `Selected file: ${file.name}`;
+
+        selectedFileInfo.classList.add("show");
+      });
+
+      /* =========================================================
+           FIELD ERROR CLEARING
+        ========================================================= */
+
+      const fieldErrorMap = {
+        titleInput: "title-error",
+
+        studentNames: "student_names-error",
+
+        yearInput: "year-error",
+      };
+
+      Object.keys(fieldErrorMap).forEach((inputId) => {
+        document.getElementById(inputId).addEventListener("input", function () {
+          document.getElementById(fieldErrorMap[inputId]).textContent = "";
+        });
+      });
+
+      /* =========================================================
+           UPLOAD ARCHIVE
+        ========================================================= */
+
+      archiveUploadForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        clearArchiveErrors();
+
+        if (!validDepartments.has(department)) {
+          showNotification("Invalid department selected.", "error");
+
+          return;
+        }
+
+        let valid = true;
+
+        const title = document.getElementById("titleInput").value.trim();
+
+        const students = document.getElementById("studentNames").value.trim();
+
+        const year = document.getElementById("yearInput").value.trim();
+
+        if (!title) {
+          document.getElementById("title-error").textContent =
+            "Research title is required.";
+
+          valid = false;
+        }
+
+        if (!students) {
+          document.getElementById("student_names-error").textContent =
+            "Please enter at least one student author.";
+
+          valid = false;
+        }
+
+        if (!year) {
+          document.getElementById("year-error").textContent =
+            "Publication year is required.";
+
+          valid = false;
+        }
+
+        if (!realFileInput.files.length) {
+          document.getElementById("file-error").textContent =
+            "Please select a manuscript file.";
+
+          valid = false;
+        } else {
+  const selectedFile = realFileInput.files[0];
+
+  const isPdfExtension = /\.pdf$/i.test(selectedFile.name);
+  const isPdfMime =
+    !selectedFile.type ||
+    selectedFile.type.toLowerCase() === "application/pdf";
+
+  if (!isPdfExtension || !isPdfMime) {
+    document.getElementById("file-error").textContent =
+      "Only PDF files are allowed.";
+
+    valid = false;
+  } else if (selectedFile.size > MAX_ARCHIVE_FILE_SIZE) {
+    document.getElementById("file-error").textContent =
+      "The manuscript file must not exceed 100 MB.";
+
+    valid = false;
+  }
+}
+
+        if (!valid) {
+          return;
+        }
+
+        submitArchiveBtn.disabled = true;
+
+        submitArchiveBtn.textContent = "Uploading...";
+
+        try {
+          const formData = new FormData(archiveUploadForm);
+
+          formData.set("department", department);
+
+          formData.set("title", title);
+
+          formData.set("student_names", students);
+
+          formData.set("year", year);
+
+          const response = await fetch("/archive/upload", {
+            method: "POST",
+
+            credentials: "include",
+
+            body: formData,
+          });
+
+          let data = {};
+
+          try {
+            data = await response.json();
+          } catch {
+            data = {};
+          }
+
+          if (!response.ok || !data.success) {
+            throw new Error(data.message || "Repository upload failed.");
+          }
+
+          showNotification(
+            data.message ||
+              "Completed thesis added to the repository successfully.",
+            "success",
+          );
+
+          resetArchiveForm();
+
+          hideUploadForm();
+
+          await loadArchives();
+        } catch (error) {
+          console.error("ARCHIVE UPLOAD ERROR:", error);
+
+          showNotification(
+            error.message || "Unable to upload the research manuscript.",
+            "error",
+          );
+        } finally {
+          submitArchiveBtn.disabled = false;
+
+          submitArchiveBtn.textContent = "Upload to Repository";
+        }
+      });
+
+      /* =========================================================
+           DELETE ARCHIVE
+        ========================================================= */
+
+      const deleteModalOverlay = document.getElementById("deleteModalOverlay");
+
+      const deleteArchiveTitle = document.getElementById("deleteArchiveTitle");
+
+      const confirmDeleteBtn = document.getElementById("confirmDelete");
+
+      function openDeleteModal(archiveId, archiveTitle) {
+        selectedArchiveId = archiveId;
+
+        selectedArchiveTitle = archiveTitle || "Selected archive";
+
+        deleteArchiveTitle.textContent = selectedArchiveTitle;
+
+        deleteModalOverlay.classList.remove("hidden");
+      }
+
+      function closeDeleteModal() {
+        selectedArchiveId = null;
+
+        selectedArchiveTitle = "";
+
+        deleteArchiveTitle.textContent = "";
+
+        deleteModalOverlay.classList.add("hidden");
+      }
+
+      document
+        .getElementById("cancelDelete")
+        .addEventListener("click", closeDeleteModal);
+
+      deleteModalOverlay.addEventListener("click", function (event) {
+        if (event.target === deleteModalOverlay) {
+          closeDeleteModal();
+        }
+      });
+
+      confirmDeleteBtn.addEventListener("click", async function () {
+        if (!selectedArchiveId) {
+          return;
+        }
+
+        const archiveId = selectedArchiveId;
+
+        confirmDeleteBtn.disabled = true;
+
+        confirmDeleteBtn.textContent = "Deleting...";
+
+        try {
+          const response = await fetch(
+            `/archive/delete/${encodeURIComponent(archiveId)}`,
+            {
+              method: "DELETE",
+
+              credentials: "include",
+            },
+          );
+
+          let data = {};
+
+          try {
+            data = await response.json();
+          } catch {
+            data = {};
+          }
+
+          if (!response.ok || !data.success) {
+            throw new Error(data.message || "Failed to delete archive.");
+          }
+
+          closeDeleteModal();
+
+          showNotification(
+            "Completed thesis removed from the repository successfully.",
+            "success",
+          );
+
+          await loadArchives();
+        } catch (error) {
+          console.error("ARCHIVE DELETE ERROR:", error);
+
+          showNotification(
+            error.message || "Unable to remove the research manuscript.",
+            "error",
+          );
+        } finally {
+          confirmDeleteBtn.disabled = false;
+
+          confirmDeleteBtn.textContent = "Delete";
+        }
+      });
+
+      /* =========================================================
+           BACK
+        ========================================================= */
+
+      document
+        .getElementById("backToArchiveBtn")
+        .addEventListener("click", function () {
+          window.location.href = "chairpersonarchive.html";
+        });
+
+      /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+      const logoutModal = document.getElementById("logoutModalOverlay");
+
+      document
+        .getElementById("openLogoutModal")
+        .addEventListener("click", function (event) {
+          event.preventDefault();
+
+          logoutModal.classList.remove("hidden");
+        });
+
+      document
+        .getElementById("cancelLogout")
+        .addEventListener("click", function () {
+          logoutModal.classList.add("hidden");
+        });
+
+      document
+        .getElementById("confirmLogout")
+        .addEventListener("click", function () {
+          window.location.href = "/logout";
+        });
+
+      logoutModal.addEventListener("click", function (event) {
+        if (event.target === logoutModal) {
+          logoutModal.classList.add("hidden");
+        }
+      });
+
+      /* =========================================================
+           INVALID DEPARTMENT
+        ========================================================= */
+
+      function showInvalidDepartment() {
+        document.getElementById("departmentCodeBadge").textContent = "INVALID";
+
+        document.getElementById("deptTitle").textContent =
+          "Department not found";
+
+        openUploadBtn.disabled = true;
+
+        archiveCountBadge.textContent = "Unavailable";
+
+        archiveCountBadge.className = "status-badge status-danger";
+
+        archiveTableBody.innerHTML = `
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            class="archive-list-state"
+                        >
+                            Select a valid department from the Repository page.
+                        </td>
+
+                    </tr>
+                `;
+      }
+
+      /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+      async function initializePage() {
+        try {
+          await loadProfile();
+
+          if (!validDepartments.has(department)) {
+            showInvalidDepartment();
+
+            showNotification(
+              "Invalid repository department selected.",
+              "error",
+            );
+
+            return;
+          }
+
+          document.getElementById("departmentCodeBadge").textContent =
+            department;
+
+          document.getElementById("deptTitle").textContent =
+            departmentNames[department] || department;
+
+          document.getElementById("departmentInput").value = department;
+
+          document.getElementById("uploadDepartmentBadge").textContent =
+            department;
+
+          await loadArchives();
+        } catch (error) {
+          console.error("ARCHIVE VIEW PAGE ERROR:", error);
+
+          showNotification(
+            "Unable to load the department Repository.",
+            "error",
+          );
+        }
+      }
+
+      initializePage();
+    </script>
+  </body>
+</html>

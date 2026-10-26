@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <base href="/">
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        TheSync - Student Repository
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="student.css"
+    >
+</head>
+
+
+<body class="student-archive-page">
+
+    <div class="app-container">
+
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            id="studentSidebar"
+            class="sidebar"
+        >
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                    class="brand-logo"
+                >
+
+
+                <div class="sidebar-brand-text">
+
+                    <span class="brand-text">
+                        TheSync
+                    </span>
+
+                    <span class="brand-system-label">
+                        Student Portal
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="closeSidebarBtn"
+                    class="sidebar-close-btn"
+                    aria-label="Close navigation"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+
+                <div class="sidebar-section-label">
+                    Workspace
+                </div>
+
+
+                <!-- DASHBOARD -->
+
+                <a
+                    href="studentdb.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="home.png"
+                        alt="Dashboard"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <!-- MANUSCRIPT -->
+
+                <a
+                    href="studentmanuscript.html"
+                    id="manuscriptNav"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="manuscript.png"
+                        alt="Manuscript"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Manuscript
+                    </span>
+
+                </a>
+
+
+                <!-- TEMPLATE -->
+
+                <a
+                    href="studenttemplate.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="template.png"
+                        alt="Template"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Template
+                    </span>
+
+                </a>
+
+
+                <!-- REPOSITORY -->
+
+                <a
+                    href="studentarchive.html"
+                    class="nav-item active"
+                >
+
+                    <img
+                        src="archive.png"
+                        alt="Repository"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Repository
+                    </span>
+
+                </a>
+
+
+                <!-- ANNOUNCEMENTS -->
+
+                <a
+                    href="studentannouncement.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="announcement.png"
+                        alt="Announcements"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Announcements
+                    </span>
+
+                </a>
+
+
+                <div class="sidebar-section-label account-label">
+                    Account
+                </div>
+
+
+                <!-- PROFILE -->
+
+                <a
+                    href="studentprofile.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="settings.png"
+                        alt="Profile"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Profile
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="#"
+                    id="openLogoutModal"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="logout.png"
+                        alt="Logout"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Logout
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MOBILE SIDEBAR BACKDROP
+        ====================================================== -->
+
+        <div
+            id="sidebarBackdrop"
+            class="sidebar-backdrop"
+        ></div>
+
+
+        <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <header class="top-header">
+
+
+                <div class="top-header-left">
+
+                    <button
+                        type="button"
+                        id="openSidebarBtn"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div class="header-page-info">
+
+                        <strong>
+                            Repository
+                        </strong>
+
+                        <span>
+                            Student Workspace
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="user-profile-pill">
+
+                    <div class="user-info">
+
+                        <span
+                            id="userName"
+                            class="user-name"
+                        >
+                            Student
+                        </span>
+
+
+                        <span
+                            id="userRole"
+                            class="user-role"
+                        >
+                            Student
+                        </span>
+
+                    </div>
+
+
+                    <img
+                        id="headerAvatar"
+                        src="/user-avatar.png"
+                        alt="User Profile"
+                        class="profile-avatar"
+                    >
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <div class="content-wrapper">
+
+
+                <!-- ===============================================
+                     HEADING
+                ================================================ -->
+
+                <div class="archive-page-heading">
+
+                    <div class="archive-page-heading-main">
+
+                        <span class="page-heading-label">
+                            Research Repository
+                        </span>
+
+
+                        <h1 class="page-title">
+                            Completed Theses
+                        </h1>
+
+
+                        <p class="page-description">
+                            Browse completed theses stored
+                            in the repository for your department.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ===============================================
+                     DEPARTMENT
+                ================================================ -->
+
+                <section class="archive-department-card">
+
+
+                    <div class="archive-department-info">
+
+
+                        <span
+                            id="departmentCode"
+                            class="archive-department-code"
+                        >
+                            —
+                        </span>
+
+
+                        <div class="archive-department-details">
+
+                            <span class="archive-department-label">
+                                Your Department
+                            </span>
+
+
+                            <span
+                                id="departmentTitle"
+                                class="archive-department-name"
+                            >
+                                Loading department...
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <span
+                        id="archiveCountBadge"
+                        class="
+                            status-badge
+                            status-neutral
+                        "
+                    >
+                        Loading
+                    </span>
+
+                </section>
+
+
+                <!-- ===============================================
+                     REPOSITORY LIST
+                ================================================ -->
+
+                <section class="archive-list-card">
+
+
+                    <div class="archive-list-card-header">
+
+
+                        <div class="archive-list-card-heading">
+
+                            <h2>
+                                Research Repository
+                            </h2>
+
+
+                            <p>
+                                Completed theses currently available
+                                for students in your department.
+                            </p>
+
+                        </div>
+
+
+                        <span
+                            id="archiveStatusBadge"
+                            class="
+                                status-badge
+                                status-neutral
+                            "
+                        >
+                            Loading
+                        </span>
+
+                    </div>
+
+
+                    <div class="archive-table-scroll">
+
+
+                        <table class="archive-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Thesis Title
+                                    </th>
+
+                                    <th>
+                                        Authors
+                                    </th>
+
+                                    <th>
+                                        Completion Year
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="archiveTableBody">
+
+                                <tr>
+
+                                    <td
+                                        colspan="4"
+                                        class="archive-table-state"
+                                    >
+                                        Loading completed theses...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div
+        id="logoutModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="logout-modal-card">
+
+
+            <div class="modal-icon">
+                !
+            </div>
+
+
+            <h2 class="modal-message">
+                Logout from TheSync?
+            </h2>
+
+
+            <p class="modal-description">
+                Your current session will be closed
+                and you will need to sign in again
+                to continue.
+            </p>
+
+
+            <div class="modal-action-row">
+
+                <button
+                    id="cancelLogout"
+                    type="button"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="confirmLogout"
+                    type="button"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* =========================================================
+           DEPARTMENT NAMES
+        ========================================================= */
+
+        const departmentNames = {
+
+            SABM:
+                "School of Accountancy and Business Management",
+
+            SIT:
+                "School of Information Technology",
+
+            SPHS:
+                "School of Psychology and Human Services",
+
+            STE:
+                "School of Teacher Education",
+
+            STHM:
+                "School of Tourism and Hospitality Management"
+
+        };
+
+
+        /* =========================================================
+           STATE
+        ========================================================= */
+
+        let currentDepartment =
+            null;
+
+
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+        const archiveTableBody =
+            document.getElementById(
+                "archiveTableBody"
+            );
+
+
+        const archiveCountBadge =
+            document.getElementById(
+                "archiveCountBadge"
+            );
+
+
+        const archiveStatusBadge =
+            document.getElementById(
+                "archiveStatusBadge"
+            );
+
+
+        const departmentCode =
+            document.getElementById(
+                "departmentCode"
+            );
+
+
+        const departmentTitle =
+            document.getElementById(
+                "departmentTitle"
+            );
+
+
+        /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+        const sidebar =
+            document.getElementById(
+                "studentSidebar"
+            );
+
+
+        const sidebarBackdrop =
+            document.getElementById(
+                "sidebarBackdrop"
+            );
+
+
+        function openSidebar() {
+
+            sidebar.classList.add(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove(
+                "sidebar-open"
+            );
+
+
+            sidebarBackdrop.classList.remove(
+                "show"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "openSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                openSidebar
+            );
+
+
+        document
+            .getElementById(
+                "closeSidebarBtn"
+            )
+            .addEventListener(
+                "click",
+                closeSidebar
+            );
+
+
+        sidebarBackdrop.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                if (
+                    window.innerWidth >
+                    900
+                ) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+        window.addEventListener(
+            "pageshow",
+            function () {
+
+                fetch(
+                    "/student/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                )
+                    .then(
+                        response => {
+
+                            if (
+                                response.status ===
+                                    401 ||
+                                response.status ===
+                                    403
+                            ) {
+
+                                window.location.replace(
+                                    "/login.html"
+                                );
+
+
+                                return null;
+
+                            }
+
+
+                            if (
+                                !response.ok
+                            ) {
+
+                                throw new Error(
+                                    "Session check failed."
+                                );
+
+                            }
+
+
+                            return response.json();
+
+                        }
+                    )
+                    .then(
+                        data => {
+
+                            if (
+                                !data
+                            ) {
+
+                                return;
+
+                            }
+
+
+                            console.log(
+                                "Student session is valid"
+                            );
+
+                        }
+                    )
+                    .catch(
+                        error => {
+
+                            console.error(
+                                "SESSION CHECK ERROR:",
+                                error
+                            );
+
+
+                            window.location.replace(
+                                "/login.html"
+                            );
+
+                        }
+                    );
+
+            }
+        );
+
+
+        /* =========================================================
+           MANUSCRIPT NAVIGATION
+        ========================================================= */
+
+        document
+            .getElementById(
+                "manuscriptNav"
+            )
+            .addEventListener(
+                "click",
+                function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    fetch(
+                        "/student/check-group",
+                        {
+                            credentials:
+                                "include",
+
+                            cache:
+                                "no-store"
+                        }
+                    )
+                        .then(
+                            response => {
+
+                                if (
+                                    !response.ok
+                                ) {
+
+                                    throw new Error(
+                                        "Failed to check group."
+                                    );
+
+                                }
+
+
+                                return response.json();
+
+                            }
+                        )
+                        .then(
+                            data => {
+
+                                if (
+                                    data.hasGroup
+                                ) {
+
+                                    window.location.href =
+                                        "studentmanuscriptmain.html";
+
+                                }
+
+                                else {
+
+                                    window.location.href =
+                                        "studentmanuscriptcreategroup.html";
+
+                                }
+
+                            }
+                        )
+                        .catch(
+                            error => {
+
+                                console.error(
+                                    "GROUP CHECK ERROR:",
+                                    error
+                                );
+
+
+                                window.location.href =
+                                    "studentmanuscriptcreategroup.html";
+
+                            }
+                        );
+
+                }
+            );
+
+
+        /* =========================================================
+           LOAD STUDENT PROFILE
+        ========================================================= */
+
+        async function loadProfile() {
+
+            const response =
+                await fetch(
+                    "/student/profile-data",
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            if (
+                response.status ===
+                    401 ||
+                response.status ===
+                    403
+            ) {
+
+                window.location.replace(
+                    "/login.html"
+                );
+
+
+                throw new Error(
+                    "Unauthorized."
+                );
+
+            }
+
+
+            if (
+                !response.ok
+            ) {
+
+                throw new Error(
+                    "Failed to load student profile."
+                );
+
+            }
+
+
+            const data =
+                await response.json();
+
+
+            /* =====================================
+               HEADER NAME
+            ====================================== */
+
+            const fullName =
+                [
+                    data.first_name,
+                    data.last_name
+                ]
+                    .filter(
+                        Boolean
+                    )
+                    .join(
+                        " "
+                    );
+
+
+            document
+                .getElementById(
+                    "userName"
+                )
+                .textContent =
+                    fullName ||
+                    "Student";
+
+
+            /* =====================================
+               HEADER ROLE
+            ====================================== */
+
+            const studentDetails =
+                [
+                    data.department || "",
+                    data.year_level || "",
+                    data.block
+                        ? `- ${data.block}`
+                        : ""
+                ]
+                    .filter(
+                        Boolean
+                    )
+                    .join(
+                        " "
+                    );
+
+
+            document
+                .getElementById(
+                    "userRole"
+                )
+                .textContent =
+                    studentDetails ||
+                    "Student";
+
+
+            /* =====================================
+               PROFILE AVATAR
+            ====================================== */
+
+            document
+                .getElementById(
+                    "headerAvatar"
+                )
+                .src =
+                    data.profile_pic
+                        ? `/uploads/${
+                            data.profile_pic
+                        }`
+                        : "/user-avatar.png";
+
+
+            /* =====================================
+               DEPARTMENT
+            ====================================== */
+
+            currentDepartment =
+                data.department ||
+                null;
+
+
+            if (
+                !currentDepartment
+            ) {
+
+                throw new Error(
+                    "Student department was not returned."
+                );
+
+            }
+
+
+            departmentCode.textContent =
+                currentDepartment;
+
+
+            departmentTitle.textContent =
+                departmentNames[
+                    currentDepartment
+                ] ||
+                currentDepartment;
+
+
+            return data;
+
+        }
+
+
+        /* =========================================================
+           GET RESEARCHERS
+        ========================================================= */
+
+        function getResearchers(
+            value
+        ) {
+
+            if (
+                !value
+            ) {
+
+                return [];
+
+            }
+
+
+            return String(
+                value
+            )
+                .split(
+                    /\r?\n/
+                )
+                .map(
+                    name =>
+                        name.trim()
+                )
+                .filter(
+                    Boolean
+                );
+
+        }
+
+/* =========================================================
+   ARCHIVE BOOKMARK
+========================================================= */
+
+function isArchiveBookmarked(
+    item
+) {
+
+    return (
+        item.is_bookmarked === true ||
+        Number(
+            item.is_bookmarked
+        ) === 1
+    );
+
+}
+
+
+/* =========================================================
+   BOOKMARK ICON
+========================================================= */
+
+function updateBookmarkButton(
+    button,
+    bookmarked
+) {
+
+    button.innerHTML = `
+        <svg
+            viewBox="0 0 24 24"
+            width="21"
+            height="21"
+            aria-hidden="true"
+        >
+            <path
+                d="
+                    M6 4
+                    C6 2.895 6.895 2 8 2
+                    H16
+                    C17.105 2 18 2.895 18 4
+                    V22
+                    L12 18.2
+                    L6 22
+                    Z
+                "
+                fill="${
+                    bookmarked
+                        ? "currentColor"
+                        : "none"
+                }"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+            />
+        </svg>
+    `;
+
+
+    button.classList.toggle(
+        "active",
+        bookmarked
+    );
+
+
+    button.title =
+        bookmarked
+            ? "Remove from favorites"
+            : "Add to favorites";
+
+
+    button.setAttribute(
+        "aria-label",
+        bookmarked
+            ? "Remove from favorites"
+            : "Add to favorites"
+    );
+
+}
+
+
+/* =========================================================
+   TOGGLE ARCHIVE BOOKMARK
+========================================================= */
+
+async function toggleArchiveBookmark(
+    item,
+    button
+) {
+
+    if (
+        !item.archive_id
+    ) {
+
+        alert(
+            "Unable to identify this repository file."
+        );
+
+        return;
+
+    }
+
+
+    const currentlyBookmarked =
+        isArchiveBookmarked(
+            item
+        );
+
+
+    button.disabled =
+        true;
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/student/archive-bookmarks/${
+                    encodeURIComponent(
+                        item.archive_id
+                    )
+                }`,
+                {
+                    method:
+                        currentlyBookmarked
+                            ? "DELETE"
+                            : "POST",
+
+                    credentials:
+                        "include",
+
+                    cache:
+                        "no-store"
+                }
+            );
+
+
+        const result =
+            await response
+                .json()
+                .catch(
+                    () => ({})
+                );
+
+
+        if (
+            response.status === 401
+        ) {
+
+            window.location.replace(
+                "/login.html"
+            );
+
+            return;
+
+        }
+
+
+        if (
+            !response.ok
+        ) {
+
+            throw new Error(
+                result.message ||
+                "Failed to update bookmark."
+            );
+
+        }
+
+
+        /*
+         * Reload so bookmarks automatically
+         * move to the top of the repository.
+         */
+        await loadArchive();
+
+    }
+
+    catch (
+        error
+    ) {
+
+        console.error(
+            "ARCHIVE BOOKMARK ERROR:",
+            error
+        );
+
+
+        alert(
+            error.message ||
+            "Failed to update bookmark."
+        );
+
+    }
+
+    finally {
+
+        button.disabled =
+            false;
+
+    }
+
+}
+        /* =========================================================
+           CREATE ARCHIVE ROW
+        ========================================================= */
+
+        function createArchiveRow(
+            item
+        ) {
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            /* =====================================
+               THESIS
+            ====================================== */
+
+            const manuscriptCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const manuscriptWrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            manuscriptWrapper.className =
+                "archive-manuscript-cell";
+
+const bookmarkButton =
+    document.createElement(
+        "button"
+    );
+
+
+bookmarkButton.type =
+    "button";
+
+
+bookmarkButton.className =
+    "archive-bookmark-button";
+
+
+const bookmarked =
+    isArchiveBookmarked(
+        item
+    );
+
+
+updateBookmarkButton(
+    bookmarkButton,
+    bookmarked
+);
+
+
+bookmarkButton.addEventListener(
+    "click",
+    function (
+        event
+    ) {
+
+        event.preventDefault();
+
+        event.stopPropagation();
+
+
+        toggleArchiveBookmark(
+            item,
+            bookmarkButton
+        );
+
+    }
+);
+
+
+
+
+            const manuscriptDetails =
+                document.createElement(
+                    "div"
+                );
+
+
+            manuscriptDetails.className =
+                "archive-manuscript-details";
+
+
+            const title =
+                document.createElement(
+                    "span"
+                );
+
+
+            title.className =
+                "archive-manuscript-title";
+
+
+            title.textContent =
+                item.title ||
+                "Untitled Thesis";
+
+
+            title.title =
+                item.title ||
+                "Untitled Thesis";
+
+
+            manuscriptDetails.appendChild(
+                title
+            );
+
+
+manuscriptWrapper.appendChild(
+    bookmarkButton
+);
+
+
+manuscriptWrapper.appendChild(
+    manuscriptDetails
+);
+
+
+            manuscriptCell.appendChild(
+                manuscriptWrapper
+            );
+
+
+            /* =====================================
+               STUDENT AUTHORS
+            ====================================== */
+
+            const researcherCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const researcherWrapper =
+                document.createElement(
+                    "div"
+                );
+
+
+            researcherWrapper.className =
+                "archive-researchers";
+
+
+            const researchers =
+                getResearchers(
+                    item.student_names
+                );
+
+
+            if (
+                researchers.length ===
+                0
+            ) {
+
+                const none =
+                    document.createElement(
+                        "span"
+                    );
+
+
+                none.className =
+                    "archive-no-researcher";
+
+
+                none.textContent =
+                    "No student authors listed";
+
+
+                researcherWrapper.appendChild(
+                    none
+                );
+
+            }
+
+            else {
+
+                researchers.forEach(
+                    researcher => {
+
+                        const researcherName =
+                            document.createElement(
+                                "span"
+                            );
+
+
+                        researcherName.className =
+                            "archive-researcher-name";
+
+
+                        researcherName.textContent =
+                            researcher;
+
+
+                        researcherWrapper.appendChild(
+                            researcherName
+                        );
+
+                    }
+                );
+
+            }
+
+
+            researcherCell.appendChild(
+                researcherWrapper
+            );
+
+
+            /* =====================================
+               COMPLETION YEAR
+            ====================================== */
+
+            const dateCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const yearText =
+                document.createElement(
+                    "span"
+                );
+
+
+            yearText.className =
+                "archive-date-main";
+
+
+            yearText.textContent =
+                item.year !== null &&
+                item.year !== undefined &&
+                String(
+                    item.year
+                ).trim() !== ""
+                    ? String(
+                        item.year
+                    )
+                    : "—";
+
+
+            dateCell.appendChild(
+                yearText
+            );
+
+
+            /* =====================================
+               ACTION
+            ====================================== */
+
+            const actionCell =
+                document.createElement(
+                    "td"
+                );
+
+
+            const viewButton =
+                document.createElement(
+                    "button"
+                );
+
+
+            viewButton.type =
+                "button";
+
+
+            viewButton.className =
+                "archive-view-button";
+
+
+            viewButton.textContent =
+                "View";
+
+
+            viewButton.addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        !item.file_name
+                    ) {
+
+                        alert(
+                            "No thesis file is available."
+                        );
+
+
+                        return;
+
+                    }
+
+
+                    window.open(
+                        `/uploads/archive/${
+                            encodeURIComponent(
+                                item.file_name
+                            )
+                        }`,
+                        "_blank",
+                        "noopener"
+                    );
+
+                }
+            );
+
+
+            actionCell.appendChild(
+                viewButton
+            );
+
+
+            /* =====================================
+               APPEND
+            ====================================== */
+
+            row.appendChild(
+                manuscriptCell
+            );
+
+
+            row.appendChild(
+                researcherCell
+            );
+
+
+            row.appendChild(
+                dateCell
+            );
+
+
+            row.appendChild(
+                actionCell
+            );
+
+
+            return row;
+
+        }
+
+
+        /* =========================================================
+           LOAD ARCHIVE
+        ========================================================= */
+
+        async function loadArchive() {
+
+            if (
+                !currentDepartment
+            ) {
+
+                return;
+
+            }
+
+
+            archiveTableBody.innerHTML =
+                `
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            class="archive-table-state"
+                        >
+                            Loading completed theses...
+                        </td>
+
+                    </tr>
+                `;
+
+
+            archiveCountBadge.textContent =
+                "Loading";
+
+
+            archiveStatusBadge.textContent =
+                "Loading";
+
+
+            archiveCountBadge.className =
+                "status-badge status-neutral";
+
+
+            archiveStatusBadge.className =
+                "status-badge status-neutral";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        `/archive/list/${
+                            encodeURIComponent(
+                                currentDepartment
+                            )
+                        }`,
+                        {
+                            method:
+                                "GET",
+
+                            credentials:
+                                "include",
+
+                            cache:
+                                "no-store"
+                        }
+                    );
+
+
+                if (
+                    !response.ok
+                ) {
+
+                    throw new Error(
+                        "Failed to load repository."
+                    );
+
+                }
+
+
+                const result =
+                    await response.json();
+
+
+                const archives =
+                    Array.isArray(
+                        result
+                    )
+                        ? result
+                        : (
+                            Array.isArray(
+                                result.archives
+                            )
+                                ? result.archives
+                                : []
+                        );
+
+
+                archiveTableBody.innerHTML =
+                    "";
+
+
+                archiveCountBadge.textContent =
+                    `${archives.length} ${
+                        archives.length ===
+                        1
+                            ? "Thesis"
+                            : "Theses"
+                    }`;
+
+
+                archiveCountBadge.className =
+                    "status-badge status-neutral";
+
+
+                /* =====================================
+                   EMPTY
+                ====================================== */
+
+                if (
+                    archives.length ===
+                    0
+                ) {
+
+                    archiveStatusBadge.textContent =
+                        "Empty";
+
+
+                    archiveStatusBadge.className =
+                        "status-badge status-neutral";
+
+
+                    archiveTableBody.innerHTML =
+                        `
+                            <tr>
+
+                                <td
+                                    colspan="4"
+                                    class="archive-table-state"
+                                >
+                                    No completed theses
+                                    are available for your department.
+                                </td>
+
+                            </tr>
+                        `;
+
+
+                    return;
+
+                }
+
+
+                /* =====================================
+                   AVAILABLE
+                ====================================== */
+
+                archiveStatusBadge.textContent =
+                    "Available";
+
+
+                archiveStatusBadge.className =
+                    "status-badge status-success";
+
+
+                archives.forEach(
+                    item => {
+
+                        archiveTableBody.appendChild(
+                            createArchiveRow(
+                                item
+                            )
+                        );
+
+                    }
+                );
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "STUDENT ARCHIVE LOAD ERROR:",
+                    error
+                );
+
+
+                archiveCountBadge.textContent =
+                    "Unavailable";
+
+
+                archiveCountBadge.className =
+                    "status-badge status-danger";
+
+
+                archiveStatusBadge.textContent =
+                    "Error";
+
+
+                archiveStatusBadge.className =
+                    "status-badge status-danger";
+
+
+                archiveTableBody.innerHTML =
+                    `
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="
+                                    archive-table-state
+                                    error
+                                "
+                            >
+                                Failed to load completed theses.
+                            </td>
+
+                        </tr>
+                    `;
+
+            }
+
+        }
+
+
+        /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+        const logoutModal =
+            document.getElementById(
+                "logoutModalOverlay"
+            );
+
+
+        document
+            .getElementById(
+                "openLogoutModal"
+            )
+            .addEventListener(
+                "click",
+                function (
+                    event
+                ) {
+
+                    event.preventDefault();
+
+
+                    logoutModal.classList.remove(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "cancelLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "confirmLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.replace(
+                        "/logout"
+                    );
+
+                }
+            );
+
+
+        logoutModal.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    logoutModal
+                ) {
+
+                    logoutModal.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           ESCAPE
+        ========================================================= */
+
+        document.addEventListener(
+            "keydown",
+            function (
+                event
+            ) {
+
+                if (
+                    event.key !==
+                    "Escape"
+                ) {
+
+                    return;
+
+                }
+
+
+                closeSidebar();
+
+
+                logoutModal.classList.add(
+                    "hidden"
+                );
+
+            }
+        );
+
+
+        /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+        async function initializePage() {
+
+            try {
+
+                await loadProfile();
+
+
+                await loadArchive();
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "STUDENT ARCHIVE PAGE ERROR:",
+                    error
+                );
+
+
+                departmentCode.textContent =
+                    "—";
+
+
+                departmentTitle.textContent =
+                    "Unable to load department";
+
+
+                archiveCountBadge.textContent =
+                    "Unavailable";
+
+
+                archiveCountBadge.className =
+                    "status-badge status-danger";
+
+
+                archiveStatusBadge.textContent =
+                    "Error";
+
+
+                archiveStatusBadge.className =
+                    "status-badge status-danger";
+
+
+                archiveTableBody.innerHTML =
+                    `
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="
+                                    archive-table-state
+                                    error
+                                "
+                            >
+                                Unable to load the Repository page.
+                            </td>
+
+                        </tr>
+                    `;
+
+            }
+
+        }
+
+
+        initializePage();
+
+    </script>
+
+</body>
+
+</html>

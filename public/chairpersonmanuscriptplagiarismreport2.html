@@ -1,0 +1,2038 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/" />
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TheSync - Detailed Similarity Report</title>
+
+    <link rel="stylesheet" href="chairperson.css" />
+    <script src="/certificate-template.js?v=20260920-1"></script>
+    <script>
+      const certificateTemplateStyle = document.createElement("style");
+
+      certificateTemplateStyle.id = "certificateTemplateStyle";
+
+      certificateTemplateStyle.textContent = CertificateTemplate.css;
+
+      document.head.appendChild(certificateTemplateStyle);
+    </script>
+    <style>
+      .copyleaks-pdf-download-container {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+
+        padding: 18px 20px;
+
+        border-top: 1px solid #e5eae7;
+
+        background: #ffffff;
+      }
+
+      .copyleaks-pdf-download-button {
+        min-width: 190px;
+
+        padding: 11px 18px;
+
+        border: none;
+        border-radius: 8px;
+
+        background: #073d24;
+        color: #ffffff;
+
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+
+        cursor: pointer;
+
+        transition:
+          background-color 0.2s ease,
+          transform 0.2s ease,
+          opacity 0.2s ease;
+      }
+
+      .copyleaks-pdf-download-button:hover:not(:disabled) {
+        background: #00843d;
+        transform: translateY(-1px);
+      }
+
+      .copyleaks-pdf-download-button:disabled {
+        background: #c9d1cd;
+        color: #ffffff;
+
+        cursor: not-allowed;
+        opacity: 0.75;
+      }
+
+      .copyleaks-pdf-download-container {
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .copyleaks-certificate-button {
+        min-width: 180px;
+
+        padding: 11px 18px;
+
+        border: 1px solid #00843d;
+        border-radius: 8px;
+
+        background: #ffffff;
+        color: #00843d;
+
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+
+        cursor: pointer;
+      }
+
+      .copyleaks-certificate-button:hover:not(:disabled) {
+        background: #eef9f2;
+      }
+
+      .copyleaks-certificate-button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      /* =========================================================
+   CERTIFICATE MODAL
+========================================================= */
+
+      .certificate-modal-overlay {
+        position: fixed;
+        inset: 0;
+
+        z-index: 99999;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 24px;
+
+        background: rgba(0, 0, 0, 0.55);
+      }
+
+      .certificate-modal-overlay.hidden {
+        display: none;
+      }
+
+      .certificate-modal {
+        width: min(1500px, 96vw);
+        max-height: 92vh;
+
+        overflow: auto;
+
+        background: #ffffff;
+
+        border-radius: 14px;
+
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+      }
+
+      .certificate-modal-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+
+        gap: 20px;
+
+        padding: 22px 24px;
+
+        border-bottom: 1px solid #e6eae8;
+      }
+
+      .certificate-modal-header h2 {
+        margin: 0 0 5px;
+
+        font-size: 19px;
+      }
+
+      .certificate-modal-header p {
+        margin: 0;
+
+        color: #6b7770;
+
+        font-size: 12.5px;
+      }
+
+      .certificate-close-btn {
+        border: none;
+        background: transparent;
+
+        font-size: 28px;
+
+        cursor: pointer;
+      }
+
+      .certificate-editor-grid {
+        display: grid;
+
+        grid-template-columns:
+          minmax(320px, 420px)
+          minmax(700px, 1fr);
+
+        gap: 22px;
+
+        padding: 24px;
+      }
+
+      .certificate-form {
+        display: flex;
+        flex-direction: column;
+
+        gap: 8px;
+      }
+
+      .certificate-form label {
+        margin-top: 8px;
+
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .certificate-form input,
+      .certificate-form textarea {
+        width: 100%;
+
+        padding: 10px 11px;
+
+        border: 1px solid #d9dfdc;
+
+        border-radius: 7px;
+
+        box-sizing: border-box;
+
+        font: inherit;
+      }
+
+      .certificate-form input[readonly] {
+        background: #f2f5f3;
+
+        cursor: not-allowed;
+      }
+
+      .certificate-form small {
+        color: #758079;
+
+        font-size: 10.5px;
+      }
+
+      /* =========================================================
+   CERTIFICATE PREVIEW
+   SHORT BOND / LETTER PAPER
+   8.5in x 11in
+   Arial 11
+   Double spacing
+   Margins:
+   Top    1.3in
+   Right  1in
+   Bottom 1in
+   Left   1.3in
+========================================================= */
+
+      .certificate-preview {
+        width: 100%;
+
+        overflow: auto;
+
+        padding: 20px;
+
+        background: #f3f5f4;
+
+        border-radius: 10px;
+      }
+
+      .certificate-modal-actions {
+        display: flex;
+        justify-content: flex-end;
+
+        gap: 10px;
+
+        padding: 18px 24px;
+
+        border-top: 1px solid #e6eae8;
+      }
+
+      @media (max-width: 900px) {
+        .certificate-editor-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 620px) {
+        .copyleaks-pdf-download-container {
+          justify-content: stretch;
+        }
+
+        .copyleaks-pdf-download-button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="chairperson-page">
+    <div class="app-container">
+      <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+      <aside id="chairpersonSidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <img src="logo.png" alt="TheSync Logo" class="brand-logo" />
+
+          <div class="sidebar-brand-text">
+            <span class="brand-text"> TheSync </span>
+
+            <span class="brand-system-label"> Research Defense System </span>
+          </div>
+
+          <button
+            type="button"
+            id="closeSidebarBtn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation"
+          >
+            ×
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Workspace</div>
+
+          <a href="chairpersondb.html" class="nav-item">
+            <img src="home.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Dashboard </span>
+          </a>
+
+          <a href="chairpersonmanuscript.html" class="nav-item active">
+            <img src="group.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Research Groups </span>
+          </a>
+
+          <a href="chairpersontemplate.html" class="nav-item">
+            <img src="template.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Template </span>
+          </a>
+
+          <a href="chairpersonarchive.html" class="nav-item">
+            <img src="archive.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Repository </span>
+          </a>
+
+          <a href="chairpersonannouncement.html" class="nav-item">
+            <img src="announcement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Announcements </span>
+          </a>
+
+          <div class="sidebar-section-label management-label">Management</div>
+
+          <a href="usermanagement.html" class="nav-item">
+            <img src="usermanagement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> User Management </span>
+          </a>
+
+          <a href="chairpersonapproval.html" class="nav-item">
+            <img src="panelistapproval.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Panelist Approval </span>
+          </a>
+
+          <a href="chairpersonprofile.html" class="nav-item">
+            <img src="settings.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Profile </span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#" id="openLogoutModal" class="nav-item">
+            <img src="logout.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Logout </span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- =====================================================
+             MOBILE SIDEBAR BACKDROP
+        ====================================================== -->
+
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+      <main class="main-content">
+        <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+        <header class="top-header">
+          <div class="top-header-left">
+            <button
+              type="button"
+              id="openSidebarBtn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation"
+            >
+              ☰
+            </button>
+
+            <div class="header-page-info">
+              <strong> Detailed Similarity Report </strong>
+
+              <span> Copyleaks Hosted Report </span>
+            </div>
+          </div>
+
+          <div class="user-profile-pill">
+            <div class="user-info">
+              <span id="chairpersonName" class="user-name"> Chairperson </span>
+
+              <span id="chairpersonRole" class="user-role"> Chairperson </span>
+            </div>
+
+            <img
+              id="profileAvatar"
+              src="/user-avatar.png"
+              alt="User Profile"
+              class="profile-avatar"
+            />
+          </div>
+        </header>
+
+        <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+        <div class="content-wrapper">
+          <!-- ===============================================
+                     BACK
+                ================================================ -->
+          <div class="detailed-report-toolbar">
+            <button
+              type="button"
+              id="backToHistoryBtn"
+              class="detailed-report-back-button"
+            >
+              ← Back to Scan History
+            </button>
+          </div>
+
+          <!-- ===============================================
+                     HEADING
+                ================================================ -->
+
+          <div class="detailed-report-heading">
+            <div class="detailed-report-heading-main">
+              <span class="page-heading-label"> Detailed Report </span>
+
+              <h1 id="manuscriptTitle" class="page-title">
+                Loading research group...
+              </h1>
+
+              <p class="page-description">
+                Review the detailed Copyleaks similarity report for this
+                manuscript scan.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="groupInfoBtn"
+              class="detailed-report-group-button"
+            >
+              Group Information
+              <span>→</span>
+            </button>
+          </div>
+
+         <!-- ===============================================
+     REPORT INFORMATION
+================================================ -->
+
+<div class="detailed-report-meta-grid">
+
+    <div class="detailed-report-meta-card manuscript-meta">
+        <span class="detailed-report-meta-label">
+            Scanned Manuscript
+        </span>
+
+        <span
+            id="fileNameDisplay"
+            class="detailed-report-meta-value"
+        >
+            Loading...
+        </span>
+    </div>
+
+    <div class="detailed-report-meta-card">
+        <span class="detailed-report-meta-label">
+            Similarity Result
+        </span>
+
+        <span
+            id="similarityScoreDisplay"
+            class="detailed-report-meta-value meta-score"
+        >
+            —
+        </span>
+    </div>
+
+    <div class="detailed-report-meta-card">
+        <span class="detailed-report-meta-label">
+            AI Detection
+        </span>
+
+        <span
+            id="aiScoreDisplay"
+            class="detailed-report-meta-value meta-score"
+        >
+            —
+        </span>
+    </div>
+
+    <div class="detailed-report-meta-card">
+        <span class="detailed-report-meta-label">
+            Scanned Date
+        </span>
+
+        <span
+            id="scanDateDisplay"
+            class="detailed-report-meta-value"
+        >
+            —
+        </span>
+    </div>
+
+</div>
+
+          <!-- ===============================================
+                     REPORT VIEWER
+                ================================================ -->
+
+          <section class="detailed-report-card">
+            <div class="detailed-report-card-header">
+              <div class="detailed-report-card-title">
+                <h2>Copyleaks Report</h2>
+
+                <p>
+                  Interactive detailed similarity report provided by Copyleaks.
+                </p>
+              </div>
+
+              <span
+                id="reportStatusBadge"
+                class="status-badge status-warning detailed-report-status"
+              >
+                Loading
+              </span>
+            </div>
+
+            <div id="reportContainer" class="detailed-report-viewer">
+              <!-- PLACEHOLDER -->
+
+              <div id="reportPlaceholder" class="detailed-report-placeholder">
+                <div class="detailed-report-placeholder-icon">CL</div>
+
+                <div class="detailed-report-placeholder-title">
+                  Loading Copyleaks Report
+                </div>
+
+                <div class="detailed-report-placeholder-text">
+                  The detailed similarity report is being loaded.
+                </div>
+
+                <div class="report-loading-dots">
+                  <span class="report-loading-dot"></span>
+
+                  <span class="report-loading-dot"></span>
+
+                  <span class="report-loading-dot"></span>
+                </div>
+              </div>
+
+              <!-- HOSTED REPORT -->
+
+              <iframe
+                id="copyleaksReportFrame"
+                class="copyleaks-report-frame"
+                title="Copyleaks Detailed Similarity Report"
+                allow="clipboard-read; clipboard-write"
+              ></iframe>
+            </div>
+            <!-- ===============================================
+     DOWNLOAD PDF REPORT
+=============================================== -->
+
+            <div class="copyleaks-pdf-download-container">
+              <button
+                type="button"
+                id="certificateBtn"
+                class="copyleaks-certificate-button"
+                disabled
+              >
+                Generate Certificate
+              </button>
+
+              <button
+                type="button"
+                id="downloadCertificateBtn"
+                class="copyleaks-certificate-button"
+                style="display: none"
+              >
+                Download Certificate
+              </button>
+
+              <button
+                type="button"
+                id="downloadReportBtn"
+                class="copyleaks-pdf-download-button"
+                disabled
+              >
+                Download PDF Report
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- =========================================================
+     CERTIFICATE EDITOR MODAL
+========================================================= -->
+
+    <div id="certificateModal" class="certificate-modal-overlay hidden">
+      <div class="certificate-modal">
+        <div class="certificate-modal-header">
+          <div>
+            <h2>Certificate of Manuscript Originality</h2>
+
+            <p>
+              Review and edit the certificate information before generating the
+              final PDF.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            id="closeCertificateModalBtn"
+            class="certificate-close-btn"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="certificate-editor-grid">
+          <!-- ===============================================
+                 FORM
+            ================================================ -->
+
+          <div class="certificate-form">
+            <label> Manuscript Title </label>
+
+            <textarea id="certManuscriptTitle" rows="3"></textarea>
+
+            <label> Researchers </label>
+
+            <textarea
+              id="certResearchers"
+              rows="5"
+              placeholder="One researcher per line"
+            ></textarea>
+
+            <small> Enter one researcher per line. </small>
+
+            <label> Department </label>
+
+            <input type="text" id="certDepartment" />
+
+            <label> Course / Program </label>
+
+            <input
+              type="text"
+              id="certProgram"
+              placeholder="e.g. Bachelor of Science in Information Technology"
+            />
+
+            <label> Similarity Score </label>
+
+            <input type="text" id="certSimilarity" readonly />
+
+            <small>
+              This value comes directly from Copyleaks and cannot be edited.
+            </small>
+
+            <label> Scanned / Certified By </label>
+
+            <input type="text" id="certScannedBy" />
+
+            <label> Designation / Title </label>
+
+            <input
+              type="text"
+              id="certScannedByTitle"
+              placeholder="e.g. Research Department Chairperson"
+            />
+
+            <label> Date Issued </label>
+
+            <input type="date" id="certIssuedDate" />
+          </div>
+
+          <div class="certificate-preview">
+            <div id="certificatePreviewRoot"></div>
+          </div>
+        </div>
+
+        <div class="certificate-modal-actions">
+          <button
+            type="button"
+            id="cancelCertificateBtn"
+            class="copyleaks-certificate-button"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            id="generateCertificateConfirmBtn"
+            class="copyleaks-pdf-download-button"
+          >
+            Generate Certificate
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div id="logoutModalOverlay" class="modal-overlay hidden">
+      <div class="logout-modal-card">
+        <div class="logout-modal-icon">↗</div>
+
+        <h2 class="modal-message">Log out of TheSync?</h2>
+
+        <p class="logout-modal-description">
+          You will need to sign in again to access your Chairperson workspace.
+        </p>
+
+        <div class="modal-action-row">
+          <button id="cancelLogout" type="button" class="btn-modal-action">
+            Cancel
+          </button>
+
+          <button
+            id="confirmLogout"
+            type="button"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div id="popupNotif" class="popup-notif" aria-live="polite"></div>
+
+    <script>
+      /* =========================================================
+           URL PARAMETERS
+        ========================================================= */
+
+      const params = new URLSearchParams(window.location.search);
+
+      const groupId = params.get("groupId");
+
+      const plagiarismRecordId = params.get("plagiarismRecordId");
+
+      /* =========================================================
+           REPORT STATE
+        ========================================================= */
+
+      let reportPollTimer = null;
+
+      let hostedReportLoaded = false;
+
+      let notificationTimeout = null;
+let pdfStatusPollTimer =
+    null;
+    let currentPdfStatus =
+    null;
+      /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+      const reportPlaceholder = document.getElementById("reportPlaceholder");
+
+      const reportFrame = document.getElementById("copyleaksReportFrame");
+
+      const reportStatusBadge = document.getElementById("reportStatusBadge");
+
+      const downloadReportBtn = document.getElementById("downloadReportBtn");
+
+      const certificateBtn = document.getElementById("certificateBtn");
+
+      const downloadCertificateBtn = document.getElementById(
+        "downloadCertificateBtn",
+      );
+
+      const certificateModal = document.getElementById("certificateModal");
+
+      const certManuscriptTitle = document.getElementById(
+        "certManuscriptTitle",
+      );
+
+      const certResearchers = document.getElementById("certResearchers");
+
+      const certDepartment = document.getElementById("certDepartment");
+
+      const certProgram = document.getElementById("certProgram");
+
+      const certSimilarity = document.getElementById("certSimilarity");
+
+      const certScannedBy = document.getElementById("certScannedBy");
+
+      const certScannedByTitle = document.getElementById("certScannedByTitle");
+
+      const certIssuedDate = document.getElementById("certIssuedDate");
+
+      let certificateGenerated = false;
+
+      let certificateCanGenerate = false;
+
+      // ============================================================
+      // CERTIFICATE PREVIEW
+      // ============================================================
+
+      function updateCertificatePreview() {
+        const researchers = certResearchers.value
+          .split("\n")
+          .map((item) => item.trim())
+          .filter(Boolean);
+
+        const similarityScore = parseFloat(
+          String(certSimilarity.value || "0").replace("%", ""),
+        );
+
+        const previewRoot = document.getElementById("certificatePreviewRoot");
+
+        previewRoot.innerHTML = CertificateTemplate.buildCertificateMarkup({
+          manuscriptTitle: certManuscriptTitle.value.trim(),
+
+          researchers: researchers,
+
+          department: certDepartment.value.trim(),
+
+          program: certProgram.value.trim(),
+
+          similarityScore: similarityScore,
+
+          scannedByName: certScannedBy.value.trim(),
+
+          scannedByTitle: certScannedByTitle.value.trim(),
+
+          issuedDate: certIssuedDate.value,
+        });
+      }
+
+      // ============================================================
+      // LOAD CERTIFICATE INFORMATION
+      // ============================================================
+
+      async function loadCertificateData() {
+        const response = await fetch(
+          `/copyleaks/certificate-data/${encodeURIComponent(
+            plagiarismRecordId,
+          )}`,
+          {
+            credentials: "include",
+
+            cache: "no-store",
+          },
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            result.message || "Unable to load certificate information.",
+          );
+        }
+
+        const data = result.data;
+
+        certificateGenerated = result.generated === true;
+
+        certificateCanGenerate = result.canGenerate === true;
+
+        certManuscriptTitle.value = data.manuscriptTitle || "";
+
+        certResearchers.value = Array.isArray(data.researchers)
+          ? data.researchers.join("\n")
+          : "";
+
+        certDepartment.value = data.department || "";
+
+        certProgram.value = data.program || "";
+
+        certSimilarity.value = Number.isFinite(Number(data.similarityScore))
+          ? `${Number(data.similarityScore).toFixed(2)}%`
+          : "Unavailable";
+
+        certScannedBy.value = data.scannedByName || "";
+
+        certScannedByTitle.value = data.scannedByTitle || "";
+
+        certIssuedDate.value = data.issuedDate || "";
+
+        // ==========================================
+        // BUTTON STATE
+        // ==========================================
+
+        if (certificateGenerated) {
+          certificateBtn.disabled = false;
+
+          certificateBtn.textContent = "Edit Certificate";
+
+          downloadCertificateBtn.style.display = "inline-flex";
+        } else {
+          certificateBtn.disabled = !certificateCanGenerate;
+
+          certificateBtn.textContent = certificateCanGenerate
+            ? "Generate Certificate"
+            : "Certificate Not Eligible";
+
+          downloadCertificateBtn.style.display = "none";
+        }
+
+        updateCertificatePreview();
+      }
+
+      // ============================================================
+      // OPEN CERTIFICATE EDITOR
+      // ============================================================
+
+      certificateBtn.addEventListener("click", function () {
+        if (certificateBtn.disabled) {
+          return;
+        }
+
+        certificateModal.classList.remove("hidden");
+
+        updateCertificatePreview();
+      });
+
+      // ============================================================
+      // CLOSE CERTIFICATE EDITOR
+      // ============================================================
+
+      function closeCertificateEditor() {
+        certificateModal.classList.add("hidden");
+      }
+
+      document
+        .getElementById("closeCertificateModalBtn")
+        .addEventListener("click", closeCertificateEditor);
+
+      document
+        .getElementById("cancelCertificateBtn")
+        .addEventListener("click", closeCertificateEditor);
+
+      certificateModal.addEventListener("click", function (event) {
+        if (event.target === certificateModal) {
+          closeCertificateEditor();
+        }
+      });
+
+      // ============================================================
+      // LIVE PREVIEW
+      // ============================================================
+
+      [
+        certManuscriptTitle,
+        certResearchers,
+        certDepartment,
+        certProgram,
+        certScannedBy,
+        certScannedByTitle,
+        certIssuedDate,
+      ].forEach((element) => {
+        element.addEventListener("input", updateCertificatePreview);
+      });
+
+      // ============================================================
+      // GENERATE / REGENERATE CERTIFICATE
+      // ============================================================
+
+      document
+        .getElementById("generateCertificateConfirmBtn")
+        .addEventListener("click", async function () {
+          const researchers = certResearchers.value
+            .split("\n")
+            .map((item) => item.trim())
+            .filter(Boolean);
+
+          if (!researchers.length) {
+            showNotification("Please enter at least one researcher.", "error");
+
+            return;
+          }
+
+          const generateBtn = this;
+
+          const originalText = generateBtn.textContent;
+
+          try {
+            generateBtn.disabled = true;
+
+            generateBtn.textContent = certificateGenerated
+              ? "Regenerating..."
+              : "Generating...";
+
+            const response = await fetch(
+              `/chairperson/copyleaks/generate-certificate/${encodeURIComponent(
+                plagiarismRecordId,
+              )}`,
+              {
+                method: "POST",
+
+                credentials: "include",
+
+                headers: {
+                  "Content-Type": "application/json",
+                },
+
+                body: JSON.stringify({
+                  manuscriptTitle: certManuscriptTitle.value.trim(),
+
+                  researchers: researchers,
+
+                  department: certDepartment.value.trim(),
+
+                  program: certProgram.value.trim(),
+
+                  scannedByName: certScannedBy.value.trim(),
+
+                  scannedByTitle: certScannedByTitle.value.trim(),
+
+                  issuedDate: certIssuedDate.value,
+                }),
+              },
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+              throw new Error(
+                result.message || "Certificate generation failed.",
+              );
+            }
+
+            await loadCertificateData();
+
+            closeCertificateEditor();
+
+            showNotification(
+              certificateGenerated
+                ? "Certificate generated successfully."
+                : "Certificate generated successfully.",
+              "success",
+            );
+          } catch (error) {
+            console.error("CERTIFICATE GENERATION ERROR:", error);
+
+            showNotification(
+              error.message || "Unable to generate certificate.",
+              "error",
+            );
+          } finally {
+            generateBtn.disabled = false;
+
+            generateBtn.textContent = certificateGenerated
+              ? "Regenerate Certificate"
+              : originalText;
+          }
+        });
+
+      // ============================================================
+      // DOWNLOAD CERTIFICATE
+      // ============================================================
+
+      downloadCertificateBtn.addEventListener("click", function () {
+        if (!plagiarismRecordId) {
+          return;
+        }
+
+        window.location.href = `/copyleaks/certificate/${encodeURIComponent(
+          plagiarismRecordId,
+        )}`;
+      });
+      /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+      function showNotification(message, type = "info") {
+        const popup = document.getElementById("popupNotif");
+
+        clearTimeout(notificationTimeout);
+
+        popup.textContent = message;
+
+        popup.className = "popup-notif";
+
+        if (type === "success") {
+          popup.classList.add("popup-success");
+        } else if (type === "error") {
+          popup.classList.add("popup-error");
+        } else {
+          popup.classList.add("popup-info");
+        }
+
+        popup.style.display = "block";
+
+        notificationTimeout = setTimeout(function () {
+          popup.style.display = "none";
+        }, 3000);
+      }
+
+      /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+      const sidebar = document.getElementById("chairpersonSidebar");
+
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+      function openSidebar() {
+        sidebar.classList.add("sidebar-open");
+
+        sidebarBackdrop.classList.add("show");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("sidebar-open");
+
+        sidebarBackdrop.classList.remove("show");
+      }
+
+      document
+        .getElementById("openSidebarBtn")
+        .addEventListener("click", openSidebar);
+
+      document
+        .getElementById("closeSidebarBtn")
+        .addEventListener("click", closeSidebar);
+
+      sidebarBackdrop.addEventListener("click", closeSidebar);
+
+      /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+      window.addEventListener("pageshow", function () {
+        fetch("/chairperson/profile-data", {
+          method: "GET",
+
+          credentials: "include",
+
+          cache: "no-store",
+        })
+          .then((response) => {
+            if (response.status === 401 || response.status === 403) {
+              window.location.replace("/login.html");
+
+              return null;
+            }
+
+            if (!response.ok) {
+              throw new Error("Session check failed.");
+            }
+
+            return response.json();
+          })
+          .catch((error) => {
+            console.error("SESSION ERROR:", error);
+
+            window.location.replace("/login.html");
+          });
+      });
+
+      /* =========================================================
+           LOAD PROFILE
+        ========================================================= */
+
+      async function loadChairpersonProfile() {
+        const response = await fetch("/chairperson/profile-data", {
+          credentials: "include",
+
+          cache: "no-store",
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          window.location.replace("/login.html");
+
+          throw new Error("Unauthorized");
+        }
+
+        if (!response.ok) {
+          throw new Error("Unable to load profile.");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("chairpersonName").textContent =
+          `${data.first_name || ""} ${data.last_name || ""}`.trim() ||
+          "Chairperson";
+
+        document.getElementById("chairpersonRole").textContent = `${
+          data.department || ""
+        } • ${data.role || "Chairperson"}`;
+
+        document.getElementById("profileAvatar").src = data.profile_pic
+          ? `/uploads/${data.profile_pic}`
+          : "/user-avatar.png";
+      }
+
+      /* =========================================================
+           REPORT STATUS BADGE
+        ========================================================= */
+
+      function setReportStatus(status) {
+        reportStatusBadge.className = "status-badge detailed-report-status";
+
+        if (status === "ready") {
+          reportStatusBadge.classList.add("status-success");
+
+          reportStatusBadge.textContent = "Ready";
+        } else if (status === "error") {
+          reportStatusBadge.classList.add("status-danger");
+
+          reportStatusBadge.textContent = "Error";
+        } else {
+          reportStatusBadge.classList.add("status-warning");
+
+          reportStatusBadge.textContent = "Preparing";
+        }
+      }
+
+      /* =========================================================
+           PLACEHOLDER
+        ========================================================= */
+
+      function showReportPlaceholder(title, message, type = "loading") {
+        reportFrame.style.display = "none";
+
+        reportPlaceholder.style.display = "flex";
+
+        const iconText = type === "error" ? "!" : "CL";
+
+        const loadingDots =
+          type === "loading"
+            ? `
+                        <div class="report-loading-dots">
+
+                            <span class="report-loading-dot"></span>
+                            <span class="report-loading-dot"></span>
+                            <span class="report-loading-dot"></span>
+
+                        </div>
+                    `
+            : "";
+
+        reportPlaceholder.innerHTML = `
+                    <div class="detailed-report-placeholder-icon">
+                        ${iconText}
+                    </div>
+
+                    <div class="detailed-report-placeholder-title">
+                        ${escapeHtml(title)}
+                    </div>
+
+                    <div class="detailed-report-placeholder-text">
+                        ${escapeHtml(message)}
+                    </div>
+
+                    ${loadingDots}
+                `;
+      }
+
+      /* =========================================================
+           ESCAPE HTML
+        ========================================================= */
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      /* =========================================================
+           LOAD REPORT INFORMATION
+        ========================================================= */
+
+      async function loadReportInfo() {
+        if (!plagiarismRecordId) {
+          throw new Error("No similarity report was selected.");
+        }
+
+        const response = await fetch(
+          `/copyleaks/report-info/${encodeURIComponent(plagiarismRecordId)}`,
+          {
+            credentials: "include",
+
+            cache: "no-store",
+          },
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Failed to load report information.");
+        }
+
+        if (!data.report) {
+          throw new Error("Report information was not returned.");
+        }
+
+        const report = data.report;
+        const similarityScoreDisplay =
+    document.getElementById("similarityScoreDisplay");
+
+if (
+    report.status === "completed" &&
+    report.similarity_score !== null &&
+    report.similarity_score !== undefined &&
+    Number.isFinite(Number(report.similarity_score))
+) {
+    similarityScoreDisplay.textContent =
+        `${Number(report.similarity_score).toFixed(2)}%`;
+} else if (report.status === "completed") {
+    similarityScoreDisplay.textContent = "Unavailable";
+} else {
+    similarityScoreDisplay.textContent = "Pending";
+}
+        currentPdfStatus =
+    report.pdf_report_status ||
+    "processing";
+        const aiScoreDisplay = document.getElementById("aiScoreDisplay");
+
+        if (
+          report.status === "completed" &&
+          report.ai_score !== null &&
+          report.ai_score !== undefined &&
+          Number.isFinite(Number(report.ai_score))
+        ) {
+          aiScoreDisplay.textContent = `${Number(report.ai_score).toFixed(
+            2,
+          )}% AI`;
+        } else if (report.status === "completed") {
+          aiScoreDisplay.textContent = "Unavailable";
+        } else {
+          aiScoreDisplay.textContent = "Pending";
+        }
+
+        document.getElementById("manuscriptTitle").textContent =
+          report.group_title || "Untitled Research Group";
+
+        const fileName = document.getElementById("fileNameDisplay");
+
+        fileName.textContent = report.file_name || "Unknown file";
+
+        fileName.title = report.file_name || "";
+
+        document.getElementById("scanDateDisplay").textContent =
+          report.created_at
+            ? new Date(report.created_at).toLocaleString("en-PH", {
+                year: "numeric",
+
+                month: "long",
+
+                day: "numeric",
+
+                hour: "numeric",
+
+                minute: "2-digit",
+              })
+            : "—";
+
+   // ==========================================
+// PDF REPORT STATUS
+// ==========================================
+
+if (
+    report.pdf_report_status === "completed"
+) {
+
+    downloadReportBtn.disabled =
+        false;
+
+    downloadReportBtn.textContent =
+        "Download PDF Report";
+
+
+    clearTimeout(
+        pdfStatusPollTimer
+    );
+
+
+    pdfStatusPollTimer =
+        null;
+
+}
+else if (
+    report.pdf_report_status === "error"
+) {
+
+    downloadReportBtn.disabled =
+        false;
+
+    downloadReportBtn.textContent =
+        "Retry PDF Report";
+
+
+    clearTimeout(
+        pdfStatusPollTimer
+    );
+
+
+    pdfStatusPollTimer =
+        null;
+
+}
+else {
+
+    downloadReportBtn.disabled =
+        true;
+
+    downloadReportBtn.textContent =
+        "Preparing PDF...";
+
+
+    clearTimeout(
+        pdfStatusPollTimer
+    );
+
+
+    pdfStatusPollTimer =
+        setTimeout(
+            async function () {
+
+                try {
+
+                    await loadReportInfo();
+
+                }
+                catch (
+                    error
+                ) {
+
+                    console.error(
+                        "PDF STATUS POLLING ERROR:",
+                        error
+                    );
+
+                }
+
+            },
+            5000
+        );
+
+}
+
+}
+      /* =========================================================
+           LOAD HOSTED COPYLEAKS REPORT
+        ========================================================= */
+
+      async function loadHostedReport() {
+        if (hostedReportLoaded) {
+          return;
+        }
+
+        if (!plagiarismRecordId) {
+          setReportStatus("error");
+
+          showReportPlaceholder(
+            "Invalid Report",
+            "No similarity report was selected.",
+            "error",
+          );
+
+          return;
+        }
+
+        try {
+          const response = await fetch(
+            `/copyleaks/report-url/${encodeURIComponent(plagiarismRecordId)}`,
+            {
+              credentials: "include",
+
+              cache: "no-store",
+            },
+          );
+
+          let data = {};
+
+          try {
+            data = await response.json();
+          } catch (error) {
+            console.error("REPORT URL JSON ERROR:", error);
+          }
+
+          /* =====================================
+                   REPORT STILL PROCESSING
+                ====================================== */
+
+          if (response.status === 409) {
+            setReportStatus("preparing");
+
+            showReportPlaceholder(
+              "Preparing Detailed Report",
+              "Copyleaks is still preparing the detailed similarity report. TheSync will check again automatically.",
+              "loading",
+            );
+
+            clearTimeout(reportPollTimer);
+
+            reportPollTimer = setTimeout(loadHostedReport, 3000);
+
+            return;
+          }
+
+          /* =====================================
+                   EXPORT FAILED
+                ====================================== */
+
+          if (data.reportStatus === "error") {
+            setReportStatus("error");
+
+            showReportPlaceholder(
+              "Report Preparation Failed",
+              data.message ||
+                "The detailed Copyleaks report could not be prepared. Return to the scan history and choose Retry Report.",
+              "error",
+            );
+
+            return;
+          }
+
+          /* =====================================
+                   OTHER ERROR
+                ====================================== */
+
+          if (!response.ok) {
+            throw new Error(
+              data.message || "Failed to load the Copyleaks report.",
+            );
+          }
+
+          if (!data.url) {
+            throw new Error("The Copyleaks report URL was not returned.");
+          }
+
+          /* =====================================
+                   REPORT READY
+                ====================================== */
+
+          hostedReportLoaded = true;
+
+          clearTimeout(reportPollTimer);
+
+          setReportStatus("ready");
+
+          reportFrame.src = data.url;
+
+          reportPlaceholder.style.display = "none";
+
+          reportFrame.style.display = "block";
+        } catch (error) {
+          console.error("HOSTED REPORT ERROR:", error);
+
+          clearTimeout(reportPollTimer);
+
+          setReportStatus("error");
+
+          showReportPlaceholder(
+            "Unable to Load Report",
+            error.message ||
+              "The detailed similarity report could not be loaded.",
+            "error",
+          );
+        }
+      }
+
+      /* =========================================================
+   DOWNLOAD COPYLEAKS PDF REPORT
+========================================================= */
+
+     downloadReportBtn.addEventListener(
+    "click",
+    async function () {
+
+        // ==========================================
+        // CHECK REPORT
+        // ==========================================
+
+        if (
+            !plagiarismRecordId
+        ) {
+
+            showNotification(
+                "No Copyleaks report was selected.",
+                "error"
+            );
+
+
+            return;
+
+        }
+
+
+        // ==========================================
+        // RETRY FAILED PDF REPORT
+        // ==========================================
+
+        if (
+            currentPdfStatus === "error"
+        ) {
+
+            try {
+
+                downloadReportBtn.disabled =
+                    true;
+
+
+                downloadReportBtn.textContent =
+                    "Retrying PDF...";
+
+
+                const response =
+                    await fetch(
+                        `/chairperson/copyleaks/prepare-report/${
+                            encodeURIComponent(
+                                plagiarismRecordId
+                            )
+                        }`,
+                        {
+                            method:
+                                "POST",
+
+                            credentials:
+                                "include",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body:
+                                JSON.stringify({
+                                    groupId:
+                                        Number(
+                                            groupId
+                                        )
+                                })
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (
+                    !response.ok &&
+                    response.status !== 202
+                ) {
+
+                    throw new Error(
+                        data.message ||
+                        "Unable to retry the PDF report."
+                    );
+
+                }
+
+
+                currentPdfStatus =
+                    "processing";
+
+
+                downloadReportBtn.disabled =
+                    true;
+
+
+                downloadReportBtn.textContent =
+                    "Preparing PDF...";
+
+
+                showNotification(
+                    "PDF report retry started.",
+                    "success"
+                );
+
+
+                setTimeout(
+                    loadReportInfo,
+                    5000
+                );
+
+
+                return;
+
+            }
+            catch (
+                error
+            ) {
+
+                console.error(
+                    "PDF RETRY ERROR:",
+                    error
+                );
+
+
+                downloadReportBtn.disabled =
+                    false;
+
+
+                downloadReportBtn.textContent =
+                    "Retry PDF Report";
+
+
+                showNotification(
+                    error.message ||
+                    "Unable to retry the PDF report.",
+                    "error"
+                );
+
+
+                return;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // NORMAL PDF DOWNLOAD
+        // ==========================================
+
+        const originalText =
+            downloadReportBtn.textContent;
+
+
+        try {
+
+            downloadReportBtn.disabled =
+                true;
+
+
+            downloadReportBtn.textContent =
+                "Downloading...";
+
+
+            const response =
+                await fetch(
+                    `/copyleaks/pdf-report/${
+                        encodeURIComponent(
+                            plagiarismRecordId
+                        )
+                    }`,
+                    {
+                        method:
+                            "GET",
+
+                        credentials:
+                            "include",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            if (
+                !response.ok
+            ) {
+
+                let message =
+                    "Unable to download the Copyleaks PDF report.";
+
+
+                try {
+
+                    const data =
+                        await response.json();
+
+
+                    if (
+                        data.message
+                    ) {
+
+                        message =
+                            data.message;
+
+                    }
+
+                }
+                catch {
+
+                    // Response may not be JSON.
+
+                }
+
+
+                throw new Error(
+                    message
+                );
+
+            }
+
+
+            const blob =
+                await response.blob();
+
+
+            const downloadUrl =
+                URL.createObjectURL(
+                    blob
+                );
+
+
+            const link =
+                document.createElement(
+                    "a"
+                );
+
+
+            link.href =
+                downloadUrl;
+
+
+            link.download =
+                "Copyleaks-Report.pdf";
+
+
+            document.body.appendChild(
+                link
+            );
+
+
+            link.click();
+
+
+            link.remove();
+
+
+            URL.revokeObjectURL(
+                downloadUrl
+            );
+
+
+            showNotification(
+                "Copyleaks PDF report downloaded.",
+                "success"
+            );
+
+        }
+        catch (
+            error
+        ) {
+
+            console.error(
+                "PDF DOWNLOAD ERROR:",
+                error
+            );
+
+
+            showNotification(
+                error.message ||
+                "Unable to download the PDF report.",
+                "error"
+            );
+
+        }
+        finally {
+
+            downloadReportBtn.disabled =
+                false;
+
+
+            downloadReportBtn.textContent =
+                originalText;
+
+        }
+
+    }
+);
+      /* =========================================================
+           BACK TO HISTORY
+        ========================================================= */
+
+      document
+        .getElementById("backToHistoryBtn")
+        .addEventListener("click", function () {
+          if (groupId) {
+            window.location.href = `chairpersonmanuscriptplagiarismreport.html?groupId=${encodeURIComponent(
+              groupId,
+            )}`;
+          } else {
+            window.location.href = "chairpersonmanuscript.html";
+          }
+        });
+
+      /* =========================================================
+           GROUP INFO
+        ========================================================= */
+
+      document
+        .getElementById("groupInfoBtn")
+        .addEventListener("click", function () {
+          if (!groupId) {
+            showNotification("No research group was selected.", "error");
+
+            return;
+          }
+
+          window.location.href = `chairpersonmanuscriptgroupinfo.html?groupId=${encodeURIComponent(
+            groupId,
+          )}`;
+        });
+
+      /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+      const logoutModal = document.getElementById("logoutModalOverlay");
+
+      document
+        .getElementById("openLogoutModal")
+        .addEventListener("click", function (event) {
+          event.preventDefault();
+
+          logoutModal.classList.remove("hidden");
+        });
+
+      document
+        .getElementById("cancelLogout")
+        .addEventListener("click", function () {
+          logoutModal.classList.add("hidden");
+        });
+
+      document
+        .getElementById("confirmLogout")
+        .addEventListener("click", function () {
+          window.location.href = "/logout";
+        });
+
+      logoutModal.addEventListener("click", function (event) {
+        if (event.target === logoutModal) {
+          logoutModal.classList.add("hidden");
+        }
+      });
+
+      /* =========================================================
+           STOP REPORT POLLING WHEN LEAVING
+        ========================================================= */
+
+window.addEventListener(
+    "beforeunload",
+    function () {
+
+        if (
+            reportPollTimer
+        ) {
+
+            clearTimeout(
+                reportPollTimer
+            );
+
+        }
+
+
+        if (
+            pdfStatusPollTimer
+        ) {
+
+            clearTimeout(
+                pdfStatusPollTimer
+            );
+
+        }
+
+    }
+);
+
+      /* =========================================================
+           INITIALIZE PAGE
+        ========================================================= */
+
+      async function initializePage() {
+        try {
+          if (!groupId || !plagiarismRecordId) {
+            setReportStatus("error");
+
+            showReportPlaceholder(
+              "Invalid Report",
+              "The required research group or similarity report information is missing.",
+              "error",
+            );
+
+            showNotification("Invalid similarity report.", "error");
+
+            return;
+          }
+
+          await loadChairpersonProfile();
+
+          await loadReportInfo();
+
+          await loadCertificateData();
+
+          await loadHostedReport();
+        } catch (error) {
+          console.error("DETAILED REPORT INITIALIZATION ERROR:", error);
+
+          setReportStatus("error");
+
+          showReportPlaceholder(
+            "Unable to Load Report",
+            error.message ||
+              "The detailed similarity report could not be loaded.",
+            "error",
+          );
+
+          showNotification(
+            error.message || "Unable to load the detailed report.",
+            "error",
+          );
+        }
+      }
+
+      initializePage();
+    </script>
+  </body>
+</html>

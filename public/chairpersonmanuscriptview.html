@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/" />
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TheSync - Department Manuscripts</title>
+
+    <link rel="stylesheet" href="chairperson.css" />
+  </head>
+
+  <body class="chairperson-page">
+    <div class="app-container">
+      <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+      <aside id="chairpersonSidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <img src="logo.png" alt="TheSync Logo" class="brand-logo" />
+
+          <div class="sidebar-brand-text">
+            <span class="brand-text"> TheSync </span>
+
+            <span class="brand-system-label"> Research Defense System </span>
+          </div>
+
+          <button
+            type="button"
+            id="closeSidebarBtn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation"
+          >
+            ×
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Workspace</div>
+
+          <a href="chairpersondb.html" class="nav-item">
+            <img src="home.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Dashboard </span>
+          </a>
+
+          <a href="chairpersonmanuscript.html" class="nav-item active">
+            <img src="group.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Research Groups </span>
+          </a>
+
+          <a href="chairpersontemplate.html" class="nav-item">
+            <img src="template.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Template </span>
+          </a>
+
+          <a href="chairpersonarchive.html" class="nav-item">
+            <img src="archive.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Repository </span>
+          </a>
+
+          <a href="chairpersonannouncement.html" class="nav-item">
+            <img src="announcement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Announcements </span>
+          </a>
+
+          <div class="sidebar-section-label management-label">Management</div>
+
+          <a href="usermanagement.html" class="nav-item">
+            <img src="usermanagement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> User Management </span>
+          </a>
+
+          <a href="chairpersonapproval.html" class="nav-item">
+            <img src="panelistapproval.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Panelist Approval </span>
+          </a>
+
+          <a href="chairpersonprofile.html" class="nav-item">
+            <img src="settings.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Profile </span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#" id="openLogoutModal" class="nav-item">
+            <img src="logout.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Logout </span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- =====================================================
+             MOBILE SIDEBAR BACKDROP
+        ====================================================== -->
+
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <!-- =====================================================
+             MAIN CONTENT
+        ====================================================== -->
+
+      <main class="main-content">
+        <!-- =================================================
+                 TOP HEADER
+            ================================================== -->
+
+        <header class="top-header">
+          <div class="top-header-left">
+            <button
+              type="button"
+              id="openSidebarBtn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation"
+            >
+              ☰
+            </button>
+
+            <div class="header-page-info">
+              <strong> Manuscript </strong>
+
+              <span> Research Groups </span>
+            </div>
+          </div>
+
+          <div class="user-profile-pill">
+            <div class="user-info">
+              <span id="chairpersonName" class="user-name"> Chairperson </span>
+
+              <span id="chairpersonRole" class="user-role"> Chairperson </span>
+            </div>
+
+            <img
+              id="profileAvatar"
+              src="/user-avatar.png"
+              alt="User Profile"
+              class="profile-avatar"
+            />
+          </div>
+        </header>
+
+        <!-- =================================================
+                 PAGE CONTENT
+            ================================================== -->
+
+        <div class="content-wrapper">
+          <!-- BACK -->
+
+          <div class="manuscript-page-toolbar">
+            <a href="chairpersonmanuscript.html" class="manuscript-back-link">
+              ← Departments
+            </a>
+          </div>
+
+          <!-- =================================================
+                     PAGE HEADING
+                ================================================== -->
+
+          <div class="page-heading">
+            <span class="page-heading-label"> Research Groups </span>
+
+            <h1 id="departmentPageTitle" class="page-title">Manuscripts</h1>
+
+            <p id="departmentPageDescription" class="page-description">
+              View research groups and their manuscript information.
+            </p>
+          </div>
+
+          <!-- =================================================
+                     GROUP TABLE
+                ================================================== -->
+
+          <section class="content-card">
+            <div class="content-card-header manuscript-list-header">
+              <div class="manuscript-department-info">
+                <div id="departmentCodeBadge" class="department-code-badge">
+                  —
+                </div>
+
+                <div class="manuscript-department-text">
+                  <strong id="deptTitle"> Department </strong>
+
+                  <span> Registered research groups </span>
+                </div>
+              </div>
+
+              <div class="manuscript-header-actions">
+                <div class="manuscript-author-search-box">
+                  <span class="manuscript-search-icon"> ⌕ </span>
+
+                  <input
+                    type="search"
+                    id="authorSearchInput"
+                    class="manuscript-author-search-input"
+                    placeholder="Search researcher..."
+                    autocomplete="off"
+                    aria-label="Search research groups by author name"
+                  />
+
+                  <button
+                    type="button"
+                    id="clearAuthorSearch"
+                    class="manuscript-search-clear"
+                    aria-label="Clear author search"
+                    title="Clear search"
+                  >
+                    ×
+                  </button>
+                </div>
+
+                <span
+                  id="groupCountBadge"
+                  class="status-badge status-success group-count-badge"
+                >
+                  Loading...
+                </span>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="modern-table manuscript-table">
+                <thead>
+                  <tr>
+                    <th>Research Title</th>
+
+                    <th>Researchers</th>
+
+                    <th>Adviser</th>
+
+                    <th>Year Level</th>
+
+                    <th>Block</th>
+
+                    <th>Action</th>
+                  </tr>
+                </thead>
+
+                <tbody id="manuscriptBody">
+                  <tr>
+                    <td colspan="6" class="empty-state">
+                      Loading research groups...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- =========================================================
+         DELETE GROUP MODAL
+    ========================================================== -->
+
+    <div id="deleteModalOverlay" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-icon">!</div>
+
+        <h2 class="modal-message">Delete this research group?</h2>
+
+        <p class="modal-description">
+          The group will be removed from the manuscript list. This action cannot
+          be undone.
+        </p>
+
+        <div class="modal-action-row">
+          <button id="cancelDelete" type="button" class="btn-modal-action">
+            Cancel
+          </button>
+
+          <button
+            id="confirmDelete"
+            type="button"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div id="logoutModalOverlay" class="modal-overlay hidden">
+      <div class="logout-modal-card">
+        <div class="logout-modal-icon">↗</div>
+
+        <h2 class="modal-message">Log out of TheSync?</h2>
+
+        <p class="logout-modal-description">
+          You will need to sign in again to access your Chairperson workspace.
+        </p>
+
+        <div class="modal-action-row">
+          <button id="cancelLogout" type="button" class="btn-modal-action">
+            Cancel
+          </button>
+
+          <button
+            id="confirmLogout"
+            type="button"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div id="popupNotif" class="popup-notif" aria-live="polite"></div>
+
+    <script>
+      /* =========================================================
+           GLOBAL STATE
+        ========================================================= */
+
+      let loggedInDepartment = null;
+
+      let departmentCode = null;
+
+      let manuscriptToDelete = null;
+
+      let allManuscripts = [];
+
+      const departmentMap = {
+        SABM: "School of Accountancy and Business Management",
+
+        SIT: "School of Information Technology",
+
+        SPHS: "School of Psychology and Human Services",
+
+        STE: "School of Teacher Education",
+
+        STHM: "School of Tourism and Hospitality Management",
+
+        RD: "Research Department",
+      };
+
+      const validDepartments = ["SIT", "SABM", "SPHS", "STE", "STHM"];
+
+      /* =========================================================
+           POPUP
+        ========================================================= */
+
+      function showPopup(message, type = "success") {
+        const popup = document.getElementById("popupNotif");
+
+        popup.textContent = message;
+
+        popup.className = `popup-notif popup-${type}`;
+
+        popup.style.display = "block";
+
+        setTimeout(() => {
+          popup.style.display = "none";
+        }, 2500);
+      }
+
+      /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+      const sidebar = document.getElementById("chairpersonSidebar");
+
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+      function openSidebar() {
+        sidebar.classList.add("sidebar-open");
+
+        sidebarBackdrop.classList.add("show");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("sidebar-open");
+
+        sidebarBackdrop.classList.remove("show");
+      }
+
+      document
+        .getElementById("openSidebarBtn")
+        .addEventListener("click", openSidebar);
+
+      document
+        .getElementById("closeSidebarBtn")
+        .addEventListener("click", closeSidebar);
+
+      sidebarBackdrop.addEventListener("click", closeSidebar);
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeSidebar();
+        }
+      });
+
+      /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+      window.addEventListener("pageshow", function () {
+        fetch("/chairperson/profile-data", {
+          method: "GET",
+
+          credentials: "include",
+
+          cache: "no-store",
+        })
+          .then((response) => {
+            if (response.status === 401 || response.status === 403) {
+              window.location.replace("/login.html");
+
+              return null;
+            }
+
+            if (!response.ok) {
+              throw new Error("Session check failed");
+            }
+
+            return response.json();
+          })
+          .catch((error) => {
+            console.error("SESSION ERROR:", error);
+
+            window.location.replace("/login.html");
+          });
+      });
+
+      /* =========================================================
+           LOAD PROFILE
+        ========================================================= */
+
+      async function loadChairpersonProfile() {
+        const response = await fetch("/chairperson/profile-data", {
+          credentials: "include",
+
+          cache: "no-store",
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          window.location.replace("/login.html");
+
+          throw new Error("Unauthorized");
+        }
+
+        if (!response.ok) {
+          throw new Error("Unable to load Chairperson profile.");
+        }
+
+        const data = await response.json();
+
+        loggedInDepartment = data.department || "";
+
+        const fullName = `${data.first_name || ""} ${
+          data.last_name || ""
+        }`.trim();
+
+        document.getElementById("chairpersonName").textContent =
+          fullName || "Chairperson";
+
+        document.getElementById("chairpersonRole").textContent = `${
+          data.department || ""
+        } • ${data.role || "Chairperson"}`;
+
+        document.getElementById("profileAvatar").src = data.profile_pic
+          ? `/uploads/${data.profile_pic}`
+          : "/user-avatar.png";
+      }
+
+      /* =========================================================
+           VALIDATE DEPARTMENT
+        ========================================================= */
+
+      function resolveDepartment() {
+        const params = new URLSearchParams(window.location.search);
+
+        departmentCode = params.get("dept");
+
+        if (!departmentCode || !validDepartments.includes(departmentCode)) {
+          showPopup("Invalid department selected.", "error");
+
+          setTimeout(() => {
+            window.location.href = "chairpersonmanuscript.html";
+          }, 1000);
+
+          return false;
+        }
+
+        /*
+         * Department Chairpersons may only
+         * access their own department.
+         */
+
+        if (
+          loggedInDepartment !== "RD" &&
+          loggedInDepartment !== departmentCode
+        ) {
+          showPopup("You do not have access to that department.", "error");
+
+          setTimeout(() => {
+            window.location.href = `chairpersonmanuscriptview.html?dept=${encodeURIComponent(
+              loggedInDepartment,
+            )}`;
+          }, 1000);
+
+          return false;
+        }
+
+        return true;
+      }
+
+      /* =========================================================
+           UPDATE PAGE HEADING
+        ========================================================= */
+
+      function updateDepartmentHeading() {
+        const departmentName = departmentMap[departmentCode] || departmentCode;
+
+        document.getElementById("departmentCodeBadge").textContent =
+          departmentCode;
+
+        document.getElementById("deptTitle").textContent = departmentName;
+
+        document.getElementById("departmentPageTitle").textContent =
+          `${departmentCode} Research Groups`;
+
+        document.getElementById("departmentPageDescription").textContent =
+          `View research groups, authors, advisers, and manuscript records for ${departmentName}.`;
+      }
+
+      /* =========================================================
+           LOAD GROUPS
+        ========================================================= */
+
+      async function loadManuscripts() {
+        const tbody = document.getElementById("manuscriptBody");
+
+        const countBadge = document.getElementById("groupCountBadge");
+
+        try {
+          const response = await fetch(
+            `/chairperson/manuscripts/${encodeURIComponent(departmentCode)}`,
+            {
+              credentials: "include",
+
+              cache: "no-store",
+            },
+          );
+
+          if (!response.ok) {
+            throw new Error("Unable to load research groups.");
+          }
+
+          const data = await response.json();
+
+          if (!Array.isArray(data)) {
+            throw new Error("Invalid manuscript data.");
+          }
+
+          allManuscripts = data;
+
+          const currentSearch = document
+            .getElementById("authorSearchInput")
+            .value.trim();
+
+          if (currentSearch) {
+            filterManuscriptsByAuthor();
+          } else {
+            renderManuscriptList(allManuscripts);
+          }
+        } catch (error) {
+          console.error("MANUSCRIPT FETCH ERROR:", error);
+
+          allManuscripts = [];
+
+          countBadge.textContent = "Unavailable";
+
+          countBadge.className = "status-badge status-danger group-count-badge";
+
+          tbody.innerHTML = `
+                <tr>
+
+                    <td
+                        colspan="6"
+                        class="error-state"
+                    >
+                        Unable to load research groups.
+                    </td>
+
+                </tr>
+            `;
+        }
+      }
+
+      /* =========================================================
+   NORMALIZE YEAR LEVEL
+========================================================= */
+
+      function getYearSortValue(yearLevel) {
+        const value = String(yearLevel || "")
+          .trim()
+          .toLowerCase();
+
+        /*
+         * Supports values such as:
+         * 1
+         * 1st Year
+         * First Year
+         * Year 1
+         */
+
+        if (
+          value.includes("1st") ||
+          value.includes("first") ||
+          value === "1" ||
+          value.includes("year 1")
+        ) {
+          return 1;
+        }
+
+        if (
+          value.includes("2nd") ||
+          value.includes("second") ||
+          value === "2" ||
+          value.includes("year 2")
+        ) {
+          return 2;
+        }
+
+        if (
+          value.includes("3rd") ||
+          value.includes("third") ||
+          value === "3" ||
+          value.includes("year 3")
+        ) {
+          return 3;
+        }
+
+        if (
+          value.includes("4th") ||
+          value.includes("fourth") ||
+          value === "4" ||
+          value.includes("year 4")
+        ) {
+          return 4;
+        }
+
+        if (
+          value.includes("5th") ||
+          value.includes("fifth") ||
+          value === "5" ||
+          value.includes("year 5")
+        ) {
+          return 5;
+        }
+
+        return 999;
+      }
+
+      /* =========================================================
+   SORT BY YEAR AND BLOCK
+========================================================= */
+
+      function sortManuscriptsByYearAndBlock(manuscripts) {
+        return [...manuscripts].sort((a, b) => {
+          const yearA = getYearSortValue(a.year_level);
+
+          const yearB = getYearSortValue(b.year_level);
+
+          if (yearA !== yearB) {
+            return yearA - yearB;
+          }
+
+          const yearTextCompare = String(a.year_level || "").localeCompare(
+            String(b.year_level || ""),
+            undefined,
+            {
+              numeric: true,
+
+              sensitivity: "base",
+            },
+          );
+
+          if (yearTextCompare !== 0 && yearA === 999) {
+            return yearTextCompare;
+          }
+
+          const blockCompare = String(a.block || "").localeCompare(
+            String(b.block || ""),
+            undefined,
+            {
+              numeric: true,
+
+              sensitivity: "base",
+            },
+          );
+
+          if (blockCompare !== 0) {
+            return blockCompare;
+          }
+
+          /*
+           * Groups inside the same
+           * year/block are arranged
+           * alphabetically by title.
+           */
+
+          return String(a.title || "").localeCompare(
+            String(b.title || ""),
+            undefined,
+            {
+              sensitivity: "base",
+            },
+          );
+        });
+      }
+
+      /* =========================================================
+   RENDER MANUSCRIPT LIST
+========================================================= */
+
+      function renderManuscriptList(manuscripts, searchQuery = "") {
+        const tbody = document.getElementById("manuscriptBody");
+
+        const countBadge = document.getElementById("groupCountBadge");
+
+        tbody.innerHTML = "";
+
+        countBadge.className = "status-badge status-success group-count-badge";
+
+        /*
+         * Sort the list automatically by:
+         *
+         * 1. Year Level
+         * 2. Block
+         * 3. Research Title
+         */
+
+        const sortedData = sortManuscriptsByYearAndBlock(manuscripts);
+
+        /*
+         * Update total group count.
+         */
+
+        countBadge.textContent = `${allManuscripts.length} ${
+          allManuscripts.length === 1 ? "Group" : "Groups"
+        }`;
+
+        /*
+         * No groups in department.
+         */
+
+        if (allManuscripts.length === 0) {
+          tbody.innerHTML = `
+                <tr>
+
+                    <td
+                        colspan="6"
+                        class="empty-state"
+                    >
+                        No current research groups.
+                    </td>
+
+                </tr>
+            `;
+
+          return;
+        }
+
+        /*
+         * Search returned no result.
+         */
+
+        if (sortedData.length === 0) {
+          tbody.innerHTML = `
+                <tr>
+
+                    <td
+                        colspan="6"
+                        class="manuscript-search-empty"
+                    >
+
+                        <div class="manuscript-search-empty-content">
+
+                            <strong>
+                                No author found
+                            </strong>
+
+                            <span>
+                                No research group contains an author matching
+                                "${escapeHtml(searchQuery)}".
+                            </span>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+            `;
+
+          return;
+        }
+
+        /*
+         * Render normal table rows.
+         *
+         * No separate Year / Block rows.
+         */
+
+        sortedData.forEach((row) => {
+          tbody.appendChild(createManuscriptRow(row));
+        });
+      }
+
+      /* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+      function escapeHtml(value) {
+        return String(value || "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      /* =========================================================
+   SEARCH BY AUTHOR
+========================================================= */
+
+      const authorSearchInput = document.getElementById("authorSearchInput");
+
+      const clearAuthorSearchButton =
+        document.getElementById("clearAuthorSearch");
+
+      function filterManuscriptsByAuthor() {
+        const searchQuery = authorSearchInput.value.trim().toLowerCase();
+
+        /*
+         * Toggle clear button.
+         */
+
+        clearAuthorSearchButton.classList.toggle(
+          "show",
+          searchQuery.length > 0,
+        );
+
+        /*
+         * Empty search =
+         * show complete default list.
+         */
+
+        if (!searchQuery) {
+          renderManuscriptList(allManuscripts);
+
+          return;
+        }
+
+        /*
+         * Search only the authors/members.
+         */
+
+        const filtered = allManuscripts.filter((row) => {
+          const members = String(row.members || "").toLowerCase();
+
+          return members.includes(searchQuery);
+        });
+
+        renderManuscriptList(filtered, authorSearchInput.value.trim());
+      }
+
+      authorSearchInput.addEventListener("input", filterManuscriptsByAuthor);
+
+      clearAuthorSearchButton.addEventListener("click", function () {
+        authorSearchInput.value = "";
+
+        clearAuthorSearchButton.classList.remove("show");
+
+        renderManuscriptList(allManuscripts);
+
+        authorSearchInput.focus();
+      });
+
+      authorSearchInput.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          authorSearchInput.value = "";
+
+          clearAuthorSearchButton.classList.remove("show");
+
+          renderManuscriptList(allManuscripts);
+        }
+      });
+      /* =========================================================
+           CREATE GROUP ROW
+        ========================================================= */
+
+      function createManuscriptRow(row) {
+        const tr = document.createElement("tr");
+        /* =============================================
+               TITLE
+            ============================================= */
+
+        const titleCell = document.createElement("td");
+
+        const titleText = document.createElement("div");
+
+        titleText.className = "manuscript-title-text";
+
+        titleText.textContent = row.title || "Untitled Research";
+
+        titleCell.appendChild(titleText);
+
+        /* =============================================
+               AUTHORS
+            ============================================= */
+
+        const authorsCell = document.createElement("td");
+
+        const authorList = document.createElement("div");
+
+        authorList.className = "manuscript-author-list";
+
+        const authors = String(row.members || "")
+          .split(",")
+          .map((name) => name.trim())
+          .filter(Boolean);
+
+        if (authors.length === 0) {
+          const author = document.createElement("span");
+
+          author.className = "manuscript-author-name";
+
+          author.textContent = "No Members";
+
+          authorList.appendChild(author);
+        } else {
+          authors.forEach((authorName) => {
+            const author = document.createElement("span");
+
+            author.className = "manuscript-author-name";
+
+            author.textContent = authorName;
+
+            authorList.appendChild(author);
+          });
+        }
+
+        authorsCell.appendChild(authorList);
+
+        /* =============================================
+               ADVISER
+            ============================================= */
+
+        const adviserCell = document.createElement("td");
+
+        adviserCell.className = "manuscript-adviser";
+
+        adviserCell.textContent = row.adviser || "No Adviser";
+
+        /* =============================================
+               YEAR
+            ============================================= */
+
+        const yearCell = document.createElement("td");
+
+        const yearValue = document.createElement("span");
+
+        yearValue.className = "manuscript-small-value";
+
+        yearValue.textContent = row.year_level || "—";
+
+        yearCell.appendChild(yearValue);
+
+        /* =============================================
+               BLOCK
+            ============================================= */
+
+        const blockCell = document.createElement("td");
+
+        const blockValue = document.createElement("span");
+
+        blockValue.className = "manuscript-small-value";
+
+        blockValue.textContent = row.block || "—";
+
+        blockCell.appendChild(blockValue);
+
+        /* =============================================
+               ACTIONS
+            ============================================= */
+
+        const actionsCell = document.createElement("td");
+
+        actionsCell.className = "action-btn-cell";
+
+        const actionGroup = document.createElement("div");
+
+        actionGroup.className = "table-action-group";
+
+        const selectLink = document.createElement("a");
+
+        selectLink.className = "btn-table-action";
+
+        selectLink.textContent = "Select";
+
+        selectLink.href = `chairpersonmanuscriptmain.html?groupId=${encodeURIComponent(
+          row.group_id,
+        )}`;
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+
+        deleteButton.className = "btn-table-danger";
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", function () {
+          openDeleteModal(row.group_id);
+        });
+
+        actionGroup.appendChild(selectLink);
+
+        actionGroup.appendChild(deleteButton);
+
+        actionsCell.appendChild(actionGroup);
+
+        /* =============================================
+               APPEND
+            ============================================= */
+
+        tr.appendChild(titleCell);
+
+        tr.appendChild(authorsCell);
+
+        tr.appendChild(adviserCell);
+
+        tr.appendChild(yearCell);
+
+        tr.appendChild(blockCell);
+
+        tr.appendChild(actionsCell);
+
+        return tr;
+      }
+
+      /* =========================================================
+           DELETE MODAL
+        ========================================================= */
+
+      const deleteModalOverlay = document.getElementById("deleteModalOverlay");
+
+      const confirmDeleteButton = document.getElementById("confirmDelete");
+
+      const cancelDeleteButton = document.getElementById("cancelDelete");
+
+      function openDeleteModal(groupId) {
+        manuscriptToDelete = groupId;
+
+        deleteModalOverlay.classList.remove("hidden");
+      }
+
+      function closeDeleteModal() {
+        manuscriptToDelete = null;
+
+        deleteModalOverlay.classList.add("hidden");
+      }
+
+      cancelDeleteButton.addEventListener("click", closeDeleteModal);
+
+      deleteModalOverlay.addEventListener("click", function (event) {
+        if (event.target === deleteModalOverlay) {
+          closeDeleteModal();
+        }
+      });
+
+      /* =========================================================
+           DELETE GROUP
+        ========================================================= */
+
+      confirmDeleteButton.addEventListener("click", async function () {
+        if (!manuscriptToDelete) {
+          return;
+        }
+
+        const groupId = manuscriptToDelete;
+
+        confirmDeleteButton.disabled = true;
+
+        confirmDeleteButton.textContent = "Deleting...";
+
+        try {
+          const response = await fetch(
+            `/chairperson/delete-manuscript/${encodeURIComponent(groupId)}`,
+            {
+              method: "DELETE",
+            },
+          );
+
+          const data = await response.json();
+
+          if (data.success) {
+            closeDeleteModal();
+
+            showPopup(
+              data.message || "Research group deleted successfully.",
+              "success",
+            );
+
+            /*
+             * Reload table only.
+             * No full page refresh needed.
+             */
+
+            await loadManuscripts();
+
+            return;
+          }
+
+          showPopup(
+            data.message || "Unable to delete the research group.",
+            "error",
+          );
+        } catch (error) {
+          console.error("DELETE GROUP ERROR:", error);
+
+          showPopup("Unable to connect to the server.", "error");
+        } finally {
+          confirmDeleteButton.disabled = false;
+
+          confirmDeleteButton.textContent = "Delete";
+        }
+      });
+
+      /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+      const logoutModalOverlay = document.getElementById("logoutModalOverlay");
+
+      document
+        .getElementById("openLogoutModal")
+        .addEventListener("click", function (event) {
+          event.preventDefault();
+
+          logoutModalOverlay.classList.remove("hidden");
+        });
+
+      document
+        .getElementById("cancelLogout")
+        .addEventListener("click", function () {
+          logoutModalOverlay.classList.add("hidden");
+        });
+
+      document
+        .getElementById("confirmLogout")
+        .addEventListener("click", function () {
+          window.location.href = "/logout";
+        });
+
+      logoutModalOverlay.addEventListener("click", function (event) {
+        if (event.target === logoutModalOverlay) {
+          logoutModalOverlay.classList.add("hidden");
+        }
+      });
+
+      /* =========================================================
+           INITIALIZE PAGE
+        ========================================================= */
+
+      async function initializePage() {
+        try {
+          /*
+           * First identify the logged-in
+           * Chairperson.
+           */
+
+          await loadChairpersonProfile();
+
+          /*
+           * Then validate ?dept=
+           * against their permission.
+           */
+
+          if (!resolveDepartment()) {
+            return;
+          }
+
+          /*
+           * Department is valid.
+           */
+
+          updateDepartmentHeading();
+
+          /*
+           * Finally load its research groups.
+           */
+
+          await loadManuscripts();
+        } catch (error) {
+          console.error("MANUSCRIPT VIEW INITIALIZATION ERROR:", error);
+
+          showPopup("Unable to load manuscript information.", "error");
+        }
+      }
+
+      initializePage();
+    </script>
+  </body>
+</html>

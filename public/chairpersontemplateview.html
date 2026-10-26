@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/" />
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TheSync - Chairperson Department Templates</title>
+
+    <link rel="stylesheet" href="chairperson.css" />
+  </head>
+
+  <body class="chairperson-page">
+    <div class="app-container">
+      <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+      <aside id="chairpersonSidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <img src="logo.png" alt="TheSync Logo" class="brand-logo" />
+
+          <div class="sidebar-brand-text">
+            <span class="brand-text"> TheSync </span>
+
+            <span class="brand-system-label"> Research Defense System </span>
+          </div>
+
+          <button
+            type="button"
+            id="closeSidebarBtn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation"
+          >
+            ×
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Workspace</div>
+
+          <a href="chairpersondb.html" class="nav-item">
+            <img src="home.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Dashboard </span>
+          </a>
+
+          <a href="chairpersonmanuscript.html" class="nav-item">
+            <img src="group.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Research Groups </span>
+          </a>
+
+          <a href="chairpersontemplate.html" class="nav-item active">
+            <img src="template.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Template </span>
+          </a>
+
+          <a href="chairpersonarchive.html" class="nav-item">
+            <img src="archive.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Repository </span>
+          </a>
+
+          <a href="chairpersonannouncement.html" class="nav-item">
+            <img src="announcement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Announcements </span>
+          </a>
+
+          <div class="sidebar-section-label management-label">Management</div>
+
+          <a href="usermanagement.html" class="nav-item">
+            <img src="usermanagement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> User Management </span>
+          </a>
+
+          <a href="chairpersonapproval.html" class="nav-item">
+            <img src="panelistapproval.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Panelist Approval </span>
+          </a>
+
+          <a href="chairpersonprofile.html" class="nav-item">
+            <img src="settings.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Profile </span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#" id="openLogoutModal" class="nav-item">
+            <img src="logout.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Logout </span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- =====================================================
+             MOBILE SIDEBAR BACKDROP
+        ====================================================== -->
+
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+      <main class="main-content">
+        <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+        <header class="top-header">
+          <div class="top-header-left">
+            <button
+              type="button"
+              id="openSidebarBtn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation"
+            >
+              ☰
+            </button>
+
+            <div class="header-page-info">
+              <strong> Department Templates </strong>
+
+              <span> Template Library </span>
+            </div>
+          </div>
+
+          <div class="user-profile-pill">
+            <div class="user-info">
+              <span id="chairpersonName" class="user-name"> Chairperson </span>
+
+              <span id="chairpersonRole" class="user-role"> Chairperson </span>
+            </div>
+
+            <img
+              id="profileAvatar"
+              src="/user-avatar.png"
+              alt="User Profile"
+              class="profile-avatar"
+            />
+          </div>
+        </header>
+
+        <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+        <div class="content-wrapper">
+          <!-- ===============================================
+                     BACK
+                ================================================ -->
+
+          <div class="template-view-toolbar">
+            <button
+              type="button"
+              id="backToTemplateLibraryBtn"
+              class="template-view-back-button"
+            >
+              ← Back to Template Library
+            </button>
+          </div>
+
+          <!-- ===============================================
+                     PAGE HEADING
+                ================================================ -->
+
+          <div class="template-view-heading">
+            <div class="template-view-heading-main">
+              <span
+                id="departmentCodeBadge"
+                class="template-view-department-code"
+              >
+                —
+              </span>
+
+              <h1 id="departmentTitle" class="page-title">
+                Loading department...
+              </h1>
+
+              <p class="page-description">
+                View, edit, delete, and upload research templates for this
+                department.
+              </p>
+            </div>
+
+            <a id="uploadBtn" class="template-upload-button" href="#">
+              + Upload Template
+            </a>
+          </div>
+
+          <!-- ===============================================
+                     TEMPLATE LIST
+                ================================================ -->
+
+          <section class="template-list-card">
+            <div class="template-list-header">
+              <div class="template-list-heading">
+                <h2>Uploaded Templates</h2>
+
+                <p>Research files currently available for this department.</p>
+              </div>
+
+              <span id="templateCountBadge" class="status-badge status-neutral">
+                Loading
+              </span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="template-list-table">
+                <thead>
+                  <tr>
+                    <th>Template</th>
+
+                    <th>Uploaded By</th>
+
+                    <th>Date</th>
+
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="templateBody">
+                  <tr>
+                    <td colspan="4" class="template-list-state">
+                      Loading templates...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- =========================================================
+         DELETE TEMPLATE MODAL
+    ========================================================== -->
+
+    <div id="deleteModalOverlay" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-icon">!</div>
+
+        <h2 class="modal-message">Delete this template?</h2>
+
+        <p class="modal-description">
+          This template will be permanently removed from the department template
+          library.
+        </p>
+
+        <div id="deleteTemplateName" class="template-delete-file-name">
+          Selected template
+        </div>
+
+        <div class="modal-action-row">
+          <button id="cancelDelete" type="button" class="btn-modal-action">
+            Cancel
+          </button>
+
+          <button
+            id="confirmDelete"
+            type="button"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div id="logoutModalOverlay" class="modal-overlay hidden">
+      <div class="logout-modal-card">
+        <div class="logout-modal-icon">↗</div>
+
+        <h2 class="modal-message">Log out of TheSync?</h2>
+
+        <p class="logout-modal-description">
+          You will need to sign in again to access your Chairperson workspace.
+        </p>
+
+        <div class="modal-action-row">
+          <button id="cancelLogout" type="button" class="btn-modal-action">
+            Cancel
+          </button>
+
+          <button
+            id="confirmLogout"
+            type="button"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div id="popupNotif" class="popup-notif" aria-live="polite"></div>
+
+    <script>
+      /* =========================================================
+           URL / DEPARTMENT
+        ========================================================= */
+
+      const params = new URLSearchParams(window.location.search);
+
+      const department = params.get("dept");
+
+      const departmentNames = {
+        SABM: "School of Accountancy and Business Management",
+
+        SIT: "School of Information Technology",
+
+        SPHS: "School of Psychology and Human Services",
+
+        STE: "School of Teacher Education",
+
+        STHM: "School of Tourism and Hospitality Management",
+      };
+
+      const validDepartments = new Set(["SABM", "SIT", "SPHS", "STE", "STHM"]);
+
+      let templateIdToDelete = null;
+
+      let templateNameToDelete = "";
+
+      let templateRefreshInterval = null;
+
+      let templateRequestRunning = false;
+
+      let notificationTimeout = null;
+
+      /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+      const templateBody = document.getElementById("templateBody");
+
+      const templateCountBadge = document.getElementById("templateCountBadge");
+
+      const departmentTitle = document.getElementById("departmentTitle");
+
+      const departmentCodeBadge = document.getElementById(
+        "departmentCodeBadge",
+      );
+
+      const uploadBtn = document.getElementById("uploadBtn");
+
+      /* =========================================================
+           POPUP NOTIFICATION
+        ========================================================= */
+
+      function showNotification(message, type = "info") {
+        const popup = document.getElementById("popupNotif");
+
+        clearTimeout(notificationTimeout);
+
+        popup.textContent = message;
+
+        popup.className = "popup-notif";
+
+        if (type === "success") {
+          popup.classList.add("popup-success");
+        } else if (type === "error") {
+          popup.classList.add("popup-error");
+        } else {
+          popup.classList.add("popup-info");
+        }
+
+        popup.style.display = "block";
+
+        notificationTimeout = setTimeout(function () {
+          popup.style.display = "none";
+        }, 3000);
+      }
+
+      /* =========================================================
+           MOBILE SIDEBAR
+        ========================================================= */
+
+      const sidebar = document.getElementById("chairpersonSidebar");
+
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+      function openSidebar() {
+        sidebar.classList.add("sidebar-open");
+
+        sidebarBackdrop.classList.add("show");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("sidebar-open");
+
+        sidebarBackdrop.classList.remove("show");
+      }
+
+      document
+        .getElementById("openSidebarBtn")
+        .addEventListener("click", openSidebar);
+
+      document
+        .getElementById("closeSidebarBtn")
+        .addEventListener("click", closeSidebar);
+
+      sidebarBackdrop.addEventListener("click", closeSidebar);
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeSidebar();
+        }
+      });
+
+      /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+      window.addEventListener("pageshow", function () {
+        fetch("/chairperson/profile-data", {
+          method: "GET",
+
+          credentials: "include",
+
+          cache: "no-store",
+        })
+          .then((response) => {
+            if (response.status === 401 || response.status === 403) {
+              window.location.replace("/login.html");
+
+              return null;
+            }
+
+            if (!response.ok) {
+              throw new Error("Session check failed.");
+            }
+
+            return response.json();
+          })
+          .catch((error) => {
+            console.error("SESSION CHECK ERROR:", error);
+
+            window.location.replace("/login.html");
+          });
+      });
+
+      /* =========================================================
+           LOAD PROFILE
+        ========================================================= */
+
+      async function loadProfile() {
+        const response = await fetch("/chairperson/profile-data", {
+          credentials: "include",
+
+          cache: "no-store",
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          window.location.replace("/login.html");
+
+          throw new Error("Unauthorized.");
+        }
+
+        if (!response.ok) {
+          throw new Error("Failed to load Chairperson profile.");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("chairpersonName").textContent =
+          `${data.first_name || ""} ${data.last_name || ""}`.trim() ||
+          "Chairperson";
+
+        document.getElementById("chairpersonRole").textContent = `${
+          data.department || ""
+        } • ${data.role || "Chairperson"}`;
+
+        document.getElementById("profileAvatar").src = data.profile_pic
+          ? `/uploads/${data.profile_pic}`
+          : "/user-avatar.png";
+      }
+
+      /* =========================================================
+           FORMAT DATE
+        ========================================================= */
+
+      function formatTemplateDate(value) {
+        if (!value) {
+          return "—";
+        }
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+          return "—";
+        }
+
+        return date.toLocaleDateString("en-PH", {
+          year: "numeric",
+
+          month: "short",
+
+          day: "numeric",
+        });
+      }
+
+      /* =========================================================
+           CREATE TEMPLATE ROW
+        ========================================================= */
+
+      function createTemplateRow(item) {
+        const row = document.createElement("tr");
+
+        /* =====================================
+               TITLE
+            ====================================== */
+
+        const titleCell = document.createElement("td");
+
+        const title = document.createElement("span");
+
+        title.className = "template-file-title";
+
+        title.textContent = item.title || "Untitled Template";
+
+        title.title = item.title || "";
+
+        titleCell.appendChild(title);
+
+        /* =====================================
+               AUTHOR
+            ====================================== */
+
+        const authorCell = document.createElement("td");
+
+        const authorWrapper = document.createElement("div");
+
+        authorWrapper.className = "template-author";
+
+        const avatar = document.createElement("img");
+
+        avatar.className = "template-author-avatar";
+
+        avatar.alt = "Template author";
+
+        avatar.src = item.author_pic
+          ? `/uploads/${item.author_pic}`
+          : "/user-avatar.png";
+
+        avatar.onerror = function () {
+          this.onerror = null;
+
+          this.src = "/user-avatar.png";
+        };
+
+        const authorDetails = document.createElement("div");
+
+        authorDetails.className = "template-author-details";
+
+        const authorName = document.createElement("span");
+
+        authorName.className = "template-author-name";
+
+        authorName.textContent = item.author || "Unknown";
+
+        const authorCaption = document.createElement("span");
+
+        authorCaption.className = "template-author-caption";
+
+        authorCaption.textContent = "Uploaded by";
+
+        authorDetails.appendChild(authorName);
+
+        authorDetails.appendChild(authorCaption);
+
+        authorWrapper.appendChild(avatar);
+
+        authorWrapper.appendChild(authorDetails);
+
+        authorCell.appendChild(authorWrapper);
+
+        /* =====================================
+               DATE
+            ====================================== */
+
+        const dateCell = document.createElement("td");
+
+        dateCell.className = "template-upload-date";
+
+        dateCell.textContent = formatTemplateDate(item.template_date);
+
+        /* =====================================
+               ACTIONS
+            ====================================== */
+
+        const actionsCell = document.createElement("td");
+
+        actionsCell.className = "action-btn-cell";
+
+        const actions = document.createElement("div");
+
+        actions.className = "template-row-actions";
+
+      /* VIEW */
+
+const viewButton = document.createElement("a");
+
+viewButton.className = "template-row-button";
+viewButton.textContent = "View";
+
+if (item.file_name) {
+  viewButton.href = `/uploads/template/${encodeURIComponent(
+    item.file_name,
+  )}`;
+
+  // Open template in a new tab
+  viewButton.target = "_blank";
+  viewButton.rel = "noopener noreferrer";
+} else {
+  viewButton.href = "#";
+
+  viewButton.addEventListener("click", function (event) {
+    event.preventDefault();
+
+    showNotification("This template has no file.", "error");
+  });
+}
+
+        /* EDIT */
+
+        const editButton = document.createElement("a");
+
+        editButton.className = "template-row-button";
+
+        editButton.textContent = "Edit";
+
+        editButton.href = `chairpersontemplateedit.html?id=${encodeURIComponent(
+          item.template_id,
+        )}`;
+
+        /* DELETE */
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+
+        deleteButton.className = "template-row-button template-row-delete";
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", function () {
+          openDeleteModal(
+            item.template_id,
+            item.title || item.file_name || "Selected template",
+          );
+        });
+
+        actions.appendChild(viewButton);
+
+        actions.appendChild(editButton);
+
+        actions.appendChild(deleteButton);
+
+        actionsCell.appendChild(actions);
+
+        row.appendChild(titleCell);
+
+        row.appendChild(authorCell);
+
+        row.appendChild(dateCell);
+
+        row.appendChild(actionsCell);
+
+        return row;
+      }
+
+      /* =========================================================
+           LOAD TEMPLATES
+        ========================================================= */
+
+      async function loadTemplates() {
+        if (templateRequestRunning || !validDepartments.has(department)) {
+          return;
+        }
+
+        templateRequestRunning = true;
+
+        try {
+          const response = await fetch(
+            `/template/list/${encodeURIComponent(department)}`,
+            {
+              credentials: "include",
+
+              cache: "no-store",
+            },
+          );
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.message || "Failed to load templates.");
+          }
+
+          const templates = Array.isArray(data) ? data : [];
+
+          templateCountBadge.textContent = `${templates.length} ${
+            templates.length === 1 ? "Template" : "Templates"
+          }`;
+
+          templateCountBadge.className = "status-badge status-neutral";
+
+          templateBody.innerHTML = "";
+
+          if (templates.length === 0) {
+            templateBody.innerHTML = `
+                            <tr>
+
+                                <td
+                                    colspan="4"
+                                    class="template-list-state"
+                                >
+                                    No templates have been posted for this department.
+                                </td>
+
+                            </tr>
+                        `;
+
+            return;
+          }
+
+          templates.forEach((item) => {
+            templateBody.appendChild(createTemplateRow(item));
+          });
+        } catch (error) {
+          console.error("TEMPLATE LOAD ERROR:", error);
+
+          templateCountBadge.textContent = "Unavailable";
+
+          templateCountBadge.className = "status-badge status-danger";
+
+          templateBody.innerHTML = `
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="template-list-state"
+                            >
+                                Unable to load templates.
+                            </td>
+
+                        </tr>
+                    `;
+        } finally {
+          templateRequestRunning = false;
+        }
+      }
+
+      /* =========================================================
+           DELETE MODAL
+        ========================================================= */
+
+      const deleteModalOverlay = document.getElementById("deleteModalOverlay");
+
+      const deleteTemplateName = document.getElementById("deleteTemplateName");
+
+      const confirmDeleteBtn = document.getElementById("confirmDelete");
+
+      const cancelDeleteBtn = document.getElementById("cancelDelete");
+
+      function openDeleteModal(templateId, templateName) {
+        templateIdToDelete = templateId;
+
+        templateNameToDelete = templateName || "Selected template";
+
+        deleteTemplateName.textContent = templateNameToDelete;
+
+        deleteModalOverlay.classList.remove("hidden");
+      }
+
+      function closeDeleteModal() {
+        templateIdToDelete = null;
+
+        templateNameToDelete = "";
+
+        deleteTemplateName.textContent = "";
+
+        deleteModalOverlay.classList.add("hidden");
+      }
+
+      cancelDeleteBtn.addEventListener("click", closeDeleteModal);
+
+      deleteModalOverlay.addEventListener("click", function (event) {
+        if (event.target === deleteModalOverlay) {
+          closeDeleteModal();
+        }
+      });
+
+      confirmDeleteBtn.addEventListener("click", async function () {
+        if (!templateIdToDelete) {
+          return;
+        }
+
+        const templateId = templateIdToDelete;
+
+        confirmDeleteBtn.disabled = true;
+
+        confirmDeleteBtn.textContent = "Deleting...";
+
+        try {
+          const response = await fetch(
+            `/template/delete/${encodeURIComponent(templateId)}`,
+            {
+              method: "DELETE",
+
+              credentials: "include",
+            },
+          );
+
+          const data = await response.json();
+
+          if (!response.ok || !data.success) {
+            throw new Error(data.message || "Delete failed.");
+          }
+
+          closeDeleteModal();
+
+          showNotification("Template successfully deleted.", "success");
+
+          await loadTemplates();
+        } catch (error) {
+          console.error("DELETE TEMPLATE ERROR:", error);
+
+          showNotification(
+            error.message || "Unable to delete template.",
+            "error",
+          );
+        } finally {
+          confirmDeleteBtn.disabled = false;
+
+          confirmDeleteBtn.textContent = "Delete";
+        }
+      });
+
+      /* =========================================================
+           BACK TO TEMPLATE LIBRARY
+        ========================================================= */
+
+      document
+        .getElementById("backToTemplateLibraryBtn")
+        .addEventListener("click", function () {
+          window.location.href = "chairpersontemplate.html";
+        });
+
+      /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+      const logoutModal = document.getElementById("logoutModalOverlay");
+
+      document
+        .getElementById("openLogoutModal")
+        .addEventListener("click", function (event) {
+          event.preventDefault();
+
+          logoutModal.classList.remove("hidden");
+        });
+
+      document
+        .getElementById("cancelLogout")
+        .addEventListener("click", function () {
+          logoutModal.classList.add("hidden");
+        });
+
+      document
+        .getElementById("confirmLogout")
+        .addEventListener("click", function () {
+          window.location.href = "/logout";
+        });
+
+      logoutModal.addEventListener("click", function (event) {
+        if (event.target === logoutModal) {
+          logoutModal.classList.add("hidden");
+        }
+      });
+
+      /* =========================================================
+           INVALID DEPARTMENT
+        ========================================================= */
+
+      function showInvalidDepartment() {
+        departmentCodeBadge.textContent = "INVALID";
+
+        departmentTitle.textContent = "Department not found";
+
+        uploadBtn.classList.add("disabled");
+
+        uploadBtn.removeAttribute("href");
+
+        templateCountBadge.textContent = "Unavailable";
+
+        templateCountBadge.className = "status-badge status-danger";
+
+        templateBody.innerHTML = `
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            class="template-list-state"
+                        >
+                            Select a valid department from the Template Library.
+                        </td>
+
+                    </tr>
+                `;
+      }
+
+      /* =========================================================
+           INITIALIZE
+        ========================================================= */
+
+      async function initializePage() {
+        try {
+          await loadProfile();
+
+          if (!validDepartments.has(department)) {
+            showInvalidDepartment();
+
+            showNotification("Invalid department selected.", "error");
+
+            return;
+          }
+
+          departmentCodeBadge.textContent = department;
+
+          departmentTitle.textContent =
+            departmentNames[department] || department;
+
+          uploadBtn.href = `chairpersontemplateupload.html?dept=${encodeURIComponent(
+            department,
+          )}`;
+
+          await loadTemplates();
+
+          templateRefreshInterval = setInterval(loadTemplates, 3000);
+        } catch (error) {
+          console.error("TEMPLATE VIEW PAGE ERROR:", error);
+
+          showNotification("Unable to load the template page.", "error");
+        }
+      }
+
+      /* =========================================================
+           CLEANUP
+        ========================================================= */
+
+      window.addEventListener("beforeunload", function () {
+        if (templateRefreshInterval) {
+          clearInterval(templateRefreshInterval);
+        }
+      });
+
+      initializePage();
+    </script>
+  </body>
+</html>

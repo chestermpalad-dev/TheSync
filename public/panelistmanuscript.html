@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+<title>
+    TheSync - Panelist Research Groups
+</title>
+
+    <link
+        rel="stylesheet"
+        href="panelist.css"
+    >
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside
+            class="sidebar"
+            id="sidebar"
+        >
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                    class="brand-logo"
+                >
+
+                <div class="sidebar-brand-text">
+
+                    <span class="brand-text">
+                        TheSync
+                    </span>
+
+                    <span class="brand-system-label">
+                        Panelist Portal
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="sidebar-close-btn"
+                    id="sidebarCloseBtn"
+                    aria-label="Close navigation"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <!-- =============================================
+                     WORKSPACE
+                ============================================== -->
+
+                <div class="sidebar-section-label">
+                    Workspace
+                </div>
+
+
+                <a
+                    href="panelistdb.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="home.png"
+                        alt="Dashboard"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistmanuscript.html"
+                    class="nav-item active"
+                >
+
+                    <img
+                        src="group.png"
+                        alt="Manuscript"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Research Groups
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelisttemplate.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="template.png"
+                        alt="Template"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Template
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistarchive.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="archive.png"
+                        alt="Archive"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Repository
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="panelistannouncement.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="announcement.png"
+                        alt="Announcements"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Announcements
+                    </span>
+
+                </a>
+
+
+                <!-- =============================================
+                     ACCOUNT
+                ============================================== -->
+
+                <div class="sidebar-section-label account-label">
+                    Account
+                </div>
+
+
+                <a
+                    href="panelistprofile.html"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="settings.png"
+                        alt="Profile"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Profile
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="#"
+                    id="openLogoutModal"
+                    class="nav-item"
+                >
+
+                    <img
+                        src="logout.png"
+                        alt="Logout"
+                        class="nav-icon"
+                    >
+
+                    <span class="nav-label">
+                        Logout
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MOBILE SIDEBAR BACKDROP
+        ====================================================== -->
+
+        <div
+            class="sidebar-backdrop"
+            id="sidebarBackdrop"
+        ></div>
+
+
+        <!-- =====================================================
+             MAIN CONTENT
+        ====================================================== -->
+
+        <main class="main-content">
+
+            <!-- =================================================
+                 TOP HEADER
+            ================================================== -->
+
+            <header class="top-header">
+
+                <div class="top-header-left">
+
+                    <button
+                        type="button"
+                        class="mobile-menu-btn"
+                        id="mobileMenuBtn"
+                        aria-label="Open navigation"
+                    >
+                        ☰
+                    </button>
+
+
+<div class="header-page-info">
+
+    <strong>
+        Research Groups
+    </strong>
+
+    <span>
+        Research Group Workspace
+    </span>
+
+</div>
+
+                </div>
+
+
+                <div class="user-profile-pill">
+
+                    <div class="user-info">
+
+                        <span
+                            id="user_name"
+                            class="user-name"
+                        >
+                            Panelist Name
+                        </span>
+
+                        <span
+                            id="user_role"
+                            class="user-role"
+                        >
+                            Panelist
+                        </span>
+
+                    </div>
+
+
+                    <img
+                        id="header_avatar"
+                        class="profile-avatar"
+                        src="/defaultavatar.png"
+                        alt="Profile"
+                    >
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <div class="content-wrapper">
+
+                <!-- =============================================
+                     PAGE HEADING
+                ============================================== -->
+
+                <section class="manuscript-page-heading">
+
+                    <div class="manuscript-page-heading-main">
+
+ <span class="page-heading-label">
+    Research Groups
+</span>
+
+<h1 class="page-title">
+    Research Group Workspace
+</h1>
+
+                        <p class="page-description">
+                            Review research groups from your
+                            department and open a group's manuscript
+                            workspace for defense documentation and
+                            evaluation.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================================
+                     DEPARTMENT MANUSCRIPTS
+                ============================================== -->
+
+                <section class="manuscript-department-card">
+
+                    <div class="manuscript-department-header manuscript-list-header">
+
+    <div class="manuscript-department-info">
+
+        <span
+            class="manuscript-department-code"
+            id="departmentCode"
+        >
+            —
+        </span>
+
+
+        <div class="manuscript-department-text">
+
+            <h2 id="departmentTitle">
+                Loading department...
+            </h2>
+
+            <p>
+                Research groups currently
+                available under your department.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="manuscript-header-actions">
+
+        <div class="manuscript-author-search-box">
+
+            <span class="manuscript-search-icon">
+                ⌕
+            </span>
+
+            <input
+                type="search"
+                id="authorSearchInput"
+                class="manuscript-author-search-input"
+                placeholder="Search researchers..."
+                autocomplete="off"
+                aria-label="Search research groups by author name"
+            >
+
+            <button
+                type="button"
+                id="clearAuthorSearch"
+                class="manuscript-search-clear"
+                aria-label="Clear author search"
+                title="Clear search"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <span
+            class="manuscript-group-count"
+            id="manuscriptGroupCount"
+        >
+            0 Groups
+        </span>
+
+    </div>
+
+</div>
+
+
+                    <div class="manuscript-table-scroll">
+
+                        <table class="manuscript-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Title
+                                    </th>
+
+                                    <th>
+                                        Researchers
+                                    </th>
+
+                                    <th>
+                                        Adviser
+                                    </th>
+
+                                    <th>
+                                        Year Level
+                                    </th>
+
+                                    <th>
+                                        Block
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="manuscriptTableBody">
+
+                                <tr>
+
+                                    <td
+                                        colspan="6"
+                                        class="manuscript-table-state"
+                                    >
+                                        Loading research groups...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================== -->
+
+    <div
+        id="logoutModalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div class="logout-modal-card">
+
+            <div class="modal-icon">
+                !
+            </div>
+
+            <h2 class="modal-message">
+                Logout from TheSync?
+            </h2>
+
+            <p class="modal-description">
+                Your current session will be closed and you
+                will need to sign in again to continue.
+            </p>
+
+
+            <div class="modal-action-row">
+
+                <button
+                    type="button"
+                    id="cancelLogout"
+                    class="btn-modal-action"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    id="confirmLogout"
+                    class="
+                        btn-modal-action
+                        btn-modal-danger
+                    "
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* =====================================================
+           DEPARTMENT NAMES
+        ===================================================== */
+
+        const departmentNames = {
+
+            SABM:
+                "School of Accountancy and Business Management",
+
+            SIT:
+                "School of Information Technology",
+
+            SPHS:
+                "School of Psychology and Human Services",
+
+            STE:
+                "School of Teacher Education",
+
+            STHM:
+                "School of Tourism and Hospitality Management"
+
+        };
+
+let allPanelistManuscripts =
+    [];
+        /* =====================================================
+           ESCAPE HTML
+        ===================================================== */
+
+        function escapeHtml(
+            value
+        ) {
+
+            return String(
+                value ?? ""
+            )
+                .replace(
+                    /&/g,
+                    "&amp;"
+                )
+                .replace(
+                    /</g,
+                    "&lt;"
+                )
+                .replace(
+                    />/g,
+                    "&gt;"
+                )
+                .replace(
+                    /"/g,
+                    "&quot;"
+                )
+                .replace(
+                    /'/g,
+                    "&#039;"
+                );
+
+        }
+/* =====================================================
+   YEAR LEVEL SORT VALUE
+===================================================== */
+
+function getYearSortValue(
+    yearLevel
+) {
+
+    const value =
+        String(
+            yearLevel ||
+            ""
+        )
+            .trim()
+            .toLowerCase();
+
+
+    if (
+        value.includes("1st") ||
+        value.includes("first") ||
+        value === "1" ||
+        value.includes("year 1")
+    ) {
+
+        return 1;
+
+    }
+
+
+    if (
+        value.includes("2nd") ||
+        value.includes("second") ||
+        value === "2" ||
+        value.includes("year 2")
+    ) {
+
+        return 2;
+
+    }
+
+
+    if (
+        value.includes("3rd") ||
+        value.includes("third") ||
+        value === "3" ||
+        value.includes("year 3")
+    ) {
+
+        return 3;
+
+    }
+
+
+    if (
+        value.includes("4th") ||
+        value.includes("fourth") ||
+        value === "4" ||
+        value.includes("year 4")
+    ) {
+
+        return 4;
+
+    }
+
+
+    if (
+        value.includes("5th") ||
+        value.includes("fifth") ||
+        value === "5" ||
+        value.includes("year 5")
+    ) {
+
+        return 5;
+
+    }
+
+
+    return 999;
+
+}
+
+/* =====================================================
+   PANELIST GROUP BOOKMARK
+===================================================== */
+
+function isPanelistGroupBookmarked(
+    item
+) {
+
+    return (
+        item.is_bookmarked === true ||
+        Number(
+            item.is_bookmarked
+        ) === 1
+    );
+
+}
+
+
+/* =====================================================
+   UPDATE BOOKMARK ICON
+===================================================== */
+
+function updatePanelistGroupBookmarkButton(
+    button,
+    bookmarked
+) {
+
+    button.innerHTML = `
+        <svg
+            viewBox="0 0 24 24"
+            width="21"
+            height="21"
+            aria-hidden="true"
+        >
+            <path
+                d="
+                    M6 4
+                    C6 2.895 6.895 2 8 2
+                    H16
+                    C17.105 2 18 2.895 18 4
+                    V22
+                    L12 18.2
+                    L6 22
+                    Z
+                "
+                fill="${
+                    bookmarked
+                        ? "currentColor"
+                        : "none"
+                }"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+            />
+        </svg>
+    `;
+
+
+    button.classList.toggle(
+        "active",
+        bookmarked
+    );
+
+
+    button.title =
+        bookmarked
+            ? "Remove priority bookmark"
+            : "Prioritize this group";
+
+
+    button.setAttribute(
+        "aria-label",
+        bookmarked
+            ? "Remove priority bookmark"
+            : "Prioritize this research group"
+    );
+
+}
+
+
+/* =====================================================
+   TOGGLE PANELIST GROUP BOOKMARK
+===================================================== */
+
+async function togglePanelistGroupBookmark(
+    item,
+    button
+) {
+
+    if (
+        !item.group_id
+    ) {
+
+        alert(
+            "Unable to identify this research group."
+        );
+
+        return;
+
+    }
+
+
+    const currentlyBookmarked =
+        isPanelistGroupBookmarked(
+            item
+        );
+
+
+    button.disabled =
+        true;
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/panelist/group-bookmarks/${
+                    encodeURIComponent(
+                        item.group_id
+                    )
+                }`,
+                {
+                    method:
+                        currentlyBookmarked
+                            ? "DELETE"
+                            : "POST",
+
+                    credentials:
+                        "include",
+
+                    cache:
+                        "no-store"
+                }
+            );
+
+
+        const result =
+            await response
+                .json()
+                .catch(
+                    () => ({})
+                );
+
+
+        if (
+            response.status ===
+            401
+        ) {
+
+            window.location.replace(
+                "/login.html"
+            );
+
+            return;
+
+        }
+
+
+        if (
+            !response.ok
+        ) {
+
+            throw new Error(
+                result.message ||
+                "Failed to update bookmark."
+            );
+
+        }
+
+
+        /*
+         * Update this group's local bookmark state.
+         *
+         * We do not need to reload the whole page.
+         */
+        item.is_bookmarked =
+            result.bookmarked
+                ? 1
+                : 0;
+
+
+        /*
+         * Re-render the table.
+         *
+         * This also moves priority groups
+         * to the top.
+         */
+        filterPanelistManuscriptsByAuthor();
+
+    }
+
+    catch (
+        error
+    ) {
+
+        console.error(
+            "PANELIST GROUP BOOKMARK ERROR:",
+            error
+        );
+
+
+        alert(
+            error.message ||
+            "Failed to update bookmark."
+        );
+
+
+        button.disabled =
+            false;
+
+    }
+
+}
+/* =====================================================
+   SORT MANUSCRIPTS
+===================================================== */
+
+function sortPanelistManuscripts(
+    manuscripts
+) {
+
+    return [
+        ...manuscripts
+    ].sort(
+        (
+            a,
+            b
+        ) => {
+
+            // ==========================================
+            // BOOKMARKED GROUPS FIRST
+            // ==========================================
+
+            const bookmarkedA =
+                isPanelistGroupBookmarked(
+                    a
+                )
+                    ? 1
+                    : 0;
+
+
+            const bookmarkedB =
+                isPanelistGroupBookmarked(
+                    b
+                )
+                    ? 1
+                    : 0;
+
+
+            if (
+                bookmarkedA !==
+                bookmarkedB
+            ) {
+
+                return (
+                    bookmarkedB -
+                    bookmarkedA
+                );
+
+            }
+
+
+            // ==========================================
+            // YEAR LEVEL
+            // ==========================================
+
+            const yearA =
+                getYearSortValue(
+                    a.year_level
+                );
+
+
+            const yearB =
+                getYearSortValue(
+                    b.year_level
+                );
+
+
+            if (
+                yearA !==
+                yearB
+            ) {
+
+                return yearA - yearB;
+
+            }
+
+
+            if (
+                yearA ===
+                999
+            ) {
+
+                const yearCompare =
+                    String(
+                        a.year_level ||
+                        ""
+                    )
+                        .localeCompare(
+                            String(
+                                b.year_level ||
+                                ""
+                            ),
+                            undefined,
+                            {
+                                numeric: true,
+                                sensitivity: "base"
+                            }
+                        );
+
+
+                if (
+                    yearCompare !==
+                    0
+                ) {
+
+                    return yearCompare;
+
+                }
+
+            }
+
+
+            // ==========================================
+            // BLOCK
+            // ==========================================
+
+            const blockCompare =
+                String(
+                    a.block ||
+                    ""
+                )
+                    .localeCompare(
+                        String(
+                            b.block ||
+                            ""
+                        ),
+                        undefined,
+                        {
+                            numeric: true,
+                            sensitivity: "base"
+                        }
+                    );
+
+
+            if (
+                blockCompare !==
+                0
+            ) {
+
+                return blockCompare;
+
+            }
+
+
+            // ==========================================
+            // TITLE
+            // ==========================================
+
+            return String(
+                a.title ||
+                ""
+            )
+                .localeCompare(
+                    String(
+                        b.title ||
+                        ""
+                    ),
+                    undefined,
+                    {
+                        sensitivity: "base"
+                    }
+                );
+
+        }
+    );
+
+}
+
+        /* =====================================================
+           MOBILE SIDEBAR
+        ===================================================== */
+
+        const sidebar =
+            document.getElementById(
+                "sidebar"
+            );
+
+        const sidebarBackdrop =
+            document.getElementById(
+                "sidebarBackdrop"
+            );
+
+        const mobileMenuBtn =
+            document.getElementById(
+                "mobileMenuBtn"
+            );
+
+        const sidebarCloseBtn =
+            document.getElementById(
+                "sidebarCloseBtn"
+            );
+
+
+        function openSidebar() {
+
+            sidebar.classList.add(
+                "sidebar-open"
+            );
+
+            sidebarBackdrop.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function closeSidebar() {
+
+            sidebar.classList.remove(
+                "sidebar-open"
+            );
+
+            sidebarBackdrop.classList.remove(
+                "show"
+            );
+
+        }
+
+
+        mobileMenuBtn.addEventListener(
+            "click",
+            openSidebar
+        );
+
+
+        sidebarCloseBtn.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+        sidebarBackdrop.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                if (
+                    window.innerWidth > 900
+                ) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           LOAD PANELIST + SESSION CHECK
+        ===================================================== */
+
+        window.addEventListener(
+            "pageshow",
+            function () {
+
+                loadPanelistPage();
+
+            }
+        );
+
+
+        async function loadPanelistPage() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/panelist/profile-data",
+                        {
+                            method: "GET",
+                            credentials: "include",
+                            cache: "no-store"
+                        }
+                    );
+
+
+                if (
+                    response.status === 401 ||
+                    response.status === 403
+                ) {
+
+                    window.location.replace(
+                        "/login.html"
+                    );
+
+                    return;
+
+                }
+
+
+                if (
+                    !response.ok
+                ) {
+
+                    throw new Error(
+                        "Failed to load panelist profile."
+                    );
+
+                }
+
+
+                const data =
+                    await response.json();
+
+
+                const fullName =
+                    [
+                        data.first_name,
+                        data.last_name
+                    ]
+                        .filter(Boolean)
+                        .join(" ");
+
+
+                document.getElementById(
+                    "user_name"
+                ).textContent =
+                    fullName ||
+                    "Panelist";
+
+
+                document.getElementById(
+                    "user_role"
+                ).textContent =
+                    `${
+                        data.department || ""
+                    } • ${
+                        data.role || "Panelist"
+                    }`;
+
+
+                document.getElementById(
+                    "header_avatar"
+                ).src =
+                    data.profile_pic
+                        ? `/uploads/${data.profile_pic}`
+                        : "/user-avatar.png";
+
+
+                const department =
+                    (
+                        data.department ||
+                        ""
+                    )
+                        .toUpperCase();
+
+
+                document.getElementById(
+                    "departmentCode"
+                ).textContent =
+                    department ||
+                    "—";
+
+
+                document.getElementById(
+                    "departmentTitle"
+                ).textContent =
+                    departmentNames[
+                        department
+                    ] ||
+                    data.department ||
+                    "Department";
+
+
+                if (
+                    !department
+                ) {
+
+                    showNoDepartment();
+
+                    return;
+
+                }
+
+
+                await loadPanelistManuscripts(
+                    department
+                );
+
+            } catch (
+                error
+            ) {
+
+                console.error(
+                    "Panelist manuscript page error:",
+                    error
+                );
+
+
+                document.getElementById(
+                    "manuscriptTableBody"
+                ).innerHTML = `
+
+                    <tr>
+
+                        <td
+                            colspan="6"
+                            class="
+                                manuscript-table-state
+                                error
+                            "
+                        >
+                            Failed to load research groups.
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+
+        }
+
+/* =====================================================
+   CREATE MANUSCRIPT ROW
+===================================================== */
+
+function createPanelistManuscriptRow(
+    item
+) {
+
+    const row =
+        document.createElement(
+            "tr"
+        );
+
+
+    const members =
+        item.members
+            ? String(
+                item.members
+            )
+                .split(",")
+                .map(
+                    name =>
+                        name.trim()
+                )
+                .filter(Boolean)
+            : [];
+
+
+    const membersHtml =
+        members.length
+            ? members
+                .map(
+                    name => `
+                        <span
+                            class="manuscript-author-name"
+                        >
+                            ${
+                                escapeHtml(
+                                    name
+                                )
+                            }
+                        </span>
+                    `
+                )
+                .join("")
+            : `
+                <span
+                    class="manuscript-author-name"
+                >
+                    No Members
+                </span>
+            `;
+
+
+    row.innerHTML = `
+
+        <td>
+
+    <div
+        class="panelist-group-title-cell"
+    >
+
+        <button
+            type="button"
+            class="
+                panelist-group-bookmark-button
+            "
+            data-group-id="${
+                escapeHtml(
+                    item.group_id
+                )
+            }"
+        ></button>
+
+
+        <span
+            class="manuscript-title-text"
+        >
+            ${
+                escapeHtml(
+                    item.title ||
+                    "Untitled Research"
+                )
+            }
+        </span>
+
+    </div>
+
+</td>
+
+
+        <td>
+
+            <div
+                class="manuscript-author-list"
+            >
+                ${membersHtml}
+            </div>
+
+        </td>
+
+
+        <td>
+
+            <span
+                class="manuscript-adviser"
+            >
+                ${
+                    escapeHtml(
+                        item.adviser ||
+                        "No Adviser"
+                    )
+                }
+            </span>
+
+        </td>
+
+
+        <td>
+
+            <span
+                class="manuscript-small-value"
+            >
+                ${
+                    escapeHtml(
+                        item.year_level ||
+                        "—"
+                    )
+                }
+            </span>
+
+        </td>
+
+
+        <td>
+
+            <span
+                class="manuscript-small-value"
+            >
+                ${
+                    escapeHtml(
+                        item.block ||
+                        "—"
+                    )
+                }
+            </span>
+
+        </td>
+
+
+        <td
+            class="action-btn-cell"
+        >
+
+            <button
+                type="button"
+                class="
+                    btn-table-action
+                    manuscript-select-button
+                "
+                data-group-id="${
+                    escapeHtml(
+                        item.group_id
+                    )
+                }"
+            >
+                Select
+            </button>
+
+        </td>
+
+    `;
+const bookmarkButton =
+    row.querySelector(
+        ".panelist-group-bookmark-button"
+    );
+
+
+updatePanelistGroupBookmarkButton(
+    bookmarkButton,
+    isPanelistGroupBookmarked(
+        item
+    )
+);
+
+
+bookmarkButton.addEventListener(
+    "click",
+    function (
+        event
+    ) {
+
+        event.preventDefault();
+
+        event.stopPropagation();
+
+
+        togglePanelistGroupBookmark(
+            item,
+            bookmarkButton
+        );
+
+    }
+);
+
+    const selectButton =
+        row.querySelector(
+            ".manuscript-select-button"
+        );
+
+
+    selectButton.addEventListener(
+        "click",
+        function () {
+
+            const groupId =
+                this.dataset
+                    .groupId;
+
+
+            if (
+                !groupId
+            ) {
+
+                return;
+
+            }
+
+
+            window.location.href =
+                `panelistmanuscriptmain.html?groupId=${
+                    encodeURIComponent(
+                        groupId
+                    )
+                }`;
+
+        }
+    );
+
+
+    return row;
+
+}
+
+/* =====================================================
+   RENDER MANUSCRIPTS
+===================================================== */
+
+function renderPanelistManuscripts(
+    manuscripts,
+    searchQuery = ""
+) {
+
+    const tbody =
+        document.getElementById(
+            "manuscriptTableBody"
+        );
+
+
+    const groupCount =
+        document.getElementById(
+            "manuscriptGroupCount"
+        );
+
+
+    tbody.innerHTML =
+        "";
+
+
+    /*
+     * Keep the total count stable.
+     *
+     * Searching does NOT change this number.
+     */
+
+    groupCount.textContent =
+        `${allPanelistManuscripts.length} ${
+            allPanelistManuscripts.length === 1
+                ? "Group"
+                : "Groups"
+        }`;
+
+
+    const sortedManuscripts =
+        sortPanelistManuscripts(
+            manuscripts
+        );
+
+
+    /*
+     * Department has no groups.
+     */
+
+    if (
+        allPanelistManuscripts.length ===
+        0
+    ) {
+
+        tbody.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="6"
+                    class="manuscript-table-state"
+                >
+                    No current research groups
+                    are available.
+                </td>
+
+            </tr>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    /*
+     * Search has no matching author.
+     */
+
+    if (
+        sortedManuscripts.length ===
+        0
+    ) {
+
+        tbody.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="6"
+                    class="manuscript-search-empty"
+                >
+
+                    <div
+                        class="manuscript-search-empty-content"
+                    >
+
+                        <strong>
+                            No author found
+                        </strong>
+
+                        <span>
+                            No research group contains an author matching
+                            "${escapeHtml(searchQuery)}".
+                        </span>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    /*
+     * Render one continuous table,
+     * already sorted by:
+     *
+     * Year Level → Block → Title.
+     */
+
+    sortedManuscripts.forEach(
+        item => {
+
+            tbody.appendChild(
+                createPanelistManuscriptRow(
+                    item
+                )
+            );
+
+        }
+    );
+
+}
+       /* =====================================================
+   LOAD MANUSCRIPTS
+===================================================== */
+
+async function loadPanelistManuscripts(
+    department
+) {
+
+    const tbody =
+        document.getElementById(
+            "manuscriptTableBody"
+        );
+
+
+    const groupCount =
+        document.getElementById(
+            "manuscriptGroupCount"
+        );
+
+
+    tbody.innerHTML = `
+
+        <tr>
+
+            <td
+                colspan="6"
+                class="manuscript-table-state"
+            >
+                Loading research groups...
+            </td>
+
+        </tr>
+
+    `;
+
+
+    try {
+
+const response =
+    await fetch(
+        `/panelist/research-groups/${
+            encodeURIComponent(
+                department
+            )
+        }`,
+                {
+                    credentials: "include",
+                    cache: "no-store"
+                }
+            );
+
+
+        if (
+            response.status === 401 ||
+            response.status === 403
+        ) {
+
+            window.location.replace(
+                "/login.html"
+            );
+
+
+            return;
+
+        }
+
+
+        if (
+            !response.ok
+        ) {
+
+            throw new Error(
+                "Failed to load manuscripts."
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        allPanelistManuscripts =
+            Array.isArray(
+                data
+            )
+                ? data
+                : [];
+
+
+        /*
+         * Preserve current search when data
+         * is reloaded.
+         */
+
+        const currentSearch =
+            document
+                .getElementById(
+                    "authorSearchInput"
+                )
+                .value
+                .trim();
+
+
+        if (
+            currentSearch
+        ) {
+
+            filterPanelistManuscriptsByAuthor();
+
+        }
+        else {
+
+            renderPanelistManuscripts(
+                allPanelistManuscripts
+            );
+
+        }
+
+    }
+    catch (
+        error
+    ) {
+
+        console.error(
+            "Error loading manuscripts:",
+            error
+        );
+
+
+        allPanelistManuscripts =
+            [];
+
+
+        groupCount.textContent =
+            "Unavailable";
+
+
+        tbody.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="6"
+                    class="
+                        manuscript-table-state
+                        error
+                    "
+                >
+                    Failed to load research groups.
+                </td>
+
+            </tr>
+
+        `;
+
+    }
+
+}
+/* =====================================================
+   SEARCH BY AUTHOR
+===================================================== */
+
+const authorSearchInput =
+    document.getElementById(
+        "authorSearchInput"
+    );
+
+
+const clearAuthorSearchButton =
+    document.getElementById(
+        "clearAuthorSearch"
+    );
+
+
+function filterPanelistManuscriptsByAuthor() {
+
+    const searchQuery =
+        authorSearchInput
+            .value
+            .trim()
+            .toLowerCase();
+
+
+    clearAuthorSearchButton
+        .classList
+        .toggle(
+            "show",
+            searchQuery.length > 0
+        );
+
+
+    if (
+        !searchQuery
+    ) {
+
+        renderPanelistManuscripts(
+            allPanelistManuscripts
+        );
+
+
+        return;
+
+    }
+
+
+    const filtered =
+        allPanelistManuscripts.filter(
+            item => {
+
+                const authors =
+                    String(
+                        item.members ||
+                        ""
+                    )
+                        .toLowerCase();
+
+
+                return authors.includes(
+                    searchQuery
+                );
+
+            }
+        );
+
+
+    renderPanelistManuscripts(
+        filtered,
+        authorSearchInput.value.trim()
+    );
+
+}
+
+
+authorSearchInput.addEventListener(
+    "input",
+    filterPanelistManuscriptsByAuthor
+);
+
+
+clearAuthorSearchButton.addEventListener(
+    "click",
+    function () {
+
+        authorSearchInput.value =
+            "";
+
+
+        clearAuthorSearchButton
+            .classList
+            .remove(
+                "show"
+            );
+
+
+        renderPanelistManuscripts(
+            allPanelistManuscripts
+        );
+
+
+        authorSearchInput.focus();
+
+    }
+);
+
+
+authorSearchInput.addEventListener(
+    "keydown",
+    function (
+        event
+    ) {
+
+        if (
+            event.key ===
+            "Escape"
+        ) {
+
+            authorSearchInput.value =
+                "";
+
+
+            clearAuthorSearchButton
+                .classList
+                .remove(
+                    "show"
+                );
+
+
+            renderPanelistManuscripts(
+                allPanelistManuscripts
+            );
+
+        }
+
+    }
+);
+
+        /* =====================================================
+           NO DEPARTMENT
+        ===================================================== */
+
+        function showNoDepartment() {
+
+            document.getElementById(
+                "departmentCode"
+            ).textContent =
+                "—";
+
+
+            document.getElementById(
+                "departmentTitle"
+            ).textContent =
+                "No Department Assigned";
+
+
+            document.getElementById(
+                "manuscriptGroupCount"
+            ).textContent =
+                "0 Groups";
+
+
+            document.getElementById(
+                "manuscriptTableBody"
+            ).innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="6"
+                        class="manuscript-table-state"
+                    >
+                        This panelist account does not
+                        have an assigned department.
+                    </td>
+
+                </tr>
+
+            `;
+
+        }
+
+
+        /* =====================================================
+           LOGOUT MODAL
+        ===================================================== */
+
+        const openModalBtn =
+            document.getElementById(
+                "openLogoutModal"
+            );
+
+        const modalOverlay =
+            document.getElementById(
+                "logoutModalOverlay"
+            );
+
+        const confirmBtn =
+            document.getElementById(
+                "confirmLogout"
+            );
+
+        const cancelBtn =
+            document.getElementById(
+                "cancelLogout"
+            );
+
+
+        openModalBtn.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                event.preventDefault();
+
+
+                modalOverlay.classList.remove(
+                    "hidden"
+                );
+
+            }
+        );
+
+
+        cancelBtn.addEventListener(
+            "click",
+            function () {
+
+                modalOverlay.classList.add(
+                    "hidden"
+                );
+
+            }
+        );
+
+
+        confirmBtn.addEventListener(
+            "click",
+            function () {
+
+                window.location.replace(
+                    "/logout"
+                );
+
+            }
+        );
+
+
+        modalOverlay.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    modalOverlay
+                ) {
+
+                    modalOverlay.classList.add(
+                        "hidden"
+                    );
+
+                }
+
+            }
+        );
+
+
+        document.addEventListener(
+            "keydown",
+            function (
+                event
+            ) {
+
+                if (
+                    event.key === "Escape"
+                ) {
+
+                    modalOverlay.classList.add(
+                        "hidden"
+                    );
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

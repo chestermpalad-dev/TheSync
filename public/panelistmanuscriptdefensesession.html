@@ -1,0 +1,4953 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/">
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TheSync - Panelist Defense Session</title>
+
+    <link rel="stylesheet" href="panelist.css" />
+
+    <style>
+      /* =========================================================
+         PANELIST MANUAL COMMENT + COMMENT MODALS
+      ========================================================= */
+
+      .session-comment-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn-add-live-comment {
+        width: 34px;
+        height: 34px;
+        padding: 5px;
+
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #ffffff;
+
+        cursor: pointer;
+
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .btn-add-live-comment:hover:not(:disabled) {
+        background: #f0fdf4;
+        border-color: #bbf7d0;
+      }
+
+      .btn-add-live-comment:active:not(:disabled) {
+        transform: scale(0.94);
+      }
+
+      .btn-add-live-comment:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .add-comment-icon {
+        width: 17px;
+        height: 17px;
+
+        object-fit: contain;
+
+        pointer-events: none;
+      }
+
+      /* Same modal design used by the Chairperson Complete Defense modal */
+
+      .done-defense-modal-card {
+        width: min(100%, 450px);
+        padding: 29px;
+
+        border-radius: 18px;
+
+        background: #ffffff;
+
+        box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
+      }
+
+      .done-defense-modal-title {
+        margin: 0 0 7px;
+
+        color: #17211c;
+
+        font-size: 18px;
+        font-weight: 800;
+
+        text-align: center;
+      }
+
+      .done-defense-modal-subtitle {
+        margin: 0 0 22px;
+
+        color: #758079;
+
+        font-size: 11px;
+        line-height: 1.5;
+
+        text-align: center;
+      }
+
+      .done-defense-form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .done-defense-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .done-defense-field label {
+        color: #344038;
+
+        font-size: 10px;
+        font-weight: 800;
+
+        text-transform: uppercase;
+
+        letter-spacing: 0.45px;
+      }
+
+      .done-defense-input {
+        width: 100%;
+        height: 43px;
+
+        padding: 0 13px;
+
+        border: 1px solid #d4ddd7;
+        border-radius: 9px;
+
+        background: #ffffff;
+
+        color: #17211c;
+
+        font-size: 12px;
+        font-weight: 600;
+
+        outline: none;
+      }
+
+      .done-defense-input:focus {
+        border-color: #00843d;
+
+        box-shadow: 0 0 0 3px rgba(0, 132, 61, 0.1);
+      }
+
+      .comment-modal-textarea {
+        min-height: 125px;
+
+        padding: 11px 13px;
+
+        resize: vertical;
+
+        font-family: inherit;
+        line-height: 1.5;
+      }
+
+      .comment-modal-two-columns {
+        display: grid;
+
+        grid-template-columns:
+          minmax(0, 1fr)
+          minmax(120px, 0.45fr);
+
+        gap: 14px;
+      }
+
+      .done-defense-error {
+        display: none;
+
+        margin-top: -4px;
+
+        color: #c92f3f;
+
+        font-size: 10px;
+        font-weight: 600;
+      }
+
+      .done-defense-modal-actions {
+        display: flex;
+        justify-content: flex-end;
+
+        gap: 9px;
+
+        margin-top: 6px;
+      }
+
+      .btn-done-modal {
+        min-width: 110px;
+        min-height: 40px;
+
+        padding: 0 16px;
+
+        border-radius: 9px;
+
+        font-size: 11px;
+        font-weight: 700;
+
+        cursor: pointer;
+
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      #confirmAddComment,
+      #confirmEditComment {
+        border: 1px solid #00843d;
+
+        background: #00843d;
+
+        color: #ffffff;
+      }
+
+      #confirmAddComment:hover:not(:disabled),
+      #confirmEditComment:hover:not(:disabled) {
+        background: #00984a;
+      }
+
+      #cancelAddComment,
+      #cancelEditComment {
+        border: 1px solid #d7dfda;
+
+        background: #ffffff;
+
+        color: #3c4841;
+      }
+
+      #cancelAddComment:hover:not(:disabled),
+      #cancelEditComment:hover:not(:disabled) {
+        background: #f6f8f7;
+      }
+
+      .btn-done-modal:disabled {
+        opacity: 0.55;
+
+        cursor: not-allowed;
+      }
+    .pdf-location-link {
+    border: 0;
+    padding: 0;
+
+    background: transparent;
+
+    color: #00843d;
+
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    text-align: left;
+}
+
+.pdf-location-link:hover:not(:disabled) {
+    text-decoration: underline;
+}
+
+.pdf-location-link:disabled {
+    color: inherit;
+    cursor: default;
+}
+/* =========================================================
+   DEFENSE COMMENT GUIDANCE
+========================================================= */
+
+.live-comments-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-disclaimer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ai-disclaimer-button {
+  width: 20px;
+  height: 20px;
+
+  padding: 0;
+
+  border: 1.5px solid #d19a00;
+  border-radius: 50%;
+
+  background: #fff8df;
+  color: #9a6d00;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+
+  cursor: help;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ai-disclaimer-button:hover,
+.ai-disclaimer-button:focus-visible {
+  background: #ffefb3;
+  border-color: #b77c00;
+
+  transform: scale(1.05);
+
+  outline: none;
+}
+
+.ai-disclaimer-tooltip {
+  position: absolute;
+
+  top: calc(100% + 10px);
+  left: 50%;
+
+  width: min(
+    330px,
+    calc(100vw - 40px)
+  );
+
+  padding: 14px 15px;
+
+  border-radius: 10px;
+
+  background: #17211c;
+  color: #ffffff;
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.18);
+
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform:
+    translateX(-50%)
+    translateY(-4px);
+
+  transition:
+    opacity 0.18s ease,
+    visibility 0.18s ease,
+    transform 0.18s ease;
+
+  pointer-events: none;
+
+  z-index: 1000;
+}
+
+.ai-disclaimer-tooltip::before {
+  content: "";
+
+  position: absolute;
+
+  top: -6px;
+  left: 50%;
+
+  width: 12px;
+  height: 12px;
+
+  background: #17211c;
+
+  transform:
+    translateX(-50%)
+    rotate(45deg);
+}
+
+.ai-disclaimer:hover
+.ai-disclaimer-tooltip,
+.ai-disclaimer:focus-within
+.ai-disclaimer-tooltip {
+  opacity: 1;
+  visibility: visible;
+
+  transform:
+    translateX(-50%)
+    translateY(0);
+}
+
+.ai-disclaimer-tooltip-title {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ai-disclaimer-tooltip-text {
+  margin: 0;
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.82
+    );
+}
+
+.ai-disclaimer-tooltip-note {
+  display: block;
+
+  margin-top: 9px;
+  padding-top: 9px;
+
+  border-top:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.13
+    );
+
+  color: #ffd875;
+
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.comment-number-input {
+  appearance: auto;
+  -moz-appearance: auto;
+}
+
+.comment-number-input::-webkit-inner-spin-button,
+.comment-number-input::-webkit-outer-spin-button {
+  -webkit-appearance: auto;
+  opacity: 1;
+}
+      @media (max-width: 620px) {
+        .session-comment-header-actions {
+          margin-left: auto;
+        }
+
+        .session-auto-refresh-badge {
+          display: none;
+        }
+
+        .comment-modal-two-columns {
+          grid-template-columns: 1fr;
+        }
+
+        .done-defense-modal-actions {
+          flex-direction: column-reverse;
+        }
+
+        .btn-done-modal {
+          width: 100%;
+        }
+  .ai-disclaimer-tooltip {
+  left: 0;
+
+  width: min(
+    300px,
+    calc(100vw - 35px)
+  );
+
+  transform:
+    translateX(0)
+    translateY(-4px);
+}
+
+.ai-disclaimer:hover
+.ai-disclaimer-tooltip,
+.ai-disclaimer:focus-within
+.ai-disclaimer-tooltip {
+  transform:
+    translateX(0)
+    translateY(0);
+}
+
+.ai-disclaimer-tooltip::before {
+  left: 5px;
+
+  transform:
+    translateX(0)
+    rotate(45deg);
+}
+      }
+      /* =========================================================
+   CLICKABLE DEFENSE COMMENT
+========================================================= */
+
+.pdf-comment-link {
+  width: 100%;
+  padding: 4px 6px;
+
+  border: 0;
+  border-radius: 6px;
+
+  background: transparent;
+
+  color: inherit;
+
+  font: inherit;
+  line-height: inherit;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.pdf-comment-link:hover:not(:disabled) {
+  background: rgba(0, 132, 61, 0.08);
+
+  color: #007a38;
+}
+
+.pdf-comment-link:focus-visible {
+  outline: 2px solid rgba(0, 132, 61, 0.35);
+  outline-offset: 2px;
+}
+
+.pdf-comment-link:disabled {
+  cursor: default;
+  opacity: 1;
+}
+      .panelist-audio-notice {
+        padding: 8px 12px;
+        color: #355746;
+        background: #f3faf5;
+        border: 1px solid #d5e9db;
+        border-radius: 9px;
+        font-size: 11px;
+        line-height: 1.6;
+        max-width: 560px;
+      }
+      /* =========================================================
+   THESYNC - PANELIST MICROPHONE
+========================================================= */
+
+.panelist-defense-session-page
+#panelistMicBtn {
+    min-height: 42px;
+    width: auto;
+    min-width: 150px;
+
+    padding: 0 15px;
+    border: 1px solid #00843d;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #00843d;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+.panelist-defense-session-page
+#panelistMicBtn[aria-pressed="true"] {
+    background: #00843d;
+    color: #ffffff;
+}
+
+.panelist-defense-session-page
+#panelistMicBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.panelist-defense-session-page
+.session-mic-status {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+@media (max-width: 620px) {
+    .panelist-defense-session-page
+    #panelistMicBtn {
+        width: 100%;
+    }
+}
+    </style>
+  </head>
+
+  <body class="panelist-defense-session-page">
+    <div class="app-container">
+      <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+      <aside id="panelistSidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <img src="logo.png" alt="TheSync Logo" class="brand-logo" />
+
+          <div class="sidebar-brand-text">
+            <span class="brand-text"> TheSync </span>
+
+            <span class="brand-system-label"> Panelist Portal </span>
+          </div>
+
+          <button
+            type="button"
+            id="closeSidebarBtn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation"
+          >
+            ×
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Workspace</div>
+
+          <a href="panelistdb.html" class="nav-item">
+            <img src="home.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Dashboard </span>
+          </a>
+
+          <a href="panelistmanuscript.html" class="nav-item active">
+            <img src="group.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Research Groups </span>
+          </a>
+
+          <a href="panelisttemplate.html" class="nav-item">
+            <img src="template.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Template </span>
+          </a>
+
+          <a href="panelistarchive.html" class="nav-item">
+            <img src="archive.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Repository </span>
+          </a>
+
+          <a href="panelistannouncement.html" class="nav-item">
+            <img src="announcement.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Announcements </span>
+          </a>
+
+          <div class="sidebar-section-label account-label">Account</div>
+
+          <a href="panelistprofile.html" class="nav-item">
+            <img src="settings.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Profile </span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#" id="openLogoutModal" class="nav-item">
+            <img src="logout.png" alt="" class="nav-icon" />
+
+            <span class="nav-label"> Logout </span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- =====================================================
+             SIDEBAR BACKDROP
+        ====================================================== -->
+
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <!-- =====================================================
+             MAIN
+        ====================================================== -->
+
+      <main class="main-content">
+        <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+        <header class="top-header">
+          <div class="session-header-left">
+            <button
+              type="button"
+              id="openSidebarBtn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation"
+            >
+              ☰
+            </button>
+
+            <div class="session-header-info">
+              <h1>Defense Session</h1>
+
+              <p>Live manuscript review and documentation</p>
+            </div>
+          </div>
+
+          <div class="user-profile-pill">
+            <div class="user-info">
+              <span id="panelistName" class="user-name"> Panelist </span>
+
+              <span id="panelistRole" class="user-role"> Panelist </span>
+            </div>
+
+            <img
+              id="profileAvatar"
+              src="/user-avatar.png"
+              alt="User Profile"
+              class="profile-avatar"
+            />
+          </div>
+        </header>
+
+        <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+        <div class="content-wrapper">
+          <!-- ===============================================
+                     SESSION HEADING
+                ================================================ -->
+
+          <div class="defense-session-heading">
+            <div class="defense-session-heading-text">
+              <span class="defense-session-eyebrow"> Active Manuscript </span>
+
+              <h2 id="manuscriptTitle" class="defense-session-title">
+                Loading manuscript...
+              </h2>
+            </div>
+
+            <div class="defense-live-badge">
+              <span class="defense-live-dot"></span>
+
+              Defense in Progress
+            </div>
+          </div>
+
+          <!-- ===============================================
+                     WORKSPACE
+                ================================================ -->
+
+          <div class="defense-workspace-grid">
+            <!-- ===========================================
+                         PDF
+                    ============================================ -->
+
+            <section class="defense-session-panel">
+              <div class="defense-session-panel-header">
+                <div>
+                  <h3 class="defense-session-panel-title">Manuscript Viewer</h3>
+
+                  <p class="defense-session-panel-subtitle">
+                    Highlight and annotate the manuscript during the defense.
+                  </p>
+                </div>
+              </div>
+
+              <div id="manuscriptViewContainer" class="manuscript-live-viewer">
+                <div id="viewerLoadingState" class="session-viewer-placeholder">
+                  <div class="session-viewer-placeholder-icon">PDF</div>
+
+                  <div class="session-viewer-placeholder-title">
+                    Loading Defense Manuscript
+                  </div>
+
+                  <div class="session-viewer-placeholder-text">
+                    The manuscript and saved annotations are being prepared.
+                  </div>
+                </div>
+
+                <iframe
+                  id="pdfViewer"
+                  title="Defense Manuscript Viewer"
+                ></iframe>
+              </div>
+            </section>
+
+            <!-- ===========================================
+                         COMMENTS
+                    ============================================ -->
+
+            <section class="defense-session-panel comments-sidebar-container">
+              <div class="defense-session-panel-header">
+                <div>
+                 <div class="live-comments-title-row">
+
+  <h3 class="defense-session-panel-title">
+    Defense Comments
+  </h3>
+
+  <div class="ai-disclaimer">
+
+    <button
+      type="button"
+      class="ai-disclaimer-button"
+      aria-label="About defense comments"
+      aria-describedby="panelistAiDefenseDisclaimer"
+    >
+      !
+    </button>
+
+    <div
+      id="panelistAiDefenseDisclaimer"
+      class="ai-disclaimer-tooltip"
+      role="tooltip"
+    >
+
+      <span class="ai-disclaimer-tooltip-title">About Defense Comments</span>
+
+      <p class="ai-disclaimer-tooltip-text">During the active defense, panelists enter comments manually and annotate the manuscript. After completion, the Chairperson\'s official recording is transcribed and analyzed; AI results appear in the completed defense report.</p>
+
+      <span class="ai-disclaimer-tooltip-note">Review manual comments and saved PDF annotations before finalizing defense documentation.</span>
+
+    </div>
+
+  </div>
+
+</div>
+
+<p class="defense-session-panel-subtitle">
+  Defense comments recorded during this session.
+</p>
+                </div>
+
+                <div class="session-comment-header-actions">
+                  <span class="session-auto-refresh-badge"> Auto refresh </span>
+
+                  <button
+                    type="button"
+                    id="openAddCommentModal"
+                    class="btn-add-live-comment"
+                    title="Add Comment"
+                    aria-label="Add Comment"
+                    disabled
+                  >
+                    <img
+                      src="add.png"
+                      alt="Add"
+                      class="add-comment-icon"
+                    />
+                  </button>
+                </div>
+              </div>
+
+              <div class="comments-panel-body">
+                <div class="live-comments-section">
+                  <div class="live-comments-table-wrapper">
+                    <table class="comments-sidebar-table">
+                      <thead>
+                        <tr>
+                          <th>Comments</th>
+
+                          <th>From</th>
+
+                          <th>Chapter / Page</th>
+
+                          <th class="comment-action-heading">Action</th>
+                        </tr>
+                      </thead>
+
+                      <tbody id="liveCommentsBody">
+                        <tr>
+                          <td colspan="4" class="session-empty-comments">
+                            Loading comments...
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ===============================================
+                     ACTION BAR
+                ================================================ -->
+
+          <div class="session-action-bar">
+<div class="session-mic-status">
+  <span class="session-mic-status-dot"></span>
+
+  <span id="panelistMicStatus">
+    Microphone preparing...
+  </span>
+</div>
+
+<button
+  type="button"
+  id="panelistMicBtn"
+  class="btn-mic-toggle"
+  aria-label="Toggle Panelist microphone"
+  aria-pressed="false"
+  disabled
+>
+  Start Microphone
+</button>
+
+            <div class="session-footer-actions">
+              <button
+                type="button"
+                id="leaveSessionBtn"
+                class="btn-session-leave"
+              >
+                Leave Session
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- =========================================================
+         LEAVE SESSION MODAL
+    ========================================================== -->
+
+    <div id="leaveSessionModalOverlay" class="modal-overlay hidden">
+      <div class="session-modal-card">
+        <div class="session-modal-icon">!</div>
+
+        <h2 class="session-modal-title">Leave defense session?</h2>
+
+        <p class="session-modal-description">
+The defense will remain ongoing. Your pending comments and PDF annotations will finish saving before you leave the session.
+        </p>
+
+        <div class="session-modal-actions">
+          <button
+            type="button"
+            id="cancelLeaveSession"
+            class="btn-session-modal btn-session-modal-secondary"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            id="confirmLeaveSession"
+            class="btn-session-modal btn-session-modal-danger"
+          >
+            Leave Session
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ADD MANUAL COMMENT MODAL
+    ========================================================== -->
+
+    <div id="addCommentModalOverlay" class="modal-overlay hidden">
+      <div class="done-defense-modal-card">
+        <h2 class="done-defense-modal-title">Add Comment</h2>
+
+        <p class="done-defense-modal-subtitle">
+          Type a normal defense comment. Chapter and page are optional.
+        </p>
+
+        <div class="done-defense-form">
+          <div class="done-defense-field">
+            <label for="manualCommentText"> Comment </label>
+
+            <textarea
+              id="manualCommentText"
+              class="done-defense-input comment-modal-textarea"
+              maxlength="2000"
+              placeholder="Type your comment here..."
+            ></textarea>
+          </div>
+
+          <div class="comment-modal-two-columns">
+            <div class="done-defense-field">
+              <label for="manualCommentChapter"> Chapter </label>
+
+<input
+  type="number"
+  id="manualCommentChapter"
+  class="done-defense-input comment-number-input"
+  min="1"
+  max="5"
+  step="1"
+  placeholder="1 - 5"
+/>
+            </div>
+
+            <div class="done-defense-field">
+              <label for="manualCommentPage"> Page </label>
+
+              <input
+                type="number"
+                id="manualCommentPage"
+                class="done-defense-input"
+                min="1"
+                step="1"
+                placeholder="Page no."
+              />
+            </div>
+          </div>
+
+          <small id="addCommentError" class="done-defense-error"></small>
+
+          <div class="done-defense-modal-actions">
+            <button
+              type="button"
+              id="cancelAddComment"
+              class="btn-done-modal"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="button"
+              id="confirmAddComment"
+              class="btn-done-modal"
+            >
+              Add Comment
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         EDIT COMMENT MODAL
+    ========================================================== -->
+
+    <div id="editCommentModalOverlay" class="modal-overlay hidden">
+      <div class="done-defense-modal-card">
+        <h2 class="done-defense-modal-title">Edit Comment</h2>
+
+        <p class="done-defense-modal-subtitle">
+          Update the selected defense comment.
+        </p>
+
+        <div class="done-defense-form">
+          <div class="done-defense-field">
+            <label for="editCommentText"> Comment </label>
+
+            <textarea
+              id="editCommentText"
+              class="done-defense-input comment-modal-textarea"
+              maxlength="2000"
+              placeholder="Edit comment..."
+            ></textarea>
+          </div>
+<div class="comment-modal-two-columns">
+
+  <div class="done-defense-field">
+
+    <label for="editCommentChapter">
+      Chapter
+    </label>
+
+    <input
+      type="number"
+      id="editCommentChapter"
+      class="done-defense-input comment-number-input"
+      min="1"
+      max="5"
+      step="1"
+      placeholder="1 - 5"
+    />
+
+  </div>
+
+
+  <div class="done-defense-field">
+
+    <label for="editCommentPage">
+      Page
+    </label>
+
+    <input
+      type="number"
+      id="editCommentPage"
+      class="done-defense-input comment-number-input"
+      min="1"
+      step="1"
+      placeholder="Page no."
+    />
+
+  </div>
+
+</div>
+          <small id="editCommentError" class="done-defense-error"></small>
+
+          <div class="done-defense-modal-actions">
+            <button
+              type="button"
+              id="cancelEditComment"
+              class="btn-done-modal"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="button"
+              id="confirmEditComment"
+              class="btn-done-modal"
+            >
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+<!-- =========================================================
+     DELETE LIVE COMMENT MODAL
+========================================================== -->
+
+<div
+    id="deleteCommentModalOverlay"
+    class="modal-overlay hidden"
+>
+    <div class="modal-card">
+
+        <div class="modal-icon">
+            !
+        </div>
+
+        <h2 class="modal-message">
+            Delete this comment?
+        </h2>
+
+        <p class="modal-description">
+            This comment will be permanently removed
+            from the defense documentation.
+        </p>
+
+        <div
+            id="deleteCommentPreview"
+            class="template-delete-file-name"
+        >
+            Selected comment
+        </div>
+
+        <div class="modal-action-row">
+
+            <button
+                type="button"
+                id="cancelDeleteComment"
+                class="btn-modal-action"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                id="confirmDeleteComment"
+                class="
+                    btn-modal-action
+                    btn-modal-danger
+                "
+            >
+                Delete
+            </button>
+
+        </div>
+
+    </div>
+</div>
+    <!-- =========================================================
+         ACTIVE SESSION NAVIGATION WARNING
+    ========================================================== -->
+
+    <div id="sessionNavigationModalOverlay" class="modal-overlay hidden">
+      <div class="session-modal-card">
+        <div class="session-modal-icon">!</div>
+
+        <h2 class="session-modal-title">Defense session is active</h2>
+
+        <p class="session-modal-description">
+          Use the Leave Session button before opening another Panelist page or
+          logging out. This ensures your pending comments and PDF annotations
+          are synchronized safely.
+        </p>
+
+        <div class="session-modal-actions">
+          <button
+            type="button"
+            id="closeSessionNavigationModal"
+            class="btn-session-modal btn-session-modal-primary"
+          >
+            Okay
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         POPUP
+    ========================================================== -->
+
+    <div id="popupNotif" class="popup-notif" aria-live="polite"></div>
+
+    <script>
+      /* =========================================================
+           URL / STATE
+        ========================================================= */
+
+      const params = new URLSearchParams(window.location.search);
+
+      const groupId = params.get("groupId");
+let defenseRecordId = null;
+
+// ============================================================
+// CURRENT PANELIST
+// ============================================================
+
+let currentDefenseUser = null;
+
+
+// ============================================================
+// PDF ANNOTATIONS
+// ============================================================
+
+let savedAnnotationUids =
+    new Set();
+
+let savedAnnotationIds =
+    new Map();
+
+let deletedAnnotationIds =
+    new Set();
+
+let deletedAnnotationUids =
+    new Set();
+
+window.savedDefenseAnnotations = [];
+
+
+// ============================================================
+// LIVE SYNCHRONIZATION
+// ============================================================
+
+let liveCommentsInterval = null;
+
+let pdfAnnotationSyncInterval = null;
+let defenseHeartbeatInterval = null;
+let defenseStateInterval = null;
+
+let defenseFinalizing = false;
+let deviceFinalizationRunning = false;
+let deviceSynced = false;
+let isSyncingPdfAnnotations = false;
+
+
+      window.savedDefenseAnnotations = [];
+
+      // The Chairperson is the only official defense audio recorder.
+      let isEditingLiveComment = false;
+      let activeEditCommentItem = null;
+let activeDeleteCommentItem = null;
+
+let activeDeleteCommentButton = null;
+      let notificationTimeout = null;
+
+      /* =========================================================
+           SESSION CHECK
+        ========================================================= */
+
+      window.addEventListener("pageshow", function () {
+        fetch("/panelist/profile-data", {
+          method: "GET",
+
+          credentials: "include",
+
+          cache: "no-store",
+        })
+          .then((response) => {
+            if (response.status === 401 || response.status === 403) {
+              window.location.replace("/login.html");
+
+              return null;
+            }
+
+            if (!response.ok) {
+              throw new Error("Session check failed.");
+            }
+
+            return response.json();
+          })
+          .catch((error) => {
+            console.error("SESSION CHECK ERROR:", error);
+
+            window.location.replace("/login.html");
+          });
+      });
+
+      /* =========================================================
+           PAGE READY
+        ========================================================= */
+
+      document.addEventListener("DOMContentLoaded", function () {
+        /* =================================================
+                   ELEMENTS
+                ================================================== */
+
+        const sidebar = document.getElementById("panelistSidebar");
+
+        const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+        const openSidebarBtn = document.getElementById("openSidebarBtn");
+
+        const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+
+        const sessionNavigationModalOverlay = document.getElementById(
+          "sessionNavigationModalOverlay",
+        );
+
+        const closeSessionNavigationModalBtn = document.getElementById(
+          "closeSessionNavigationModal",
+        );
+
+        const logoutBtn = document.getElementById("openLogoutModal");
+
+        const sidebarNavigationLinks = document.querySelectorAll(
+          ".sidebar-nav .nav-item",
+        );
+
+        const pdfViewer = document.getElementById("pdfViewer");
+
+        const viewerLoadingState =
+          document.getElementById("viewerLoadingState");
+
+        const manuscriptTitle = document.getElementById("manuscriptTitle");
+
+        const leaveSessionBtn = document.getElementById("leaveSessionBtn");
+
+        const leaveSessionModalOverlay = document.getElementById(
+          "leaveSessionModalOverlay",
+        );
+
+        const confirmLeaveSessionBtn = document.getElementById(
+          "confirmLeaveSession",
+        );
+
+        const cancelLeaveSessionBtn =
+          document.getElementById("cancelLeaveSession");
+
+        const openAddCommentModalBtn = document.getElementById(
+          "openAddCommentModal",
+        );
+
+        const addCommentModalOverlay = document.getElementById(
+          "addCommentModalOverlay",
+        );
+
+        const manualCommentText = document.getElementById("manualCommentText");
+
+        const manualCommentChapter = document.getElementById(
+          "manualCommentChapter",
+        );
+
+        const manualCommentPage = document.getElementById("manualCommentPage");
+
+        const addCommentError = document.getElementById("addCommentError");
+
+        const cancelAddCommentBtn = document.getElementById(
+          "cancelAddComment",
+        );
+
+        const confirmAddCommentBtn = document.getElementById(
+          "confirmAddComment",
+        );
+
+        const editCommentModalOverlay = document.getElementById(
+          "editCommentModalOverlay",
+        );
+
+const editCommentText =
+  document.getElementById(
+    "editCommentText"
+  );
+
+
+const editCommentChapter =
+  document.getElementById(
+    "editCommentChapter"
+  );
+
+
+const editCommentPage =
+  document.getElementById(
+    "editCommentPage"
+  );
+
+
+const editCommentError =
+  document.getElementById(
+    "editCommentError"
+  );
+
+        const cancelEditCommentBtn = document.getElementById(
+          "cancelEditComment",
+        );
+
+        const confirmEditCommentBtn = document.getElementById(
+          "confirmEditComment",
+        );
+// ============================================================
+// DELETE COMMENT MODAL ELEMENTS
+// ============================================================
+
+const deleteCommentModalOverlay =
+    document.getElementById(
+        "deleteCommentModalOverlay"
+    );
+
+
+const deleteCommentPreview =
+    document.getElementById(
+        "deleteCommentPreview"
+    );
+
+
+const cancelDeleteCommentBtn =
+    document.getElementById(
+        "cancelDeleteComment"
+    );
+
+
+const confirmDeleteCommentBtn =
+    document.getElementById(
+        "confirmDeleteComment"
+    );
+    async function joinDefenseSession() {
+  if (!defenseRecordId) {
+    return;
+  }
+
+  const response = await fetch(
+    `/defense/session/${encodeURIComponent(
+      defenseRecordId
+    )}/join`,
+    {
+      method: "POST",
+      credentials: "include",
+    }
+  );
+
+  const result =
+    await response.json();
+
+  if (!response.ok) {
+    // If the defense became FINALIZING
+    // while this browser was loading,
+    // state polling will handle it.
+    if (response.status === 409) {
+      return;
+    }
+
+    throw new Error(
+      result.message ||
+      "Unable to join defense session."
+    );
+  }
+}
+async function sendDefenseHeartbeat() {
+  if (!defenseRecordId) {
+    return;
+  }
+
+  try {
+    await fetch(
+      `/defense/session/${encodeURIComponent(
+        defenseRecordId
+      )}/heartbeat`,
+      {
+        method: "POST",
+        credentials: "include",
+      }
+    );
+  } catch (error) {
+    console.error(
+      "Defense heartbeat error:",
+      error
+    );
+  }
+}
+function setPdfDefenseReadOnly(
+  readonly
+) {
+  if (
+    !pdfViewer ||
+    !pdfViewer.contentWindow
+  ) {
+    return;
+  }
+
+  pdfViewer.contentWindow
+    .postMessage(
+      {
+        type:
+          "SET_DEFENSE_READONLY",
+
+        readonly:
+          Boolean(readonly),
+      },
+
+      window.location.origin
+    );
+}
+async function waitForAnnotationQueue() {
+  const startedAt =
+    Date.now();
+
+  while (
+    annotationSaveRunning ||
+    pendingAnnotationMessage
+  ) {
+    if (
+      Date.now() - startedAt >
+      30000
+    ) {
+      throw new Error(
+        "Annotations are still being saved."
+      );
+    }
+
+    await new Promise(
+      resolve =>
+        setTimeout(
+          resolve,
+          100
+        )
+    );
+  }
+}
+async function prepareDeviceForFinalization() {
+  if (deviceFinalizationRunning || deviceSynced) return;
+  deviceFinalizationRunning = true;
+  defenseFinalizing = true;
+  setPdfDefenseReadOnly(true);
+  openAddCommentModalBtn.disabled = true;
+  leaveSessionBtn.disabled = true;
+
+  try {
+// =========================================================
+// FINALIZE PANELIST MICROPHONE FIRST
+// =========================================================
+
+await window.TheSyncPanelistAudio.finish();
+
+// =========================================================
+// THEN FINISH COMMENTS AND PDF ANNOTATIONS
+// =========================================================
+
+await waitForAnnotationQueue();
+
+    const response = await fetch(
+      `/defense/session/${encodeURIComponent(defenseRecordId)}/synced`,
+      { method: "POST", credentials: "include" }
+    );
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.message || "Unable to synchronize this device.");
+    deviceSynced = true;
+  } catch (error) {
+    console.error("Panelist device finalization error:", error);
+    deviceFinalizationRunning = false;
+    throw error;
+  }
+}
+
+async function checkDefenseState() {
+  if (!defenseRecordId) {
+    return null;
+  }
+
+  try {
+    const response = await fetch(
+      `/defense/session/${encodeURIComponent(
+        defenseRecordId
+      )}/state`,
+      {
+        method: "GET",
+        credentials: "include",
+        cache: "no-store",
+      }
+    );
+
+    const result =
+      await response.json();
+
+    if (!response.ok) {
+      return null;
+    }
+if (
+  result.status ===
+  "COMPLETED"
+) {
+  if (liveCommentsInterval) {
+    clearInterval(
+      liveCommentsInterval
+    );
+
+    liveCommentsInterval = null;
+  }
+
+  if (
+    pdfAnnotationSyncInterval
+  ) {
+    clearInterval(
+      pdfAnnotationSyncInterval
+    );
+
+    pdfAnnotationSyncInterval =
+      null;
+  }
+
+  if (
+    defenseHeartbeatInterval
+  ) {
+    clearInterval(
+      defenseHeartbeatInterval
+    );
+
+    defenseHeartbeatInterval =
+      null;
+  }
+
+  if (defenseStateInterval) {
+    clearInterval(
+      defenseStateInterval
+    );
+
+    defenseStateInterval = null;
+  }
+
+  window.location.replace(
+    `panelistmanuscriptdefensereport.html?groupId=${encodeURIComponent(
+      groupId
+    )}`
+  );
+
+  return result;
+}
+    if (
+      result.status ===
+      "FINALIZING"
+    ) {
+      defenseFinalizing =
+        true;
+
+      if (
+        !deviceSynced &&
+        !deviceFinalizationRunning
+      ) {
+        prepareDeviceForFinalization()
+          .catch(error => {
+            console.error(
+              error
+            );
+          });
+      }
+    }
+
+    return result;
+  } catch (error) {
+    console.error(
+      "Defense state error:",
+      error
+    );
+
+    return null;
+  }
+}
+        /* =================================================
+                   NOTIFICATION
+                ================================================== */
+
+        function showNotification(message, type = "info") {
+          const popup = document.getElementById("popupNotif");
+
+          clearTimeout(notificationTimeout);
+
+          popup.textContent = message;
+
+          popup.className = "popup-notif";
+
+          if (type === "success") {
+            popup.classList.add("popup-success");
+          } else if (type === "error") {
+            popup.classList.add("popup-error");
+          } else if (type === "warning") {
+            popup.classList.add("popup-warning");
+          } else {
+            popup.classList.add("popup-info");
+          }
+
+          popup.style.display = "block";
+
+          notificationTimeout = setTimeout(function () {
+            popup.style.display = "none";
+          }, 3000);
+        }
+
+        /* =================================================
+                   SIDEBAR
+                ================================================== */
+
+        function openSidebar() {
+          sidebar.classList.add("sidebar-open");
+
+          sidebarBackdrop.classList.add("show");
+        }
+
+        function closeSidebar() {
+          sidebar.classList.remove("sidebar-open");
+
+          sidebarBackdrop.classList.remove("show");
+        }
+
+        openSidebarBtn.addEventListener("click", openSidebar);
+
+        closeSidebarBtn.addEventListener("click", closeSidebar);
+
+        sidebarBackdrop.addEventListener("click", closeSidebar);
+
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 900) {
+            closeSidebar();
+          }
+        });
+
+        /* =================================================
+                   INVALID GROUP
+                ================================================== */
+
+        if (!groupId) {
+          manuscriptTitle.textContent = "No research group selected";
+
+          viewerLoadingState.innerHTML = `
+                            <div class="session-viewer-placeholder-icon">
+                                !
+                            </div>
+
+                            <div class="session-viewer-placeholder-title">
+                                No Research Group Selected
+                            </div>
+
+                            <div class="session-viewer-placeholder-text">
+                                Return to Manuscript and select
+                                a research group before joining
+                                a defense session.
+                            </div>
+                        `;
+
+          showNotification("No research group was selected.", "error");
+
+          return;
+        }
+
+        /* =================================================
+                   BLOCK SIDEBAR NAVIGATION
+                ================================================== */
+
+        sidebarNavigationLinks.forEach((link) => {
+          link.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            closeSidebar();
+
+            sessionNavigationModalOverlay.classList.remove("hidden");
+          });
+        });
+
+        logoutBtn.addEventListener("click", function (event) {
+          event.preventDefault();
+
+          closeSidebar();
+
+          sessionNavigationModalOverlay.classList.remove("hidden");
+        });
+
+        closeSessionNavigationModalBtn.addEventListener("click", function () {
+          sessionNavigationModalOverlay.classList.add("hidden");
+        });
+
+        sessionNavigationModalOverlay.addEventListener(
+          "click",
+          function (event) {
+            if (event.target === sessionNavigationModalOverlay) {
+              sessionNavigationModalOverlay.classList.add("hidden");
+            }
+          },
+        );
+
+        /* =================================================
+                   PROFILE
+                ================================================== */
+
+        async function loadProfile() {
+          try {
+            const response = await fetch("/panelist/profile-data", {
+              credentials: "include",
+
+              cache: "no-store",
+            });
+
+            if (response.status === 401 || response.status === 403) {
+              window.location.replace("/login.html");
+
+              return;
+            }
+
+            if (!response.ok) {
+              throw new Error("Unable to load panelist profile.");
+            }
+
+            const data =
+    await response.json();
+
+
+currentDefenseUser = {
+
+    user_id:
+        data.id ||
+        data.user_id ||
+        null,
+
+    name:
+        [
+            data.first_name,
+
+            data.middle_initial
+                ? `${String(
+                    data.middle_initial
+                )
+                    .replace(/\./g, "")
+                    .trim()}.`
+                : null,
+
+            data.last_name
+        ]
+            .filter(Boolean)
+            .join(" ")
+            .trim() ||
+        "Panelist",
+
+    first_name:
+        data.first_name || "",
+
+    middle_initial:
+        data.middle_initial || "",
+
+    last_name:
+        data.last_name || "",
+
+    role:
+        data.role ||
+        "Panelist",
+
+    department:
+        data.department || "",
+
+    profile_pic:
+        data.profile_pic
+            ? `/uploads/${data.profile_pic}`
+            : "/user-avatar.png"
+
+};
+
+
+document.getElementById(
+    "panelistName"
+).textContent =
+    `${data.first_name || ""} ${data.last_name || ""}`.trim() ||
+    "Panelist";
+
+
+document.getElementById(
+    "panelistRole"
+).textContent =
+    `${data.department || ""} • ${data.role || "Panelist"}`;
+
+
+document.getElementById(
+    "profileAvatar"
+).src =
+    data.profile_pic
+        ? `/uploads/${data.profile_pic}`
+        : "/user-avatar.png";
+          } catch (error) {
+            console.error("PROFILE ERROR:", error);
+          }
+        }
+// ============================================================
+// CHAPTER HELPER
+// ============================================================
+
+function getChapterNumber(value) {
+
+  if (
+    value === null ||
+    value === undefined ||
+    value === ""
+  ) {
+    return "";
+  }
+
+
+  const match =
+    String(value).match(/\d+/);
+
+
+  if (!match) {
+    return "";
+  }
+
+
+  const chapterNumber =
+    Number(match[0]);
+
+
+  if (
+    !Number.isInteger(chapterNumber) ||
+    chapterNumber < 1 ||
+    chapterNumber > 5
+  ) {
+    return "";
+  }
+
+
+  return String(chapterNumber);
+}
+        /* =================================================
+                   LOAD DEFENSE SESSION
+                ================================================== */
+
+        async function loadDefenseSession() {
+          try {
+            const response = await fetch(
+              `/panelist/defense-session/${encodeURIComponent(groupId)}`,
+              {
+                method: "GET",
+
+                credentials: "include",
+
+                cache: "no-store",
+              },
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              throw new Error(
+                data.message || "Failed to load defense session.",
+              );
+            }
+
+            if (!data.defense_record_id) {
+              throw new Error("No active defense record was returned.");
+            }
+
+defenseRecordId =
+  data.defense_record_id;
+
+defenseFinalizing =
+  data.status ===
+  "FINALIZING";
+
+openAddCommentModalBtn.disabled =
+  defenseFinalizing;
+
+            manuscriptTitle.textContent = data.title || "Untitled Manuscript";
+
+            /*
+             * Load saved annotations BEFORE
+             * opening PDF.js so restoration data
+             * is ready when PDFJS_READY arrives.
+             */
+
+            await loadSavedAnnotations();
+
+            const pdfUrl = `/panelist/view-defense/${encodeURIComponent(
+              defenseRecordId,
+            )}`;
+
+            pdfViewer.src =
+              `/pdfjs/web/viewer.html` +
+              `?file=${encodeURIComponent(pdfUrl)}` +
+              `&defenseRecordId=${encodeURIComponent(defenseRecordId)}` +
+              `&groupId=${encodeURIComponent(groupId)}`;
+
+            pdfViewer.style.display = "block";
+
+            /*
+             * PDF.js itself will finish
+             * initialization and later send
+             * PDFJS_READY.
+             */
+
+            pdfViewer.addEventListener(
+              "load",
+              function () {
+                viewerLoadingState.style.display = "none";
+              },
+              {
+                once: true,
+              },
+            );
+
+            await loadLiveComments();
+          } catch (error) {
+            console.error("DEFENSE SESSION ERROR:", error);
+
+            manuscriptTitle.textContent = "Defense session unavailable";
+
+              viewerLoadingState.style.display = "flex";
+
+            viewerLoadingState.innerHTML = `
+                                <div class="session-viewer-placeholder-icon">
+                                    !
+                                </div>
+
+                                <div class="session-viewer-placeholder-title">
+                                    Unable to Load Defense
+                                </div>
+
+                                <div class="session-viewer-placeholder-text">
+                                    ${escapeHtml(
+                                      error.message ||
+                                        "The defense manuscript could not be loaded.",
+                                    )}
+                                </div>
+                            `;
+
+            showNotification(
+              error.message || "Unable to load the defense session.",
+              "error",
+            );
+          }
+        }
+
+        /* =================================================
+                   HTML ESCAPE
+                ================================================== */
+
+        function escapeHtml(value) {
+          return String(value ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+        }
+
+        /* =================================================
+                   LOAD SAVED ANNOTATIONS
+                ================================================== */
+
+        async function loadSavedAnnotations() {
+          window.savedDefenseAnnotations = [];
+
+          savedAnnotationUids.clear();
+
+          savedAnnotationIds.clear();
+
+          deletedAnnotationIds.clear();
+
+          try {
+            const response = await fetch(
+              `/defense/annotations/${encodeURIComponent(defenseRecordId)}`,
+              {
+                method: "GET",
+
+                credentials: "include",
+
+                cache: "no-store",
+              },
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+              throw new Error(result.message || "Failed to load annotations.");
+            }
+
+            window.savedDefenseAnnotations = (result.annotations || []).map(
+              (annotation) => {
+                let pdfjsData = annotation.pdfjs_data;
+
+                if (typeof pdfjsData === "string") {
+                  try {
+                    pdfjsData = JSON.parse(pdfjsData);
+                  } catch (error) {
+                    console.error("PDFJS DATA PARSE ERROR:", error);
+
+                    pdfjsData = null;
+                  }
+                }
+
+                if (annotation.pdfjs_uid) {
+                  const uid = String(annotation.pdfjs_uid);
+
+                  savedAnnotationUids.add(uid);
+
+                  if (annotation.annotation_id) {
+                    savedAnnotationIds.set(uid, annotation.annotation_id);
+                  }
+                }
+
+                return {
+                  ...annotation,
+
+                  pdfjs_data: pdfjsData,
+                };
+              },
+            );
+          } catch (error) {
+            console.error("LOAD ANNOTATIONS ERROR:", error);
+
+            window.savedDefenseAnnotations = [];
+          }
+        }
+// ============================================================
+// LIVE PDF ANNOTATION SYNCHRONIZATION
+// ============================================================
+
+async function syncRemotePdfAnnotations() {
+
+    if (
+        !defenseRecordId ||
+        isSyncingPdfAnnotations ||
+        !pdfViewer.contentWindow
+    ) {
+        return;
+    }
+
+
+    isSyncingPdfAnnotations =
+        true;
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/defense/annotations/${encodeURIComponent(
+                    defenseRecordId
+                )}`,
+                {
+                    method:
+                        "GET",
+
+                    credentials:
+                        "include",
+
+                    cache:
+                        "no-store"
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.message ||
+                "Failed to synchronize PDF annotations."
+            );
+
+        }
+
+
+        const annotations =
+            Array.isArray(
+                result.annotations
+            )
+                ? result.annotations
+                : [];
+
+
+        // ====================================================
+        // UPDATE PARENT TRACKING
+        // ====================================================
+
+        savedAnnotationUids.clear();
+
+        savedAnnotationIds.clear();
+
+
+        for (
+            const annotation
+            of annotations
+        ) {
+
+            if (
+                !annotation ||
+                !annotation.pdfjs_uid
+            ) {
+                continue;
+            }
+
+
+            const uid =
+                String(
+                    annotation.pdfjs_uid
+                );
+
+
+            savedAnnotationUids.add(
+                uid
+            );
+
+
+            if (
+                annotation.annotation_id
+            ) {
+
+                savedAnnotationIds.set(
+                    uid,
+                    annotation.annotation_id
+                );
+
+            }
+
+        }
+
+
+        // ====================================================
+        // SEND COMPLETE DATABASE STATE TO PDF.JS
+        // ====================================================
+
+        pdfViewer.contentWindow
+            .postMessage(
+                {
+
+                    type:
+                        "SYNC_PDFJS_ANNOTATIONS",
+
+                    data:
+                        annotations
+
+                },
+
+                window.location.origin
+            );
+
+
+    } catch (error) {
+
+        console.error(
+            "PDF annotation live synchronization error:",
+            error
+        );
+
+    } finally {
+
+        isSyncingPdfAnnotations =
+            false;
+
+    }
+
+}
+        /* =================================================
+                   SAVE ANNOTATION
+                ================================================== */
+
+        async function savePdfAnnotation(annotation) {
+          if (!annotation || !annotation.pdfjs_uid) {
+            return;
+          }
+
+          const uid = String(annotation.pdfjs_uid);
+
+          const existingAnnotationId =
+            annotation.annotation_id || savedAnnotationIds.get(uid) || null;
+// =================================================
+// NEVER RE-SAVE AN ANNOTATION BEING/ALREADY DELETED
+// =================================================
+
+if (
+  deletedAnnotationUids.has(uid) ||
+  (
+    existingAnnotationId &&
+    deletedAnnotationIds.has(
+      String(existingAnnotationId)
+    )
+  )
+) {
+  console.log(
+    "Skipping stale save for deleted annotation:",
+    {
+      uid,
+      annotationId:
+        existingAnnotationId
+    }
+  );
+
+  return;
+}
+          const response = await fetch("/defense/annotations", {
+            method: "POST",
+
+            credentials: "include",
+
+            headers: {
+              "Content-Type": "application/json",
+            },
+
+            body: JSON.stringify({
+              defense_record_id: defenseRecordId,
+
+              annotation_id: existingAnnotationId,
+
+              pdfjs_uid: annotation.pdfjs_uid,
+
+              annotation_type: annotation.annotation_type,
+
+              page_number: annotation.page_number,
+
+              selected_text: annotation.selected_text,
+
+              comment_text: annotation.comment_text,
+
+              color: annotation.color,
+
+              pdfjs_data: annotation.pdfjs_data,
+            }),
+          });
+
+          const result = await response.json();
+
+          if (!response.ok) {
+            throw new Error(result.message || "Failed to save annotation.");
+          }
+
+          savedAnnotationUids.add(uid);
+
+          if (result.annotation_id) {
+            savedAnnotationIds.set(uid, result.annotation_id);
+
+            if (pdfViewer.contentWindow) {
+              pdfViewer.contentWindow.postMessage(
+                {
+                  type: "ANNOTATION_DATABASE_SAVED",
+
+                  pdfjs_uid: annotation.pdfjs_uid,
+
+                  annotation_id: result.annotation_id,
+                },
+                window.location.origin,
+              );
+            }
+          }
+        }
+
+        /* =================================================
+                   UPDATE ANNOTATION
+                ================================================== */
+
+        async function updatePdfAnnotation(annotation) {
+          if (!annotation || !annotation.annotation_id) {
+            return;
+          }
+
+          const response = await fetch(
+            `/defense/annotations/${encodeURIComponent(
+              annotation.annotation_id,
+            )}`,
+            {
+              method: "PUT",
+
+              credentials: "include",
+
+              headers: {
+                "Content-Type": "application/json",
+              },
+
+              body: JSON.stringify({
+                comment_text: annotation.comment_text ?? null,
+
+                color: annotation.color ?? null,
+              }),
+            },
+          );
+
+          const result = await response.json();
+
+          if (!response.ok || !result.success) {
+            throw new Error(result.message || "Failed to update annotation.");
+          }
+        }
+
+        /* =================================================
+                   DELETE ANNOTATION
+                ================================================== */
+
+        async function deletePdfAnnotation(annotationId, pdfjsUid = null) {
+          if (!annotationId) {
+            return;
+          }
+
+          const idKey = String(annotationId);
+
+          /*
+           * PDF.js may send deletion information
+           * through two events.
+           *
+           * Ignore a second deletion request for
+           * the same database annotation.
+           */
+
+          if (deletedAnnotationIds.has(idKey)) {
+            return;
+          }
+// =================================================
+// MARK AS DELETING BEFORE THE REQUEST
+//
+// This prevents a pending annotation save from
+// recreating the row while DELETE is in progress.
+// =================================================
+
+deletedAnnotationIds.add(
+  idKey
+);
+
+const deleteUid =
+  pdfjsUid
+    ? String(pdfjsUid)
+    : null;
+
+if (deleteUid) {
+  deletedAnnotationUids.add(
+    deleteUid
+  );
+}
+          const response = await fetch(
+            `/defense/annotations/${encodeURIComponent(annotationId)}`,
+            {
+              method: "DELETE",
+
+              credentials: "include",
+            },
+          );
+
+          let result = {};
+
+          try {
+            result = await response.json();
+          } catch {
+            result = {};
+          }
+
+  // ==========================================
+// ANOTHER USER OWNS THIS ANNOTATION
+//
+// Do not retry forever.
+// The server correctly protected the row.
+// ==========================================
+
+if (
+  response.status === 403
+) {
+  console.warn(
+    "Skipping annotation delete because it belongs to another user:",
+    annotationId
+  );
+
+  deletedAnnotationIds.add(
+    idKey
+  );
+
+  return;
+}
+
+if (
+  !response.ok ||
+  result.success === false
+) {
+  // Allow retry if this was a real
+  // network/server failure.
+
+  deletedAnnotationIds.delete(
+    idKey
+  );
+
+  if (deleteUid) {
+    deletedAnnotationUids.delete(
+      deleteUid
+    );
+  }
+
+
+  throw new Error(
+    result.message ||
+    "Failed to delete annotation."
+  );
+}
+
+          deletedAnnotationIds.add(idKey);
+
+          if (pdfjsUid) {
+            const uid = String(pdfjsUid);
+
+            savedAnnotationUids.delete(uid);
+
+            savedAnnotationIds.delete(uid);
+          }
+        }
+let annotationSaveRunning = false;
+let pendingAnnotationMessage = null;
+
+let annotationSaveError = null;
+let annotationRetryTimer = null;
+let activeAnnotationBatch = null;
+
+function normalizeAnnotationSaveError(
+  error
+) {
+  if (error instanceof Error) {
+    return error;
+  }
+
+  return new Error(
+    String(
+      error ||
+      "Annotation synchronization failed."
+    )
+  );
+}
+
+function scheduleAnnotationRetry() {
+  if (
+    annotationRetryTimer ||
+    !pendingAnnotationMessage
+  ) {
+    return;
+  }
+
+  annotationRetryTimer =
+    setTimeout(
+      function () {
+        annotationRetryTimer =
+          null;
+
+        if (
+          pendingAnnotationMessage
+        ) {
+          void processAnnotationSaveQueue(
+            pendingAnnotationMessage
+          );
+        }
+      },
+      1500
+    );
+}
+
+async function processAnnotationSaveQueue(
+  message
+) {
+  if (message) {
+    // Always keep the newest complete
+    // PDF.js annotation state.
+    pendingAnnotationMessage =
+      message;
+  }
+
+  if (annotationSaveRunning) {
+    return;
+  }
+
+  annotationSaveRunning =
+    true;
+
+  try {
+    while (
+      pendingAnnotationMessage
+    ) {
+      const currentMessage =
+        pendingAnnotationMessage;
+
+      activeAnnotationBatch =
+        currentMessage;
+
+      pendingAnnotationMessage =
+        null;
+
+      const annotations =
+        Array.isArray(
+          currentMessage.annotations
+        )
+          ? currentMessage.annotations
+          : [];
+
+      const deletedAnnotations =
+        Array.isArray(
+          currentMessage
+            .deletedAnnotations
+        )
+          ? currentMessage
+              .deletedAnnotations
+          : [];
+
+      // ==========================================
+      // SAVE CURRENT ANNOTATIONS
+      // ==========================================
+
+      const saveResults =
+        await Promise.allSettled(
+          annotations.map(
+            annotation =>
+              savePdfAnnotation(
+                annotation
+              )
+          )
+        );
+
+      const failedSave =
+        saveResults.find(
+          result =>
+            result.status ===
+            "rejected"
+        );
+
+      if (failedSave) {
+        throw normalizeAnnotationSaveError(
+          failedSave.reason
+        );
+      }
+
+      // ==========================================
+      // DELETE REMOVED ANNOTATIONS
+      // ==========================================
+
+      const deleteResults =
+        await Promise.allSettled(
+          deletedAnnotations.map(
+            async (
+              deletedAnnotation
+            ) => {
+              const uid =
+                deletedAnnotation
+                  .pdfjs_uid
+                  ? String(
+                      deletedAnnotation
+                        .pdfjs_uid
+                    )
+                  : null;
+
+              const annotationId =
+                deletedAnnotation
+                  .annotation_id ||
+                (
+                  uid
+                    ? savedAnnotationIds
+                        .get(uid)
+                    : null
+                );
+
+              if (annotationId) {
+                await deletePdfAnnotation(
+                  annotationId,
+                  uid
+                );
+              }
+            }
+          )
+        );
+
+      const failedDelete =
+        deleteResults.find(
+          result =>
+            result.status ===
+            "rejected"
+        );
+
+      if (failedDelete) {
+        throw normalizeAnnotationSaveError(
+          failedDelete.reason
+        );
+      }
+
+      // This batch really succeeded.
+      annotationSaveError =
+        null;
+
+      activeAnnotationBatch =
+        null;
+
+      await loadLiveComments();
+    }
+  } catch (error) {
+    annotationSaveError =
+      normalizeAnnotationSaveError(
+        error
+      );
+
+    console.error(
+      "ANNOTATION SAVE QUEUE ERROR:",
+      annotationSaveError
+    );
+
+    /*
+     * If no newer complete state arrived,
+     * retry the failed batch.
+     *
+     * If a newer state exists, use that
+     * instead because it represents the
+     * latest PDF state.
+     */
+    if (
+      !pendingAnnotationMessage &&
+      activeAnnotationBatch
+    ) {
+      pendingAnnotationMessage =
+        activeAnnotationBatch;
+    }
+
+    scheduleAnnotationRetry();
+  } finally {
+    activeAnnotationBatch =
+      null;
+
+    annotationSaveRunning =
+      false;
+
+    if (
+      pendingAnnotationMessage &&
+      !annotationRetryTimer
+    ) {
+      scheduleAnnotationRetry();
+    }
+  }
+}
+window.addEventListener("beforeunload", function (event) {
+  if (
+    annotationSaveRunning ||
+    pendingAnnotationMessage
+  ) {
+    event.preventDefault();
+
+    event.returnValue = "";
+  }
+});
+        /* =================================================
+                   PDF.JS MESSAGES
+                ================================================== */
+
+        window.addEventListener("message", async function (event) {
+          if (event.origin !== window.location.origin) {
+            return;
+          }
+
+          const message = event.data;
+
+          if (!message || !message.type) {
+            return;
+          }
+
+          /* =========================================
+                           PDF READY
+                        ========================================== */
+
+          if (
+    message.type ===
+    "PDFJS_READY"
+) {
+
+    if (
+        !pdfViewer.contentWindow
+    ) {
+        return;
+    }
+
+
+    pdfViewer.contentWindow
+        .postMessage(
+            {
+
+                type:
+                    "RESTORE_PDFJS_DATA",
+
+                data:
+                    window.savedDefenseAnnotations || [],
+
+                // ========================================
+                // IMPORTANT
+                // ========================================
+
+                currentUser:
+                    currentDefenseUser
+
+            },
+
+            window.location.origin
+        );
+pdfViewer.contentWindow
+  .postMessage(
+    {
+      type:
+        "SET_DEFENSE_READONLY",
+
+      readonly:
+        defenseFinalizing,
+    },
+
+    window.location.origin
+  );
+
+    return;
+}
+
+          /* =========================================
+                           SAVE / DELETE SET
+                        ========================================== */
+
+  if (message.type === "PDFJS_ANNOTATIONS_CHANGED") {
+  await processAnnotationSaveQueue(message);
+
+  return;
+}
+
+          /* =========================================
+                           UPDATE
+                        ========================================== */
+
+          if (message.type === "PDFJS_ANNOTATION_UPDATED") {
+            try {
+              await updatePdfAnnotation(message.annotation);
+
+              await loadLiveComments();
+            } catch (error) {
+              console.error("ANNOTATION UPDATE ERROR:", error);
+            }
+
+            return;
+          }
+
+          /* =========================================
+                           DELETE
+                        ========================================== */
+
+          if (message.type === "PDFJS_ANNOTATION_DELETED") {
+            try {
+              await deletePdfAnnotation(
+                message.annotation_id,
+                message.pdfjs_uid || null,
+              );
+
+              await loadLiveComments();
+            } catch (error) {
+              console.error("ANNOTATION DELETE ERROR:", error);
+            }
+          }
+        });
+// ============================================================
+// NAVIGATE RIGHT-SIDE COMMENT TO MATCHED MANUSCRIPT SENTENCE
+// ============================================================
+
+function navigateCommentToPdf(item) {
+  if (
+    !item ||
+    !pdfViewer ||
+    !pdfViewer.contentWindow
+  ) {
+    return;
+  }
+
+  const pageNumber =
+    Number(item.page_number);
+
+  if (
+    !Number.isInteger(pageNumber) ||
+    pageNumber < 1
+  ) {
+    return;
+  }
+
+  // ========================================================
+  // EXACT MANUSCRIPT SENTENCE SELECTED BY PYTHON
+  // ========================================================
+
+  const matchedSentence =
+    String(
+      item.matched_sentence || ""
+    ).trim();
+
+  // ========================================================
+  // NLP CONCEPT
+  // ========================================================
+
+  const concept =
+    String(
+      item.concept || ""
+    ).trim();
+
+  // ========================================================
+  // PANELIST COMMENT
+  // ========================================================
+
+  const comment =
+    String(
+      item.comment || ""
+    ).trim();
+
+  /*
+   * Search priority:
+   *
+   * 1. Exact manuscript sentence selected using
+   *    full-sentence similarity.
+   *
+   * 2. NLP concept if no matched sentence exists.
+   *
+   * 3. Comment as final fallback.
+   */
+
+const sourceType =
+  String(
+    item.source_type ||
+    item.source ||
+    ""
+  )
+    .trim()
+    .toLowerCase();
+
+
+const isManualComment =
+  sourceType ===
+  "manual";
+
+
+const searchText =
+  matchedSentence ||
+  (
+    isManualComment
+      ? ""
+      : (
+          concept ||
+          comment
+        )
+  );
+
+  console.log(
+    "Opening matched manuscript sentence:",
+    {
+      pageNumber,
+      matchedSentence,
+      concept,
+      searchText,
+    }
+  );
+
+  pdfViewer.contentWindow.postMessage(
+    {
+      type:
+        "NAVIGATE_TO_PDF_COMMENT",
+
+      page_number:
+        pageNumber,
+
+      search_text:
+        searchText,
+
+      matched_sentence:
+        matchedSentence,
+
+      concept:
+        concept,
+
+      comment:
+        comment,
+
+      comment_id:
+        item.comment_id || null,
+    },
+
+    window.location.origin
+  );
+}
+        /* =================================================
+                   LIVE COMMENTS
+                ================================================== */
+
+        async function loadLiveComments() {
+          if (!defenseRecordId || isEditingLiveComment) {
+            return;
+          }
+
+          const body = document.getElementById("liveCommentsBody");
+
+          try {
+            const response = await fetch(
+              `/panelist/defense-report-comments/${encodeURIComponent(
+                defenseRecordId,
+              )}`,
+              {
+                method: "GET",
+
+                credentials: "include",
+
+                cache: "no-store",
+              },
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+              throw new Error(result.message || "Failed to load comments.");
+            }
+
+            const comments = Array.isArray(result)
+              ? result
+              : Array.isArray(result.comments)
+                ? result.comments
+                : [];
+
+            body.innerHTML = "";
+
+            if (comments.length === 0) {
+              body.innerHTML = `
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            class="session-empty-comments"
+                        >
+                            No comments yet
+                        </td>
+
+                    </tr>
+                `;
+
+              return;
+            }
+
+            comments.forEach((item) => {
+              const row = document.createElement("tr");
+
+              // ==========================================
+              // COMMENT
+              // ==========================================
+
+              const commentCell =
+  document.createElement("td");
+
+const commentText =
+  document.createElement("button");
+
+commentText.type =
+  "button";
+
+commentText.className =
+  "session-comment-text pdf-comment-link";
+
+commentText.textContent =
+  item.comment || "—";
+
+const pageNumber =
+  Number(item.page_number);
+
+if (
+  Number.isInteger(pageNumber) &&
+  pageNumber >= 1
+) {
+  commentText.title =
+    item.concept
+      ? `Open PDF and highlight "${item.concept}"`
+      : "Open this comment location in the PDF";
+
+  commentText.addEventListener(
+    "click",
+    function () {
+      navigateCommentToPdf(item);
+    }
+  );
+} else {
+  commentText.disabled = true;
+}
+
+commentCell.appendChild(
+  commentText
+);
+
+              // ==========================================
+              // FROM
+              // ==========================================
+
+              const fromCell = document.createElement("td");
+
+              const author = document.createElement("span");
+
+              author.className = "session-comment-author";
+
+author.textContent =
+  String(
+    item.contributors || ""
+  ).trim() ||
+  `${item.first_name || ""} ${item.last_name || ""}`.trim() ||
+  "Unknown";
+
+              fromCell.appendChild(author);
+
+// ==========================================
+// LOCATION
+// ==========================================
+
+const pageCell =
+  document.createElement(
+    "td"
+  );
+
+
+const locationParts =
+  [];
+
+
+const chapterNumber =
+  getChapterNumber(
+    item.chapter
+  );
+
+
+if (chapterNumber) {
+
+  locationParts.push(
+    `Chapter ${chapterNumber}`
+  );
+
+}
+
+
+if (
+  item.page_number !== null &&
+  item.page_number !== undefined &&
+  String(
+    item.page_number
+  ).trim() !== ""
+) {
+
+  locationParts.push(
+    `Page ${item.page_number}`
+  );
+
+}
+
+
+if (
+  locationParts.length > 0
+) {
+
+  const locationButton =
+    document.createElement(
+      "button"
+    );
+
+
+  locationButton.type =
+    "button";
+
+
+  locationButton.className =
+    "pdf-location-link";
+
+
+locationButton.textContent =
+  locationParts.join(" - ");
+
+
+  if (
+    item.page_number !== null &&
+    item.page_number !== undefined &&
+    String(
+      item.page_number
+    ).trim() !== ""
+  ) {
+
+    locationButton.title =
+      "Open this location in the PDF";
+
+
+    locationButton.addEventListener(
+      "click",
+      function () {
+
+        navigateCommentToPdf(
+          item
+        );
+
+      }
+    );
+
+  } else {
+
+    locationButton.disabled =
+      true;
+
+  }
+
+
+  pageCell.appendChild(
+    locationButton
+  );
+
+} else {
+
+  pageCell.textContent =
+    "—";
+
+}
+
+              // ==========================================
+              // ACTION
+              // ==========================================
+
+              const actionCell = document.createElement("td");
+
+              actionCell.className = "comment-action-cell";
+
+              const actionWrapper = document.createElement("div");
+
+              actionWrapper.className = "live-comment-actions";
+
+              // ==========================================
+              // EDIT
+              // ==========================================
+
+              const editButton = document.createElement("button");
+
+              editButton.type = "button";
+
+              editButton.className = "btn-edit-live-comment";
+
+              editButton.title = "Edit Comment";
+
+              editButton.setAttribute("aria-label", "Edit Comment");
+
+              const editIcon = document.createElement("img");
+
+              editIcon.src = "edit2.png";
+
+              editIcon.alt = "Edit";
+
+              editIcon.className = "edit-comment-icon";
+
+          editButton.appendChild(
+  editIcon
+);
+
+editButton.disabled =
+  defenseFinalizing;
+
+
+editButton.addEventListener(
+  "click",
+  function () {
+
+    if (defenseFinalizing) {
+      return;
+    }
+
+    openEditCommentModal(
+      item
+    );
+  }
+);
+
+
+// ==========================================
+// DELETE
+// ==========================================
+
+const deleteButton =
+  document.createElement(
+    "button"
+  );
+
+
+deleteButton.type =
+  "button";
+
+
+deleteButton.className =
+  "btn-delete-live-comment";
+
+
+deleteButton.title =
+  "Delete Comment";
+
+
+deleteButton.setAttribute(
+  "aria-label",
+  "Delete Comment"
+);
+
+
+const deleteIcon =
+  document.createElement(
+    "img"
+  );
+
+
+deleteIcon.src =
+  "delete.png";
+
+
+deleteIcon.alt =
+  "Delete";
+
+
+deleteIcon.className =
+  "delete-comment-icon";
+
+
+deleteButton.appendChild(
+  deleteIcon
+);
+
+
+// IMPORTANT:
+// Only use deleteButton AFTER it has been created.
+deleteButton.disabled =
+  defenseFinalizing;
+
+
+deleteButton.addEventListener(
+  "click",
+  function () {
+
+    if (defenseFinalizing) {
+      return;
+    }
+
+    openDeleteCommentModal(
+      item,
+      deleteButton
+    );
+  }
+);
+
+actionWrapper.appendChild(editButton);
+
+const isOtherUsersManualComment =
+  item.source === "manual" &&
+  Number(item.speaker_id) !==
+    Number(currentDefenseUser?.user_id);
+
+if (!isOtherUsersManualComment) {
+  actionWrapper.appendChild(deleteButton);
+}
+
+              actionCell.appendChild(actionWrapper);
+
+              row.appendChild(commentCell);
+
+              row.appendChild(fromCell);
+
+              row.appendChild(pageCell);
+
+              row.appendChild(actionCell);
+
+              body.appendChild(row);
+            });
+          } catch (error) {
+            console.error("LIVE COMMENTS ERROR:", error);
+
+            body.innerHTML = `
+                <tr>
+
+                    <td
+                        colspan="4"
+                        class="
+                            session-empty-comments
+                            error
+                        "
+                    >
+                        Unable to refresh comments.
+                    </td>
+
+                </tr>
+            `;
+          }
+        }
+        function openEditCommentModal(item) {
+
+  if (isEditingLiveComment) {
+
+    showNotification(
+      "Finish the current comment action first.",
+      "warning"
+    );
+
+    return;
+  }
+
+
+  activeEditCommentItem =
+    item;
+
+
+  isEditingLiveComment =
+    true;
+
+
+  editCommentError.textContent =
+    "";
+
+  editCommentError.style.display =
+    "none";
+
+
+  // ==========================================
+  // COMMENT
+  // ==========================================
+
+  editCommentText.value =
+    item.comment || "";
+
+
+  // ==========================================
+  // CHAPTER
+  // ==========================================
+
+  editCommentChapter.value =
+    getChapterNumber(
+      item.chapter
+    );
+
+
+  // ==========================================
+  // PAGE
+  // ==========================================
+
+  editCommentPage.value =
+    item.page_number
+      ? String(
+          item.page_number
+        )
+      : "";
+
+
+  editCommentModalOverlay
+    .classList
+    .remove(
+      "hidden"
+    );
+
+
+  setTimeout(
+    function () {
+
+      editCommentText.focus();
+
+      editCommentText
+        .setSelectionRange(
+          editCommentText.value.length,
+          editCommentText.value.length
+        );
+
+    },
+    100
+  );
+}
+
+        function closeEditCommentModal() {
+          editCommentModalOverlay.classList.add("hidden");
+
+          editCommentError.textContent = "";
+
+          editCommentError.style.display = "none";
+
+          editCommentText.value = "";
+
+editCommentChapter.value = "";
+
+editCommentPage.value = "";
+
+          activeEditCommentItem = null;
+
+          isEditingLiveComment = false;
+        }
+// ============================================================
+// OPEN DELETE COMMENT MODAL
+// ============================================================
+
+function openDeleteCommentModal(
+    item,
+    deleteButton
+) {
+
+    if (!item) {
+        return;
+    }
+
+
+    activeDeleteCommentItem =
+        item;
+
+
+    activeDeleteCommentButton =
+        deleteButton;
+
+
+    const commentText =
+        String(
+            item.comment ||
+            "Selected comment"
+        ).trim();
+
+
+    // Prevent very long comments from
+    // making the modal too large.
+
+    deleteCommentPreview.textContent =
+        commentText.length > 160
+            ? `${commentText.substring(
+                0,
+                160
+              )}...`
+            : commentText;
+
+
+    deleteCommentModalOverlay
+        .classList
+        .remove(
+            "hidden"
+        );
+
+}
+// ============================================================
+// CLOSE DELETE COMMENT MODAL
+// ============================================================
+
+function closeDeleteCommentModal() {
+
+    deleteCommentModalOverlay
+        .classList
+        .add(
+            "hidden"
+        );
+
+
+    deleteCommentPreview.textContent =
+        "Selected comment";
+
+
+    activeDeleteCommentItem =
+        null;
+
+
+    activeDeleteCommentButton =
+        null;
+
+
+    confirmDeleteCommentBtn.disabled =
+        false;
+
+
+    confirmDeleteCommentBtn.textContent =
+        "Delete";
+
+}
+        async function updateLiveComment(
+  item,
+  newComment,
+  newChapter,
+  newPageNumber
+) {
+
+  const sourceId =
+    item.source_id ||
+    item.annotation_id ||
+    item.comment_id ||
+    item.id;
+
+
+  const sourceType =
+    item.source_type ||
+    item.source ||
+    (
+      item.annotation_id
+        ? "annotation"
+        : "nlp"
+    );
+
+
+  if (!sourceId) {
+
+    throw new Error(
+      "This comment cannot be edited because its ID is missing."
+    );
+  }
+
+
+  let response;
+
+
+  // ==========================================
+  // PDF ANNOTATION
+  // ==========================================
+
+  if (sourceType === "annotation") {
+
+    response = await fetch(
+      `/defense/annotations/${encodeURIComponent(
+        sourceId
+      )}`,
+      {
+        method: "PUT",
+
+        credentials: "include",
+
+        headers: {
+          "Content-Type":
+            "application/json",
+        },
+
+        body: JSON.stringify({
+          comment_text:
+            newComment,
+        }),
+      }
+    );
+
+  }
+
+
+  // ==========================================
+  // MANUAL COMMENT
+  // ==========================================
+
+  else if (
+    sourceType === "manual"
+  ) {
+
+    response = await fetch(
+      `/panelist/defense-report-comments/${encodeURIComponent(
+        defenseRecordId
+      )}/manual/${encodeURIComponent(
+        sourceId
+      )}`,
+      {
+        method: "PUT",
+
+        credentials: "include",
+
+        headers: {
+          "Content-Type":
+            "application/json",
+        },
+
+        body: JSON.stringify({
+          comment:
+            newComment,
+
+          chapter:
+            newChapter,
+
+          page_number:
+            newPageNumber,
+        }),
+      }
+    );
+
+  }
+
+
+  // ==========================================
+  // NLP / WHISPER COMMENT
+  // ==========================================
+
+  else {
+
+    response = await fetch(
+      `/panelist/defense-report-comments/${encodeURIComponent(
+        defenseRecordId
+      )}/nlp/${encodeURIComponent(
+        sourceId
+      )}`,
+      {
+        method: "PUT",
+
+        credentials: "include",
+
+        headers: {
+          "Content-Type":
+            "application/json",
+        },
+
+        body: JSON.stringify({
+          comment:
+            newComment,
+
+          chapter:
+            newChapter,
+
+          page_number:
+            newPageNumber,
+        }),
+      }
+    );
+
+  }
+
+
+  const result =
+    await response.json();
+
+
+  if (
+    !response.ok ||
+    result.success === false
+  ) {
+
+    throw new Error(
+      result.message ||
+      "Failed to update comment."
+    );
+  }
+}
+
+        async function saveManualComment() {
+
+  const comment =
+    manualCommentText.value.trim();
+
+  const chapterValue =
+    manualCommentChapter.value.trim();
+
+  const pageValue =
+    manualCommentPage.value.trim();
+
+
+  // ==========================================
+  // COMMENT
+  // ==========================================
+
+  if (!comment) {
+
+    addCommentError.textContent =
+      "Comment is required.";
+
+    addCommentError.style.display =
+      "block";
+
+    manualCommentText.focus();
+
+    return;
+  }
+
+
+  if (!defenseRecordId) {
+
+    addCommentError.textContent =
+      "Defense record is not ready.";
+
+    addCommentError.style.display =
+      "block";
+
+    return;
+  }
+
+
+  // ==========================================
+  // CHAPTER
+  // ==========================================
+
+  let chapter = null;
+
+
+  if (chapterValue) {
+
+    const chapterNumber =
+      Number(chapterValue);
+
+
+    if (
+      !Number.isInteger(
+        chapterNumber
+      ) ||
+      chapterNumber < 1 ||
+      chapterNumber > 5
+    ) {
+
+      addCommentError.textContent =
+        "Chapter must be from 1 to 5.";
+
+      addCommentError.style.display =
+        "block";
+
+      manualCommentChapter.focus();
+
+      return;
+    }
+
+
+    chapter =
+      `Chapter ${chapterNumber}`;
+  }
+
+
+  // ==========================================
+  // PAGE
+  // ==========================================
+
+  let pageNumber = null;
+
+
+  if (pageValue) {
+
+    pageNumber =
+      Number(pageValue);
+
+
+    if (
+      !Number.isInteger(
+        pageNumber
+      ) ||
+      pageNumber < 1
+    ) {
+
+      addCommentError.textContent =
+        "Page number must be a whole number greater than 0.";
+
+      addCommentError.style.display =
+        "block";
+
+      manualCommentPage.focus();
+
+      return;
+    }
+  }
+
+
+  addCommentError.textContent =
+    "";
+
+  addCommentError.style.display =
+    "none";
+
+
+  confirmAddCommentBtn.disabled =
+    true;
+
+  cancelAddCommentBtn.disabled =
+    true;
+
+  confirmAddCommentBtn.textContent =
+    "Adding...";
+
+
+  try {
+
+    const response =
+      await fetch(
+        `/panelist/defense-report-comments/${encodeURIComponent(
+          defenseRecordId
+        )}/manual`,
+        {
+          method: "POST",
+
+          credentials:
+            "include",
+
+          headers: {
+            "Content-Type":
+              "application/json",
+          },
+
+          body:
+            JSON.stringify({
+              groupId:
+                groupId,
+
+              comment:
+                comment,
+
+              chapter:
+                chapter,
+
+              page_number:
+                pageNumber,
+            }),
+        }
+      );
+
+
+    const result =
+      await response.json();
+
+
+    if (
+      !response.ok ||
+      result.success === false
+    ) {
+
+      throw new Error(
+        result.message ||
+        "Failed to add comment."
+      );
+    }
+
+
+    addCommentModalOverlay
+      .classList
+      .add(
+        "hidden"
+      );
+
+
+    manualCommentText.value =
+      "";
+
+    manualCommentChapter.value =
+      "";
+
+    manualCommentPage.value =
+      "";
+
+
+    isEditingLiveComment =
+      false;
+
+
+    showNotification(
+      "Comment added successfully.",
+      "success"
+    );
+
+
+    await loadLiveComments();
+
+  } catch (error) {
+
+    console.error(
+      "ADD MANUAL COMMENT ERROR:",
+      error
+    );
+
+
+    addCommentError.textContent =
+      error.message ||
+      "Failed to add comment.";
+
+    addCommentError.style.display =
+      "block";
+
+  } finally {
+
+    confirmAddCommentBtn.disabled =
+      false;
+
+    cancelAddCommentBtn.disabled =
+      false;
+
+    confirmAddCommentBtn.textContent =
+      "Add Comment";
+  }
+}
+
+       // ============================================================
+// DELETE LIVE COMMENT
+// ============================================================
+
+async function deleteLiveComment(
+    item,
+    deleteButton
+) {
+
+    const sourceId =
+        item.source_id ||
+        item.annotation_id ||
+        item.comment_id ||
+        item.id;
+
+
+    const sourceType =
+        item.source_type ||
+        item.source ||
+        (
+            item.annotation_id
+                ? "annotation"
+                : "nlp"
+        );
+
+
+    if (!sourceId) {
+
+        console.error(
+            "COMMENT HAS NO DELETE ID:",
+            item
+        );
+
+
+        throw new Error(
+            "This comment cannot be deleted because its ID is missing."
+        );
+
+    }
+
+
+    try {
+
+        if (deleteButton) {
+
+            deleteButton.disabled =
+                true;
+
+        }
+
+
+        let response;
+
+
+        // ====================================================
+        // PDF ANNOTATION
+        // ====================================================
+
+        if (
+            sourceType ===
+            "annotation"
+        ) {
+
+            response =
+                await fetch(
+                    `/defense/annotations/${
+                        encodeURIComponent(
+                            sourceId
+                        )
+                    }`,
+                    {
+                        method:
+                            "DELETE",
+
+                        credentials:
+                            "include"
+                    }
+                );
+
+        }
+
+
+        // ====================================================
+        // MANUAL COMMENT
+        // ====================================================
+
+        else if (
+            sourceType ===
+            "manual"
+        ) {
+
+            response =
+                await fetch(
+                    `/panelist/defense-report-comments/${
+                        encodeURIComponent(
+                            defenseRecordId
+                        )
+                    }/manual/${
+                        encodeURIComponent(
+                            sourceId
+                        )
+                    }`,
+                    {
+                        method:
+                            "DELETE",
+
+                        credentials:
+                            "include"
+                    }
+                );
+
+        }
+
+
+        // ====================================================
+        // NLP COMMENT
+        // ====================================================
+
+        else {
+
+            response =
+                await fetch(
+                    `/panelist/defense-report-comments/${
+                        encodeURIComponent(
+                            defenseRecordId
+                        )
+                    }/nlp/${
+                        encodeURIComponent(
+                            sourceId
+                        )
+                    }`,
+                    {
+                        method:
+                            "DELETE",
+
+                        credentials:
+                            "include"
+                    }
+                );
+
+        }
+
+
+        const result =
+            await response.json();
+
+
+        if (
+            !response.ok ||
+            result.success === false
+        ) {
+
+            throw new Error(
+                result.message ||
+                "Failed to delete comment."
+            );
+
+        }
+
+
+        // ====================================================
+        // REMOVE PDF ANNOTATION FROM LOCAL TRACKING
+        // ====================================================
+
+        if (
+            sourceType ===
+            "annotation"
+        ) {
+if (
+    pdfViewer.contentWindow
+) {
+
+    pdfViewer.contentWindow
+        .postMessage(
+            {
+
+                type:
+                    "REMOVE_PDFJS_ANNOTATION",
+
+                annotation_id:
+                    sourceId,
+
+                pdfjs_uid:
+                    item.pdfjs_uid || null
+
+            },
+
+            window.location.origin
+        );
+
+}
+            if (
+                item.pdfjs_uid
+            ) {
+
+                const uid =
+                    String(
+                        item.pdfjs_uid
+                    );
+
+
+                savedAnnotationUids.delete(
+                    uid
+                );
+
+
+                savedAnnotationIds.delete(
+                    uid
+                );
+
+            }
+
+
+            deletedAnnotationIds.add(
+                String(
+                    sourceId
+                )
+            );
+
+        }
+
+
+        showNotification(
+            "Comment deleted successfully.",
+            "success"
+        );
+
+
+        await loadLiveComments();
+
+
+        return true;
+
+    } catch (error) {
+
+        console.error(
+            "DELETE LIVE COMMENT ERROR:",
+            error
+        );
+
+
+        if (deleteButton) {
+
+            deleteButton.disabled =
+                false;
+
+        }
+
+
+        throw error;
+
+    }
+
+}
+// ============================================================
+// CANCEL DELETE
+// ============================================================
+
+cancelDeleteCommentBtn.addEventListener(
+    "click",
+    function () {
+
+        closeDeleteCommentModal();
+
+    }
+);
+
+
+// ============================================================
+// CLICK OUTSIDE DELETE MODAL
+// ============================================================
+
+deleteCommentModalOverlay.addEventListener(
+    "click",
+    function (event) {
+
+        if (
+            event.target ===
+            deleteCommentModalOverlay
+        ) {
+
+            closeDeleteCommentModal();
+
+        }
+
+    }
+);
+// ============================================================
+// CONFIRM DELETE
+// ============================================================
+
+confirmDeleteCommentBtn.addEventListener(
+    "click",
+    async function () {
+
+        if (
+            !activeDeleteCommentItem
+        ) {
+
+            return;
+
+        }
+
+
+        const item =
+            activeDeleteCommentItem;
+
+
+        const deleteButton =
+            activeDeleteCommentButton;
+
+
+        confirmDeleteCommentBtn.disabled =
+            true;
+
+
+        confirmDeleteCommentBtn.textContent =
+            "Deleting...";
+
+
+        try {
+
+            await deleteLiveComment(
+                item,
+                deleteButton
+            );
+
+
+            closeDeleteCommentModal();
+
+        } catch (error) {
+
+            console.error(
+                "DELETE COMMENT MODAL ERROR:",
+                error
+            );
+
+
+            confirmDeleteCommentBtn.disabled =
+                false;
+
+
+            confirmDeleteCommentBtn.textContent =
+                "Delete";
+
+
+            showNotification(
+                error.message ||
+                "Unable to delete comment.",
+                "error"
+            );
+
+        }
+
+    }
+);
+
+        /* =================================================
+                   PANELIST AUDIO DISABLED
+                   Chairperson records the official room audio.
+                   Manual comments and PDF annotations stay enabled.
+                ================================================== */
+
+        /* =================================================
+                   ADD COMMENT MODAL
+                ================================================== */
+
+        openAddCommentModalBtn.addEventListener("click", function () {
+          if (defenseFinalizing) {
+  return;
+}
+          if (!defenseRecordId) {
+            return;
+          }
+
+          if (isEditingLiveComment) {
+            showNotification(
+              "Finish the current comment action first.",
+              "warning",
+            );
+
+            return;
+          }
+
+          isEditingLiveComment = true;
+
+          addCommentError.textContent = "";
+
+          addCommentError.style.display = "none";
+
+          manualCommentText.value = "";
+
+          manualCommentChapter.value = "";
+
+          manualCommentPage.value = "";
+
+          addCommentModalOverlay.classList.remove("hidden");
+
+          setTimeout(function () {
+            manualCommentText.focus();
+          }, 100);
+        });
+
+        cancelAddCommentBtn.addEventListener("click", function () {
+          addCommentModalOverlay.classList.add("hidden");
+
+          addCommentError.textContent = "";
+
+          addCommentError.style.display = "none";
+
+          isEditingLiveComment = false;
+
+          loadLiveComments();
+        });
+
+        addCommentModalOverlay.addEventListener("click", function (event) {
+          if (event.target === addCommentModalOverlay) {
+            cancelAddCommentBtn.click();
+          }
+        });
+
+        confirmAddCommentBtn.addEventListener("click", saveManualComment);
+
+        manualCommentText.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+            event.preventDefault();
+
+            confirmAddCommentBtn.click();
+          }
+        });
+
+        /* =================================================
+                   EDIT COMMENT MODAL
+                ================================================== */
+
+        cancelEditCommentBtn.addEventListener("click", function () {
+          closeEditCommentModal();
+
+          loadLiveComments();
+        });
+
+        editCommentModalOverlay.addEventListener("click", function (event) {
+          if (event.target === editCommentModalOverlay) {
+            cancelEditCommentBtn.click();
+          }
+        });
+if (
+    !deleteCommentModalOverlay
+        .classList
+        .contains(
+            "hidden"
+        )
+) {
+
+    closeDeleteCommentModal();
+
+}
+       confirmEditCommentBtn.addEventListener(
+  "click",
+  async function () {
+
+    const newComment =
+      editCommentText.value.trim();
+
+    const chapterValue =
+      editCommentChapter.value.trim();
+
+    const pageValue =
+      editCommentPage.value.trim();
+
+
+    // ========================================
+    // COMMENT
+    // ========================================
+
+    if (!newComment) {
+
+      editCommentError.textContent =
+        "Comment is required.";
+
+      editCommentError.style.display =
+        "block";
+
+      editCommentText.focus();
+
+      return;
+    }
+
+
+    if (!activeEditCommentItem) {
+
+      editCommentError.textContent =
+        "No comment was selected.";
+
+      editCommentError.style.display =
+        "block";
+
+      return;
+    }
+
+
+    // ========================================
+    // CHAPTER
+    // ========================================
+
+    let chapterNumber =
+      null;
+
+    let newChapter =
+      null;
+
+
+    if (chapterValue) {
+
+      chapterNumber =
+        Number(
+          chapterValue
+        );
+
+
+      if (
+        !Number.isInteger(
+          chapterNumber
+        ) ||
+        chapterNumber < 1 ||
+        chapterNumber > 5
+      ) {
+
+        editCommentError.textContent =
+          "Chapter must be from 1 to 5.";
+
+        editCommentError.style.display =
+          "block";
+
+        editCommentChapter.focus();
+
+        return;
+      }
+
+
+      newChapter =
+        `Chapter ${chapterNumber}`;
+    }
+
+
+    // ========================================
+    // PAGE
+    // ========================================
+
+    let newPageNumber =
+      null;
+
+
+    if (pageValue) {
+
+      newPageNumber =
+        Number(
+          pageValue
+        );
+
+
+      if (
+        !Number.isInteger(
+          newPageNumber
+        ) ||
+        newPageNumber < 1
+      ) {
+
+        editCommentError.textContent =
+          "Page number must be a whole number greater than 0.";
+
+        editCommentError.style.display =
+          "block";
+
+        editCommentPage.focus();
+
+        return;
+      }
+    }
+
+
+    // ========================================
+    // CHECK CHANGES
+    // ========================================
+
+    const oldComment =
+      String(
+        activeEditCommentItem.comment ||
+        ""
+      ).trim();
+
+
+    const oldChapterNumber =
+      getChapterNumber(
+        activeEditCommentItem.chapter
+      );
+
+
+    const oldPageNumber =
+      activeEditCommentItem.page_number
+        ? Number(
+            activeEditCommentItem.page_number
+          )
+        : null;
+
+
+    const commentChanged =
+      newComment !==
+      oldComment;
+
+
+    const chapterChanged =
+      String(
+        chapterNumber || ""
+      ) !==
+      String(
+        oldChapterNumber || ""
+      );
+
+
+    const pageChanged =
+      newPageNumber !==
+      oldPageNumber;
+
+
+    if (
+      !commentChanged &&
+      !chapterChanged &&
+      !pageChanged
+    ) {
+
+      closeEditCommentModal();
+
+      await loadLiveComments();
+
+      return;
+    }
+
+
+    editCommentError.textContent =
+      "";
+
+    editCommentError.style.display =
+      "none";
+
+
+    confirmEditCommentBtn.disabled =
+      true;
+
+    cancelEditCommentBtn.disabled =
+      true;
+
+    confirmEditCommentBtn.textContent =
+      "Saving...";
+
+
+    try {
+
+      await updateLiveComment(
+        activeEditCommentItem,
+        newComment,
+        newChapter,
+        newPageNumber
+      );
+
+
+      closeEditCommentModal();
+
+
+      showNotification(
+        "Comment updated successfully.",
+        "success"
+      );
+
+
+      await loadLiveComments();
+
+    } catch (error) {
+
+      console.error(
+        "EDIT LIVE COMMENT ERROR:",
+        error
+      );
+
+
+      editCommentError.textContent =
+        error.message ||
+        "Failed to update comment.";
+
+      editCommentError.style.display =
+        "block";
+
+    } finally {
+
+      confirmEditCommentBtn.disabled =
+        false;
+
+      cancelEditCommentBtn.disabled =
+        false;
+
+      confirmEditCommentBtn.textContent =
+        "Save Changes";
+    }
+  }
+);
+
+        editCommentText.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+            event.preventDefault();
+
+            confirmEditCommentBtn.click();
+          }
+        });
+
+        /* =================================================
+                   LEAVE SESSION
+                ================================================== */
+
+        leaveSessionBtn.addEventListener("click", function () {
+          leaveSessionModalOverlay.classList.remove("hidden");
+        });
+
+        cancelLeaveSessionBtn.addEventListener("click", function () {
+          leaveSessionModalOverlay.classList.add("hidden");
+        });
+
+        leaveSessionModalOverlay.addEventListener("click", function (event) {
+          if (event.target === leaveSessionModalOverlay) {
+            leaveSessionModalOverlay.classList.add("hidden");
+          }
+        });
+
+        confirmLeaveSessionBtn.addEventListener("click", async function () {
+          confirmLeaveSessionBtn.disabled = true;
+
+          confirmLeaveSessionBtn.textContent = "Leaving...";
+
+try {
+// Stop recording and save all audio before leaving.
+await window.TheSyncPanelistAudio.finish();
+
+// Preserve the existing annotation synchronization.
+await waitForAnnotationQueue();
+
+  const response = await fetch(
+    `/defense/session/${encodeURIComponent(
+      defenseRecordId
+    )}/leave`,
+    {
+      method: "POST",
+      credentials: "include",
+    }
+  );
+
+  const result =
+    await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      result.message ||
+        "Unable to leave the defense session."
+    );
+  }
+
+  if (liveCommentsInterval) {
+    clearInterval(
+      liveCommentsInterval
+    );
+
+    liveCommentsInterval = null;
+  }
+
+  if (pdfAnnotationSyncInterval) {
+    clearInterval(
+      pdfAnnotationSyncInterval
+    );
+
+    pdfAnnotationSyncInterval = null;
+  }
+
+  if (defenseHeartbeatInterval) {
+    clearInterval(
+      defenseHeartbeatInterval
+    );
+
+    defenseHeartbeatInterval = null;
+  }
+
+  if (defenseStateInterval) {
+    clearInterval(
+      defenseStateInterval
+    );
+
+    defenseStateInterval = null;
+  }
+
+window.location.href =
+  `panelistmanuscriptdefensereport.html?groupId=${encodeURIComponent(
+    groupId
+  )}`;
+} catch (error) {
+  console.error(
+    "LEAVE SESSION ERROR:",
+    error
+  );
+
+  confirmLeaveSessionBtn.disabled =
+    false;
+
+  confirmLeaveSessionBtn.textContent =
+    "Leave Session";
+
+  showNotification(
+    error.message ||
+      "Unable to leave the session safely.",
+    "error"
+  );
+}
+        });
+
+        /* =================================================
+                   ESCAPE
+                ================================================== */
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key !== "Escape") {
+            return;
+          }
+
+          closeSidebar();
+
+          sessionNavigationModalOverlay.classList.add("hidden");
+
+          leaveSessionModalOverlay.classList.add("hidden");
+
+          if (!addCommentModalOverlay.classList.contains("hidden")) {
+            addCommentModalOverlay.classList.add("hidden");
+
+            isEditingLiveComment = false;
+          }
+
+          if (!editCommentModalOverlay.classList.contains("hidden")) {
+            closeEditCommentModal();
+          }
+        });
+
+        /* =================================================
+                   PAGE LEAVE CLEANUP
+                ================================================== */
+
+       window.addEventListener(
+    "beforeunload",
+    function () {
+
+        // ========================================
+        // STOP COMMENT POLLING
+        // ========================================
+
+        if (
+            liveCommentsInterval
+        ) {
+
+            clearInterval(
+                liveCommentsInterval
+            );
+
+        }
+
+
+        // ========================================
+        // STOP PDF ANNOTATION POLLING
+        // ========================================
+
+        if (
+            pdfAnnotationSyncInterval
+        ) {
+
+            clearInterval(
+                pdfAnnotationSyncInterval
+            );
+
+        }
+
+
+
+    }
+);
+
+  // ============================================================
+// INITIALIZE
+// ============================================================
+
+async function initializePage() {
+  try {
+    await loadProfile();
+
+    await loadDefenseSession();
+
+if (!defenseFinalizing) {
+  await joinDefenseSession();
+}
+
+// Prepare Panelist microphone after the defense ID is loaded.
+// ============================================================
+// PREPARE PANELIST MICROPHONE WITHOUT BLOCKING COMMENTS
+// ============================================================
+
+try {
+  if (!window.TheSyncPanelistAudio?.init) {
+    throw new Error("Panelist microphone script is not loaded.");
+  }
+
+  await window.TheSyncPanelistAudio.init(defenseRecordId);
+
+} catch (micError) {
+  console.error("PANELIST MICROPHONE INIT ERROR:", micError);
+
+  const micStatus = document.getElementById("panelistMicStatus");
+
+  if (micStatus) {
+    micStatus.textContent = "Microphone unavailable. Check console.";
+  }
+}
+
+// ============================================================
+// LOAD DEFENSE COMMENTS IMMEDIATELY
+// ============================================================
+
+await loadLiveComments();
+
+// Continue normal defense synchronization.
+await sendDefenseHeartbeat();
+
+await checkDefenseState();
+
+    defenseHeartbeatInterval =
+      setInterval(
+        sendDefenseHeartbeat,
+        10000
+      );
+
+    defenseStateInterval =
+      setInterval(
+        checkDefenseState,
+        3000
+      );
+
+    liveCommentsInterval =
+      setInterval(
+        loadLiveComments,
+        3000
+      );
+
+    pdfAnnotationSyncInterval =
+      setInterval(
+        syncRemotePdfAnnotations,
+        3000
+      );
+  } catch (error) {
+    console.error(
+      "Panelist defense session initialization failed:",
+      error
+    );
+
+    showNotification(
+      error.message ||
+        "Unable to initialize the defense session.",
+      "error"
+    );
+  }
+}
+
+initializePage();
+      });
+</script>
+
+<script
+  src="/defense-panelist-mic.js"
+  defer
+></script>
+
+</body>
+</html>

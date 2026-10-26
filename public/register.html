@@ -1,0 +1,3164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+<title>TheSync - Create Account</title>
+
+<link
+    rel="preload"
+    href="background.png"
+    as="image"
+    fetchpriority="high"
+>
+
+<link
+    rel="stylesheet"
+    href="style3.css"
+>
+
+    <style>
+
+        /* =========================================================
+           REGISTER PAGE
+        ========================================================= */
+
+        body.register-page {
+            min-height: 100vh;
+
+            background: #ffffff;
+
+            color: #17211c;
+
+            overflow-x: hidden;
+        }
+
+
+        .register-layout {
+            min-height: 100vh;
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(390px, 0.85fr)
+                minmax(600px, 1.15fr);
+        }
+
+
+
+        /* =========================================================
+           LEFT VISUAL PANEL
+        ========================================================= */
+
+        .register-visual {
+            position: relative;
+
+            min-height: 100vh;
+
+            padding:
+                45px
+                clamp(40px, 5vw, 80px);
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            overflow: hidden;
+
+            background-image:
+                linear-gradient(
+                    180deg,
+                    rgba(5, 35, 20, 0.82) 0%,
+                    rgba(5, 35, 20, 0.92) 100%
+                ),
+                url("background.png");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-repeat: no-repeat;
+        }
+
+
+        .register-visual::after {
+            content: "";
+
+            position: absolute;
+
+            width: 420px;
+            height: 420px;
+
+            right: -180px;
+            bottom: -150px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(0, 180, 75, 0.18);
+
+            filter: blur(35px);
+
+            pointer-events: none;
+        }
+
+
+
+        /* BRAND */
+
+        .register-brand {
+            position: relative;
+
+            z-index: 2;
+
+            width: fit-content;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            color: #ffffff;
+        }
+
+
+        .register-brand img {
+            width: 52px;
+            height: 52px;
+
+            object-fit: contain;
+        }
+
+
+        .register-brand-text {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 3px;
+        }
+
+
+        .register-brand-text strong {
+            color: #ffffff;
+
+            font-size: 21px;
+
+            font-weight: 800;
+        }
+
+
+        .register-brand-text span {
+            color:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.58
+                );
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            letter-spacing: 1.2px;
+
+            text-transform: uppercase;
+        }
+
+
+
+        /* VISUAL CONTENT */
+
+        .register-visual-content {
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 570px;
+
+            margin: auto 0;
+        }
+
+
+        .register-eyebrow {
+            margin-bottom: 22px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: #6ce89e;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+        }
+
+
+        .register-eyebrow::before {
+            content: "";
+
+            width: 34px;
+            height: 2px;
+
+            background: #46dc82;
+        }
+
+
+        .register-visual-content h1 {
+            max-width: 550px;
+
+            margin-bottom: 24px;
+
+            color: #ffffff;
+
+            font-size:
+                clamp(
+                    3rem,
+                    5vw,
+                    4.8rem
+                );
+
+            line-height: 1;
+
+            letter-spacing: -3px;
+        }
+
+
+        .register-visual-content h1 span {
+            display: block;
+
+            color: #53dc8a;
+        }
+
+
+        .register-visual-content > p {
+            max-width: 520px;
+
+            color:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.65
+                );
+
+            font-size: 15px;
+
+            line-height: 1.8;
+        }
+
+
+
+        /* AI BADGE */
+
+        .register-ai-badge {
+            width: fit-content;
+
+            margin-top: 30px;
+
+            padding: 10px 14px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            border:
+                1px solid
+                rgba(92, 228, 148, 0.20);
+
+            border-radius: 999px;
+
+            background:
+                rgba(92, 228, 148, 0.07);
+
+            color:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.70
+                );
+
+            font-size: 11px;
+        }
+
+
+        .register-ai-icon {
+            width: 24px;
+            height: 24px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                rgba(92, 228, 148, 0.13);
+
+            color: #67e39a;
+        }
+
+
+        .register-ai-badge strong {
+            color: #69e39a;
+        }
+
+
+
+        /* SCHOOL */
+
+        .register-school {
+            position: relative;
+
+            z-index: 2;
+
+            color:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.45
+                );
+
+            font-size: 11px;
+
+            line-height: 1.6;
+        }
+
+
+
+        /* =========================================================
+           RIGHT REGISTER PANEL
+        ========================================================= */
+
+        .register-panel {
+            position: relative;
+
+            min-height: 100vh;
+
+            padding:
+                100px
+                clamp(40px, 5vw, 80px)
+                60px;
+
+            display: flex;
+
+            align-items: flex-start;
+
+            background: #ffffff;
+        }
+
+
+        .register-back-home {
+            position: absolute;
+
+            top: 38px;
+            right: clamp(40px, 5vw, 80px);
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #68736d;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            transition:
+                color 0.2s ease,
+                transform 0.2s ease;
+        }
+
+
+        .register-back-home:hover {
+            color: #00843d;
+
+            transform: translateX(-3px);
+        }
+
+
+
+        /* MOBILE BRAND */
+
+        .mobile-register-brand {
+            display: none;
+        }
+
+
+
+        /* =========================================================
+           FORM CONTAINER
+        ========================================================= */
+
+        .register-card {
+            width: min(100%, 760px);
+
+            margin: 0 auto;
+        }
+
+
+        .register-heading {
+            margin-bottom: 34px;
+        }
+
+
+        .register-heading-label {
+            display: inline-block;
+
+            margin-bottom: 12px;
+
+            color: #00843d;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.7px;
+
+            text-transform: uppercase;
+        }
+
+
+        .register-heading h2 {
+            margin-bottom: 10px;
+
+            color: #17211c;
+
+            font-size:
+                clamp(
+                    2rem,
+                    4vw,
+                    2.8rem
+                );
+
+            line-height: 1.1;
+
+            letter-spacing: -1.5px;
+        }
+
+
+        .register-heading p {
+            max-width: 570px;
+
+            color: #77817b;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+        }
+
+
+
+        /* =========================================================
+           FORM LAYOUT
+        ========================================================= */
+
+        .register-form {
+            width: 100%;
+        }
+
+
+        .register-form-row {
+            display: grid;
+
+            gap: 18px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .register-name-row {
+            grid-template-columns:
+                minmax(0, 1fr)
+                90px
+                minmax(0, 1fr);
+        }
+
+
+        .register-two-cols {
+            grid-template-columns:
+                repeat(
+                    2,
+                    minmax(0, 1fr)
+                );
+        }
+
+
+        .register-form-group {
+            min-width: 0;
+        }
+
+
+        .register-form-group label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #29332e;
+
+            font-size: 13px;
+
+            font-weight: 650;
+        }
+
+
+        .required-mark {
+            color: #00843d;
+        }
+
+
+
+        /* INPUTS */
+
+        .register-form-group input,
+        .register-form-group select {
+            width: 100%;
+            height: 52px;
+
+            padding: 0 14px;
+
+            border:
+                1px solid
+                #dce3df;
+
+            border-radius: 11px;
+
+            outline: none;
+
+            background: #fbfcfb;
+
+            color: #17211c;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background-color 0.2s ease,
+                opacity 0.2s ease;
+        }
+
+
+        .register-form-group input::placeholder {
+            color: #a5aea9;
+        }
+
+
+        .register-form-group input:focus,
+        .register-form-group select:focus {
+            border-color: #00843d;
+
+            background: #ffffff;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(0, 132, 61, 0.08);
+        }
+
+
+
+        /* DISABLED STUDENT FIELDS */
+
+        .register-form-group select:disabled {
+            border-color: #e5e9e7;
+
+            background: #f1f3f2;
+
+            color: #a0aaa5;
+
+            cursor: not-allowed;
+
+            opacity: 0.75;
+        }
+
+
+
+        /* =========================================================
+           SELECT
+        ========================================================= */
+
+        .register-select-wrapper {
+            position: relative;
+        }
+
+
+        .register-select-wrapper select {
+            padding-right: 42px;
+
+            appearance: none;
+
+            -webkit-appearance: none;
+
+            cursor: pointer;
+        }
+
+
+        .register-select-wrapper select:disabled {
+            cursor: not-allowed;
+        }
+
+
+        .register-select-arrow {
+            position: absolute;
+
+            top: 50%;
+            right: 14px;
+
+            width: 17px;
+            height: 17px;
+
+            transform: translateY(-50%);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #7b8680;
+
+            pointer-events: none;
+        }
+
+
+        .register-select-arrow svg {
+            width: 16px;
+            height: 16px;
+        }
+
+
+
+        /* =========================================================
+           PASSWORD
+        ========================================================= */
+
+        .register-password-wrapper {
+            position: relative;
+        }
+
+
+        .register-password-wrapper input {
+            padding-right: 52px;
+        }
+
+
+        .register-toggle-password {
+            position: absolute;
+
+            top: 50%;
+            right: 12px;
+
+            width: 34px;
+            height: 34px;
+
+            padding: 0;
+
+            transform: translateY(-50%);
+
+            border: none;
+
+            border-radius: 8px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            transition:
+                background-color 0.2s ease;
+        }
+
+
+        .register-toggle-password:hover {
+            background: #edf8f2;
+        }
+
+
+        .register-eye-icon {
+            width: 19px;
+            height: 19px;
+
+            object-fit: contain;
+
+            opacity: 0.64;
+        }
+
+
+
+        /* =========================================================
+           PASSWORD REQUIREMENTS
+        ========================================================= */
+
+        .password-help {
+            margin-top: 8px;
+
+            color: #8a948f;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+        }
+
+
+
+        /* =========================================================
+           ERROR MESSAGE
+        ========================================================= */
+
+        .error-msg {
+            display: block;
+
+            min-height: 0;
+
+            margin-top: 6px;
+
+            color: #c83232;
+
+            font-size: 11px;
+
+            line-height: 1.45;
+        }
+
+
+
+        /* =========================================================
+           SUBMIT
+        ========================================================= */
+
+        .register-submit {
+            width: 100%;
+            height: 54px;
+
+            margin-top: 6px;
+
+            border: none;
+
+            border-radius: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            background: #00843d;
+
+            color: #ffffff;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            font-weight: 750;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 12px 28px
+                rgba(0, 132, 61, 0.18);
+
+            transition:
+                transform 0.2s ease,
+                background-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .register-submit:hover {
+            transform: translateY(-2px);
+
+            background: #009846;
+
+            box-shadow:
+                0 15px 32px
+                rgba(0, 132, 61, 0.25);
+        }
+
+
+        .register-submit:active {
+            transform: translateY(0);
+        }
+
+
+
+        /* =========================================================
+           FOOTER LOGIN LINK
+        ========================================================= */
+
+        .register-form-footer {
+            margin-top: 26px;
+
+            padding-top: 23px;
+
+            border-top:
+                1px solid
+                #edf0ee;
+
+            text-align: center;
+
+            color: #7a847e;
+
+            font-size: 13px;
+        }
+
+
+        .register-login-link {
+            margin-left: 4px;
+
+            color: #00843d;
+
+            font-weight: 700;
+
+            transition:
+                color 0.2s ease;
+        }
+
+
+        .register-login-link:hover {
+            color: #05552e;
+        }
+
+
+
+        /* =========================================================
+           POPUP NOTIFICATION
+        ========================================================= */
+
+        .popup-notif {
+            position: fixed;
+
+            top: 22px;
+            left: 50%;
+
+            width:
+                min(
+                    calc(100% - 32px),
+                    450px
+                );
+
+            transform:
+                translateX(-50%);
+
+            padding: 13px 18px;
+
+            border-radius: 11px;
+
+            display: none;
+
+            color: #ffffff;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            text-align: center;
+
+            z-index: 9999;
+
+            box-shadow:
+                0 12px 35px
+                rgba(0, 0, 0, 0.18);
+        }
+
+
+        .popup-success {
+            background: #087039;
+        }
+
+
+        .popup-error {
+            background: #b93434;
+        }
+
+
+
+        /* =========================================================
+           TABLET
+        ========================================================= */
+
+        @media (max-width: 1100px) {
+
+            .register-layout {
+                grid-template-columns:
+                    minmax(330px, 0.7fr)
+                    minmax(560px, 1.3fr);
+            }
+
+
+            .register-visual {
+                padding: 40px;
+            }
+
+
+            .register-panel {
+                padding:
+                    95px
+                    40px
+                    55px;
+            }
+
+
+            .register-back-home {
+                right: 40px;
+            }
+
+
+            .register-visual-content h1 {
+                font-size:
+                    clamp(
+                        2.8rem,
+                        5vw,
+                        4rem
+                    );
+            }
+
+        }
+
+
+
+        /* =========================================================
+           MOBILE / TABLET
+        ========================================================= */
+
+        @media (max-width: 850px) {
+
+            .register-layout {
+                display: block;
+            }
+
+
+            .register-visual {
+                display: none;
+            }
+
+
+            .register-panel {
+                min-height: 100dvh;
+
+                padding:
+                    28px
+                    24px
+                    50px;
+
+                display: block;
+            }
+
+
+            .register-back-home {
+                position: static;
+
+                width: fit-content;
+
+                margin-left: auto;
+                margin-bottom: 28px;
+
+                display: flex;
+
+                font-size: 12px;
+            }
+
+
+            .mobile-register-brand {
+                margin-bottom: 45px;
+
+                display: flex;
+
+                align-items: center;
+
+                gap: 11px;
+            }
+
+
+            .mobile-register-brand img {
+                width: 45px;
+                height: 45px;
+
+                object-fit: contain;
+            }
+
+
+            .mobile-register-brand div {
+                display: flex;
+
+                flex-direction: column;
+
+                gap: 2px;
+            }
+
+
+            .mobile-register-brand strong {
+                color: #17211c;
+
+                font-size: 18px;
+            }
+
+
+            .mobile-register-brand span {
+                color: #8a948f;
+
+                font-size: 9px;
+
+                font-weight: 600;
+
+                letter-spacing: 1px;
+
+                text-transform: uppercase;
+            }
+
+
+            .register-card {
+                width: 100%;
+
+                max-width: 700px;
+
+                margin: 0 auto;
+            }
+
+        }
+
+
+
+        /* =========================================================
+           SMALL TABLET
+        ========================================================= */
+
+        @media (max-width: 650px) {
+
+            .register-name-row {
+                grid-template-columns:
+                    minmax(0, 1fr)
+                    75px;
+            }
+
+
+            .register-name-row
+            .register-form-group:last-child {
+                grid-column:
+                    1 / -1;
+            }
+
+
+            .register-two-cols {
+                grid-template-columns:
+                    1fr;
+            }
+
+        }
+
+
+
+        /* =========================================================
+           PHONE
+        ========================================================= */
+
+        @media (max-width: 480px) {
+
+            .register-panel {
+                padding:
+                    24px
+                    18px
+                    40px;
+            }
+
+
+            .mobile-register-brand {
+                margin-bottom: 38px;
+            }
+
+
+            .register-heading {
+                margin-bottom: 28px;
+            }
+
+
+            .register-heading h2 {
+                font-size: 2rem;
+            }
+
+
+            .register-name-row {
+                grid-template-columns: 1fr;
+            }
+
+
+            .register-name-row
+            .register-form-group:last-child {
+                grid-column: auto;
+            }
+
+
+            .register-form-row {
+                gap: 16px;
+
+                margin-bottom: 16px;
+            }
+
+
+            .register-form-group input,
+            .register-form-group select,
+            .register-submit {
+                height: 52px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="register-page">
+
+
+    <main class="register-layout">
+
+
+        <!-- =====================================================
+             LEFT VISUAL
+        ====================================================== -->
+
+        <section class="register-visual">
+
+
+            <a
+                href="landingpage.html"
+                class="register-brand"
+            >
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                >
+
+
+                <div class="register-brand-text">
+
+                    <strong>
+                        TheSync
+                    </strong>
+
+                    <span>
+                        Research Defense System
+                    </span>
+
+                </div>
+
+            </a>
+
+
+
+            <div class="register-visual-content">
+
+
+                <div class="register-eyebrow">
+                    CSTC Sariaya
+                </div>
+
+
+                <h1>
+                    Research Defense,
+                    <span>Simplified.</span>
+                </h1>
+
+
+                <p>
+                    Create your TheSync account and access
+                    a centralized environment for research
+                    manuscripts, defense documentation,
+                    transcription, feedback, and reports.
+                </p>
+
+
+                <div class="register-ai-badge">
+
+                    <span class="register-ai-icon">
+                        ✦
+                    </span>
+
+
+                    <span>
+                        AI-assisted transcription powered by
+                        <strong>AssemblyAI</strong>
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="register-school">
+
+                College of Sciences, Technology
+                and Communication, Inc.
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             RIGHT REGISTER FORM
+        ====================================================== -->
+
+        <section class="register-panel">
+
+
+            <a
+                href="landingpage.html"
+                class="register-back-home"
+            >
+                ← Back to Home
+            </a>
+
+
+
+            <!-- MOBILE BRAND -->
+
+            <a
+                href="landingpage.html"
+                class="mobile-register-brand"
+            >
+
+                <img
+                    src="logo.png"
+                    alt="TheSync Logo"
+                >
+
+
+                <div>
+
+                    <strong>
+                        TheSync
+                    </strong>
+
+                    <span>
+                        Research Defense System
+                    </span>
+
+                </div>
+
+            </a>
+
+
+
+            <div class="register-card">
+
+
+                <div class="register-heading">
+
+                    <span class="register-heading-label">
+                        Create Account
+                    </span>
+
+
+                    <h2>
+                        Join TheSync.
+                    </h2>
+
+
+                    <p>
+                        Create your account using your CSTC
+                        email address. Your email will be verified
+                        before registration is completed.
+                    </p>
+
+                </div>
+
+
+
+                <form
+                    id="registerForm"
+                    class="register-form"
+                    novalidate
+                >
+
+
+                    <!-- =========================================
+                         NAME
+                    ========================================== -->
+
+                    <div class="register-form-row register-name-row">
+
+
+                        <div class="register-form-group">
+
+                            <label for="first-name">
+                                First Name
+                                <span class="required-mark">*</span>
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="first-name"
+                                name="first_name"
+                                placeholder="First name"
+                                autocomplete="given-name"
+                            >
+
+
+                            <small
+                                class="error-msg"
+                                id="first-name-error"
+                            ></small>
+
+                        </div>
+
+
+
+                        <div class="register-form-group">
+
+                            <label for="middle-initial">
+                                MI
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="middle-initial"
+                                name="middle_initial"
+                                placeholder="M"
+                                maxlength="1"
+                                autocomplete="additional-name"
+                            >
+
+                        </div>
+
+
+
+                        <div class="register-form-group">
+
+                            <label for="last_name">
+                                Last Name
+                                <span class="required-mark">*</span>
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="last_name"
+                                name="last_name"
+                                placeholder="Last name"
+                                autocomplete="family-name"
+                            >
+
+
+                            <small
+                                class="error-msg"
+                                id="last_name-error"
+                            ></small>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- =========================================
+                         EMAIL
+                    ========================================== -->
+
+                    <div class="register-form-row">
+
+                        <div class="register-form-group">
+
+                            <label for="email">
+                                CSTC Email Address
+                                <span class="required-mark">*</span>
+                            </label>
+
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="studentnumber@cstc.edu.ph"
+                                autocomplete="email"
+                            >
+
+
+                            <small
+                                class="error-msg"
+                                id="email-error"
+                            ></small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =========================================
+                         DEPARTMENT + ROLE
+                    ========================================== -->
+
+                    <div class="register-form-row register-two-cols">
+
+
+                        <div class="register-form-group">
+
+                            <label for="department">
+                                Department
+                                <span class="required-mark">*</span>
+                            </label>
+
+
+                            <div class="register-select-wrapper">
+
+                                <select
+                                    id="department"
+                                    name="department"
+                                >
+
+                                    <option
+                                        value=""
+                                        disabled
+                                        selected
+                                    >
+                                        Select department
+                                    </option>
+
+                                    <option value="SABM">
+                                        School of Accountancy and Business Management
+                                    </option>
+
+                                    <option value="SIT">
+                                        School of Information Technology
+                                    </option>
+
+                                    <option value="SPHS">
+                                        School of Psychology and Human Services
+                                    </option>
+
+                                    <option value="STE">
+                                        School of Teacher Education
+                                    </option>
+
+                                    <option value="STHM">
+                                        School of Tourism and Hospitality Management
+                                    </option>
+
+                                </select>
+
+
+                                <span class="register-select-arrow">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <polyline
+                                            points="6 9 12 15 18 9"
+                                        ></polyline>
+                                    </svg>
+
+                                </span>
+
+                            </div>
+
+
+                            <small
+                                class="error-msg"
+                                id="department-error"
+                            ></small>
+
+                        </div>
+
+
+
+                        <div class="register-form-group">
+
+                            <label for="role">
+                                Role
+                                <span class="required-mark">*</span>
+                            </label>
+
+
+                            <div class="register-select-wrapper">
+
+                                <select
+                                    id="role"
+                                    name="role"
+                                >
+
+                                    <option
+                                        value=""
+                                        disabled
+                                        selected
+                                    >
+                                        Select role
+                                    </option>
+
+                                    <option value="Student">
+                                        Student
+                                    </option>
+
+                                    <option value="Panelist">
+                                        Panelist
+                                    </option>
+
+                                </select>
+
+
+                                <span class="register-select-arrow">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <polyline
+                                            points="6 9 12 15 18 9"
+                                        ></polyline>
+                                    </svg>
+
+                                </span>
+
+                            </div>
+
+
+                            <small
+                                class="error-msg"
+                                id="role-error"
+                            ></small>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- =========================================
+                         YEAR LEVEL + BLOCK
+                    ========================================== -->
+
+                    <div class="register-form-row register-two-cols">
+
+
+                        <div class="register-form-group">
+
+                            <label for="year-level">
+                                Year Level
+                                <span class="required-mark">*</span>
+                            </label>
+
+
+                            <div class="register-select-wrapper">
+
+                                <select
+                                    id="year-level"
+                                    name="year_level"
+                                >
+
+                                    <option
+                                        value=""
+                                        disabled
+                                        selected
+                                    >
+                                        Select year level
+                                    </option>
+
+                                    <option value="1st Year">
+                                        1st Year
+                                    </option>
+
+                                    <option value="2nd Year">
+                                        2nd Year
+                                    </option>
+
+                                    <option value="3rd Year">
+                                        3rd Year
+                                    </option>
+
+                                    <option value="4th Year">
+                                        4th Year
+                                    </option>
+
+                                </select>
+
+
+                                <span class="register-select-arrow">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <polyline
+                                            points="6 9 12 15 18 9"
+                                        ></polyline>
+                                    </svg>
+
+                                </span>
+
+                            </div>
+
+
+                            <small
+                                class="error-msg"
+                                id="year-level-error"
+                            ></small>
+
+                        </div>
+
+
+
+                        <div class="register-form-group">
+
+                            <label for="block">
+                                Block
+                                <span class="required-mark">*</span>
+                            </label>
+
+
+                            <div class="register-select-wrapper">
+
+                                <select
+                                    id="block"
+                                    name="block"
+                                >
+
+                                    <option
+                                        value=""
+                                        disabled
+                                        selected
+                                    >
+                                        Select block
+                                    </option>
+
+                                    <option value="Block 1">
+                                        Block 1
+                                    </option>
+
+                                    <option value="Block 2">
+                                        Block 2
+                                    </option>
+
+                                    <option value="Block 3">
+                                        Block 3
+                                    </option>
+
+                                    <option value="Block 4">
+                                        Block 4
+                                    </option>
+
+                                    <option value="Block 5">
+                                        Block 5
+                                    </option>
+
+                                    <option value="Block 6">
+                                        Block 6
+                                    </option>
+
+                                    <option value="Block 7">
+                                        Block 7
+                                    </option>
+
+                                </select>
+
+
+                                <span class="register-select-arrow">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <polyline
+                                            points="6 9 12 15 18 9"
+                                        ></polyline>
+                                    </svg>
+
+                                </span>
+
+                            </div>
+
+
+                            <small
+                                class="error-msg"
+                                id="block-error"
+                            ></small>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- =========================================
+                         PASSWORDS
+                    ========================================== -->
+
+                    <div class="register-form-row register-two-cols">
+
+
+                        <div class="register-form-group">
+
+                            <label for="password">
+                                Password
+                                <span class="required-mark">*</span>
+                            </label>
+
+
+                            <div class="register-password-wrapper">
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Create password"
+                                    autocomplete="new-password"
+                                >
+
+
+                                <button
+                                    type="button"
+                                    class="register-toggle-password"
+                                    onclick="toggleField(
+                                        'password',
+                                        'pwd-img'
+                                    )"
+                                    aria-label="Toggle password visibility"
+                                >
+
+                                    <img
+                                        src="closeeye.png"
+                                        id="pwd-img"
+                                        alt=""
+                                        class="register-eye-icon"
+                                    >
+
+                                </button>
+
+                            </div>
+
+
+                            <small
+                                class="error-msg"
+                                id="password-error"
+                            ></small>
+
+                        </div>
+
+
+
+                        <div class="register-form-group">
+
+                            <label for="confirm-password">
+                                Confirm Password
+                                <span class="required-mark">*</span>
+                            </label>
+
+
+                            <div class="register-password-wrapper">
+
+                                <input
+                                    type="password"
+                                    id="confirm-password"
+                                    name="confirm_password"
+                                    placeholder="Repeat password"
+                                    autocomplete="new-password"
+                                >
+
+
+                                <button
+                                    type="button"
+                                    class="register-toggle-password"
+                                    onclick="toggleField(
+                                        'confirm-password',
+                                        'cpwd-img'
+                                    )"
+                                    aria-label="Toggle password visibility"
+                                >
+
+                                    <img
+                                        src="closeeye.png"
+                                        id="cpwd-img"
+                                        alt=""
+                                        class="register-eye-icon"
+                                    >
+
+                                </button>
+
+                            </div>
+
+
+                            <small
+                                class="error-msg"
+                                id="confirm-password-error"
+                            ></small>
+
+                        </div>
+
+
+                    </div>
+
+
+
+<p class="password-help">
+    Password must contain at least 8 characters,
+    including an uppercase letter, lowercase letter,
+    number, and special character
+    (for example: ! @ # $ % & * ?).
+</p>
+
+
+
+                    <!-- =========================================
+                         VERIFY EMAIL
+                    ========================================== -->
+
+                    <button
+                        type="submit"
+                        class="register-submit"
+                    >
+                        Verify Email
+                        <span>→</span>
+                    </button>
+
+
+
+                    <div class="register-form-footer">
+
+                        <span>
+                            Already have an account?
+                        </span>
+
+                        <a
+                            href="login.html"
+                            class="register-login-link"
+                        >
+                            Sign in
+                        </a>
+
+                    </div>
+
+
+                </form>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================================================
+         NOTIFICATION
+    ========================================================== -->
+
+    <div
+        id="popupNotif"
+        class="popup-notif"
+        aria-live="polite"
+    ></div>
+
+
+
+    <script>
+
+        /* =========================================================
+           NOTIFICATION
+        ========================================================= */
+
+        function showNotif(
+            message,
+            type = "success"
+        ) {
+
+            const box =
+                document.getElementById(
+                    "popupNotif"
+                );
+
+
+            box.textContent =
+                message;
+
+
+            box.className =
+                "popup-notif " +
+                (
+                    type === "success"
+                        ? "popup-success"
+                        : "popup-error"
+                );
+
+
+            box.style.display =
+                "block";
+
+
+            setTimeout(() => {
+
+                box.style.display =
+                    "none";
+
+            }, 3000);
+
+        }
+
+
+
+        /* =========================================================
+           NAME HELPERS
+        ========================================================= */
+
+        function capitalizeWords(str) {
+
+            return str.replace(
+                /\b\w/g,
+                char =>
+                    char.toUpperCase()
+            );
+
+        }
+
+
+
+        function validateName(
+            inputId,
+            errorId,
+            fieldName
+        ) {
+
+            const input =
+                document.getElementById(
+                    inputId
+                );
+
+            const error =
+                document.getElementById(
+                    errorId
+                );
+
+
+            input.value =
+                input.value.replace(
+                    /^\s+/,
+                    ""
+                );
+
+
+            const value =
+                input.value;
+
+
+            if (!value.trim()) {
+
+                error.textContent =
+                    fieldName +
+                    " is required.";
+
+                return false;
+
+            }
+
+
+            if (
+                /\s{2,}/.test(value)
+            ) {
+
+                error.textContent =
+                    "Multiple spaces are not allowed.";
+
+                return false;
+
+            }
+
+
+            if (
+                /\d/.test(value)
+            ) {
+
+                error.textContent =
+                    fieldName +
+                    " cannot contain numbers.";
+
+                return false;
+
+            }
+
+
+            if (
+                !/^[A-Za-z ]+$/
+                    .test(value)
+            ) {
+
+                error.textContent =
+                    fieldName +
+                    " cannot contain special characters.";
+
+                return false;
+
+            }
+
+
+            error.textContent =
+                "";
+
+            return true;
+
+        }
+
+
+
+        /* =========================================================
+           FIRST + LAST NAME INPUT
+        ========================================================= */
+
+        [
+            "first-name",
+            "last_name"
+        ].forEach(id => {
+
+            document
+                .getElementById(id)
+                .addEventListener(
+                    "input",
+                    function () {
+
+                        this.value =
+                            this.value
+                                .replace(
+                                    /[^A-Za-z ]/g,
+                                    ""
+                                )
+                                .replace(
+                                    /^\s+/,
+                                    ""
+                                )
+                                .replace(
+                                    /\s{2,}/g,
+                                    " "
+                                );
+
+
+                        this.value =
+                            capitalizeWords(
+                                this.value
+                            );
+
+                    }
+                );
+
+        });
+
+
+
+        /* =========================================================
+           MIDDLE INITIAL
+        ========================================================= */
+
+        document
+            .getElementById(
+                "middle-initial"
+            )
+            .addEventListener(
+                "input",
+                function () {
+
+                    this.value =
+                        this.value
+                            .replace(
+                                /[^A-Za-z]/g,
+                                ""
+                            )
+                            .toUpperCase()
+                            .slice(0, 1);
+
+                }
+            );
+
+
+
+        /* =========================================================
+           EMAIL VALIDATION
+        ========================================================= */
+
+        function validateEmail() {
+
+            const email =
+                document
+                    .getElementById("email")
+                    .value
+                    .trim();
+
+
+            const error =
+                document.getElementById(
+                    "email-error"
+                );
+
+
+            if (!email) {
+
+                error.textContent =
+                    "Email is required.";
+
+                return false;
+
+            }
+
+
+            if (
+                !/^[^\s@]+@[^\s@]+\.[^\s@]+$/
+                    .test(email)
+            ) {
+
+                error.textContent =
+                    "Please enter a valid email address.";
+
+                return false;
+
+            }
+
+
+            if (
+                !email
+                    .toLowerCase()
+                    .endsWith(
+                        "@cstc.edu.ph"
+                    )
+            ) {
+
+                error.textContent =
+                    "Please use your CSTC email.";
+
+                return false;
+
+            }
+
+
+            error.textContent =
+                "";
+
+            return true;
+
+        }
+
+
+
+        /* =========================================================
+           PASSWORD VALIDATION
+        ========================================================= */
+
+        function validatePassword() {
+
+            const password =
+                document.getElementById(
+                    "password"
+                ).value;
+
+
+            const error =
+                document.getElementById(
+                    "password-error"
+                );
+
+
+            if (!password.trim()) {
+
+                error.textContent =
+                    "Password is required.";
+
+                return false;
+
+            }
+
+
+            if (
+                /\s/.test(password)
+            ) {
+
+                error.textContent =
+                    "Password cannot contain spaces.";
+
+                return false;
+
+            }
+
+
+            if (
+                password.length < 8
+            ) {
+
+                error.textContent =
+                    "Password must be at least 8 characters.";
+
+                return false;
+
+            }
+
+
+            if (
+                !/[A-Z]/.test(password)
+            ) {
+
+                error.textContent =
+                    "Include at least one uppercase letter.";
+
+                return false;
+
+            }
+
+
+            if (
+                !/[a-z]/.test(password)
+            ) {
+
+                error.textContent =
+                    "Include at least one lowercase letter.";
+
+                return false;
+
+            }
+
+
+            if (
+                !/[0-9]/.test(password)
+            ) {
+
+                error.textContent =
+                    "Include at least one number.";
+
+                return false;
+
+            }
+
+
+            if (
+                !/[!@#$%^&*(),.?":{}|<>]/
+                    .test(password)
+            ) {
+
+                error.textContent =
+                    "Include at least one special character.";
+
+                return false;
+
+            }
+
+
+            error.textContent =
+                "";
+
+            return true;
+
+        }
+
+
+
+        function validateConfirmPassword() {
+
+            const password =
+                document.getElementById(
+                    "password"
+                ).value;
+
+
+            const confirm =
+                document.getElementById(
+                    "confirm-password"
+                ).value;
+
+
+            const error =
+                document.getElementById(
+                    "confirm-password-error"
+                );
+
+
+            if (!confirm.trim()) {
+
+                error.textContent =
+                    "Confirm password is required.";
+
+                return false;
+
+            }
+
+
+            if (
+                confirm !== password
+            ) {
+
+                error.textContent =
+                    "Passwords do not match.";
+
+                return false;
+
+            }
+
+
+            error.textContent =
+                "";
+
+            return true;
+
+        }
+
+
+
+        /* =========================================================
+           ROLE-BASED STUDENT FIELDS
+        ========================================================= */
+
+        function toggleStudentFields() {
+
+            const role =
+                document.getElementById(
+                    "role"
+                ).value;
+
+
+            const year =
+                document.getElementById(
+                    "year-level"
+                );
+
+
+            const block =
+                document.getElementById(
+                    "block"
+                );
+
+
+            const yearLabel =
+                year
+                    .closest(
+                        ".register-form-group"
+                    )
+                    .querySelector(
+                        ".required-mark"
+                    );
+
+
+            const blockLabel =
+                block
+                    .closest(
+                        ".register-form-group"
+                    )
+                    .querySelector(
+                        ".required-mark"
+                    );
+
+
+            if (
+                role === "Panelist"
+            ) {
+
+                year.value =
+                    "";
+
+                block.value =
+                    "";
+
+
+                year.disabled =
+                    true;
+
+                block.disabled =
+                    true;
+
+
+                year.required =
+                    false;
+
+                block.required =
+                    false;
+
+
+                if (yearLabel) {
+
+                    yearLabel.style.display =
+                        "none";
+
+                }
+
+
+                if (blockLabel) {
+
+                    blockLabel.style.display =
+                        "none";
+
+                }
+
+
+                document
+                    .getElementById(
+                        "year-level-error"
+                    )
+                    .textContent =
+                        "";
+
+
+                document
+                    .getElementById(
+                        "block-error"
+                    )
+                    .textContent =
+                        "";
+
+            }
+
+            else {
+
+                year.disabled =
+                    false;
+
+                block.disabled =
+                    false;
+
+
+                year.required =
+                    true;
+
+                block.required =
+                    true;
+
+
+                if (yearLabel) {
+
+                    yearLabel.style.display =
+                        "";
+
+                }
+
+
+                if (blockLabel) {
+
+                    blockLabel.style.display =
+                        "";
+
+                }
+
+            }
+
+        }
+
+
+
+        /* =========================================================
+           REGISTER FORM
+        ========================================================= */
+
+        document
+            .getElementById(
+                "registerForm"
+            )
+            .addEventListener(
+                "submit",
+                async function (e) {
+
+                    e.preventDefault();
+
+
+                    let valid =
+                        true;
+
+
+
+                    /* =============================================
+                       REQUIRED SELECT
+                    ============================================= */
+
+                    function check(
+                        id,
+                        message
+                    ) {
+
+                        const input =
+                            document
+                                .getElementById(
+                                    id
+                                );
+
+
+                        const error =
+                            document
+                                .getElementById(
+                                    id + "-error"
+                                );
+
+
+                        if (
+                            !input.value ||
+                            !input.value.trim()
+                        ) {
+
+                            error.textContent =
+                                message;
+
+                            valid =
+                                false;
+
+                        }
+
+                        else {
+
+                            error.textContent =
+                                "";
+
+                        }
+
+                    }
+
+
+
+                    /* =============================================
+                       VALIDATE FORM
+                    ============================================= */
+
+                    valid =
+                        validateName(
+                            "first-name",
+                            "first-name-error",
+                            "First name"
+                        ) &&
+                        valid;
+
+
+                    valid =
+                        validateName(
+                            "last_name",
+                            "last_name-error",
+                            "Last name"
+                        ) &&
+                        valid;
+
+
+                    valid =
+                        validateEmail() &&
+                        valid;
+
+
+                    check(
+                        "department",
+                        "Department is required."
+                    );
+
+
+                    check(
+                        "role",
+                        "Role is required."
+                    );
+
+
+                    const role =
+                        document.getElementById(
+                            "role"
+                        ).value;
+
+
+                    if (
+                        role === "Student"
+                    ) {
+
+                        check(
+                            "year-level",
+                            "Year level is required."
+                        );
+
+
+                        check(
+                            "block",
+                            "Block is required."
+                        );
+
+                    }
+
+
+                    valid =
+                        validatePassword() &&
+                        valid;
+
+
+                    valid =
+                        validateConfirmPassword() &&
+                        valid;
+
+
+                if (!valid) {
+
+    showNotif(
+        "Please correct the highlighted fields before continuing.",
+        "error"
+    );
+
+
+    const firstError =
+        Array.from(
+            document.querySelectorAll(
+                ".error-msg"
+            )
+        ).find(
+            element =>
+                element.textContent.trim()
+        );
+
+
+    if (firstError) {
+
+        firstError
+            .closest(
+                ".register-form-group"
+            )
+            ?.scrollIntoView({
+                behavior:
+                    "smooth",
+
+                block:
+                    "center"
+            });
+
+    }
+
+
+    return;
+
+}
+
+
+
+                    /* =============================================
+                       FORM DATA
+                    ============================================= */
+
+                    const formData =
+                        new FormData(this);
+
+
+                    const data =
+                        Object.fromEntries(
+                            formData
+                        );
+
+
+
+ /* =============================================
+   REGISTER REQUEST
+============================================= */
+
+try {
+
+    const submitButton =
+        document.querySelector(
+            ".register-submit"
+        );
+
+
+    submitButton.disabled =
+        true;
+
+
+    submitButton.innerHTML =
+        `
+        Sending verification code...
+        `;
+
+
+    const response =
+        await fetch(
+            "/register",
+            {
+                method:
+                    "POST",
+
+                credentials:
+                    "include",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body:
+                    JSON.stringify(
+                        data
+                    )
+            }
+        );
+
+
+    let result;
+
+
+    try {
+
+        result =
+            await response.json();
+
+    }
+
+    catch (jsonError) {
+
+        console.error(
+            "REGISTER INVALID SERVER RESPONSE:",
+            jsonError
+        );
+
+
+        throw new Error(
+            "Server returned an invalid response."
+        );
+
+    }
+
+
+    console.log(
+        "REGISTER RESPONSE:",
+        response.status,
+        result
+    );
+
+
+    /* =========================================
+       SERVER ERROR
+    ========================================= */
+
+    if (
+        !response.ok ||
+        result.status !==
+            "success"
+    ) {
+
+        submitButton.disabled =
+            false;
+
+
+        submitButton.innerHTML =
+            `
+            Verify Email
+            <span>→</span>
+            `;
+
+
+        if (
+            result.message ===
+            "CSTC account only"
+        ) {
+
+            document
+                .getElementById(
+                    "email-error"
+                )
+                .textContent =
+                    "Please use your CSTC email.";
+
+
+            return;
+
+        }
+
+
+        if (
+            result.message ===
+            "Passwords do not match"
+        ) {
+
+            document
+                .getElementById(
+                    "confirm-password-error"
+                )
+                .textContent =
+                    "Passwords do not match.";
+
+
+            return;
+
+        }
+
+
+        if (
+            result.message ===
+            "Email already registered"
+        ) {
+
+            document
+                .getElementById(
+                    "email-error"
+                )
+                .textContent =
+                    "Email already registered.";
+
+
+            return;
+
+        }
+
+
+        showNotif(
+            result.message ||
+            "Unable to send verification code.",
+            "error"
+        );
+
+
+        return;
+
+    }
+
+
+    /* =========================================
+       SUCCESS
+    ========================================= */
+
+    showNotif(
+        "Verification code sent to your CSTC email.",
+        "success"
+    );
+
+
+    console.log(
+        "REGISTER SUCCESS - REDIRECTING TO VERIFY PAGE"
+    );
+
+
+    setTimeout(
+        () => {
+
+            window.location.href =
+                "/verifyemailreg.html";
+
+        },
+        800
+    );
+
+
+    return;
+
+}
+
+catch (error) {
+
+    console.error(
+        "REGISTER ERROR:",
+        error
+    );
+
+
+    const submitButton =
+        document.querySelector(
+            ".register-submit"
+        );
+
+
+    submitButton.disabled =
+        false;
+
+
+    submitButton.innerHTML =
+        `
+        Verify Email
+        <span>→</span>
+        `;
+
+
+    showNotif(
+        error.message ||
+        "Unable to connect to the server.",
+        "error"
+    );
+
+}
+
+                }
+            );
+
+
+
+        /* =========================================================
+           PASSWORD SHOW / HIDE
+        ========================================================= */
+
+        function toggleField(
+            inputId,
+            imgId
+        ) {
+
+            const inputField =
+                document.getElementById(
+                    inputId
+                );
+
+
+            const toggleImg =
+                document.getElementById(
+                    imgId
+                );
+
+
+            if (
+                inputField.type ===
+                "password"
+            ) {
+
+                inputField.type =
+                    "text";
+
+
+                toggleImg.src =
+                    "openeye.png";
+
+
+                toggleImg.alt =
+                    "Hide Password";
+
+            }
+
+            else {
+
+                inputField.type =
+                    "password";
+
+
+                toggleImg.src =
+                    "closeeye.png";
+
+
+                toggleImg.alt =
+                    "Show Password";
+
+            }
+
+        }
+
+
+
+        /* =========================================================
+           LIVE VALIDATION
+        ========================================================= */
+
+        [
+            "first-name",
+            "last_name"
+        ].forEach(id => {
+
+            document
+                .getElementById(id)
+                .addEventListener(
+                    "input",
+                    function () {
+
+                        if (
+                            id === "first-name"
+                        ) {
+
+                            validateName(
+                                "first-name",
+                                "first-name-error",
+                                "First name"
+                            );
+
+                        }
+
+                        else {
+
+                            validateName(
+                                "last_name",
+                                "last_name-error",
+                                "Last name"
+                            );
+
+                        }
+
+                    }
+                );
+
+        });
+
+
+
+        document
+            .getElementById(
+                "password"
+            )
+            .addEventListener(
+                "input",
+                function () {
+
+                    this.value =
+                        this.value.replace(
+                            /\s/g,
+                            ""
+                        );
+
+
+                    validatePassword();
+
+
+                    if (
+                        document
+                            .getElementById(
+                                "confirm-password"
+                            )
+                            .value
+                    ) {
+
+                        validateConfirmPassword();
+
+                    }
+
+                }
+            );
+
+
+
+        document
+            .getElementById(
+                "confirm-password"
+            )
+            .addEventListener(
+                "input",
+                function () {
+
+                    this.value =
+                        this.value.replace(
+                            /\s/g,
+                            ""
+                        );
+
+
+                    validateConfirmPassword();
+
+                }
+            );
+
+
+
+        document
+            .getElementById(
+                "email"
+            )
+            .addEventListener(
+                "input",
+                function () {
+
+                    this.value =
+                        this.value.replace(
+                            /^\s+/,
+                            ""
+                        );
+
+
+                    document
+                        .getElementById(
+                            "email-error"
+                        )
+                        .textContent =
+                            "";
+
+                }
+            );
+
+
+
+        [
+            "year-level",
+            "block",
+            "department",
+            "role"
+        ].forEach(id => {
+
+            document
+                .getElementById(id)
+                .addEventListener(
+                    "change",
+                    function () {
+
+                        document
+                            .getElementById(
+                                id + "-error"
+                            )
+                            .textContent =
+                                "";
+
+
+                        if (
+                            id === "role"
+                        ) {
+
+                            toggleStudentFields();
+
+                        }
+
+                    }
+                );
+
+        });
+
+
+
+        /* =========================================================
+           INITIAL STATE
+        ========================================================= */
+
+        toggleStudentFields();
+
+    </script>
+
+
+</body>
+
+</html>
