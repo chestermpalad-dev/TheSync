@@ -23164,3 +23164,39 @@ body.schedule-calendar-open {
         grid-template-columns: 1fr;
     }
 }
+/* =========================================================
+   DEFAULT AVATAR FIT FIX
+========================================================= */
+
+img[src$="defaultavatar.png"],
+img[src$="user-avatar.png"] {
+    object-fit: cover;
+    object-position: center;
+    object-view-box: inset(15%);
+    border-radius: 50%;
+    padding: 0;
+}
+/* =========================================================
+   HEADER DEFAULT AVATAR FIX
+========================================================= */
+
+.profile-avatar {
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+/* Apply cropping only to default avatars */
+
+.profile-avatar[src$="defaultavatar.png"],
+.profile-avatar[src$="user-avatar.png"] {
+    object-view-box: inset(16%);
+}
+
+/* Keep actual profile pictures unchanged */
+
+.profile-avatar:not([src$="defaultavatar.png"]):not([src$="user-avatar.png"]) {
+    object-view-box: none;
+}

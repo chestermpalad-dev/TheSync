@@ -1,1872 +1,1182 @@
 <!doctype html>
 
 <html lang="en">
+  <head>
+    <base href="/" />
 
-<head>
+    <meta charset="UTF-8" />
 
-  <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <meta charset="UTF-8" />
+    <title>TheSync - Student Completed Defense Full Details</title>
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="student.css" />
+    <link rel="stylesheet" href="/defense-ai-report.css" />
+    <link rel="stylesheet" href="/defense-voice-checklist.css" />
 
-  <title>TheSync - Student Completed Defense Full Details</title>
-
-<link rel="stylesheet" href="student.css" />
-<link rel="stylesheet" href="/defense-ai-report.css" />
-<link rel="stylesheet" href="/defense-voice-checklist.css" />
-
-
-
-  <style>
-
-    /* =========================================================
+    <style>
+      /* =========================================================
 
        STUDENT COMPLETED DEFENSE - FULL DETAILS
 
     ========================================================= */
 
+      .student-completed-defense-details-page .content-wrapper {
+        padding-bottom: 28px;
+      }
 
+      .student-details-toolbar {
+        display: flex;
 
-    .student-completed-defense-details-page .content-wrapper {
+        align-items: center;
 
-      padding-bottom: 28px;
+        justify-content: flex-start;
 
-    }
+        gap: 12px;
 
+        margin-bottom: 16px;
 
+        flex-wrap: wrap;
+      }
 
-    .student-details-toolbar {
+      .student-details-back {
+        min-height: 38px;
 
-      display: flex;
+        padding: 0 14px;
 
-      align-items: center;
+        border: 1px solid #d8e0dc;
 
-      justify-content: flex-start;
+        border-radius: 9px;
 
-      gap: 12px;
+        background: #ffffff;
 
-      margin-bottom: 16px;
+        color: #334039;
 
-      flex-wrap: wrap;
+        font: inherit;
 
-    }
+        font-size: 11px;
 
+        font-weight: 750;
 
+        cursor: pointer;
+      }
 
-    .student-details-back {
+      .student-details-heading {
+        display: flex;
 
-      min-height: 38px;
+        align-items: flex-start;
 
-      padding: 0 14px;
+        justify-content: space-between;
 
-      border: 1px solid #d8e0dc;
+        gap: 24px;
 
-      border-radius: 9px;
+        margin-bottom: 18px;
+      }
 
-      background: #ffffff;
+      .student-details-heading-text {
+        min-width: 0;
+      }
 
-      color: #334039;
+      .student-details-eyebrow {
+        display: inline-block;
 
-      font: inherit;
+        margin-bottom: 6px;
 
-      font-size: 11px;
+        color: #00843d;
 
-      font-weight: 750;
+        font-size: 10px;
 
-      cursor: pointer;
+        font-weight: 800;
 
-    }
+        letter-spacing: 0.6px;
 
+        text-transform: uppercase;
+      }
 
+      .student-details-title {
+        margin: 0;
 
-    .student-details-heading {
+        color: #17211c;
 
-      display: flex;
+        font-size: clamp(22px, 2.1vw, 30px);
 
-      align-items: flex-start;
+        font-weight: 800;
 
-      justify-content: space-between;
+        line-height: 1.2;
 
-      gap: 24px;
+        overflow-wrap: anywhere;
+      }
 
-      margin-bottom: 18px;
+      .student-details-meta {
+        display: flex;
 
-    }
+        align-items: center;
 
+        gap: 8px;
 
+        flex-wrap: wrap;
 
-    .student-details-heading-text {
+        margin-top: 9px;
 
-      min-width: 0;
+        color: #78827d;
 
-    }
+        font-size: 11px;
 
+        font-weight: 600;
+      }
 
+      .student-details-meta-separator {
+        opacity: 0.5;
+      }
 
-    .student-details-eyebrow {
+      .student-details-badge {
+        display: inline-flex;
 
-      display: inline-block;
+        align-items: center;
 
-      margin-bottom: 6px;
+        gap: 8px;
 
-      color: #00843d;
+        min-height: 34px;
 
-      font-size: 10px;
+        padding: 0 13px;
 
-      font-weight: 800;
+        border: 1px solid #b7dfc8;
 
-      letter-spacing: .6px;
+        border-radius: 999px;
 
-      text-transform: uppercase;
+        background: #eef9f2;
 
-    }
+        color: #08713a;
 
+        font-size: 11px;
 
+        font-weight: 800;
 
-    .student-details-title {
+        white-space: nowrap;
 
-      margin: 0;
+        flex: 0 0 auto;
+      }
 
-      color: #17211c;
+      .student-details-badge-dot {
+        width: 8px;
 
-      font-size: clamp(22px, 2.1vw, 30px);
+        height: 8px;
 
-      font-weight: 800;
+        border-radius: 50%;
 
-      line-height: 1.2;
+        background: #00843d;
+      }
 
-      overflow-wrap: anywhere;
+      .student-details-workspace {
+        display: grid;
 
-    }
+        grid-template-columns: minmax(0, 1.45fr) minmax(360px, 0.8fr);
 
+        gap: 16px;
 
+        align-items: stretch;
 
-    .student-details-meta {
+        min-width: 0;
+      }
 
-      display: flex;
+      .student-details-panel {
+        display: flex;
 
-      align-items: center;
+        flex-direction: column;
 
-      gap: 8px;
+        min-width: 0;
 
-      flex-wrap: wrap;
+        min-height: 0;
 
-      margin-top: 9px;
+        overflow: hidden;
 
-      color: #78827d;
+        border: 1px solid #e0e6e2;
 
-      font-size: 11px;
+        border-radius: 14px;
 
-      font-weight: 600;
+        background: #ffffff;
 
-    }
+        box-shadow: 0 8px 28px rgba(22, 42, 32, 0.05);
+      }
 
+      .student-details-panel-header {
+        display: flex;
 
+        align-items: flex-start;
 
-    .student-details-meta-separator {
+        justify-content: space-between;
 
-      opacity: .5;
+        gap: 14px;
 
-    }
+        padding: 17px 18px;
 
+        border-bottom: 1px solid #edf1ee;
 
+        background: #ffffff;
+      }
 
-    .student-details-badge {
+      .student-details-panel-title {
+        margin: 0;
 
-      display: inline-flex;
+        color: #17211c;
 
-      align-items: center;
+        font-size: 14px;
 
-      gap: 8px;
+        font-weight: 800;
+      }
 
-      min-height: 34px;
+      .student-details-panel-subtitle {
+        margin: 5px 0 0;
 
-      padding: 0 13px;
+        color: #7a847f;
 
-      border: 1px solid #b7dfc8;
+        font-size: 10px;
 
-      border-radius: 999px;
+        line-height: 1.5;
+      }
 
-      background: #eef9f2;
+      .student-details-readonly-note {
+        margin: 8px 0 0;
 
-      color: #08713a;
+        color: #949c98;
 
-      font-size: 11px;
+        font-size: 9.5px;
 
-      font-weight: 800;
+        line-height: 1.45;
+      }
 
-      white-space: nowrap;
+      .student-details-viewer {
+        position: relative;
 
-      flex: 0 0 auto;
+        width: 100%;
 
-    }
+        min-height: 680px;
 
+        height: calc(100vh - 270px);
 
+        background: #f3f5f4;
 
-    .student-details-badge-dot {
+        overflow: hidden;
+      }
 
-      width: 8px;
+      #pdfViewer {
+        display: none;
 
-      height: 8px;
+        width: 100%;
 
-      border-radius: 50%;
+        height: 100%;
 
-      background: #00843d;
+        min-height: 680px;
 
-    }
+        border: 0;
 
+        background: #f5f5f5;
+      }
 
+      .student-details-viewer-placeholder {
+        position: absolute;
 
-    .student-details-workspace {
+        inset: 0;
 
-      display: grid;
+        display: flex;
 
-      grid-template-columns: minmax(0, 1.45fr) minmax(360px, .8fr);
+        flex-direction: column;
 
-      gap: 16px;
+        align-items: center;
 
-      align-items: stretch;
+        justify-content: center;
 
-      min-width: 0;
+        gap: 9px;
 
-    }
+        padding: 28px;
 
+        text-align: center;
 
+        background: #f8faf9;
 
-    .student-details-panel {
+        z-index: 2;
+      }
 
-      display: flex;
+      .student-details-viewer-placeholder-icon {
+        display: flex;
 
-      flex-direction: column;
+        align-items: center;
 
-      min-width: 0;
+        justify-content: center;
 
-      min-height: 0;
+        width: 54px;
 
-      overflow: hidden;
+        height: 54px;
 
-      border: 1px solid #e0e6e2;
+        border-radius: 12px;
 
-      border-radius: 14px;
+        background: #e8f5ed;
 
-      background: #ffffff;
+        color: #00843d;
 
-      box-shadow: 0 8px 28px rgba(22, 42, 32, .05);
+        font-size: 13px;
 
-    }
+        font-weight: 850;
+      }
 
+      .student-details-viewer-placeholder-title {
+        color: #17211c;
 
+        font-size: 13px;
 
-    .student-details-panel-header {
+        font-weight: 800;
+      }
 
-      display: flex;
+      .student-details-viewer-placeholder-text {
+        max-width: 360px;
 
-      align-items: flex-start;
+        color: #7f8984;
 
-      justify-content: space-between;
+        font-size: 10px;
 
-      gap: 14px;
+        line-height: 1.55;
+      }
 
-      padding: 17px 18px;
+      .student-details-count {
+        display: inline-flex;
 
-      border-bottom: 1px solid #edf1ee;
+        align-items: center;
 
-      background: #ffffff;
+        justify-content: center;
 
-    }
+        min-height: 28px;
 
+        padding: 0 10px;
 
+        border: 1px solid #d9e2dd;
 
-    .student-details-panel-title {
+        border-radius: 999px;
 
-      margin: 0;
+        background: #f8faf9;
 
-      color: #17211c;
+        color: #536059;
 
-      font-size: 14px;
+        font-size: 10px;
 
-      font-weight: 800;
+        font-weight: 800;
 
-    }
+        white-space: nowrap;
+      }
 
+      .student-details-comments-body {
+        min-height: 610px;
 
+        height: calc(100vh - 340px);
 
-    .student-details-panel-subtitle {
+        overflow: hidden;
+      }
 
-      margin: 5px 0 0;
+      .student-details-comments-scroll {
+        width: 100%;
 
-      color: #7a847f;
+        height: 100%;
 
-      font-size: 10px;
+        overflow-y: auto;
 
-      line-height: 1.5;
+        overflow-x: hidden;
+      }
 
-    }
+      .student-details-comments-table {
+        width: 100%;
 
+        min-width: 0;
 
+        table-layout: fixed;
 
-    .student-details-readonly-note {
+        border-collapse: collapse;
+      }
 
-      margin: 8px 0 0;
+      .student-details-comments-table th,
+      .student-details-comments-table td {
+        padding: 12px 11px;
 
-      color: #949c98;
+        border-bottom: 1px solid #edf1ee;
 
-      font-size: 9.5px;
+        vertical-align: top;
 
-      line-height: 1.45;
+        text-align: left;
 
-    }
+        overflow-wrap: anywhere;
+      }
 
+      .student-details-comments-table th {
+        position: sticky;
 
+        top: 0;
 
-    .student-details-viewer {
+        z-index: 1;
 
-      position: relative;
+        background: #f8faf9;
 
-      width: 100%;
+        color: #69746e;
 
-      min-height: 680px;
+        font-size: 9px;
 
-      height: calc(100vh - 270px);
+        font-weight: 800;
 
-      background: #f3f5f4;
+        letter-spacing: 0.25px;
 
-      overflow: hidden;
+        text-transform: uppercase;
+      }
 
-    }
+      .student-details-comments-table td {
+        color: #344039;
 
+        font-size: 10px;
 
+        line-height: 1.5;
+      }
 
-    #pdfViewer {
-
-      display: none;
-
-      width: 100%;
-
-      height: 100%;
-
-      min-height: 680px;
-
-      border: 0;
-
-      background: #f5f5f5;
-
-    }
-
-
-
-    .student-details-viewer-placeholder {
-
-      position: absolute;
-
-      inset: 0;
-
-      display: flex;
-
-      flex-direction: column;
-
-      align-items: center;
-
-      justify-content: center;
-
-      gap: 9px;
-
-      padding: 28px;
-
-      text-align: center;
-
-      background: #f8faf9;
-
-      z-index: 2;
-
-    }
-
-
-
-    .student-details-viewer-placeholder-icon {
-
-      display: flex;
-
-      align-items: center;
-
-      justify-content: center;
-
-      width: 54px;
-
-      height: 54px;
-
-      border-radius: 12px;
-
-      background: #e8f5ed;
-
-      color: #00843d;
-
-      font-size: 13px;
-
-      font-weight: 850;
-
-    }
-
-
-
-    .student-details-viewer-placeholder-title {
-
-      color: #17211c;
-
-      font-size: 13px;
-
-      font-weight: 800;
-
-    }
-
-
-
-    .student-details-viewer-placeholder-text {
-
-      max-width: 360px;
-
-      color: #7f8984;
-
-      font-size: 10px;
-
-      line-height: 1.55;
-
-    }
-
-
-
-    .student-details-count {
-
-      display: inline-flex;
-
-      align-items: center;
-
-      justify-content: center;
-
-      min-height: 28px;
-
-      padding: 0 10px;
-
-      border: 1px solid #d9e2dd;
-
-      border-radius: 999px;
-
-      background: #f8faf9;
-
-      color: #536059;
-
-      font-size: 10px;
-
-      font-weight: 800;
-
-      white-space: nowrap;
-
-    }
-
-
-
-    .student-details-comments-body {
-
-      min-height: 610px;
-
-      height: calc(100vh - 340px);
-
-      overflow: hidden;
-
-    }
-
-
-
-    .student-details-comments-scroll {
-
-      width: 100%;
-
-      height: 100%;
-
-      overflow-y: auto;
-
-      overflow-x: hidden;
-
-    }
-
-
-
-    .student-details-comments-table {
-
-      width: 100%;
-
-      min-width: 0;
-
-      table-layout: fixed;
-
-      border-collapse: collapse;
-
-    }
-
-
-
-    .student-details-comments-table th,
-
-    .student-details-comments-table td {
-
-      padding: 12px 11px;
-
-      border-bottom: 1px solid #edf1ee;
-
-      vertical-align: top;
-
-      text-align: left;
-
-      overflow-wrap: anywhere;
-
-    }
-
-
-
-    .student-details-comments-table th {
-
-      position: sticky;
-
-      top: 0;
-
-      z-index: 1;
-
-      background: #f8faf9;
-
-      color: #69746e;
-
-      font-size: 9px;
-
-      font-weight: 800;
-
-      letter-spacing: .25px;
-
-      text-transform: uppercase;
-
-    }
-
-
-
-    .student-details-comments-table td {
-
-      color: #344039;
-
-      font-size: 10px;
-
-      line-height: 1.5;
-
-    }
-
-
-
-/* =========================================================
+      /* =========================================================
 
    REVISION CHECKLIST
 
 \========================================================= */
 
+      .revision-check-column {
+        width: 72px;
 
+        text-align: center !important;
+      }
 
-.revision-check-column {
+      .revision-check-cell {
+        text-align: center !important;
 
-    width: 72px;
+        vertical-align: middle !important;
+      }
 
-    text-align: center !important;
+      .revision-check-wrapper {
+        display: flex;
 
-}
+        flex-direction: column;
 
+        align-items: center;
 
+        justify-content: center;
 
-.revision-check-cell {
+        gap: 5px;
+      }
 
-    text-align: center !important;
+      .revision-checkbox {
+        width: 18px;
 
-    vertical-align: middle !important;
+        height: 18px;
 
-}
+        margin: 0;
 
+        accent-color: #00843d;
 
+        cursor: pointer;
+      }
 
-.revision-check-wrapper {
+      .revision-checkbox:disabled {
+        cursor: default;
 
-    display: flex;
+        opacity: 1;
+      }
 
-    flex-direction: column;
+      .revision-check-label {
+        font-size: 8px;
 
+        line-height: 1;
 
+        font-weight: 800;
 
-    align-items: center;
+        text-transform: uppercase;
 
-    justify-content: center;
+        color: #7b8580;
+      }
 
+      .revision-check-label.done {
+        color: #00843d;
+      }
 
+      .revision-check-label.waiting {
+        color: #b37a00;
+      }
 
-    gap: 5px;
-
-}
-
-
-
-.revision-checkbox {
-
-    width: 18px;
-
-    height: 18px;
-
-
-
-    margin: 0;
-
-
-
-    accent-color: #00843d;
-
-
-
-    cursor: pointer;
-
-}
-
-
-
-.revision-checkbox:disabled {
-
-    cursor: default;
-
-    opacity: 1;
-
-}
-
-
-
-.revision-check-label {
-
-    font-size: 8px;
-
-    line-height: 1;
-
-
-
-    font-weight: 800;
-
-
-
-    text-transform: uppercase;
-
-
-
-    color: #7b8580;
-
-}
-
-
-
-.revision-check-label.done {
-
-    color: #00843d;
-
-}
-
-
-
-.revision-check-label.waiting {
-
-    color: #b37a00;
-
-}
-
-
-
-
-
-/* =========================================================
+      /* =========================================================
 
    COMMENT TABLE - 5 COLUMNS
 
 \========================================================= */
 
-
-
-.student-details-comments-table th:nth-child(1),
-
-.student-details-comments-table td:nth-child(1) {
-
-    width: 72px;
-
-    text-align: center;
-
-}
-
-
-
-.student-details-comments-table th:nth-child(2),
-
-.student-details-comments-table td:nth-child(2) {
-
-    width: 72px;
-
-    text-align: center;
-
-}
-
-
-
-.student-details-comments-table th:nth-child(3),
-
-.student-details-comments-table td:nth-child(3) {
-
-    width: 38%;
-
-}
-
-
-
-.student-details-comments-table th:nth-child(4),
-
-.student-details-comments-table td:nth-child(4) {
-
-    width: 20%;
-
-}
-
-
-
-.student-details-comments-table th:nth-child(5),
-
-.student-details-comments-table td:nth-child(5) {
-
-    width: 24%;
-
-}
-
-
-
-    .student-details-comment-text {
-
-      color: #26312b;
-
-      white-space: pre-wrap;
-
-    }
-
-
-
-    .student-details-comment-author {
-
-      font-weight: 700;
-
-    }
-
-
-
-    .student-details-location {
-
-      border: 0;
-
-      padding: 0;
-
-      background: transparent;
-
-      color: #00843d;
-
-      font: inherit;
-
-      font-size: 10px;
-
-      font-weight: 750;
-
-      text-align: left;
-
-      cursor: pointer;
-
-    }
-
-
-
-    .student-details-location:hover:not(:disabled) {
-
-      text-decoration: underline;
-
-    }
-
-
-
-    .student-details-location:disabled {
-
-      color: #707a74;
-
-      cursor: default;
-
-    }
-
-
-
-    .student-details-empty {
-
-      padding: 36px 18px !important;
-
-      color: #89928d !important;
-
-      text-align: center !important;
-
-      font-weight: 600;
-
-    }
-
-
-
-    @media (max-width: 1080px) {
-
-      .student-details-workspace {
-
-        grid-template-columns: 1fr;
-
+      .student-details-comments-table th:nth-child(1),
+      .student-details-comments-table td:nth-child(1) {
+        width: 72px;
+
+        text-align: center;
       }
 
+      .student-details-comments-table th:nth-child(2),
+      .student-details-comments-table td:nth-child(2) {
+        width: 72px;
 
-
-      .student-details-viewer,
-
-      #pdfViewer {
-
-        min-height: 620px;
-
-        height: 70vh;
-
+        text-align: center;
       }
 
-
-
-      .student-details-comments-body {
-
-        height: auto;
-
-        min-height: 360px;
-
-        max-height: 600px;
-
+      .student-details-comments-table th:nth-child(3),
+      .student-details-comments-table td:nth-child(3) {
+        width: 38%;
       }
 
-    }
-
-
-
-    @media (max-width: 700px) {
-
-      .student-details-heading {
-
-        flex-direction: column;
-
+      .student-details-comments-table th:nth-child(4),
+      .student-details-comments-table td:nth-child(4) {
+        width: 20%;
       }
 
-
-
-      .student-details-toolbar,
-
-      .student-details-back,
-
-      .student-details-badge {
-
-        width: 100%;
-
+      .student-details-comments-table th:nth-child(5),
+      .student-details-comments-table td:nth-child(5) {
+        width: 24%;
       }
 
+      .student-details-comment-text {
+        color: #26312b;
 
-
-      .student-details-badge {
-
-        justify-content: center;
-
+        white-space: pre-wrap;
       }
 
-
-
-      .student-details-comments-scroll {
-
-        overflow-x: auto;
-
+      .student-details-comment-author {
+        font-weight: 700;
       }
 
+      .student-details-location {
+        border: 0;
 
+        padding: 0;
 
-      .student-details-comments-table {
+        background: transparent;
 
-        min-width: 560px;
+        color: #00843d;
 
+        font: inherit;
+
+        font-size: 10px;
+
+        font-weight: 750;
+
+        text-align: left;
+
+        cursor: pointer;
       }
 
-    }
+      .student-details-location:hover:not(:disabled) {
+        text-decoration: underline;
+      }
 
-  </style>
+      .student-details-location:disabled {
+        color: #707a74;
 
-</head>
+        cursor: default;
+      }
 
+      .student-details-empty {
+        padding: 36px 18px !important;
 
+        color: #89928d !important;
 
-<body class="student-completed-defense-page student-completed-defense-details-page">
+        text-align: center !important;
 
-  <div class="app-container">
+        font-weight: 600;
+      }
 
-    <aside id="studentSidebar" class="sidebar">
+      @media (max-width: 1080px) {
+        .student-details-workspace {
+          grid-template-columns: 1fr;
+        }
 
-      <div class="sidebar-brand">
+        .student-details-viewer,
+        #pdfViewer {
+          min-height: 620px;
 
-        <img src="logo.png" alt="TheSync Logo" class="brand-logo" />
+          height: 70vh;
+        }
 
+        .student-details-comments-body {
+          height: auto;
 
+          min-height: 360px;
 
-        <div class="sidebar-brand-text">
+          max-height: 600px;
+        }
+      }
 
-          <span class="brand-text">TheSync</span>
+      @media (max-width: 700px) {
+        .student-details-heading {
+          flex-direction: column;
+        }
 
-          <span class="brand-system-label">Student Portal</span>
+        .student-details-toolbar,
+        .student-details-back,
+        .student-details-badge {
+          width: 100%;
+        }
 
-        </div>
+        .student-details-badge {
+          justify-content: center;
+        }
 
+        .student-details-comments-scroll {
+          overflow-x: auto;
+        }
 
+        .student-details-comments-table {
+          min-width: 560px;
+        }
+      }
+    </style>
+  </head>
 
-        <button
+  <body
+    class="student-completed-defense-page student-completed-defense-details-page ts-student-defense-details"
+  >
+    <div class="app-container">
+      <aside id="studentSidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <img src="logo.png" alt="TheSync Logo" class="brand-logo" />
 
-          type="button"
+          <div class="sidebar-brand-text">
+            <span class="brand-text">TheSync</span>
 
-          id="closeSidebarBtn"
-
-          class="sidebar-close-btn"
-
-          aria-label="Close navigation"
-
-        >
-
-          ×
-
-        </button>
-
-      </div>
-
-
-
-      <nav class="sidebar-nav">
-
-        <div class="sidebar-section-label">Workspace</div>
-
-
-
-        <a href="studentdb.html" class="nav-item">
-
-          <img src="home.png" alt="Dashboard" class="nav-icon" />
-
-          <span class="nav-label">Dashboard</span>
-
-        </a>
-
-
-
-        <a
-
-          href="studentmanuscript.html"
-
-          id="manuscriptNav"
-
-          class="nav-item active"
-
-        >
-
-          <img src="manuscript.png" alt="Manuscript" class="nav-icon" />
-
-          <span class="nav-label">Research Groups</span>
-
-        </a>
-
-
-
-        <a href="studenttemplate.html" class="nav-item">
-
-          <img src="template.png" alt="Template" class="nav-icon" />
-
-          <span class="nav-label">Template</span>
-
-        </a>
-
-
-
-        <a href="studentarchive.html" class="nav-item">
-
-          <img src="archive.png" alt="Archive" class="nav-icon" />
-
-          <span class="nav-label">Repository</span>
-
-        </a>
-
-
-
-        <a href="studentannouncement.html" class="nav-item">
-
-          <img src="announcement.png" alt="Announcements" class="nav-icon" />
-
-          <span class="nav-label">Announcements</span>
-
-        </a>
-
-
-
-        <div class="sidebar-section-label account-label">Account</div>
-
-
-
-        <a href="studentprofile.html" class="nav-item">
-
-          <img src="settings.png" alt="Profile" class="nav-icon" />
-
-          <span class="nav-label">Profile</span>
-
-        </a>
-
-      </nav>
-
-
-
-      <div class="sidebar-bottom">
-
-        <a href="#" id="openLogoutModal" class="nav-item">
-
-          <img src="logout.png" alt="Logout" class="nav-icon" />
-
-          <span class="nav-label">Logout</span>
-
-        </a>
-
-      </div>
-
-    </aside>
-
-
-
-    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
-
-
-
-    <main class="main-content">
-
-      <header class="top-header">
-
-        <div class="top-header-left">
+            <span class="brand-system-label">Student Portal</span>
+          </div>
 
           <button
-
             type="button"
-
-            id="openSidebarBtn"
-
-            class="mobile-menu-btn"
-
-            aria-label="Open navigation"
-
+            id="closeSidebarBtn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation"
           >
-
-            ☰
-
+            ×
           </button>
+        </div>
 
+        <nav class="sidebar-nav">
+          <div class="sidebar-section-label">Workspace</div>
 
+          <a href="studentdb.html" class="nav-item">
+            <img src="home.png" alt="Dashboard" class="nav-icon" />
 
-          <div class="header-page-info">
+            <span class="nav-label">Dashboard</span>
+          </a>
 
-            <strong>Manual Defense Comments</strong>
+          <a
+            href="studentmanuscript.html"
+            id="manuscriptNav"
+            class="nav-item active"
+          >
+            <img src="manuscript.png" alt="Manuscript" class="nav-icon" />
 
-            <span>Completed Defense</span>
+            <span class="nav-label">Research Groups</span>
+          </a>
 
+          <a href="studenttemplate.html" class="nav-item">
+            <img src="template.png" alt="Template" class="nav-icon" />
+
+            <span class="nav-label">Template</span>
+          </a>
+
+          <a href="studentarchive.html" class="nav-item">
+            <img src="archive.png" alt="Archive" class="nav-icon" />
+
+            <span class="nav-label">Repository</span>
+          </a>
+
+          <a href="studentannouncement.html" class="nav-item">
+            <img src="announcement.png" alt="Announcements" class="nav-icon" />
+
+            <span class="nav-label">Announcements</span>
+          </a>
+
+          <div class="sidebar-section-label account-label">Account</div>
+
+          <a href="studentprofile.html" class="nav-item">
+            <img src="settings.png" alt="Profile" class="nav-icon" />
+
+            <span class="nav-label">Profile</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#" id="openLogoutModal" class="nav-item">
+            <img src="logout.png" alt="Logout" class="nav-icon" />
+
+            <span class="nav-label">Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <main class="main-content">
+        <header class="top-header">
+          <div class="top-header-left">
+            <button
+              type="button"
+              id="openSidebarBtn"
+              class="mobile-menu-btn"
+              aria-label="Open navigation"
+            >
+              ☰
+            </button>
+
+            <div class="header-page-info">
+              <strong>Manual Defense Comments</strong>
+
+              <span>Completed Defense</span>
+            </div>
           </div>
 
-        </div>
+          <div class="user-profile-pill">
+            <div class="user-info">
+              <span id="studentName" class="user-name">Student</span>
 
-
-
-        <div class="user-profile-pill">
-
-          <div class="user-info">
-
-            <span id="studentName" class="user-name">Student</span>
-
-            <span id="studentRole" class="user-role">Student</span>
-
-          </div>
-
-
-
-          <img
-
-            id="studentAvatar"
-
-            src="/user-avatar.png"
-
-            alt="User Profile"
-
-            class="profile-avatar"
-
-          />
-
-        </div>
-
-      </header>
-
-
-
-      <div class="content-wrapper">
-
-        <div class="student-details-toolbar">
-
-          <button
-
-            type="button"
-
-            id="backToCompletedReportBtn"
-
-            class="student-details-back"
-
-          >
-
-            ← Back to Completed Report
-
-          </button>
-
-        </div>
-
-
-
-        <div class="student-details-heading">
-
-          <div class="student-details-heading-text">
-
-            <span class="student-details-eyebrow">Manual Defense Feedback</span>
-
-
-
-            <h1 id="manuscriptTitle" class="student-details-title">
-
-              Loading manuscript...
-
-            </h1>
-
-
-
-            <div class="student-details-meta">
-
-              <span id="activityName">Loading activity...</span>
-
-              <span class="student-details-meta-separator">•</span>
-
-              <span id="completedDate">Loading date...</span>
-
-              <span class="student-details-meta-separator">•</span>
-
-              <span id="remarksText">Loading remarks...</span>
-
+              <span id="studentRole" class="user-role">Student</span>
             </div>
 
+            <img
+              id="studentAvatar"
+              src="/user-avatar.png"
+              alt="User Profile"
+              class="profile-avatar"
+            />
+          </div>
+        </header>
+
+        <div class="content-wrapper">
+          <div class="student-details-toolbar">
+            <button
+              type="button"
+              id="backToCompletedReportBtn"
+              class="student-details-back"
+            >
+              ← Back to Completed Report
+            </button>
           </div>
 
+          <div class="student-details-heading">
+            <div class="student-details-heading-text">
+              <span class="student-details-eyebrow"
+                >Manual Defense Feedback</span
+              >
 
+              <h1 id="manuscriptTitle" class="student-details-title">
+                Loading manuscript...
+              </h1>
 
-          <div class="student-details-badge">
+              <div class="student-details-meta">
+                <span id="activityName">Loading activity...</span>
 
-            <span class="student-details-badge-dot"></span>
+                <span class="student-details-meta-separator">•</span>
 
-            Defense Completed
+                <span id="completedDate">Loading date...</span>
 
+                <span class="student-details-meta-separator">•</span>
+
+                <span id="remarksText">Loading remarks...</span>
+              </div>
+            </div>
+
+            <div class="student-details-badge">
+              <span class="student-details-badge-dot"></span>
+
+              Defense Completed
+            </div>
           </div>
 
-        </div>
+          <div class="student-details-workspace">
+            <section class="student-details-panel">
+              <div class="student-details-panel-header">
+                <div>
+                  <h2 class="student-details-panel-title">
+                    Annotated Manuscript
+                  </h2>
 
+                  <p class="student-details-panel-subtitle">
+                    Saved PDF annotations from this completed defense session.
+                  </p>
 
-
-        <div class="student-details-workspace">
-
-          <section class="student-details-panel">
-
-            <div class="student-details-panel-header">
-
-              <div>
-
-                <h2 class="student-details-panel-title">Annotated Manuscript</h2>
-
-                <p class="student-details-panel-subtitle">
-
-                  Saved PDF annotations from this completed defense session.
-
-                </p>
-
-                <p class="student-details-readonly-note">
-
-                  Read-only completed defense view. Saved annotations can be reviewed but cannot be edited from this page.
-
-                </p>
-
+                  <p class="student-details-readonly-note">
+                    Read-only completed defense view. Saved annotations can be
+                    reviewed but cannot be edited from this page.
+                  </p>
+                </div>
               </div>
 
-            </div>
+              <div id="manuscriptViewContainer" class="student-details-viewer">
+                <div
+                  id="viewerLoadingState"
+                  class="student-details-viewer-placeholder"
+                >
+                  <div class="student-details-viewer-placeholder-icon">PDF</div>
 
+                  <div class="student-details-viewer-placeholder-title">
+                    Loading Annotated Manuscript
+                  </div>
 
-
-            <div id="manuscriptViewContainer" class="student-details-viewer">
-
-              <div id="viewerLoadingState" class="student-details-viewer-placeholder">
-
-                <div class="student-details-viewer-placeholder-icon">PDF</div>
-
-                <div class="student-details-viewer-placeholder-title">
-
-                  Loading Annotated Manuscript
-
+                  <div class="student-details-viewer-placeholder-text">
+                    The completed manuscript and saved annotations are being
+                    prepared.
+                  </div>
                 </div>
 
-                <div class="student-details-viewer-placeholder-text">
+                <iframe
+                  id="pdfViewer"
+                  title="Completed Defense Annotated Manuscript"
+                ></iframe>
+              </div>
+            </section>
 
-                  The completed manuscript and saved annotations are being prepared.
+            <section class="student-details-panel">
+              <div class="student-details-panel-header">
+                <div>
+                  <h2 class="student-details-panel-title">
+                    Manual Defense Comments
+                  </h2>
 
+                  <p class="student-details-panel-subtitle">
+                    Original comments recorded by the chairperson and panelists
+                    during the defense.
+                  </p>
                 </div>
 
+                <span id="commentsCountBadge" class="student-details-count">
+                  Loading
+                </span>
               </div>
 
+              <div class="student-details-comments-body">
+                <div class="student-details-comments-scroll">
+                  <table class="student-details-comments-table">
+                    <thead>
+                      <tr>
+                        <th class="revision-check-column">Student</th>
 
+                        <th class="revision-check-column">Verified</th>
 
-              <iframe
+                        <th>Comments</th>
 
-                id="pdfViewer"
+                        <th>From</th>
 
-                title="Completed Defense Annotated Manuscript"
+                        <th>Chapter / Page</th>
+                      </tr>
+                    </thead>
 
-              ></iframe>
-
-            </div>
-
-          </section>
-
-
-
-          <section class="student-details-panel">
-
-            <div class="student-details-panel-header">
-
-              <div>
-
-                <h2 class="student-details-panel-title">Manual Defense Comments</h2>
-
-                <p class="student-details-panel-subtitle">
-
-                  Original comments recorded by the chairperson and panelists during the defense.
-
-                </p>
-
+                    <tbody id="commentsBody">
+                      <tr>
+                        <td colspan="5" class="student-details-empty">
+                          Loading comments...
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
-
-
-
-              <span id="commentsCountBadge" class="student-details-count">
-
-                Loading
-
-              </span>
-
-            </div>
-
-
-
-            <div class="student-details-comments-body">
-
-              <div class="student-details-comments-scroll">
-
-                <table class="student-details-comments-table">
-
-<thead>
-
-    <tr>
-
-
-
-        <th class="revision-check-column">
-
-            Student
-
-        </th>
-
-
-
-        <th class="revision-check-column">
-
-            Verified
-
-        </th>
-
-
-
-        <th>
-
-            Comments
-
-        </th>
-
-
-
-        <th>
-
-            From
-
-        </th>
-
-
-
-        <th>
-
-            Chapter / Page
-
-        </th>
-
-
-
-    </tr>
-
-</thead>
-
-<tbody id="commentsBody">
-
-    <tr>
-
-        <td
-
-            colspan="5"
-
-            class="student-details-empty"
-
-        >
-
-            Loading comments...
-
-        </td>
-
-    </tr>
-
-</tbody>
-
-                </table>
-
-              </div>
-
-            </div>
-
-          </section>
-
+            </section>
+          </div>
         </div>
-
-      </div>
-
-    </main>
-
-  </div>
-
-
-
-  <div id="logoutModalOverlay" class="modal-overlay hidden">
-
-    <div class="logout-modal-card">
-
-      <div class="modal-icon">!</div>
-
-
-
-      <h2 class="modal-message">Logout from TheSync?</h2>
-
-
-
-      <p class="modal-description">
-
-        Your current session will be closed and you will need to sign in again
-
-        to continue.
-
-      </p>
-
-
-
-      <div class="modal-action-row">
-
-        <button id="cancelLogout" type="button" class="btn-modal-action">
-
-          Cancel
-
-        </button>
-
-
-
-        <button
-
-          id="confirmLogout"
-
-          type="button"
-
-          class="btn-modal-action btn-modal-danger"
-
-        >
-
-          Logout
-
-        </button>
-
-      </div>
-
+      </main>
     </div>
 
-  </div>
+    <div id="logoutModalOverlay" class="modal-overlay hidden">
+      <div class="logout-modal-card">
+        <div class="modal-icon">!</div>
 
+        <h2 class="modal-message">Logout from TheSync?</h2>
 
+        <p class="modal-description">
+          Your current session will be closed and you will need to sign in again
+          to continue.
+        </p>
 
-  <div id="popupNotif" class="popup-notif" aria-live="polite"></div>
+        <div class="modal-action-row">
+          <button id="cancelLogout" type="button" class="btn-modal-action">
+            Cancel
+          </button>
 
+          <button
+            id="confirmLogout"
+            type="button"
+            class="btn-modal-action btn-modal-danger"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
 
+    <div id="popupNotif" class="popup-notif" aria-live="polite"></div>
 
-  <script>
+    <script>
+      const params = new URLSearchParams(window.location.search);
 
-    const params = new URLSearchParams(window.location.search);
+      let currentGroupId = params.get("groupId");
 
+      const defenseRecordId = params.get("defenseRecordId");
 
+      let defenseReport = null;
 
-    let currentGroupId = params.get("groupId");
+      let notificationTimeout = null;
 
+      window.savedDefenseAnnotations = [];
 
+      const sidebar = document.getElementById("studentSidebar");
 
-    const defenseRecordId = params.get("defenseRecordId");
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
 
+      const pdfViewer = document.getElementById("pdfViewer");
 
+      const viewerLoadingState = document.getElementById("viewerLoadingState");
 
-    let defenseReport = null;
+      const manuscriptTitle = document.getElementById("manuscriptTitle");
 
-    let notificationTimeout = null;
+      const activityName = document.getElementById("activityName");
 
+      const completedDate = document.getElementById("completedDate");
 
+      const remarksText = document.getElementById("remarksText");
 
-    window.savedDefenseAnnotations = [];
+      const commentsBody = document.getElementById("commentsBody");
 
+      const commentsCountBadge = document.getElementById("commentsCountBadge");
 
+      function showNotification(message, type = "info") {
+        const popup = document.getElementById("popupNotif");
 
-    const sidebar = document.getElementById("studentSidebar");
+        clearTimeout(notificationTimeout);
 
-    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+        popup.textContent = message;
 
-    const pdfViewer = document.getElementById("pdfViewer");
+        popup.className = "popup-notif";
 
-    const viewerLoadingState = document.getElementById("viewerLoadingState");
+        if (type === "success") {
+          popup.classList.add("popup-success");
+        } else if (type === "error") {
+          popup.classList.add("popup-error");
+        } else if (type === "warning") {
+          popup.classList.add("popup-warning");
+        } else {
+          popup.classList.add("popup-info");
+        }
 
-    const manuscriptTitle = document.getElementById("manuscriptTitle");
+        popup.style.display = "block";
 
-    const activityName = document.getElementById("activityName");
-
-    const completedDate = document.getElementById("completedDate");
-
-    const remarksText = document.getElementById("remarksText");
-
-    const commentsBody = document.getElementById("commentsBody");
-
-    const commentsCountBadge = document.getElementById("commentsCountBadge");
-
-
-
-    function showNotification(message, type = "info") {
-
-      const popup = document.getElementById("popupNotif");
-
-
-
-      clearTimeout(notificationTimeout);
-
-
-
-      popup.textContent = message;
-
-      popup.className = "popup-notif";
-
-
-
-      if (type === "success") {
-
-        popup.classList.add("popup-success");
-
-      } else if (type === "error") {
-
-        popup.classList.add("popup-error");
-
-      } else if (type === "warning") {
-
-        popup.classList.add("popup-warning");
-
-      } else {
-
-        popup.classList.add("popup-info");
-
+        notificationTimeout = setTimeout(function () {
+          popup.style.display = "none";
+        }, 3000);
       }
 
+      function openSidebar() {
+        sidebar.classList.add("sidebar-open");
 
-
-      popup.style.display = "block";
-
-
-
-      notificationTimeout = setTimeout(function () {
-
-        popup.style.display = "none";
-
-      }, 3000);
-
-    }
-
-
-
-    function openSidebar() {
-
-      sidebar.classList.add("sidebar-open");
-
-      sidebarBackdrop.classList.add("show");
-
-    }
-
-
-
-    function closeSidebar() {
-
-      sidebar.classList.remove("sidebar-open");
-
-      sidebarBackdrop.classList.remove("show");
-
-    }
-
-
-
-    document
-
-      .getElementById("openSidebarBtn")
-
-      .addEventListener("click", openSidebar);
-
-
-
-    document
-
-      .getElementById("closeSidebarBtn")
-
-      .addEventListener("click", closeSidebar);
-
-
-
-    sidebarBackdrop.addEventListener("click", closeSidebar);
-
-
-
-    window.addEventListener("resize", function () {
-
-      if (window.innerWidth > 900) {
-
-        closeSidebar();
-
+        sidebarBackdrop.classList.add("show");
       }
 
-    });
+      function closeSidebar() {
+        sidebar.classList.remove("sidebar-open");
 
+        sidebarBackdrop.classList.remove("show");
+      }
 
+      document
 
-    window.addEventListener("pageshow", function () {
+        .getElementById("openSidebarBtn")
 
-      fetch("/student/profile-data", {
+        .addEventListener("click", openSidebar);
 
-        method: "GET",
+      document
 
-        credentials: "include",
+        .getElementById("closeSidebarBtn")
 
-        cache: "no-store",
+        .addEventListener("click", closeSidebar);
 
-      })
+      sidebarBackdrop.addEventListener("click", closeSidebar);
 
-        .then((response) => {
-
-          if (response.status === 401 || response.status === 403) {
-
-            window.location.replace("/login.html");
-
-            return null;
-
-          }
-
-
-
-          if (!response.ok) {
-
-            throw new Error("Session check failed.");
-
-          }
-
-
-
-          return response.json();
-
-        })
-
-        .catch((error) => {
-
-          console.error("STUDENT SESSION ERROR:", error);
-
-          window.location.replace("/login.html");
-
-        });
-
-    });
-
-
-
-    async function loadProfile() {
-
-      const response = await fetch("/student/profile-data", {
-
-        credentials: "include",
-
-        cache: "no-store",
-
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 900) {
+          closeSidebar();
+        }
       });
 
-
-
-      if (response.status === 401 || response.status === 403) {
-
-        window.location.replace("/login.html");
-
-        throw new Error("Unauthorized.");
-
-      }
-
-
-
-      if (!response.ok) {
-
-        throw new Error("Failed to load Student profile.");
-
-      }
-
-
-
-      const data = await response.json();
-
-
-
-      const fullName =
-
-        [data.first_name, data.last_name].filter(Boolean).join(" ") ||
-
-        "Student";
-
-
-
-      document.getElementById("studentName").textContent = fullName;
-
-
-
-      const studentDetails = [
-
-        data.department || "",
-
-        data.year_level || "",
-
-        data.block ? `- ${data.block}` : "",
-
-      ]
-
-        .filter(Boolean)
-
-        .join(" ");
-
-
-
-      document.getElementById("studentRole").textContent =
-
-        studentDetails || "Student";
-
-
-
-      const avatar = document.getElementById("studentAvatar");
-
-
-
-      avatar.src = data.profile_pic
-
-        ? `/uploads/${data.profile_pic}`
-
-        : "/user-avatar.png";
-
-
-
-      avatar.onerror = function () {
-
-        this.onerror = null;
-
-        this.src = "/user-avatar.png";
-
-      };
-
-    }
-
-
-
-    document
-
-      .getElementById("manuscriptNav")
-
-      .addEventListener("click", function (event) {
-
-        event.preventDefault();
-
-
-
-        fetch("/student/check-group", {
+      window.addEventListener("pageshow", function () {
+        fetch("/student/profile-data", {
+          method: "GET",
 
           credentials: "include",
 
           cache: "no-store",
-
         })
-
           .then((response) => {
+            if (response.status === 401 || response.status === 403) {
+              window.location.replace("/login.html");
 
-            if (!response.ok) {
-
-              throw new Error("Failed to check group.");
-
+              return null;
             }
 
-
+            if (!response.ok) {
+              throw new Error("Session check failed.");
+            }
 
             return response.json();
-
-          })
-
-          .then((data) => {
-
-            window.location.href = data.hasGroup
-
-              ? "studentmanuscriptmain.html"
-
-              : "studentmanuscriptcreategroup.html";
-
           })
 
           .catch((error) => {
+            console.error("STUDENT SESSION ERROR:", error);
 
-            console.error("GROUP CHECK ERROR:", error);
-
-            window.location.href = "studentmanuscriptcreategroup.html";
-
+            window.location.replace("/login.html");
           });
-
       });
 
+      async function loadProfile() {
+        const response = await fetch("/student/profile-data", {
+          credentials: "include",
 
+          cache: "no-store",
+        });
 
-    function formatCompletedDate(value) {
+        if (response.status === 401 || response.status === 403) {
+          window.location.replace("/login.html");
 
-      if (!value) {
+          throw new Error("Unauthorized.");
+        }
 
-        return "Date unavailable";
+        if (!response.ok) {
+          throw new Error("Failed to load Student profile.");
+        }
 
+        const data = await response.json();
+
+        const fullName =
+          [data.first_name, data.last_name].filter(Boolean).join(" ") ||
+          "Student";
+
+        document.getElementById("studentName").textContent = fullName;
+
+        const studentDetails = [
+          data.department || "",
+
+          data.year_level || "",
+
+          data.block ? `- ${data.block}` : "",
+        ]
+
+          .filter(Boolean)
+
+          .join(" ");
+
+        document.getElementById("studentRole").textContent =
+          studentDetails || "Student";
+
+        const avatar = document.getElementById("studentAvatar");
+
+        avatar.src = data.profile_pic
+          ? `/uploads/${data.profile_pic}`
+          : "/user-avatar.png";
+
+        avatar.onerror = function () {
+          this.onerror = null;
+
+          this.src = "/user-avatar.png";
+        };
       }
 
+      document
 
+        .getElementById("manuscriptNav")
 
-      const date = new Date(value);
+        .addEventListener("click", function (event) {
+          event.preventDefault();
 
+          fetch("/student/check-group", {
+            credentials: "include",
 
+            cache: "no-store",
+          })
+            .then((response) => {
+              if (!response.ok) {
+                throw new Error("Failed to check group.");
+              }
 
-      if (Number.isNaN(date.getTime())) {
+              return response.json();
+            })
 
-        return "Date unavailable";
+            .then((data) => {
+              window.location.href = data.hasGroup
+                ? "studentmanuscriptmain.html"
+                : "studentmanuscriptcreategroup.html";
+            })
 
+            .catch((error) => {
+              console.error("GROUP CHECK ERROR:", error);
+
+              window.location.href = "studentmanuscriptcreategroup.html";
+            });
+        });
+
+      function formatCompletedDate(value) {
+        if (!value) {
+          return "Date unavailable";
+        }
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+          return "Date unavailable";
+        }
+
+        return date.toLocaleDateString("en-PH", {
+          year: "numeric",
+
+          month: "long",
+
+          day: "numeric",
+        });
       }
 
+      function getChapterNumber(value) {
+        if (value === null || value === undefined || value === "") {
+          return "";
+        }
 
+        const match = String(value).match(/\d+/);
 
-      return date.toLocaleDateString("en-PH", {
+        if (!match) {
+          return "";
+        }
 
-        year: "numeric",
+        const number = Number(match[0]);
 
-        month: "long",
+        if (!Number.isInteger(number) || number < 1 || number > 5) {
+          return "";
+        }
 
-        day: "numeric",
-
-      });
-
-    }
-
-
-
-    function getChapterNumber(value) {
-
-      if (value === null || value === undefined || value === "") {
-
-        return "";
-
+        return String(number);
       }
 
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
 
+          .replace(/</g, "&lt;")
 
-      const match = String(value).match(/\d+/);
+          .replace(/>/g, "&gt;")
 
+          .replace(/"/g, "&quot;")
 
-
-      if (!match) {
-
-        return "";
-
+          .replace(/'/g, "&#039;");
       }
 
+      function showViewerError(message) {
+        pdfViewer.style.display = "none";
 
+        viewerLoadingState.style.display = "flex";
 
-      const number = Number(match[0]);
-
-
-
-      if (!Number.isInteger(number) || number < 1 || number > 5) {
-
-        return "";
-
-      }
-
-
-
-      return String(number);
-
-    }
-
-
-
-    function escapeHtml(value) {
-
-      return String(value ?? "")
-
-        .replace(/&/g, "&amp;")
-
-        .replace(/</g, "&lt;")
-
-        .replace(/>/g, "&gt;")
-
-        .replace(/"/g, "&quot;")
-
-        .replace(/'/g, "&#039;");
-
-    }
-
-
-
-    function showViewerError(message) {
-
-      pdfViewer.style.display = "none";
-
-      viewerLoadingState.style.display = "flex";
-
-      viewerLoadingState.innerHTML = `
+        viewerLoadingState.innerHTML = `
 
         <div class="student-details-viewer-placeholder-icon">!</div>
 
@@ -1883,1210 +1193,460 @@
         </div>
 
       `;
+      }
 
-    }
+      async function loadDefenseReport() {
+        const response = await fetch(
+          `/student/defense-report/${encodeURIComponent(defenseRecordId)}`,
 
+          {
+            method: "GET",
 
+            credentials: "include",
 
-    async function loadDefenseReport() {
+            cache: "no-store",
+          },
+        );
 
-      const response = await fetch(
-
-        `/student/defense-report/${encodeURIComponent(defenseRecordId)}`,
-
-        {
-
-          method: "GET",
-
-          credentials: "include",
-
-          cache: "no-store",
-
-        },
-
-      );
-
-
-
-      if (response.status === 401 || response.status === 403) {
-
-        if (response.status === 401) {
-
-          window.location.replace("/login.html");
-
+        if (response.status === 401 || response.status === 403) {
+          if (response.status === 401) {
+            window.location.replace("/login.html");
+          }
         }
 
-      }
+        const result = await response.json();
 
+        if (!response.ok) {
+          throw new Error(
+            result.message || "Failed to load completed defense report.",
+          );
+        }
 
+        if (!result.defense) {
+          throw new Error("Completed defense record was not returned.");
+        }
 
-      const result = await response.json();
+        defenseReport = result.defense;
 
+        if (defenseReport.group_id) {
+          currentGroupId = defenseReport.group_id;
+        }
 
+        manuscriptTitle.textContent =
+          defenseReport.title || "Untitled Manuscript";
 
-      if (!response.ok) {
+        activityName.textContent = defenseReport.activity_name || "Defense";
 
-        throw new Error(
-
-          result.message || "Failed to load completed defense report.",
-
+        completedDate.textContent = formatCompletedDate(
+          defenseReport.completed_at,
         );
 
+        remarksText.textContent = defenseReport.remarks || "No remarks";
+
+        if (
+          !defenseReport.annotated_file_name &&
+          !defenseReport.final_file_name
+        ) {
+          throw new Error(
+            "No defense manuscript file is available for this completed defense.",
+          );
+        }
       }
 
+      async function loadSavedAnnotationsAndViewer() {
+        const annotationResponse = await fetch(
+          `/defense/annotations/${encodeURIComponent(defenseRecordId)}`,
 
+          {
+            method: "GET",
 
-      if (!result.defense) {
+            credentials: "include",
 
-        throw new Error("Completed defense record was not returned.");
-
-      }
-
-
-
-      defenseReport = result.defense;
-
-
-
-      if (defenseReport.group_id) {
-
-        currentGroupId = defenseReport.group_id;
-
-      }
-
-
-
-      manuscriptTitle.textContent =
-
-        defenseReport.title || "Untitled Manuscript";
-
-
-
-      activityName.textContent = defenseReport.activity_name || "Defense";
-
-      completedDate.textContent = formatCompletedDate(defenseReport.completed_at);
-
-      remarksText.textContent = defenseReport.remarks || "No remarks";
-
-
-
-if (
-
-  !defenseReport
-
-    .annotated_file_name &&
-
-  !defenseReport
-
-    .final_file_name
-
-) {
-
-  throw new Error(
-
-    "No defense manuscript file is available for this completed defense."
-
-  );
-
-}
-
-    }
-
-
-
-    async function loadSavedAnnotationsAndViewer() {
-
-      const annotationResponse = await fetch(
-
-        `/defense/annotations/${encodeURIComponent(defenseRecordId)}`,
-
-        {
-
-          method: "GET",
-
-          credentials: "include",
-
-          cache: "no-store",
-
-        },
-
-      );
-
-
-
-      const annotationResult = await annotationResponse.json();
-
-
-
-      if (!annotationResponse.ok) {
-
-        throw new Error(
-
-          annotationResult.message || "Failed to load saved annotations.",
-
+            cache: "no-store",
+          },
         );
 
-      }
+        const annotationResult = await annotationResponse.json();
 
+        if (!annotationResponse.ok) {
+          throw new Error(
+            annotationResult.message || "Failed to load saved annotations.",
+          );
+        }
 
-
-      window.savedDefenseAnnotations = (annotationResult.annotations || []).map(
-
-        (annotation) => {
-
+        window.savedDefenseAnnotations = (
+          annotationResult.annotations || []
+        ).map((annotation) => {
           let pdfjsData = annotation.pdfjs_data;
 
-
-
           if (typeof pdfjsData === "string") {
-
             try {
-
               pdfjsData = JSON.parse(pdfjsData);
-
             } catch (error) {
-
               console.error("ANNOTATION JSON ERROR:", error);
 
               pdfjsData = null;
-
             }
-
           }
 
-
-
           return {
-
             ...annotation,
 
             pdfjs_data: pdfjsData,
-
           };
+        });
 
-        },
+        const pdfUrl = `/student/view-defense/${encodeURIComponent(defenseRecordId)}`;
 
-      );
+        pdfViewer.src =
+          `/pdfjs/web/viewer.html` +
+          `?file=${encodeURIComponent(pdfUrl)}` +
+          `&defenseRecordId=${encodeURIComponent(defenseRecordId)}` +
+          `&groupId=${encodeURIComponent(currentGroupId)}` +
+          `&defenseReadOnly=1`;
 
+        pdfViewer.style.display = "block";
 
+        pdfViewer.addEventListener(
+          "load",
 
-const pdfUrl =
+          function () {
+            viewerLoadingState.style.display = "none";
+          },
 
-  `/student/view-defense/${encodeURIComponent(defenseRecordId)}`;
-
-
-
-pdfViewer.src =
-
-  `/pdfjs/web/viewer.html` +
-
-  `?file=${encodeURIComponent(pdfUrl)}` +
-
-  `&defenseRecordId=${encodeURIComponent(defenseRecordId)}` +
-
-  `&groupId=${encodeURIComponent(currentGroupId)}` +
-
-  `&defenseReadOnly=1`;
-
-
-
-      pdfViewer.style.display = "block";
-
-
-
-      pdfViewer.addEventListener(
-
-        "load",
-
-        function () {
-
-          viewerLoadingState.style.display = "none";
-
-        },
-
-        { once: true },
-
-      );
-
-    }
-
-
-
-    function navigateCommentToPdf(item) {
-
-      if (!item || !pdfViewer.contentWindow) {
-
-        return;
-
+          { once: true },
+        );
       }
 
-
-
-      const pageNumber = Number(item.page_number);
-
-
-
-      if (!Number.isInteger(pageNumber) || pageNumber < 1) {
-
-        return;
-
-      }
-
-
-
-      pdfViewer.contentWindow.postMessage(
-
-        {
-
-          type: "NAVIGATE_TO_PDF_PAGE",
-
-          page_number: pageNumber,
-
-        },
-
-        window.location.origin,
-
-      );
-
-    }
-
-
-
-    function createCommentRow(item) {
-
-
-
-    const row =
-
-        document.createElement("tr");
-
-
-
-
-
-    // =========================================================
-
-    // STUDENT CHECKBOX
-
-    // =========================================================
-
-
-
-    const studentCheckCell =
-
-        document.createElement("td");
-
-
-
-    studentCheckCell.className =
-
-        "revision-check-cell";
-
-
-
-
-
-    const studentWrapper =
-
-        document.createElement("div");
-
-
-
-    studentWrapper.className =
-
-        "revision-check-wrapper";
-
-
-
-
-
-    const studentCheckbox =
-
-        document.createElement("input");
-
-
-
-    studentCheckbox.type =
-
-        "checkbox";
-
-
-
-    studentCheckbox.className =
-
-        "revision-checkbox";
-
-
-
-    studentCheckbox.checked =
-
-        Number(item.student_done) === 1;
-
-
-
-
-
-    const studentLabel =
-
-        document.createElement("span");
-
-
-
-    studentLabel.className =
-
-        studentCheckbox.checked
-
-            ? "revision-check-label done"
-
-            : "revision-check-label";
-
-
-
-    studentLabel.textContent =
-
-        studentCheckbox.checked
-
-            ? "Done"
-
-            : "Pending";
-
-
-
-
-
-    studentWrapper.appendChild(
-
-        studentCheckbox
-
-    );
-
-
-
-    studentWrapper.appendChild(
-
-        studentLabel
-
-    );
-
-
-
-    studentCheckCell.appendChild(
-
-        studentWrapper
-
-    );
-
-
-
-
-
-    // =========================================================
-
-    // VERIFIED - READ ONLY
-
-    // =========================================================
-
-
-
-    const verifiedCheckCell =
-
-        document.createElement("td");
-
-
-
-    verifiedCheckCell.className =
-
-        "revision-check-cell";
-
-
-
-
-
-    const verifiedWrapper =
-
-        document.createElement("div");
-
-
-
-    verifiedWrapper.className =
-
-        "revision-check-wrapper";
-
-
-
-
-
-    const verifiedCheckbox =
-
-        document.createElement("input");
-
-
-
-    verifiedCheckbox.type =
-
-        "checkbox";
-
-
-
-    verifiedCheckbox.className =
-
-        "revision-checkbox";
-
-
-
-    verifiedCheckbox.checked =
-
-        Number(item.verified_done) === 1;
-
-
-
-    verifiedCheckbox.disabled =
-
-        true;
-
-
-
-
-
-    const verifiedLabel =
-
-        document.createElement("span");
-
-
-
-
-
-    if (
-
-        Number(item.verified_done) === 1
-
-    ) {
-
-
-
-        verifiedLabel.className =
-
-            "revision-check-label done";
-
-
-
-        verifiedLabel.textContent =
-
-            "Verified";
-
-
-
-    } else if (
-
-        Number(item.student_done) === 1
-
-    ) {
-
-
-
-        verifiedLabel.className =
-
-            "revision-check-label waiting";
-
-
-
-        verifiedLabel.textContent =
-
-            "Review";
-
-
-
-    } else {
-
-
-
-        verifiedLabel.className =
-
-            "revision-check-label waiting";
-
-
-
-        verifiedLabel.textContent =
-
-            "Waiting";
-
-
-
-    }
-
-
-
-
-
-    verifiedWrapper.appendChild(
-
-        verifiedCheckbox
-
-    );
-
-
-
-    verifiedWrapper.appendChild(
-
-        verifiedLabel
-
-    );
-
-
-
-    verifiedCheckCell.appendChild(
-
-        verifiedWrapper
-
-    );
-
-
-
-
-
-    // =========================================================
-
-    // STUDENT DONE / NOT DONE
-
-    // =========================================================
-
-
-
-    studentCheckbox.addEventListener(
-
-        "change",
-
-        async function () {
-
-
-
-            const newStatus =
-
-                studentCheckbox.checked;
-
-
-
-            studentCheckbox.disabled =
-
-                true;
-
-
-
-
-
-            try {
-
-
-
-                const response =
-
-                    await fetch(
-
-                        `/student/defense-comments/${encodeURIComponent(
-
-                            defenseRecordId
-
-                        )}/${encodeURIComponent(
-
-                            item.comment_id
-
-                        )}/done`,
-
-                        {
-
-                            method: "PUT",
-
-
-
-                            credentials:
-
-                                "include",
-
-
-
-                            headers: {
-
-                                "Content-Type":
-
-                                    "application/json",
-
-                            },
-
-
-
-                            body:
-
-                                JSON.stringify({
-
-                                    student_done:
-
-                                        newStatus,
-
-                                }),
-
-                        }
-
-                    );
-
-
-
-
-
-                const result =
-
-                    await response.json();
-
-
-
-
-
-                if (!response.ok) {
-
-
-
-                    throw new Error(
-
-                        result.message ||
-
-                        "Failed to update revision checklist."
-
-                    );
-
-
-
-                }
-
-
-
-showNotification(
-
-    newStatus
-
-        ? "Revision marked as done."
-
-        : "Revision returned to pending.",
-
-    "success"
-
-);
-
-
-
-
-
-// =========================================================
-
-// UPDATE CURRENT ROW WITHOUT RELOADING TABLE
-
-// =========================================================
-
-
-
-item.student_done =
-
-    newStatus ? 1 : 0;
-
-
-
-
-
-studentLabel.textContent =
-
-    newStatus
-
-        ? "Done"
-
-        : "Pending";
-
-
-
-studentLabel.className =
-
-    newStatus
-
-        ? "revision-check-label done"
-
-        : "revision-check-label";
-
-
-
-
-
-// =========================================================
-
-// UPDATE VERIFIED DISPLAY
-
-// =========================================================
-
-
-
-if (!newStatus) {
-
-
-
-    item.verified_done = 0;
-
-
-
-    verifiedCheckbox.checked =
-
-        false;
-
-
-
-    verifiedLabel.textContent =
-
-        "Waiting";
-
-
-
-    verifiedLabel.className =
-
-        "revision-check-label waiting";
-
-
-
-} else {
-
-
-
-    verifiedCheckbox.checked =
-
-        Number(item.verified_done) === 1;
-
-
-
-
-
-    if (
-
-        Number(item.verified_done) === 1
-
-    ) {
-
-
-
-        verifiedLabel.textContent =
-
-            "Verified";
-
-
-
-        verifiedLabel.className =
-
-            "revision-check-label done";
-
-
-
-    } else {
-
-
-
-        verifiedLabel.textContent =
-
-            "Review";
-
-
-
-        verifiedLabel.className =
-
-            "revision-check-label waiting";
-
-
-
-    }
-
-
-
-}
-
-
-
-
-
-            } catch (error) {
-
-
-
-                studentCheckbox.checked =
-
-                    !newStatus;
-
-
-
-
-
-                showNotification(
-
-                    error.message ||
-
-                    "Unable to update revision checklist.",
-
-                    "error"
-
-                );
-
-
-
-
-
-            } finally {
-
-
-
-                studentCheckbox.disabled =
-
-                    false;
-
-
-
-            }
-
-
-
+      function navigateCommentToPdf(item) {
+        if (!item || !pdfViewer.contentWindow) {
+          return;
         }
 
-    );
+        const pageNumber = Number(item.page_number);
 
+        if (!Number.isInteger(pageNumber) || pageNumber < 1) {
+          return;
+        }
 
+        pdfViewer.contentWindow.postMessage(
+          {
+            type: "NAVIGATE_TO_PDF_PAGE",
 
+            page_number: pageNumber,
+          },
 
+          window.location.origin,
+        );
+      }
 
-    // =========================================================
+      function createCommentRow(item) {
+        const row = document.createElement("tr");
 
-    // COMMENT
+        // =========================================================
 
-    // =========================================================
+        // STUDENT CHECKBOX
 
+        // =========================================================
 
+        const studentCheckCell = document.createElement("td");
 
-    const commentCell =
+        studentCheckCell.className = "revision-check-cell";
 
-        document.createElement("td");
+        const studentWrapper = document.createElement("div");
 
+        studentWrapper.className = "revision-check-wrapper";
 
+        const studentCheckbox = document.createElement("input");
 
-    const commentText =
+        studentCheckbox.type = "checkbox";
 
-        document.createElement("div");
+        studentCheckbox.className = "revision-checkbox";
 
+        studentCheckbox.checked = Number(item.student_done) === 1;
 
+        const studentLabel = document.createElement("span");
 
-    commentText.className =
+        studentLabel.className = studentCheckbox.checked
+          ? "revision-check-label done"
+          : "revision-check-label";
 
-        "student-details-comment-text";
+        studentLabel.textContent = studentCheckbox.checked ? "Done" : "Pending";
 
+        studentWrapper.appendChild(studentCheckbox);
 
+        studentWrapper.appendChild(studentLabel);
 
-    commentText.textContent =
+        studentCheckCell.appendChild(studentWrapper);
 
-        item.comment || "—";
+        // =========================================================
 
+        // VERIFIED - READ ONLY
 
+        // =========================================================
 
-    commentCell.appendChild(
+        const verifiedCheckCell = document.createElement("td");
 
-        commentText
+        verifiedCheckCell.className = "revision-check-cell";
 
-    );
+        const verifiedWrapper = document.createElement("div");
 
+        verifiedWrapper.className = "revision-check-wrapper";
 
+        const verifiedCheckbox = document.createElement("input");
 
+        verifiedCheckbox.type = "checkbox";
 
+        verifiedCheckbox.className = "revision-checkbox";
 
-    // =========================================================
+        verifiedCheckbox.checked = Number(item.verified_done) === 1;
 
-    // FROM
+        verifiedCheckbox.disabled = true;
 
-    // =========================================================
+        const verifiedLabel = document.createElement("span");
 
+        if (Number(item.verified_done) === 1) {
+          verifiedLabel.className = "revision-check-label done";
 
+          verifiedLabel.textContent = "Verified";
+        } else if (Number(item.student_done) === 1) {
+          verifiedLabel.className = "revision-check-label waiting";
 
-    const fromCell =
+          verifiedLabel.textContent = "Review";
+        } else {
+          verifiedLabel.className = "revision-check-label waiting";
 
-        document.createElement("td");
+          verifiedLabel.textContent = "Waiting";
+        }
 
+        verifiedWrapper.appendChild(verifiedCheckbox);
 
+        verifiedWrapper.appendChild(verifiedLabel);
 
-    const author =
+        verifiedCheckCell.appendChild(verifiedWrapper);
 
-        document.createElement("span");
+        // =========================================================
 
+        // STUDENT DONE / NOT DONE
 
+        // =========================================================
 
-    author.className =
+        studentCheckbox.addEventListener(
+          "change",
 
-        "student-details-comment-author";
+          async function () {
+            const newStatus = studentCheckbox.checked;
 
+            studentCheckbox.disabled = true;
 
+            try {
+              const response = await fetch(
+                `/student/defense-comments/${encodeURIComponent(
+                  defenseRecordId,
+                )}/${encodeURIComponent(item.comment_id)}/done`,
 
-    author.textContent =
+                {
+                  method: "PUT",
 
-        [item.first_name, item.last_name]
+                  credentials: "include",
+
+                  headers: {
+                    "Content-Type": "application/json",
+                  },
+
+                  body: JSON.stringify({
+                    student_done: newStatus,
+                  }),
+                },
+              );
+
+              const result = await response.json();
+
+              if (!response.ok) {
+                throw new Error(
+                  result.message || "Failed to update revision checklist.",
+                );
+              }
+
+              showNotification(
+                newStatus
+                  ? "Revision marked as done."
+                  : "Revision returned to pending.",
+
+                "success",
+              );
+
+              // =========================================================
+
+              // UPDATE CURRENT ROW WITHOUT RELOADING TABLE
+
+              // =========================================================
+
+              item.student_done = newStatus ? 1 : 0;
+
+              studentLabel.textContent = newStatus ? "Done" : "Pending";
+
+              studentLabel.className = newStatus
+                ? "revision-check-label done"
+                : "revision-check-label";
+
+              // =========================================================
+
+              // UPDATE VERIFIED DISPLAY
+
+              // =========================================================
+
+              if (!newStatus) {
+                item.verified_done = 0;
+
+                verifiedCheckbox.checked = false;
+
+                verifiedLabel.textContent = "Waiting";
+
+                verifiedLabel.className = "revision-check-label waiting";
+              } else {
+                verifiedCheckbox.checked = Number(item.verified_done) === 1;
+
+                if (Number(item.verified_done) === 1) {
+                  verifiedLabel.textContent = "Verified";
+
+                  verifiedLabel.className = "revision-check-label done";
+                } else {
+                  verifiedLabel.textContent = "Review";
+
+                  verifiedLabel.className = "revision-check-label waiting";
+                }
+              }
+            } catch (error) {
+              studentCheckbox.checked = !newStatus;
+
+              showNotification(
+                error.message || "Unable to update revision checklist.",
+
+                "error",
+              );
+            } finally {
+              studentCheckbox.disabled = false;
+            }
+          },
+        );
+
+        // =========================================================
+
+        // COMMENT
+
+        // =========================================================
+
+        const commentCell = document.createElement("td");
+
+        const commentText = document.createElement("div");
+
+        commentText.className = "student-details-comment-text";
+
+        commentText.textContent = item.comment || "—";
+
+        commentCell.appendChild(commentText);
+
+        // =========================================================
+
+        // FROM
+
+        // =========================================================
+
+        const fromCell = document.createElement("td");
+
+        const author = document.createElement("span");
+
+        author.className = "student-details-comment-author";
+
+        author.textContent =
+          [item.first_name, item.last_name]
 
             .filter(Boolean)
 
             .join(" ")
 
-            .trim() ||
+            .trim() || "Unknown";
 
-        "Unknown";
+        fromCell.appendChild(author);
 
+        // =========================================================
 
+        // CHAPTER / PAGE
 
-    fromCell.appendChild(
+        // =========================================================
 
-        author
+        const locationCell = document.createElement("td");
 
-    );
+        const chapterNumber = getChapterNumber(item.chapter);
 
+        const locationParts = [];
 
-
-
-
-    // =========================================================
-
-    // CHAPTER / PAGE
-
-    // =========================================================
-
-
-
-    const locationCell =
-
-        document.createElement("td");
-
-
-
-    const chapterNumber =
-
-        getChapterNumber(
-
-            item.chapter
-
-        );
-
-
-
-    const locationParts = [];
-
-
-
-
-
-    if (chapterNumber) {
-
-
-
-        locationParts.push(
-
-            `Chapter ${chapterNumber}`
-
-        );
-
-
-
-    }
-
-
-
-
-
-    if (
-
-        item.page_number !== null &&
-
-        item.page_number !== undefined &&
-
-        String(item.page_number).trim() !== ""
-
-    ) {
-
-
-
-        locationParts.push(
-
-            `Page ${item.page_number}`
-
-        );
-
-
-
-    }
-
-
-
-
-
-    if (locationParts.length) {
-
-
-
-        const locationButton =
-
-            document.createElement("button");
-
-
-
-        locationButton.type =
-
-            "button";
-
-
-
-        locationButton.className =
-
-            "student-details-location";
-
-
-
-        locationButton.textContent =
-
-            locationParts.join(" - ");
-
-
-
-
-
-        if (
-
-            item.page_number !== null &&
-
-            item.page_number !== undefined &&
-
-            String(item.page_number).trim() !== ""
-
-        ) {
-
-
-
-            locationButton.title =
-
-                "Open this page in the annotated manuscript";
-
-
-
-            locationButton.addEventListener(
-
-                "click",
-
-                function () {
-
-
-
-                    navigateCommentToPdf(
-
-                        item
-
-                    );
-
-
-
-                }
-
-            );
-
-
-
-        } else {
-
-
-
-            locationButton.disabled =
-
-                true;
-
-
-
+        if (chapterNumber) {
+          locationParts.push(`Chapter ${chapterNumber}`);
         }
 
+        if (
+          item.page_number !== null &&
+          item.page_number !== undefined &&
+          String(item.page_number).trim() !== ""
+        ) {
+          locationParts.push(`Page ${item.page_number}`);
+        }
 
+        if (locationParts.length) {
+          const locationButton = document.createElement("button");
 
+          locationButton.type = "button";
 
+          locationButton.className = "student-details-location";
 
-        locationCell.appendChild(
+          locationButton.textContent = locationParts.join(" - ");
 
-            locationButton
+          if (
+            item.page_number !== null &&
+            item.page_number !== undefined &&
+            String(item.page_number).trim() !== ""
+          ) {
+            locationButton.title = "Open this page in the annotated manuscript";
 
-        );
+            locationButton.addEventListener(
+              "click",
 
+              function () {
+                navigateCommentToPdf(item);
+              },
+            );
+          } else {
+            locationButton.disabled = true;
+          }
 
+          locationCell.appendChild(locationButton);
+        } else {
+          locationCell.textContent = "—";
+        }
 
-    } else {
+        // =========================================================
 
+        // ADD 5 CELLS
 
+        // =========================================================
 
-        locationCell.textContent =
+        row.appendChild(studentCheckCell);
 
-            "—";
+        row.appendChild(verifiedCheckCell);
 
+        row.appendChild(commentCell);
 
+        row.appendChild(fromCell);
 
-    }
+        row.appendChild(locationCell);
 
+        return row;
+      }
 
-
-
-
-    // =========================================================
-
-    // ADD 5 CELLS
-
-    // =========================================================
-
-
-
-    row.appendChild(
-
-        studentCheckCell
-
-    );
-
-
-
-    row.appendChild(
-
-        verifiedCheckCell
-
-    );
-
-
-
-    row.appendChild(
-
-        commentCell
-
-    );
-
-
-
-    row.appendChild(
-
-        fromCell
-
-    );
-
-
-
-    row.appendChild(
-
-        locationCell
-
-    );
-
-
-
-
-
-    return row;
-
-}
-
-
-
-    async function loadDefenseComments() {
-
-      commentsBody.innerHTML = `
+      async function loadDefenseComments() {
+        commentsBody.innerHTML = `
 
         <tr>
 
@@ -3100,59 +1660,32 @@ if (!newStatus) {
 
       `;
 
+        const response = await fetch(
+          `/student/defense-comments/${encodeURIComponent(defenseRecordId)}`,
 
+          {
+            method: "GET",
 
-      const response = await fetch(
+            credentials: "include",
 
-        `/student/defense-comments/${encodeURIComponent(defenseRecordId)}`,
+            cache: "no-store",
+          },
+        );
 
-        {
+        const result = await response.json();
 
-          method: "GET",
+        if (!response.ok) {
+          throw new Error(result.message || "Failed to load defense comments.");
+        }
 
-          credentials: "include",
+        const comments = Array.isArray(result.comments) ? result.comments : [];
 
-          cache: "no-store",
+        commentsCountBadge.textContent = `${comments.length} ${comments.length === 1 ? "Comment" : "Comments"}`;
 
-        },
+        commentsBody.innerHTML = "";
 
-      );
-
-
-
-      const result = await response.json();
-
-
-
-      if (!response.ok) {
-
-        throw new Error(result.message || "Failed to load defense comments.");
-
-      }
-
-
-
-      const comments = Array.isArray(result.comments)
-
-        ? result.comments
-
-        : [];
-
-
-
-      commentsCountBadge.textContent =
-
-        `${comments.length} ${comments.length === 1 ? "Comment" : "Comments"}`;
-
-
-
-      commentsBody.innerHTML = "";
-
-
-
-      if (!comments.length) {
-
-        commentsBody.innerHTML = `
+        if (!comments.length) {
+          commentsBody.innerHTML = `
 
           <tr>
 
@@ -3166,249 +1699,128 @@ if (!newStatus) {
 
         `;
 
-
-
-        return;
-
-      }
-
-
-
-      comments.forEach((item) => {
-
-        commentsBody.appendChild(createCommentRow(item));
-
-      });
-
-    }
-
-
-
-window.addEventListener(
-
-  "message",
-
-  function (event) {
-
-
-
-    if (
-
-      event.origin !==
-
-      window.location.origin
-
-    ) {
-
-      return;
-
-    }
-
-
-
-    const message =
-
-      event.data;
-
-
-
-    if (
-
-      !message ||
-
-      message.type !==
-
-        "PDFJS_READY"
-
-    ) {
-
-      return;
-
-    }
-
-
-
-    if (
-
-      !pdfViewer.contentWindow
-
-    ) {
-
-      return;
-
-    }
-
-
-
-    // Final annotated PDF already
-
-    // contains its PDF annotations.
-
-    if (
-
-      defenseReport
-
-        ?.annotated_file_name
-
-    ) {
-
-      return;
-
-    }
-
-
-
-    // Old completed defense fallback.
-
-    pdfViewer.contentWindow
-
-      .postMessage(
-
-        {
-
-          type:
-
-            "RESTORE_PDFJS_DATA",
-
-
-
-          data:
-
-            window
-
-              .savedDefenseAnnotations ||
-
-            [],
-
-        },
-
-
-
-        window.location.origin
-
-      );
-
-  }
-
-);
-
-
-
-    document
-
-      .getElementById("backToCompletedReportBtn")
-
-      .addEventListener("click", function () {
-
-        if (!currentGroupId || !defenseRecordId) {
-
-          window.location.href = "studentmanuscriptdefensereport.html";
-
           return;
-
         }
 
-
-
-        window.location.href =
-
-          `studentmanuscriptdefensereport2.html` +
-
-          `?groupId=${encodeURIComponent(currentGroupId)}` +
-
-          `&defenseRecordId=${encodeURIComponent(defenseRecordId)}`;
-
-      });
-
-
-
-    const logoutModal = document.getElementById("logoutModalOverlay");
-
-
-
-    document
-
-      .getElementById("openLogoutModal")
-
-      .addEventListener("click", function (event) {
-
-        event.preventDefault();
-
-        logoutModal.classList.remove("hidden");
-
-      });
-
-
-
-    document
-
-      .getElementById("cancelLogout")
-
-      .addEventListener("click", function () {
-
-        logoutModal.classList.add("hidden");
-
-      });
-
-
-
-    document
-
-      .getElementById("confirmLogout")
-
-      .addEventListener("click", function () {
-
-        window.location.replace("/logout");
-
-      });
-
-
-
-    logoutModal.addEventListener("click", function (event) {
-
-      if (event.target === logoutModal) {
-
-        logoutModal.classList.add("hidden");
-
+        comments.forEach((item) => {
+          commentsBody.appendChild(createCommentRow(item));
+        });
       }
 
-    });
+      window.addEventListener(
+        "message",
 
+        function (event) {
+          if (event.origin !== window.location.origin) {
+            return;
+          }
 
+          const message = event.data;
 
-    document.addEventListener("keydown", function (event) {
+          if (!message || message.type !== "PDFJS_READY") {
+            return;
+          }
 
-      if (event.key !== "Escape") {
+          if (!pdfViewer.contentWindow) {
+            return;
+          }
 
-        return;
+          // Final annotated PDF already
 
-      }
+          // contains its PDF annotations.
 
+          if (defenseReport?.annotated_file_name) {
+            return;
+          }
 
+          // Old completed defense fallback.
 
-      closeSidebar();
+          pdfViewer.contentWindow.postMessage(
+            {
+              type: "RESTORE_PDFJS_DATA",
 
-      logoutModal.classList.add("hidden");
+              data: window.savedDefenseAnnotations || [],
+            },
 
-    });
+            window.location.origin,
+          );
+        },
+      );
 
+      document
 
+        .getElementById("backToCompletedReportBtn")
 
-    async function initializePage() {
+        .addEventListener("click", function () {
+          if (!currentGroupId || !defenseRecordId) {
+            window.location.href = "studentmanuscriptdefensereport.html";
 
-      if (!defenseRecordId) {
+            return;
+          }
 
-        manuscriptTitle.textContent = "No completed defense selected";
+          window.location.href =
+            `studentmanuscriptdefensereport2.html` +
+            `?groupId=${encodeURIComponent(currentGroupId)}` +
+            `&defenseRecordId=${encodeURIComponent(defenseRecordId)}`;
+        });
 
-        activityName.textContent = "—";
+      const logoutModal = document.getElementById("logoutModalOverlay");
 
-        completedDate.textContent = "—";
+      document
 
-        remarksText.textContent = "—";
+        .getElementById("openLogoutModal")
 
-        commentsCountBadge.textContent = "0 Comments";
+        .addEventListener("click", function (event) {
+          event.preventDefault();
 
-        commentsBody.innerHTML = `
+          logoutModal.classList.remove("hidden");
+        });
+
+      document
+
+        .getElementById("cancelLogout")
+
+        .addEventListener("click", function () {
+          logoutModal.classList.add("hidden");
+        });
+
+      document
+
+        .getElementById("confirmLogout")
+
+        .addEventListener("click", function () {
+          window.location.replace("/logout");
+        });
+
+      logoutModal.addEventListener("click", function (event) {
+        if (event.target === logoutModal) {
+          logoutModal.classList.add("hidden");
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape") {
+          return;
+        }
+
+        closeSidebar();
+
+        logoutModal.classList.add("hidden");
+      });
+
+      async function initializePage() {
+        if (!defenseRecordId) {
+          manuscriptTitle.textContent = "No completed defense selected";
+
+          activityName.textContent = "—";
+
+          completedDate.textContent = "—";
+
+          remarksText.textContent = "—";
+
+          commentsCountBadge.textContent = "0 Comments";
+
+          commentsBody.innerHTML = `
 
           <tr>
 
@@ -3422,74 +1834,45 @@ window.addEventListener(
 
         `;
 
+          showViewerError("A valid completed defense record is required.");
 
+          try {
+            await loadProfile();
+          } catch (error) {
+            console.error("STUDENT PROFILE ERROR:", error);
+          }
 
-        showViewerError("A valid completed defense record is required.");
+          showNotification("No completed defense was selected.", "error");
 
-
-
-        try {
-
-          await loadProfile();
-
-        } catch (error) {
-
-          console.error("STUDENT PROFILE ERROR:", error);
-
+          return;
         }
 
+        try {
+          await loadProfile();
 
+          await loadDefenseReport();
 
-        showNotification("No completed defense was selected.", "error");
+          await Promise.all([
+            loadSavedAnnotationsAndViewer(),
 
-        return;
+            loadDefenseComments(),
+          ]);
+        } catch (error) {
+          console.error("STUDENT COMPLETED DEFENSE DETAILS ERROR:", error);
 
+          commentsCountBadge.textContent = "Unavailable";
+
+          showViewerError(error.message);
+
+          showNotification(
+            error.message || "Unable to load completed defense details.",
+
+            "error",
+          );
+        }
       }
 
-
-
-      try {
-
-        await loadProfile();
-
-        await loadDefenseReport();
-
-
-
-        await Promise.all([
-
-          loadSavedAnnotationsAndViewer(),
-
-          loadDefenseComments(),
-
-        ]);
-
-      } catch (error) {
-
-        console.error("STUDENT COMPLETED DEFENSE DETAILS ERROR:", error);
-
-        commentsCountBadge.textContent = "Unavailable";
-
-        showViewerError(error.message);
-
-        showNotification(
-
-          error.message || "Unable to load completed defense details.",
-
-          "error",
-
-        );
-
-      }
-
-    }
-
-
-
-    initializePage();
-
-  </script>
-
-</body>
-
+      initializePage();
+    </script>
+  </body>
 </html>

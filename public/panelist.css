@@ -16166,3 +16166,1333 @@ td.manuscript-search-empty {
 
     text-align: center;
 }
+/* =========================================================
+   DEFAULT AVATAR FIT FIX
+========================================================= */
+
+img[src$="defaultavatar.png"],
+img[src$="user-avatar.png"] {
+    object-fit: cover;
+    object-position: center;
+    object-view-box: inset(15%);
+    border-radius: 50%;
+    padding: 0;
+}
+/* =========================================================
+   HEADER DEFAULT AVATAR FIX
+========================================================= */
+
+.profile-avatar {
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+/* Apply cropping only to default avatars */
+
+.profile-avatar[src$="defaultavatar.png"],
+.profile-avatar[src$="user-avatar.png"] {
+    object-view-box: inset(16%);
+}
+
+/* Keep actual profile pictures unchanged */
+
+.profile-avatar:not([src$="defaultavatar.png"]):not([src$="user-avatar.png"]) {
+    object-view-box: none;
+}
+
+/* =========================================================
+   PANELIST DEFENSE DOCUMENTATION - CHAIRPERSON DESIGN PARITY
+   Scoped to panelistmanuscriptdefensereport.html only.
+   Keep role-specific layout and functionality intact.
+========================================================= */
+
+body.panelist-defense-report-page, body.panelist-defense-report-page * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html:has(> body.panelist-defense-report-page) {
+    scroll-behavior: smooth;
+}
+
+body.panelist-defense-report-page {
+    min-height: 100vh;
+    background: #f5f7f6;
+    color: #17211c;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+body.panelist-defense-report-page a {
+    color: inherit;
+    text-decoration: none;
+}
+
+body.panelist-defense-report-page button,
+body.panelist-defense-report-page input,
+body.panelist-defense-report-page select,
+body.panelist-defense-report-page textarea {
+    font-family: inherit;
+}
+
+body.panelist-defense-report-page .app-container {
+    min-height: 100vh;
+    display: block;
+    background: #f5f7f6;
+}
+
+body.panelist-defense-report-page .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1200;
+    width: 260px;
+    min-width: 260px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: #073d24;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 10px 0 35px rgba(5, 35, 20, 0.06);
+    transition: transform 0.3s ease;
+}
+
+body.panelist-defense-report-page .sidebar-brand {
+    min-height: 92px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.panelist-defense-report-page .brand-logo {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+body.panelist-defense-report-page .sidebar-brand-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+body.panelist-defense-report-page .brand-text {
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+body.panelist-defense-report-page .brand-system-label {
+    color: rgba( 255, 255, 255, 0.46 );
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+body.panelist-defense-report-page .sidebar-close-btn {
+    display: none;
+    margin-left: auto;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+body.panelist-defense-report-page .sidebar-nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 22px 14px;
+}
+
+body.panelist-defense-report-page .sidebar-section-label {
+    margin: 5px 10px 10px;
+    color: rgba( 255, 255, 255, 0.32 );
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+body.panelist-defense-report-page .sidebar-section-label.account-label {
+    margin-top: 18px;
+}
+
+body.panelist-defense-report-page .nav-item {
+    min-height: 48px;
+    padding: 10px 13px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-radius: 11px;
+    color: rgba( 255, 255, 255, 0.64 );
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+body.panelist-defense-report-page .nav-item:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+    transform: translateX(2px);
+}
+
+body.panelist-defense-report-page .nav-item.active {
+    background: rgba(92, 228, 148, 0.13);
+    color: #ffffff;
+    box-shadow: inset 3px 0 0 #5ce494;
+}
+
+body.panelist-defense-report-page .nav-icon {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    object-fit: contain;
+    opacity: 0.78;
+}
+
+body.panelist-defense-report-page .nav-item:hover .nav-icon,
+body.panelist-defense-report-page .nav-item.active .nav-icon {
+    opacity: 1;
+}
+
+body.panelist-defense-report-page .nav-label {
+    min-width: 0;
+}
+
+body.panelist-defense-report-page .sidebar-bottom {
+    padding: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.panelist-defense-report-page .sidebar-bottom .nav-item {
+    color: rgba( 255, 255, 255, 0.61 );
+}
+
+body.panelist-defense-report-page .sidebar-bottom .nav-item:hover {
+    background: rgba(224, 74, 74, 0.11);
+    color: #ffffff;
+}
+
+body.panelist-defense-report-page .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: none;
+    background: rgba(7, 25, 16, 0.52);
+    backdrop-filter: blur(3px);
+}
+
+body.panelist-defense-report-page .sidebar-backdrop.show {
+    display: block;
+}
+
+body.panelist-defense-report-page .main-content {
+    width: calc( 100% - 260px );
+    min-height: 100vh;
+    margin-left: 260px;
+    background: #f5f7f6;
+}
+
+body.panelist-defense-report-page .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    min-height: 78px;
+    padding: 0 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 1px solid #e4e9e6;
+    background: rgba( 255, 255, 255, 0.94 );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+body.panelist-defense-report-page .top-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+body.panelist-defense-report-page .header-page-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+body.panelist-defense-report-page .header-page-info strong {
+    color: #17211c;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+body.panelist-defense-report-page .header-page-info span {
+    color: #8a948e;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+body.panelist-defense-report-page .mobile-menu-btn {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #e1e7e4;
+    border-radius: 11px;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: #17211c;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+body.panelist-defense-report-page .user-profile-pill {
+    padding: 6px 7px 6px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #e3e8e5;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(16, 32, 24, 0.035);
+}
+
+body.panelist-defense-report-page .user-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+body.panelist-defense-report-page .user-name {
+    max-width: 210px;
+    overflow: hidden;
+    color: #25302a;
+    font-size: 12px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.panelist-defense-report-page .user-role {
+    max-width: 210px;
+    overflow: hidden;
+    color: #8a948e;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.panelist-defense-report-page .profile-avatar {
+    width: 41px;
+    height: 41px;
+    flex-shrink: 0;
+    border: 2px solid #edf3ef;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #eef2f0;
+}
+
+body.panelist-defense-report-page .content-wrapper {
+    width: min( calc(100% - 60px), 1440px );
+    margin: 0 auto;
+    padding: 38px 0 70px;
+}
+
+body.panelist-defense-report-page .page-heading-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #00843d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+body.panelist-defense-report-page .page-title {
+    margin: 0 0 8px;
+    color: #17211c;
+    font-size: clamp( 2rem, 3.5vw, 3rem );
+    line-height: 1.08;
+    letter-spacing: -1.6px;
+}
+
+body.panelist-defense-report-page .page-description {
+    max-width: 700px;
+    color: #748078;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+body.panelist-defense-report-page .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+body.panelist-defense-report-page .action-btn-cell {
+    text-align: right;
+}
+
+body.panelist-defense-report-page .status-badge {
+    width: fit-content;
+    padding: 6px 9px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+body.panelist-defense-report-page .status-success {
+    background: #edf8f2;
+    color: #087039;
+}
+
+body.panelist-defense-report-page .status-warning {
+    background: #fff7e8;
+    color: #a96c0b;
+}
+
+body.panelist-defense-report-page .status-danger {
+    background: #fff0f0;
+    color: #b93434;
+}
+
+body.panelist-defense-report-page .status-neutral {
+    background: #f0f3f1;
+    color: #68736d;
+}
+
+body.panelist-defense-report-page .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(6, 25, 15, 0.55);
+    backdrop-filter: blur(5px);
+}
+
+body.panelist-defense-report-page .modal-overlay.hidden {
+    display: none;
+}
+
+body.panelist-defense-report-page .logout-modal-card {
+    width: min( 100%, 390px );
+    padding: 31px;
+    border-radius: 18px;
+    background: #ffffff;
+    text-align: center;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.18);
+}
+
+body.panelist-defense-report-page .modal-icon {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #fff2f2;
+    color: #bf3838;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+body.panelist-defense-report-page .modal-message {
+    margin: 0 0 8px;
+    color: #17211c;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+body.panelist-defense-report-page .modal-description {
+    margin: 0 0 24px;
+    color: #7d8781;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+body.panelist-defense-report-page .modal-action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+body.panelist-defense-report-page .btn-modal-action {
+    height: 43px;
+    border: 1px solid #dfe5e2;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #4d5852;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+body.panelist-defense-report-page .btn-modal-action:hover {
+    background: #f3f6f4;
+}
+
+body.panelist-defense-report-page .btn-modal-danger {
+    border-color: #bd3939;
+    background: #bd3939;
+    color: #ffffff;
+}
+
+body.panelist-defense-report-page .btn-modal-danger:hover {
+    background: #a92e2e;
+}
+
+@media (max-width: 900px) {
+    body.panelist-defense-report-page .sidebar {
+        transform: translateX(-100%);
+        box-shadow: 25px 0 60px rgba(0, 0, 0, 0.18);
+    }
+
+    body.panelist-defense-report-page .sidebar.sidebar-open {
+        transform: translateX(0);
+    }
+
+    body.panelist-defense-report-page .sidebar-close-btn {
+        display: flex;
+    }
+
+    body.panelist-defense-report-page .main-content {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    body.panelist-defense-report-page .mobile-menu-btn {
+        display: flex;
+    }
+
+    body.panelist-defense-report-page .top-header {
+        padding: 0 22px;
+    }
+
+    body.panelist-defense-report-page .content-wrapper {
+        width: calc( 100% - 40px );
+    }
+}
+
+@media (max-width: 650px) {
+    body.panelist-defense-report-page .top-header {
+        min-height: 70px;
+        padding: 0 17px;
+    }
+
+    body.panelist-defense-report-page .header-page-info {
+        display: none;
+    }
+
+    body.panelist-defense-report-page .user-profile-pill {
+        padding: 5px;
+    }
+
+    body.panelist-defense-report-page .user-info {
+        display: none;
+    }
+
+    body.panelist-defense-report-page .profile-avatar {
+        width: 39px;
+        height: 39px;
+    }
+
+    body.panelist-defense-report-page .content-wrapper {
+        width: calc( 100% - 28px );
+        padding: 27px 0 50px;
+    }
+}
+
+body.panelist-defense-report-page .popup-notif {
+    position: fixed;
+    top: 22px;
+    left: 50%;
+    z-index: 7000;
+    width: min( calc(100% - 32px), 440px );
+    padding: 13px 18px;
+    transform: translateX(-50%);
+    border-radius: 11px;
+    display: none;
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.16);
+}
+
+body.panelist-defense-report-page .popup-success {
+    background: #087039;
+}
+
+body.panelist-defense-report-page .popup-error {
+    background: #b93434;
+}
+
+body.panelist-defense-report-page .popup-info {
+    background: #35413a;
+}
+
+body.panelist-defense-report-page .defense-report-toolbar {
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+body.panelist-defense-report-page .defense-report-back-button {
+    min-height: 38px;
+    padding: 0 13px;
+    border: 1px solid #dfe6e2;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #ffffff;
+    color: #65716a;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+body.panelist-defense-report-page .defense-report-back-button:hover {
+    transform: translateX(-2px);
+    border-color: rgba(0, 132, 61, 0.22);
+    background: #edf8f2;
+    color: #00843d;
+}
+
+body.panelist-defense-report-page .defense-report-heading {
+    margin-bottom: 27px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+body.panelist-defense-report-page .defense-report-heading-main {
+    min-width: 0;
+}
+
+body.panelist-defense-report-page .defense-report-heading-main .page-title {
+    max-width: 900px;
+}
+
+body.panelist-defense-report-page .defense-group-info-button {
+    min-height: 40px;
+    padding: 0 14px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0, 132, 61, 0.20);
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #edf8f2;
+    color: #00843d;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+body.panelist-defense-report-page .defense-group-info-button:hover {
+    transform: translateY(-1px);
+    border-color: #00843d;
+    background: #00843d;
+    color: #ffffff;
+}
+
+body.panelist-defense-report-page .current-defense-card {
+    margin-bottom: 24px;
+    border: 1px solid #e1e7e4;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(16, 32, 24, 0.03);
+}
+
+body.panelist-defense-report-page .current-defense-header {
+    min-height: 72px;
+    padding: 17px 21px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    border-bottom: 1px solid #edf0ee;
+}
+
+body.panelist-defense-report-page .current-defense-heading h2 {
+    margin: 0 0 4px;
+    color: #17211c;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+body.panelist-defense-report-page .current-defense-heading p {
+    margin: 0;
+    color: #8a948e;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+body.panelist-defense-report-page .current-defense-status {
+    flex-shrink: 0;
+}
+
+body.panelist-defense-report-page .current-defense-body {
+    padding: 22px;
+}
+
+body.panelist-defense-report-page .current-defense-file-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: center;
+}
+
+body.panelist-defense-report-page .current-defense-file-info {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+body.panelist-defense-report-page .current-defense-file-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf8f2;
+    color: #00843d;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+body.panelist-defense-report-page .current-defense-file-details {
+    min-width: 0;
+}
+
+body.panelist-defense-report-page .current-defense-file-name {
+    display: block;
+    margin-bottom: 4px;
+    overflow: hidden;
+    color: #2d3932;
+    font-size: 12px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.panelist-defense-report-page .current-defense-file-description {
+    display: block;
+    max-width: 600px;
+    color: #8a948e;
+    font-size: 9px;
+    line-height: 1.55;
+}
+
+body.panelist-defense-report-page .current-defense-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body.panelist-defense-report-page .defense-view-file-button,
+body.panelist-defense-report-page .defense-session-button {
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+body.panelist-defense-report-page .defense-view-file-button {
+    min-width: 95px;
+    border: 1px solid #dce4df;
+    background: #ffffff;
+    color: #00843d;
+}
+
+body.panelist-defense-report-page .defense-view-file-button:hover:not(:disabled) {
+    border-color: rgba(0, 132, 61, 0.28);
+    background: #edf8f2;
+}
+
+body.panelist-defense-report-page .defense-session-button {
+    min-width: 165px;
+    border: 1px solid #00843d;
+    background: #00843d;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 132, 61, 0.14);
+}
+
+body.panelist-defense-report-page .defense-session-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: #009846;
+}
+
+body.panelist-defense-report-page .defense-view-file-button:disabled,
+body.panelist-defense-report-page .defense-session-button:disabled {
+    opacity: 0.5;
+    transform: none;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+body.panelist-defense-report-page .defense-history-card {
+    border: 1px solid #e1e7e4;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(16, 32, 24, 0.03);
+}
+
+body.panelist-defense-report-page .defense-history-header {
+    min-height: 72px;
+    padding: 17px 21px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    border-bottom: 1px solid #edf0ee;
+}
+
+body.panelist-defense-report-page .defense-history-heading h2 {
+    margin: 0 0 4px;
+    color: #17211c;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+body.panelist-defense-report-page .defense-history-heading p {
+    margin: 0;
+    color: #8a948e;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+body.panelist-defense-report-page .defense-history-table-modern {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+
+body.panelist-defense-report-page .defense-history-table-modern thead {
+    background: #f8faf9;
+}
+
+body.panelist-defense-report-page .defense-history-table-modern th {
+    padding: 13px 17px;
+    border-bottom: 1px solid #e9eeeb;
+    color: #79847e;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+body.panelist-defense-report-page .defense-history-table-modern th:last-child {
+    text-align: right;
+}
+
+body.panelist-defense-report-page .defense-history-table-modern td {
+    padding: 15px 17px;
+    border-bottom: 1px solid #eef1ef;
+    color: #414d46;
+    font-size: 10px;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+body.panelist-defense-report-page .defense-history-table-modern tbody tr:last-child td {
+    border-bottom: none;
+}
+
+body.panelist-defense-report-page .defense-history-table-modern tbody tr:hover {
+    background: #fbfcfb;
+}
+
+body.panelist-defense-report-page .defense-report-view-button {
+    min-height: 33px;
+    padding: 0 11px;
+    border: 1px solid #dce4df;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #00843d;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+body.panelist-defense-report-page .defense-report-view-button:hover {
+    border-color: rgba(0, 132, 61, 0.28);
+    background: #edf8f2;
+}
+
+body.panelist-defense-report-page .defense-history-empty {
+    padding: 38px 20px !important;
+    color: #909a94 !important;
+    text-align: center;
+    font-size: 10px !important;
+}
+
+body.panelist-defense-report-page .panelist-defense-notice {
+    margin: 12px 0 22px;
+    padding: 12px 14px;
+    border: 1px solid #e3e9e6;
+    border-radius: 10px;
+    background: #f8faf9;
+    color: #707b74;
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+@media (max-width: 800px) {
+    body.panelist-defense-report-page .defense-report-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    body.panelist-defense-report-page .defense-group-info-button {
+        width: 100%;
+    }
+
+    body.panelist-defense-report-page .current-defense-file-row {
+        grid-template-columns: 1fr;
+    }
+
+    body.panelist-defense-report-page .current-defense-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+
+    body.panelist-defense-report-page .defense-view-file-button,
+    body.panelist-defense-report-page .defense-session-button {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 460px) {
+    body.panelist-defense-report-page .current-defense-body {
+        padding: 17px;
+    }
+
+    body.panelist-defense-report-page .current-defense-header,
+    body.panelist-defense-report-page .defense-history-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    body.panelist-defense-report-page .current-defense-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 420px) {
+    body.panelist-defense-report-page .logout-modal-card {
+        padding: 25px 20px;
+    }
+
+    body.panelist-defense-report-page .modal-action-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+body.panelist-defense-report-page .defense-report-heading-main .page-title {
+    max-width: 850px;
+    font-size: clamp( 1.35rem, 2vw, 1.8rem );
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    overflow-wrap: anywhere;
+}
+
+body.panelist-defense-report-page table th:last-child,
+body.panelist-defense-report-page table td:last-child {
+    text-align: left !important;
+}
+
+body.panelist-defense-report-page .action-btn-cell {
+    text-align: left !important;
+}
+
+body.panelist-defense-report-page table th:last-child,
+body.panelist-defense-report-page table td:last-child {
+    text-align: center !important;
+}
+
+body.panelist-defense-report-page .action-btn-cell {
+    text-align: center !important;
+}
+
+body.panelist-defense-report-page .sidebar-brand {
+    min-height: 98px;
+    padding: 24px 20px;
+    gap: 14px;
+}
+
+body.panelist-defense-report-page .brand-logo {
+    width: 50px;
+    height: 50px;
+}
+
+body.panelist-defense-report-page .brand-text {
+    font-size: 21px;
+}
+
+body.panelist-defense-report-page .brand-system-label,
+body.panelist-defense-report-page .sidebar-section-label {
+    font-size: 10px;
+}
+
+body.panelist-defense-report-page .sidebar-nav {
+    gap: 6px;
+    padding: 24px 14px;
+}
+
+body.panelist-defense-report-page .nav-item {
+    min-height: 52px;
+    padding: 11px 14px;
+    gap: 14px;
+    font-size: 14px;
+}
+
+body.panelist-defense-report-page .nav-icon {
+    width: 22px;
+    height: 22px;
+}
+
+body.panelist-defense-report-page .top-header {
+    min-height: 84px;
+    padding: 0 32px;
+}
+
+body.panelist-defense-report-page .header-page-info strong {
+    font-size: 17px;
+}
+
+body.panelist-defense-report-page .header-page-info span {
+    font-size: 11px;
+}
+
+body.panelist-defense-report-page .user-profile-pill {
+    padding: 7px 8px 7px 17px;
+    gap: 13px;
+}
+
+body.panelist-defense-report-page .user-name {
+    max-width: 240px;
+    font-size: 13.5px;
+}
+
+body.panelist-defense-report-page .user-role {
+    max-width: 240px;
+    font-size: 10.5px;
+}
+
+body.panelist-defense-report-page .profile-avatar {
+    width: 45px;
+    height: 45px;
+}
+
+body.panelist-defense-report-page .content-wrapper {
+    width: min(calc(100% - 48px), 1600px);
+    padding: 42px 0 76px;
+}
+
+body.panelist-defense-report-page .page-heading-label {
+    margin-bottom: 9px;
+    font-size: 11px;
+}
+
+body.panelist-defense-report-page .page-title {
+    font-size: clamp(2.15rem, 3.35vw, 3.2rem);
+}
+
+body.panelist-defense-report-page .page-description {
+    max-width: 780px;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+body.panelist-defense-report-page .status-badge {
+    font-size: 10.5px;
+}
+
+body.panelist-defense-report-page .popup-notif {
+    padding: 14px 19px;
+    font-size: 13px;
+}
+
+body.panelist-defense-report-page .logout-modal-card {
+    width: min(100%, 420px);
+    padding: 34px;
+}
+
+body.panelist-defense-report-page .modal-message {
+    font-size: 21px;
+}
+
+body.panelist-defense-report-page .modal-description {
+    font-size: 13.5px;
+}
+
+body.panelist-defense-report-page .btn-modal-action {
+    height: 47px;
+    font-size: 13px;
+}
+
+@media (max-width: 1150px) {
+    body.panelist-defense-report-page .content-wrapper {
+        width: calc(100% - 44px);
+    }
+}
+
+@media (max-width: 900px) {
+    body.panelist-defense-report-page .top-header {
+        min-height: 80px;
+        padding: 0 22px;
+    }
+
+    body.panelist-defense-report-page .content-wrapper {
+        width: calc(100% - 40px);
+        padding: 36px 0 64px;
+    }
+
+    body.panelist-defense-report-page .page-description {
+        font-size: 14.5px;
+    }
+}
+
+@media (max-width: 650px) {
+    body.panelist-defense-report-page .top-header {
+        min-height: 72px;
+        padding: 0 16px;
+    }
+
+    body.panelist-defense-report-page .mobile-menu-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    body.panelist-defense-report-page .profile-avatar {
+        width: 41px;
+        height: 41px;
+    }
+
+    body.panelist-defense-report-page .content-wrapper {
+        width: calc(100% - 28px);
+        padding: 30px 0 54px;
+    }
+
+    body.panelist-defense-report-page .page-title {
+        font-size: clamp(1.9rem, 9vw, 2.55rem);
+        letter-spacing: -1.1px;
+    }
+
+    body.panelist-defense-report-page .page-description {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+}
+
+@media (max-width: 420px) {
+    body.panelist-defense-report-page .content-wrapper {
+        width: calc(100% - 22px);
+    }
+
+    body.panelist-defense-report-page .logout-modal-card {
+        padding: 27px 20px;
+    }
+}
+
+body.panelist-defense-report-page .defense-report-heading-main .page-title {
+    max-width: 980px;
+    font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+    line-height: 1.18;
+    letter-spacing: -0.75px;
+}
+
+body.panelist-defense-report-page .defense-report-back-button,
+body.panelist-defense-report-page .defense-group-info-button {
+    min-height: 43px;
+    padding: 0 16px;
+    font-size: 12px;
+}
+
+body.panelist-defense-report-page .current-defense-heading h2,
+body.panelist-defense-report-page .defense-history-heading h2 {
+    font-size: 18px;
+}
+
+body.panelist-defense-report-page .current-defense-heading p,
+body.panelist-defense-report-page .defense-history-heading p {
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+body.panelist-defense-report-page .current-defense-body {
+    padding: 24px;
+}
+
+body.panelist-defense-report-page .current-defense-file-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 11px;
+}
+
+body.panelist-defense-report-page .current-defense-file-name {
+    font-size: 13.5px;
+}
+
+body.panelist-defense-report-page .current-defense-file-description {
+    font-size: 11px;
+}
+
+body.panelist-defense-report-page .defense-view-file-button,
+body.panelist-defense-report-page .defense-session-button {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 11.5px;
+}
+
+body.panelist-defense-report-page .defense-history-table-modern {
+    min-width: 850px;
+}
+
+body.panelist-defense-report-page .defense-history-table-modern th {
+    padding: 15px 17px;
+    font-size: 10.5px;
+}
+
+body.panelist-defense-report-page .defense-history-table-modern td {
+    padding: 17px;
+    font-size: 12.5px;
+}
+
+body.panelist-defense-report-page .defense-report-view-button {
+    min-height: 35px;
+    padding: 0 11px;
+    font-size: 10.5px;
+}
+
+body.panelist-defense-report-page .defense-history-empty {
+    padding: 46px 22px !important;
+    font-size: 12.5px !important;
+}
+
+body.panelist-defense-report-page .panelist-defense-notice {
+    padding: 13px 14px;
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    body.panelist-defense-report-page .defense-report-heading-main .page-title {
+        font-size: clamp(1.45rem, 7vw, 1.9rem);
+        line-height: 1.2;
+    }
+
+    body.panelist-defense-report-page .current-defense-heading h2,
+    body.panelist-defense-report-page .defense-history-heading h2 {
+        font-size: 17px;
+    }
+
+    body.panelist-defense-report-page .current-defense-body {
+        padding: 19px;
+    }
+}
+
+body.panelist-defense-report-page img[src$="defaultavatar.png"],
+body.panelist-defense-report-page img[src$="user-avatar.png"] {
+    object-fit: cover;
+    object-position: center;
+    object-view-box: inset(15%);
+    border-radius: 50%;
+    padding: 0;
+}
+
+body.panelist-defense-report-page .profile-avatar {
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+body.panelist-defense-report-page .profile-avatar[src$="defaultavatar.png"],
+body.panelist-defense-report-page .profile-avatar[src$="user-avatar.png"] {
+    object-view-box: inset(16%);
+}
+
+body.panelist-defense-report-page .profile-avatar:not([src$="defaultavatar.png"]):not([src$="user-avatar.png"]) {
+    object-view-box: none;
+}
+
+body.panelist-defense-report-page .panelist-defense-notice {
+    margin: 16px 0 0;
+}
+
+body.panelist-defense-report-page .panelist-defense-notice strong {
+    color: #334039;
+    font-weight: 700;
+}
+
+/* Match the Chairperson's file row and table defaults despite older shared rules. */
+body.panelist-defense-report-page .current-defense-file-row {
+    justify-content: normal;
+    flex-direction: row;
+}
+body.panelist-defense-report-page .current-defense-file-name {
+    min-width: 0;
+    min-height: 0;
+}
+body.panelist-defense-report-page .defense-history-table-modern {
+    background-color: transparent;
+}

@@ -15,7 +15,7 @@
         href="panelist.css"
     >
 </head>
-<body>
+<body class="panelist-defense-report-page">
     <div class="app-container">
         <!-- =====================================================
              SIDEBAR
@@ -541,8 +541,11 @@
 
   function historyRow(record) {
     const tr = document.createElement("tr");
-    const activity = document.createElement("td");
+    const activityCell = document.createElement("td");
+    const activity = document.createElement("span");
+    activity.className = "defense-history-activity";
     activity.textContent = record.activity_name || "Defense";
+    activityCell.appendChild(activity);
     const completed = document.createElement("td");
     const date = record.completed_at ? new Date(record.completed_at) : null;
     completed.textContent = date && !Number.isNaN(date.getTime())
@@ -559,7 +562,7 @@
       window.location.href = `panelistmanuscriptdefensereport2.html?groupId=${safeGroup}&defenseRecordId=${encodeURIComponent(record.defense_record_id)}`;
     });
     action.append(button);
-    tr.append(activity, completed, remarks, action);
+    tr.append(activityCell, completed, remarks, action);
     return tr;
   }
 
